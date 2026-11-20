@@ -6,7 +6,7 @@
   "author": "enkyuan <yuan.enkng@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/enkyuan/kyomi.git",
+    "url": "https://github.com/kyomimedia/kyomi.diy.git",
     "directory": "packages/reader"
   },
   "files": [

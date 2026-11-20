@@ -28,6 +28,8 @@ Release versions and publication steps are documented in [docs/releasing.md](doc
 ## setup
 
 ```sh
+git clone https://github.com/kyomimedia/kyomi.diy.git
+cd kyomi.diy
 bun install
 bun run bootstrap
 ```
