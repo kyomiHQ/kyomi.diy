@@ -200,6 +200,8 @@ export { GroupSeparator as ButtonGroupSeparator, GroupText as ButtonGroupText };
 
 export interface ButtonLabelProps extends Omit<React.ComponentProps<"span">, "children"> {
   children: string | number;
+  /** Morph duration in ms; shorten it for labels that change many times a day. */
+  duration?: number;
 }
 
 /**
@@ -209,6 +211,7 @@ export interface ButtonLabelProps extends Omit<React.ComponentProps<"span">, "ch
 export function ButtonLabel({
   children,
   className,
+  duration,
   ...props
 }: ButtonLabelProps): React.ReactElement {
   return (
@@ -220,7 +223,7 @@ export function ButtonLabel({
       data-slot="button-label"
       {...props}
     >
-      <TextMorph>{children}</TextMorph>
+      <TextMorph duration={duration}>{String(children)}</TextMorph>
     </span>
   );
 }

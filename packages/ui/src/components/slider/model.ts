@@ -34,6 +34,9 @@ export const TRACK_BG_HEIGHT = 18;
 export const DOT_SIZE = 4;
 export const PIP_SIZE = 5;
 export const TRACK_INSET = (THUMB_SIZE - TRACK_BG_HEIGHT) / 2;
+// Color and opacity changes never take a spring; they ease out on the control token.
+export const fadeTransition = { duration: 0.15, ease: [0.23, 1, 0.32, 1] } as const;
+
 export const springs = {
   fast: { type: "spring", stiffness: 520, damping: 36, mass: 0.7 } as const,
   moderate: { type: "spring", stiffness: 360, damping: 34, mass: 0.8 } as const,

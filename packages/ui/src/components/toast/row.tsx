@@ -4,7 +4,7 @@ import { Toast } from "@base-ui/react/toast";
 import type { ToastObject } from "@base-ui/react/toast";
 import type React from "react";
 import { TextMorph } from "../text-morph";
-import { formatToastProgress, getToastProgress } from "./progress";
+import { getToastProgress, toastProgressCount } from "./progress";
 import { ToastStatusIcon } from "./status-icon";
 import { ToastTitle } from "./text";
 
@@ -30,17 +30,18 @@ export function ToastRow({
   toast: ToastObject<Record<string, unknown>>;
 }): React.ReactElement {
   const progress = getToastProgress(toast);
+  const count = progress && progress.showCount !== false ? toastProgressCount(progress) : null;
 
   return (
     <>
       <ToastStatusIcon toast={toast} />
       <ToastTitle className="min-w-0 flex-1 font-medium" data-slot="toast-title" toast={toast} />
-      {progress && progress.showCount !== false ? (
+      {count ? (
         <span
           className="inline-flex shrink-0 text-muted-foreground tabular-nums"
           data-slot="toast-count"
         >
-          <TextMorph>{formatToastProgress(progress)}</TextMorph>
+          <TextMorph>{String(count.value)}</TextMorph>/{count.total}
         </span>
       ) : null}
       {toast.actionProps ? (

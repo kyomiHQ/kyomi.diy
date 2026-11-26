@@ -8,9 +8,10 @@ import { getToastProgress } from "./progress";
 
 type ToastData = ToastObject<Record<string, unknown>>;
 
-// Match the icon handoff for promise results. Progress uses the same timing as its ring and count.
-const TITLE_MORPH_DURATION_MS = 600;
-const TITLE_MORPH_EASE = "cubic-bezier(0.41, 1.03, 0.6, 1.03)";
+// Match the icon handoff for promise results (a 0.3s spring with no bounce in ./status-icon.tsx).
+// Progress uses the same timing as its ring and count.
+const TITLE_MORPH_DURATION_MS = 300;
+const TITLE_MORPH_EASE = "cubic-bezier(0.2, 0, 0, 1)";
 
 /** The toast's title, morphing in place when a loading toast settles into success or error. */
 export function ToastTitle({

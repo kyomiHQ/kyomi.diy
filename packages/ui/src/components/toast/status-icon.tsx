@@ -54,7 +54,7 @@ function ToastProgressIcon({
           strokeWidth="2"
         />
         <circle
-          className="transition-[stroke-dashoffset] duration-240 ease-out-quint motion-reduce:transition-none"
+          className="transition-[stroke-dashoffset] duration-(--duration-overlay) ease-out-quint motion-reduce:transition-none"
           cx="9"
           cy="9"
           fill="none"
@@ -72,13 +72,8 @@ function ToastProgressIcon({
 
 // A state change swaps the glyph in place: the old icon shrinks and fades out while the new one
 // grows in from the same spot a beat later, so a toast never shows two icons side by side.
-const ICON_SPRING = {
-  type: "spring",
-  mass: 4,
-  stiffness: 800,
-  damping: 80,
-  restDelta: 0.0001,
-} as const;
+// The title morph mirrors this timing (see ./text.tsx); a spring with no bounce never overshoots.
+const ICON_SPRING = { type: "spring", duration: 0.3, bounce: 0 } as const;
 const ICON_HIDDEN = { opacity: 0, scale: 0.6 };
 const ICON_SHOWN = { opacity: 1, scale: 1 };
 const ICON_INSTANT = { duration: 0 };

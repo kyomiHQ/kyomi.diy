@@ -161,6 +161,14 @@
   --ease-drawer: var(--ease-drawer);
   --animate-skeleton: skeleton 2s -1s infinite linear;
   --animate-caret-blink: 1s ease-out infinite caret-blink;
+  /* TextMorph's reduced-motion stand-in: opacity only, no travel. */
+  --animate-text-fade: text-fade var(--duration-control) var(--ease-out-quint) both;
+
+  @keyframes text-fade {
+    from {
+      opacity: 0;
+    }
+  }
 
   @keyframes skeleton {
     to {

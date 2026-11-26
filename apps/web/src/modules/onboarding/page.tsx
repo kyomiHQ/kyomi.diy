@@ -9,7 +9,6 @@ import {
 import { Button } from "@kyomi/ui/components/button";
 import { Progress, ProgressIndicator, ProgressTrack } from "@kyomi/ui/components/progress";
 import { TextMorph } from "@kyomi/ui/components/text-morph";
-import { useMediaQuery } from "@kyomi/ui/hooks/use-media-query";
 import { cn } from "@kyomi/ui/lib/utils";
 import { recommendStarterBundles } from "@kyomi/ingest/ingestion/starter-bundles";
 import { modelLanguage } from "@kyomi/reader/schemas/translation";
@@ -210,7 +209,6 @@ export function OnboardingPage({
 
 function StepHeader({ step, index }: { step: OnboardingStep; index: number }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const narrow = useMediaQuery("max-sm");
   const count = index + 1;
   const total = onboardingSteps.length;
 
@@ -244,14 +242,11 @@ function StepHeader({ step, index }: { step: OnboardingStep; index: number }) {
         tabIndex={-1}
         className="text-balance text-2xl font-semibold tracking-tight outline-none"
       >
-        <TextMorph scale={false} disabled={narrow}>
-          {steps[step].title}
-        </TextMorph>
+        {/* Each step's copy is unrelated text, so it swaps with the form instead of morphing. */}
+        {steps[step].title}
       </h1>
       <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-        <TextMorph scale={false} disabled={narrow}>
-          {steps[step].description}
-        </TextMorph>
+        {steps[step].description}
       </p>
     </header>
   );

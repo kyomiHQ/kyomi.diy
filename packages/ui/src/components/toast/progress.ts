@@ -22,8 +22,12 @@ export function getToastProgress(
   return progress;
 }
 
-/** The count shown at a toast's end, e.g. `4/10`; finished work never reads past its total. */
-export function formatToastProgress(progress: NonNullable<ToastProgressData["progress"]>): string {
-  const value = Math.min(Math.max(Math.round(progress.value), 0), Math.ceil(progress.max));
-  return `${value}/${Math.ceil(progress.max)}`;
+/**
+ * The count shown at a toast's end, e.g. 4 of 10, split so only the value morphs: torph rolls a
+ * bare number by place value, while `4/10` is not a number to it and would only cross-fade.
+ * Finished work never reads past its total.
+ */
+export function toastProgressCount(progress: NonNullable<ToastProgressData["progress"]>) {
+  const total = Math.ceil(progress.max);
+  return { value: Math.min(Math.max(Math.round(progress.value), 0), total), total };
 }

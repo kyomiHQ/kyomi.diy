@@ -16,6 +16,7 @@ import { cn } from "../../lib/utils";
 import { TextMorph } from "../text-morph";
 import { Tooltip, TooltipPopup } from "../tooltip";
 import {
+  fadeTransition,
   springs,
   type SliderComfortableProps,
   type SliderProps,
@@ -189,7 +190,7 @@ function HandleLine({
             ? "color-mix(in srgb, var(--foreground) 50%, transparent)"
             : "color-mix(in srgb, var(--foreground) 25%, transparent)",
       }}
-      transition={springs.fast}
+      transition={{ ...springs.fast, backgroundColor: fadeTransition }}
       style={{ left, top: 7, bottom: 7, width: 2 }}
     />
   );
@@ -594,7 +595,7 @@ function SliderComfortable({
                   className="text-[13px] px-2"
                   initial={false}
                   animate={{ color: isActive ? "var(--foreground)" : "var(--muted-foreground)" }}
-                  transition={springs.fast}
+                  transition={fadeTransition}
                 >
                   {label}
                 </m.span>
@@ -603,7 +604,7 @@ function SliderComfortable({
                 className="text-[13px] tabular-nums ml-auto px-2"
                 initial={false}
                 animate={{ color: isActive ? "var(--foreground)" : "var(--muted-foreground)" }}
-                transition={springs.fast}
+                transition={fadeTransition}
                 style={{ minWidth: `${String(formatValue(max)).length}ch`, textAlign: "right" }}
               >
                 <TextMorph>{formatValue(value)}</TextMorph>
@@ -638,7 +639,7 @@ function SliderComfortable({
               className="text-[13px] shrink-0 z-10"
               initial={false}
               animate={{ color: isActive ? "var(--foreground)" : "var(--muted-foreground)" }}
-              transition={springs.fast}
+              transition={fadeTransition}
             >
               {label}
             </m.span>
@@ -652,7 +653,7 @@ function SliderComfortable({
                 className="text-sm shrink-0 tabular-nums [font-variant-numeric:tabular-nums] text-right z-10"
                 initial={false}
                 animate={{ color: isActive ? "var(--foreground)" : "var(--muted-foreground)" }}
-                transition={springs.fast}
+                transition={fadeTransition}
                 style={{ minWidth: `${String(formatValue(max)).length}ch` }}
               >
                 {formatValue(value)}
