@@ -3,6 +3,7 @@ import { registerFeedSubscriptionRoutes } from "./subscription/routes";
 import { registerFeedRefreshRoutes } from "./refresh/routes";
 import { registerFeedReadRoutes } from "./read/routes";
 import { registerFeedAdminRoutes } from "./admin/routes";
+import { registerFeedProfileRoutes } from "./profile/routes";
 import type { FeedsRuntime } from "./runtime";
 
 export function registerFeedRoutes(app: Elysia, runtime: FeedsRuntime) {
@@ -11,5 +12,6 @@ export function registerFeedRoutes(app: Elysia, runtime: FeedsRuntime) {
   current = registerFeedRefreshRoutes(current, runtime) as unknown as Elysia;
   current = registerFeedReadRoutes(current, runtime) as unknown as Elysia;
   current = registerFeedAdminRoutes(current, runtime) as unknown as Elysia;
+  current = registerFeedProfileRoutes(current, runtime) as unknown as Elysia;
   return current;
 }

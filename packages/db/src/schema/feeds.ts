@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  check,
   doublePrecision,
   index,
   integer,
@@ -199,6 +200,53 @@ export const feedCategoryBackfillStatus = pgTable(
       table.status,
       table.feedId,
     ),
+  ],
+);
+
+export const feedProfiles = pgTable(
+  "feed_profiles",
+  {
+    feedId: text("feed_id")
+      .primaryKey()
+      .references(() => feeds.id, { onDelete: "cascade" }),
+
+    summary: text("summary"),
+    publisherName: text("publisher_name"),
+    topics: text("topics")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    publishingCadence: text("publishing_cadence"),
+    profileImageUrl: text("profile_image_url"),
+
+    source: text("source").notNull().default("feed_metadata"),
+    status: text("status").notNull().default("pending"),
+    contentHash: text("content_hash"),
+    generatedAt: timestamp("generated_at"),
+
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (table) => [
+    check(
+      "feed_profiles_status_check",
+      sql`${table.status} IN ('pending', 'ready', 'failed', 'stale')`,
+    ),
+    check(
+      "feed_profiles_source_check",
+      sql`${table.source} IN ('feed_metadata', 'catalog', 'enriched', 'manual')`,
+    ),
+    check(
+      "feed_profiles_cadence_check",
+      sql`${table.publishingCadence} IS NULL
+      OR ${table.publishingCadence} IN ('daily', 'weekly', 'monthly', 'irregular')`,
+    ),
+    index("feed_profiles_work_queue_idx")
+      .on(table.updatedAt)
+      .where(sql`${table.status} IN ('pending', 'stale', 'failed')`),
+
+    // Admin filter by provenance, paged by feed id.
+    index("feed_profiles_source_idx").on(table.source, table.feedId),
   ],
 );
 

@@ -39,6 +39,42 @@ export const feedDetailResponse = t.Object({
   nextRefreshAt: t.Union([t.String(), t.Null()]),
 });
 
+export const feedProfileResponse = t.Object({
+  feedId: t.String(),
+  status: t.Union([
+    t.Literal("pending"),
+    t.Literal("ready"),
+    t.Literal("failed"),
+    t.Literal("stale"),
+  ]),
+  source: t.Union([
+    t.Literal("feed_metadata"),
+    t.Literal("catalog"),
+    t.Literal("enriched"),
+    t.Literal("manual"),
+  ]),
+
+  title: t.String(),
+  siteUrl: t.Union([t.String(), t.Null()]),
+  language: t.Union([t.String(), t.Null()]),
+  faviconUrl: t.Union([t.String(), t.Null()]),
+
+  summary: t.Union([t.String(), t.Null()]),
+  publisherName: t.Union([t.String(), t.Null()]),
+  topics: t.Array(t.String()),
+  publishingCadence: t.Union([
+    t.Literal("daily"),
+    t.Literal("weekly"),
+    t.Literal("monthly"),
+    t.Literal("irregular"),
+    t.Null(),
+  ]),
+  profileImageUrl: t.Union([t.String(), t.Null()]),
+
+  generatedAt: t.Union([t.String(), t.Null()]),
+  updatedAt: t.String(),
+});
+
 export const messageResponse = t.Object({
   message: t.String(),
 });

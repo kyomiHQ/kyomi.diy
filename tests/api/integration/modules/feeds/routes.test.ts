@@ -75,7 +75,7 @@ const call = (app: App, method: string, path: string, body?: unknown) =>
   );
 
 describe("feed routes", () => {
-  test("registers the subscription, refresh, read and admin endpoints", () => {
+  test("registers the subscription, refresh, read, profile and admin endpoints", () => {
     const routes = appWith({}).routes.map((route) => `${route.method} ${route.path}`);
 
     expect(routes.sort()).toEqual(
@@ -85,6 +85,7 @@ describe("feed routes", () => {
         "DELETE /feeds/:feedId/admin",
         "GET /feeds",
         "GET /feeds/:feedId",
+        "GET /feeds/:feedId/profile",
         "GET /feeds/refresh-status",
         "PATCH /feeds/folder",
         "POST /feeds",

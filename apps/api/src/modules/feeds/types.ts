@@ -1,3 +1,29 @@
+export type FeedProfileStatus = "pending" | "ready" | "failed" | "stale";
+export type FeedProfileSource = "feed_metadata" | "catalog" | "enriched" | "manual";
+export type PublishingCadence = "daily" | "weekly" | "monthly" | "irregular";
+
+export type FeedProfileDto = {
+  feedId: string;
+  status: FeedProfileStatus;
+  source: FeedProfileSource;
+
+  // From the feeds table (single source of truth, joined in)
+  title: string;
+  siteUrl: string | null;
+  language: string | null;
+  faviconUrl: string | null;
+
+  // From feed_profiles
+  summary: string | null;
+  publisherName: string | null;
+  topics: string[];
+  publishingCadence: PublishingCadence | null;
+  profileImageUrl: string | null;
+
+  generatedAt: string | null;
+  updatedAt: string;
+};
+
 export type SubscribedFeedListItemDto = {
   subscriptionId: string;
   feedId: string;
