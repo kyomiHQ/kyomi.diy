@@ -6,6 +6,7 @@ export const JOBS_STREAM_KEY = FEED_REFRESH_JOBS_STREAM_KEY;
 export const JOBS_CONSUMER_GROUP = "kyomi-workers";
 export const JOBS_DEAD_LETTER_STREAM_KEY = "jobs:dead-letter";
 export const ARTICLE_TRANSLATION_JOBS_STREAM_KEY = "jobs:article-translation"; // translation contract
+export const FEED_PROFILE_JOBS_STREAM_KEY = "jobs:feed-profile";
 
 export type FeedRefreshJob = {
   type: "feed.refresh";
@@ -103,6 +104,14 @@ export type ArticleTranslationJob = {
   };
 };
 
+/** Wakeup carrying only a feed id; the worker rebuilds the profile from stored feed data. */
+export type FeedProfileRefreshJob = {
+  type: "feed.profile.refresh";
+  payload: {
+    feedId: string;
+  };
+};
+
 export type Job =
   | FeedRefreshJob
   | OpmlImportJob
@@ -112,7 +121,8 @@ export type Job =
   | ArticleExtractionJob
   | DocumentImageMeasureJob
   | DocumentEmbedSnapshotJob
-  | ArticleTranslationJob;
+  | ArticleTranslationJob
+  | FeedProfileRefreshJob;
 export type JobType = Job["type"];
 
 export type JobMessage = {
@@ -144,6 +154,8 @@ export function getStreamKeyForJobType(jobType: JobType): string {
       return DOCUMENT_ENRICHMENT_JOBS_STREAM_KEY;
     case "article.translate":
       return ARTICLE_TRANSLATION_JOBS_STREAM_KEY;
+    case "feed.profile.refresh":
+      return FEED_PROFILE_JOBS_STREAM_KEY;
   }
 }
 
@@ -373,6 +385,14 @@ function parseArticleTranslationJob(parsedPayload: Record<string, unknown>): Art
   };
 }
 
+function parseFeedProfileRefreshJob(parsedPayload: Record<string, unknown>): FeedProfileRefreshJob {
+  if (typeof parsedPayload.feedId !== "string" || parsedPayload.feedId.length === 0) {
+    throw new Error("Invalid feed.profile.refresh payload");
+  }
+
+  return { type: "feed.profile.refresh", payload: { feedId: parsedPayload.feedId } };
+}
+
 export function parseJob(fields: Record<string, string>): Job {
   const parsedPayload = JSON.parse(fields.payload ?? "null") as Record<string, unknown> | null;
   if (!parsedPayload) {
@@ -397,6 +417,8 @@ export function parseJob(fields: Record<string, string>): Job {
       return parseDocumentEnrichmentJob(fields.type, parsedPayload);
     case "article.translate":
       return parseArticleTranslationJob(parsedPayload);
+    case "feed.profile.refresh":
+      return parseFeedProfileRefreshJob(parsedPayload);
     default:
       throw new Error(`Unsupported job type: ${fields.type ?? "unknown"}`);
   }

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   ARTICLE_EXTRACTION_JOBS_STREAM_KEY,
   DOCUMENT_ENRICHMENT_JOBS_STREAM_KEY,
+  FEED_PROFILE_JOBS_STREAM_KEY,
   FEED_REFRESH_JOBS_STREAM_KEY,
   OPML_JOBS_STREAM_KEY,
   getStreamKeyForJobType,
@@ -15,6 +16,21 @@ describe("queue routing", () => {
     expect(getStreamKeyForJobType("opml.import")).toBe(OPML_JOBS_STREAM_KEY);
     expect(getStreamKeyForJobType("opml.import.feed")).toBe(OPML_JOBS_STREAM_KEY);
     expect(getStreamKeyForJobType("article.extract")).toBe(ARTICLE_EXTRACTION_JOBS_STREAM_KEY);
+  });
+
+  test("routes and parses feed profile jobs", () => {
+    expect(getStreamKeyForJobType("feed.profile.refresh")).toBe(FEED_PROFILE_JOBS_STREAM_KEY);
+    expect(
+      parseJob({ type: "feed.profile.refresh", payload: JSON.stringify({ feedId: "feed-1" }) }),
+    ).toEqual({ type: "feed.profile.refresh", payload: { feedId: "feed-1" } });
+  });
+
+  test("rejects a feed profile job without a feed id", () => {
+    for (const payload of [{}, { feedId: "" }, { feedId: 7 }]) {
+      expect(() =>
+        parseJob({ type: "feed.profile.refresh", payload: JSON.stringify(payload) }),
+      ).toThrow("Invalid feed.profile.refresh payload");
+    }
   });
 
   test("parses article extraction jobs", () => {

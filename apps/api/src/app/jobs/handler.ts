@@ -19,6 +19,7 @@ import { AppConfig } from "@config/env/service";
 import { embeddingClassifierConfig } from "@config/embeddings";
 import { prefetchArticleExtractionsForFeedItems } from "@modules/articles/reader/extraction/prefetch";
 import { runArticleExtractionForUser } from "@modules/articles/reader/extraction/workflow";
+import { refreshFeedProfile } from "@modules/feeds/profile/refresh";
 import { OpmlFeeds } from "@modules/opml/feeds";
 import {
   runOpmlImportFeedJob,
@@ -314,6 +315,15 @@ export const makeJobHandler = Effect.gen(function* () {
           if (result.status === "retry")
             return yield* Effect.fail(toJobFailure(new Error(result.errorCode)));
           return yield* completed("worker.translation.finished", startedAt, message, result);
+        }
+        case "feed.profile.refresh": {
+          const changed = yield* refreshFeedProfile(job.payload.feedId).pipe(
+            Effect.provideContext(services),
+          );
+          return yield* completed("worker.job.feed_profile.completed", startedAt, message, {
+            feedId: job.payload.feedId,
+            changed,
+          });
         }
         case "article.extract":
           return yield* extractArticle({ ...message, job }, startedAt);
