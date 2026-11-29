@@ -53,6 +53,42 @@ describe("buildFeedProfile", () => {
     expect(buildFeedProfile({ ...base, siteUrl: null, link: null }).publisherName).toBeNull();
   });
 
+  test("placeholder descriptions are not summaries", () => {
+    for (const description of [
+      "Follow recent articles from this feed",
+      "  follow RECENT articles from this feed. ",
+      "Just another WordPress site",
+      "Blog",
+      "BLOG",
+      "Sorry, but the content you are looking for does not exist.",
+    ]) {
+      expect(buildFeedProfile({ ...base, description }).summary).toBeNull();
+    }
+    // A real description that merely contains a placeholder word is kept.
+    expect(buildFeedProfile({ ...base, description: "A blog about birdwatching" }).summary).toBe(
+      "A blog about birdwatching",
+    );
+  });
+
+  test("a description that only repeats the title is not a summary", () => {
+    const profile = buildFeedProfile({
+      ...base,
+      title: "Daily Cricket",
+      description: "daily  cricket.",
+    });
+    expect(profile.summary).toBeNull();
+  });
+
+  test("publisher ignores repeated www, IP addresses and single-label hosts", () => {
+    const publisher = (siteUrl: string) => buildFeedProfile({ ...base, siteUrl }).publisherName;
+    expect(publisher("https://www.www.example.com/")).toBe("example.com");
+    expect(publisher("https://3.234.180.124/")).toBeNull();
+    expect(publisher("http://10.202.0.3/")).toBeNull();
+    expect(publisher("http://[::1]:8080/")).toBeNull();
+    expect(publisher("http://blog/")).toBeNull();
+    expect(publisher("http://localhost:3000/")).toBeNull();
+  });
+
   test("topics drop Miscellaneous, de-duplicate and cap at the maximum", () => {
     const labels = [
       "Miscellaneous",

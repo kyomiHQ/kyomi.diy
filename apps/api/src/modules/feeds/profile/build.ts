@@ -21,16 +21,54 @@ export type BuiltFeedProfile = {
   contentHash: string;
 };
 
+/**
+ * Descriptions that say nothing about the feed: a catalog default, a CMS default tagline, or a
+ * single generic word. Found by backtesting the stored catalog (27k feeds alone carry the first).
+ * Compared after `normalizeForCompare`, so case, spacing and a trailing full stop do not matter.
+ */
+const PLACEHOLDER_SUMMARIES = new Set([
+  "follow recent articles from this feed",
+  "just another wordpress site",
+  "just another wordpress.com site",
+  "my wordpress blog",
+  "your super-powered wp engine site",
+  "recently posted or modified blog posts",
+  "posts and updates to the blog",
+  "blog listing, showing all blog posts",
+  "sorry, but the content you are looking for does not exist",
+  "findlaw im template",
+  "official website",
+  "rss feed",
+  "author",
+  "blog",
+  "news",
+  "home",
+  "null",
+]);
+
+function normalizeForCompare(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/[\s.!]+$/, "")
+    .trim();
+}
+
 export const SUMMARY_MAX_CHARS = 280;
 export const MAX_TOPICS = 5;
 
-function buildSummary(description: string | null): string | null {
+function buildSummary(description: string | null, title: string): string | null {
   if (!description) {
     return null;
   }
   // Strip any markup, then collapse newlines and runs of spaces so the length cut is predictable.
   const text = stripTags(description).replace(/\s+/g, " ").trim();
   if (!text) {
+    return null;
+  }
+  // A placeholder, or a description that only repeats the title, tells a reader nothing new.
+  const key = normalizeForCompare(text);
+  if (PLACEHOLDER_SUMMARIES.has(key) || key === normalizeForCompare(title)) {
     return null;
   }
   if (text.length <= SUMMARY_MAX_CHARS) {
@@ -49,8 +87,13 @@ function buildPublisherName(url: string | null): string | null {
   }
   try {
     const { hostname } = new URL(url);
-    const name = hostname.replace(/^www\./, "");
-    return name || null;
+    // A bare IP address or a single-label name ("blog", "localhost") is an internal address, not a
+    // publisher a reader would recognise.
+    if (hostname.startsWith("[") || /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) {
+      return null;
+    }
+    const name = hostname.replace(/^(www\.)+/, "");
+    return name.includes(".") ? name : null;
   } catch {
     return null;
   }
@@ -71,7 +114,7 @@ function buildTopics(labels: readonly string[]): string[] {
 }
 
 export function buildFeedProfile(input: FeedProfileInput): BuiltFeedProfile {
-  const summary = buildSummary(input.description);
+  const summary = buildSummary(input.description, input.title);
   const publisherName = buildPublisherName(input.siteUrl ?? input.link);
   const topics = buildTopics(input.categoryLabels);
 
