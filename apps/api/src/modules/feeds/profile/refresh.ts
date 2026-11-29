@@ -2,9 +2,12 @@ import { Effect } from "effect";
 import { eq, sql } from "drizzle-orm";
 import { categories, feedCategoryAssignments, feedProfiles, feeds } from "@kyomi/db";
 import { Db } from "@adapters/db/service";
+import { activeEmbeddingModelId } from "@config/embeddings";
+import { AppConfig } from "@config/env/service";
 import { decodeNullableText } from "@shared/text/entities";
 import { feedNotFound } from "../errors";
 import { buildFeedProfile } from "./build";
+import { selectProfileLabels } from "./labels";
 
 /**
  * Build a feed's profile from its stored metadata and category labels, then write it.
@@ -17,6 +20,7 @@ import { buildFeedProfile } from "./build";
  */
 export const refreshFeedProfile = Effect.fn("feeds.profile.refresh")(function* (feedId: string) {
   const db = yield* Db;
+  const config = yield* AppConfig;
 
   const feedRows = yield* db.use("feeds.profile.refresh.feed", (client) =>
     client
@@ -35,15 +39,21 @@ export const refreshFeedProfile = Effect.fn("feeds.profile.refresh")(function* (
     return yield* feedNotFound();
   }
 
-  // Served by feed_category_assignments_feed_provenance_idx (feed_id, provenance).
-  // Rows without a confidence are publisher-declared, so they sort first.
+  // Served by feed_category_assignments_feed_provenance_idx (feed_id, provenance). Every row is
+  // read and `selectProfileLabels` picks the tier, because which rows count depends on the
+  // configured read mode and the active model id, not on anything the query can filter alone.
   const labelRows = yield* db.use("feeds.profile.refresh.labels", (client) =>
     client
-      .select({ label: categories.label })
+      .select({
+        label: categories.label,
+        provenance: feedCategoryAssignments.provenance,
+        classifierMethod: feedCategoryAssignments.classifierMethod,
+        modelId: feedCategoryAssignments.modelId,
+        confidence: feedCategoryAssignments.confidence,
+      })
       .from(feedCategoryAssignments)
       .innerJoin(categories, eq(categories.id, feedCategoryAssignments.categoryId))
-      .where(eq(feedCategoryAssignments.feedId, feedId))
-      .orderBy(sql`${feedCategoryAssignments.confidence} DESC NULLS FIRST`),
+      .where(eq(feedCategoryAssignments.feedId, feedId)),
   );
 
   const built = buildFeedProfile({
@@ -51,7 +61,11 @@ export const refreshFeedProfile = Effect.fn("feeds.profile.refresh")(function* (
     description: decodeNullableText(feed.description),
     siteUrl: feed.siteUrl,
     link: feed.link,
-    categoryLabels: labelRows.map((row) => row.label),
+    categoryLabels: selectProfileLabels(
+      labelRows,
+      config.CATEGORY_CLASSIFIER_READ_MODE,
+      activeEmbeddingModelId(),
+    ),
   });
 
   const now = new Date();
