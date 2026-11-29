@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Effect, Exit, Fiber, Layer } from "effect";
 import { TestClock } from "effect/testing";
+import { FeedSearch } from "@adapters/search/service";
 import { attemptJob, makeFailureReporter, makeJobHandler } from "@app/jobs/handler";
 import { INTERRUPTED_JOB_SETTLE_MS } from "@app/jobs/shutdown";
 import type { JobMessage } from "@kyomi/ingest";
@@ -39,6 +40,16 @@ function setup(db: Parameters<typeof fakeDb>[0]) {
       throw new Error("the job handler tests make no outbound requests");
     }),
     testConfig(),
+    Layer.succeed(
+      FeedSearch,
+      FeedSearch.of({
+        isConfigured: () => false,
+        upsert: () => Effect.void,
+        updateProfile: () => Effect.void,
+        remove: () => Effect.void,
+        search: () => Effect.succeed([]),
+      }),
+    ),
     feedsLayer().layer,
     logs.layer,
   );

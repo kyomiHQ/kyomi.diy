@@ -54,4 +54,55 @@ describe("feed search document", () => {
     await expect(Effect.runPromise(run)).resolves.toBeUndefined();
     expect(requests).toEqual([]);
   });
+
+  test("writes with PUT, so a feed refresh does not erase fields it does not carry", async () => {
+    const { requests, run } = upsertWith({ MEILI_URL: "http://meili.local" });
+
+    await Effect.runPromise(run);
+
+    const write = requests.find((request) => request.url.endsWith("/documents"));
+    expect(write?.method).toBe("PUT");
+  });
+
+  test("updateProfile sends only the profile fields", async () => {
+    const requests: ScriptedRequest[] = [];
+    const layer = FeedSearch.layer.pipe(
+      Layer.provide(
+        Layer.mergeAll(
+          scriptedHttpClient((request) => {
+            requests.push(request);
+            return new Response(null, { status: 202 });
+          }),
+          testConfig({ MEILI_URL: "http://meili.local" }),
+        ),
+      ),
+    );
+    const fields = {
+      id: "feed-1",
+      profileSummary: "Weekly reporting on software.",
+      publisherName: "Example",
+      topics: ["Technology"],
+    };
+
+    await Effect.runPromise(
+      FeedSearch.use((search) => search.updateProfile([fields])).pipe(Effect.provide(layer)),
+    );
+
+    const write = requests.find((request) => request.url.endsWith("/documents"));
+    expect(write?.method).toBe("PUT");
+    expect(JSON.parse(write?.body ?? "[]")).toEqual([fields]);
+  });
+
+  test("the profile fields are searchable and topics are filterable", async () => {
+    const { requests, run } = upsertWith({ MEILI_URL: "http://meili.local" });
+
+    await Effect.runPromise(run);
+
+    const body = (suffix: string) =>
+      JSON.parse(requests.find((request) => request.url.endsWith(suffix))?.body ?? "[]");
+    expect(body("/settings/searchable-attributes")).toEqual(
+      expect.arrayContaining(["publisherName", "profileSummary", "topics"]),
+    );
+    expect(body("/settings/filterable-attributes")).toContain("topics");
+  });
 });
