@@ -89,6 +89,7 @@ describe("feed routes", () => {
         "GET /feeds/refresh-status",
         "PATCH /feeds/folder",
         "POST /feeds",
+        "POST /feeds/:feedId/profile/refresh",
         "POST /feeds/:feedId/refresh",
         "POST /feeds/:feedId/subscribe",
         "POST /feeds/refresh",
