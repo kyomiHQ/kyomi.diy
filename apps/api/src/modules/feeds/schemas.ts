@@ -75,6 +75,23 @@ export const feedProfileResponse = t.Object({
   updatedAt: t.String(),
 });
 
+/** An admin's manual profile edit. Every field is optional; `null` clears a field. */
+export const adminUpdateFeedProfileBody = t.Object({
+  summary: t.Optional(t.Union([t.String({ maxLength: 280 }), t.Null()])),
+  publisherName: t.Optional(t.Union([t.String({ maxLength: 120 }), t.Null()])),
+  topics: t.Optional(t.Array(t.String({ maxLength: 60 }), { maxItems: 5 })),
+  publishingCadence: t.Optional(
+    t.Union([
+      t.Literal("daily"),
+      t.Literal("weekly"),
+      t.Literal("monthly"),
+      t.Literal("irregular"),
+      t.Null(),
+    ]),
+  ),
+  profileImageUrl: t.Optional(t.Union([t.String({ maxLength: 2048 }), t.Null()])),
+});
+
 export const messageResponse = t.Object({
   message: t.String(),
 });

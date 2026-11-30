@@ -83,6 +83,7 @@ describe("feed routes", () => {
         "DELETE /feeds",
         "DELETE /feeds/:feedId",
         "DELETE /feeds/:feedId/admin",
+        "DELETE /feeds/:feedId/profile/override",
         "GET /feeds",
         "GET /feeds/:feedId",
         "GET /feeds/:feedId/profile",
@@ -95,6 +96,7 @@ describe("feed routes", () => {
         "POST /feeds/refresh",
         "PUT /feeds/:feedId",
         "PUT /feeds/:feedId/admin",
+        "PUT /feeds/:feedId/profile",
         "PUT /feeds/:feedId/read-status",
       ].sort(),
     );
