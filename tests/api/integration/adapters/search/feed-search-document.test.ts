@@ -64,14 +64,16 @@ describe("feed search document", () => {
     expect(write?.method).toBe("PUT");
   });
 
-  test("updateProfile sends only the profile fields", async () => {
+  test("updateProfile sends only the profile fields, and only for feeds already indexed", async () => {
     const requests: ScriptedRequest[] = [];
     const layer = FeedSearch.layer.pipe(
       Layer.provide(
         Layer.mergeAll(
           scriptedHttpClient((request) => {
             requests.push(request);
-            return new Response(null, { status: 202 });
+            return request.url.endsWith("/documents/fetch")
+              ? Response.json({ results: [{ id: "feed-1" }] })
+              : new Response(null, { status: 202 });
           }),
           testConfig({ MEILI_URL: "http://meili.local" }),
         ),
@@ -83,14 +85,50 @@ describe("feed search document", () => {
       publisherName: "Example",
       topics: ["Technology"],
     };
+    const missing = { id: "feed-2", profileSummary: null, publisherName: null, topics: [] };
 
-    await Effect.runPromise(
-      FeedSearch.use((search) => search.updateProfile([fields])).pipe(Effect.provide(layer)),
+    const updated = await Effect.runPromise(
+      FeedSearch.use((search) => search.updateProfile([fields, missing])).pipe(
+        Effect.provide(layer),
+      ),
     );
 
+    const lookup = requests.find((request) => request.url.endsWith("/documents/fetch"));
+    expect(JSON.parse(lookup?.body ?? "{}").ids).toEqual(["feed-1", "feed-2"]);
     const write = requests.find((request) => request.url.endsWith("/documents"));
     expect(write?.method).toBe("PUT");
     expect(JSON.parse(write?.body ?? "[]")).toEqual([fields]);
+    expect(updated).toBe(1);
+  });
+
+  test("updateProfile writes nothing when none of the feeds are indexed", async () => {
+    const requests: ScriptedRequest[] = [];
+    const layer = FeedSearch.layer.pipe(
+      Layer.provide(
+        Layer.mergeAll(
+          scriptedHttpClient((request) => {
+            requests.push(request);
+            return request.url.endsWith("/documents/fetch")
+              ? Response.json({ results: [] })
+              : new Response(null, { status: 202 });
+          }),
+          testConfig({ MEILI_URL: "http://meili.local" }),
+        ),
+      ),
+    );
+
+    const updated = await Effect.runPromise(
+      FeedSearch.use((search) =>
+        search.updateProfile([
+          { id: "feed-9", profileSummary: "x", publisherName: null, topics: [] },
+        ]),
+      ).pipe(Effect.provide(layer)),
+    );
+
+    expect(updated).toBe(0);
+    expect(
+      requests.some((request) => request.method === "PUT" && request.url.endsWith("/documents")),
+    ).toBe(false);
   });
 
   test("the profile fields are searchable and topics are filterable", async () => {

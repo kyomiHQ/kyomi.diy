@@ -45,7 +45,7 @@ function setup(db: Parameters<typeof fakeDb>[0]) {
       FeedSearch.of({
         isConfigured: () => false,
         upsert: () => Effect.void,
-        updateProfile: () => Effect.void,
+        updateProfile: () => Effect.succeed(0),
         remove: () => Effect.void,
         search: () => Effect.succeed([]),
       }),

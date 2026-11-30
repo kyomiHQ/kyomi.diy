@@ -1,45 +1,46 @@
 import { Effect } from "effect";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { feedProfiles } from "@kyomi/db";
 import { FeedSearch } from "@adapters/search/service";
 import { Db } from "@adapters/db/service";
 
 /**
- * Copy a feed's profile into its Meilisearch document. Only `ready` profiles are projected, and
- * only the profile fields are sent (a partial update), so the feed's own fields are untouched.
- * Resolves to `true` when an update was sent.
+ * Copy feeds' profiles into their Meilisearch documents. Only `ready` profiles are projected, only
+ * the profile fields are sent (a partial update), and feeds that are not indexed are skipped.
+ * Resolves to the number of documents updated.
  */
-export const projectFeedProfileToSearch = Effect.fn("feeds.profile.project")(function* (
-  feedId: string,
+export const projectFeedProfilesToSearch = Effect.fn("feeds.profile.project")(function* (
+  feedIds: readonly string[],
 ) {
   const search = yield* FeedSearch;
-  if (!search.isConfigured()) {
-    return false;
+  if (feedIds.length === 0 || !search.isConfigured()) {
+    return 0;
   }
   const db = yield* Db;
   const rows = yield* db.use("feeds.profile.project.read", (client) =>
     client
       .select({
+        feedId: feedProfiles.feedId,
         summary: feedProfiles.summary,
         publisherName: feedProfiles.publisherName,
         topics: feedProfiles.topics,
-        status: feedProfiles.status,
       })
       .from(feedProfiles)
-      .where(eq(feedProfiles.feedId, feedId))
-      .limit(1),
+      .where(and(inArray(feedProfiles.feedId, [...feedIds]), eq(feedProfiles.status, "ready"))),
   );
-  const profile = rows[0];
-  if (!profile || profile.status !== "ready") {
-    return false;
-  }
-  yield* search.updateProfile([
-    {
-      id: feedId,
-      profileSummary: profile.summary,
-      publisherName: profile.publisherName,
-      topics: profile.topics,
-    },
-  ]);
-  return true;
+  return yield* search.updateProfile(
+    rows.map((row) => ({
+      id: row.feedId,
+      profileSummary: row.summary,
+      publisherName: row.publisherName,
+      topics: row.topics,
+    })),
+  );
+});
+
+/** One feed's profile; `true` when its document was updated. */
+export const projectFeedProfileToSearch = Effect.fn("feeds.profile.project.one")(function* (
+  feedId: string,
+) {
+  return (yield* projectFeedProfilesToSearch([feedId])) > 0;
 });
