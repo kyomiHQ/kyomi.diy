@@ -117,6 +117,7 @@ describe("summarizeBackfill", () => {
         itemsWithClassifierCategories: 1,
         itemClassifierAbstentions: 3,
         itemEmbeddingFailures: 0,
+        profilesMarkedStale: 0,
         feedBackfillStatusesRecorded: 0,
         normalizedExistingAssignments: true,
         assignmentsScanned: 5,

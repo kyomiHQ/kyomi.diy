@@ -17,22 +17,60 @@ export type FeedSearchDocument = {
   contentType?: string | null;
   qualityScore?: number | null;
   domain?: string | null;
+  profileSummary?: string | null;
+  publisherName?: string | null;
+  topics?: string[];
 };
+
+/** The profile fields of a feed document; sent alone they update those fields and nothing else. */
+export type FeedProfileSearchFields = Pick<
+  FeedSearchDocument,
+  "id" | "profileSummary" | "publisherName" | "topics"
+>;
 
 /** `Unavailable` carries the Meilisearch code (`MEILI_*`); `UpstreamError` is a transport failure. */
 export type FeedSearchError = Unavailable | UpstreamError;
 
 const REQUEST_TIMEOUT = Duration.seconds(10);
-const SEARCHABLE_ATTRIBUTES = ["title", "url", "description", "link", "domain"];
-const FILTERABLE_ATTRIBUTES = ["sourceKind", "language", "categories", "contentType", "domain"];
+// Order is ranking priority: profile text matches rank below the feed's own title and description.
+const SEARCHABLE_ATTRIBUTES = [
+  "title",
+  "url",
+  "description",
+  "link",
+  "domain",
+  "publisherName",
+  "profileSummary",
+  "topics",
+];
+const FILTERABLE_ATTRIBUTES = [
+  "sourceKind",
+  "language",
+  "categories",
+  "contentType",
+  "domain",
+  "topics",
+];
 
 export type FeedSearchShape = {
   /** True when `MEILI_URL` is set. Operations are no-ops (or empty) when it is not. */
   readonly isConfigured: () => boolean;
-  /** Add or replace feed documents, creating the index and its settings on first use. */
+  /**
+   * Add feed documents, or update the fields they carry on an existing one (Meilisearch `PUT`), so
+   * a refresh that does not know a feed's profile leaves the profile fields in place. Creates the
+   * index and its settings on first use.
+   */
   readonly upsert: (
     documents: readonly FeedSearchDocument[],
   ) => Effect.Effect<void, FeedSearchError>;
+  /**
+   * Update only the profile fields of feeds that are already indexed. A feed missing from the
+   * index is skipped, because a partial `PUT` would otherwise create a document that holds nothing
+   * but profile fields. Resolves to the number of documents updated.
+   */
+  readonly updateProfile: (
+    fields: readonly FeedProfileSearchFields[],
+  ) => Effect.Effect<number, FeedSearchError>;
   /** Remove a feed document; a document that is already gone is not an error. */
   readonly remove: (feedId: string) => Effect.Effect<void, FeedSearchError>;
   readonly search: (
@@ -155,10 +193,57 @@ export class FeedSearch extends Context.Service<FeedSearch, FeedSearchShape>()("
           yield* call(
             "upsert failed",
             "MEILI_UPSERT_FAILED",
-            "POST",
+            "PUT",
             `/indexes/${settings().indexUid}/documents`,
             { body: documents },
           ).pipe(Effect.scoped);
+        }),
+
+        updateProfile: Effect.fn("search.updateProfile")(function* (
+          fields: readonly FeedProfileSearchFields[],
+        ) {
+          if (fields.length === 0 || settings().baseUrl === null) {
+            return 0;
+          }
+          yield* ensureIndex;
+          const { indexUid } = settings();
+          // `ids` returns only the documents that exist, so the PUT below cannot create new ones.
+          const existing = yield* Effect.gen(function* () {
+            const response = yield* call(
+              "document lookup failed",
+              "MEILI_SEARCH_FAILED",
+              "POST",
+              `/indexes/${indexUid}/documents/fetch`,
+              {
+                body: {
+                  ids: fields.map((field) => field.id),
+                  fields: ["id"],
+                  limit: fields.length,
+                },
+              },
+            );
+            const payload = yield* response.json.pipe(
+              Effect.mapError(
+                (cause) => new UpstreamError({ operation: "meili fetch response", cause }),
+              ),
+            );
+            const results = (payload as { results?: unknown } | null)?.results;
+            return new Set(
+              Array.isArray(results) ? results.map((doc) => (doc as { id: string }).id) : [],
+            );
+          }).pipe(Effect.scoped);
+          const present = fields.filter((field) => existing.has(field.id));
+          if (present.length === 0) {
+            return 0;
+          }
+          yield* call(
+            "profile update failed",
+            "MEILI_UPSERT_FAILED",
+            "PUT",
+            `/indexes/${indexUid}/documents`,
+            { body: present },
+          ).pipe(Effect.scoped);
+          return present.length;
         }),
 
         remove: Effect.fn("search.remove")(function* (feedId: string) {

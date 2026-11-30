@@ -19,3 +19,24 @@ export const invalidFeedIds = () =>
 /** A PUT/PATCH body named none of the fields the endpoint can change. */
 export const emptyUpdate = () =>
   new BadRequest({ message: "No updatable fields provided", code: "EMPTY_UPDATE" });
+
+/** A manual profile named a topic outside the canonical category list. */
+export const invalidProfileTopics = (topics: readonly string[]) =>
+  new BadRequest({
+    message: `Unknown profile topics: ${topics.join(", ")}`,
+    code: "INVALID_PROFILE_TOPIC",
+  });
+
+/** A manual profile image URL that is not an absolute https URL. */
+export const invalidProfileImageUrl = () =>
+  new BadRequest({
+    message: "profileImageUrl must be an absolute https URL",
+    code: "INVALID_PROFILE_IMAGE_URL",
+  });
+
+/** The feed's profile is not a manual override, so there is nothing to release. */
+export const profileOverrideNotFound = () =>
+  new NotFound({
+    message: "Feed profile has no manual override",
+    code: "PROFILE_OVERRIDE_NOT_FOUND",
+  });

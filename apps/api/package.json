@@ -11,6 +11,7 @@
     "scheduler": "bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun src/app/boot/scheduler.ts",
     "catalog:import": "bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun src/app/boot/import.ts --input ../../packages/catalog/processing/exports/catalog-feeds.jsonl",
     "catalog:smoke": "bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun src/app/boot/smoke.ts --query \"hacker news\" --expect \"hacker news\"",
+    "profile:backfill": "bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun src/app/boot/profile-backfill.ts",
     "category:backfill": "bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun src/app/boot/backfill.ts",
     "category:report": "bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun src/app/boot/report.ts",
     "category:audit": "bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun src/app/boot/audit.ts",

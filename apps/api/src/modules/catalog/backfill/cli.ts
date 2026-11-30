@@ -94,6 +94,9 @@ export function summarizeBackfill(stats: BackfillStats): string {
     `${coverageVerb} coverage status for ${pluralize(stats.feedBackfillStatusesRecorded, "feed")}; ${pluralize(stats.feedsFailed, "feed")} failed` +
     (stats.itemEmbeddingFailures > 0
       ? `; ${pluralize(stats.itemEmbeddingFailures, "embedding failure")}.`
-      : ".")
+      : ".") +
+    (stats.profilesMarkedStale > 0
+      ? ` Marked ${pluralize(stats.profilesMarkedStale, "feed profile")} stale; run profiles:backfill --apply to rebuild them.`
+      : "")
   );
 }

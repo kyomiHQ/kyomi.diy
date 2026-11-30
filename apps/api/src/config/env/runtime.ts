@@ -279,6 +279,7 @@ export function loadEnv(source: RawEnv = process.env) {
         "jobs:article-extraction",
         "jobs:document-enrichment",
         "jobs:article-translation",
+        "jobs:feed-profile",
       ]),
       FEED_FETCH_HOST_LEASE_MS: z.coerce.number().int().min(1_000).max(60_000).default(30_000),
       FEED_FETCH_HOST_RETRY_DELAY_MS: z.coerce.number().int().min(10).max(5_000).default(250),

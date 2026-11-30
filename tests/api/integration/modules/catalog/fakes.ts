@@ -6,7 +6,7 @@ import { fakeDb } from "@api-tests/support/layers";
 
 /** One statement the code under test sent to the fake database. */
 export type DbCall = {
-  readonly op: "select" | "insert" | "delete";
+  readonly op: "select" | "insert" | "delete" | "update";
   /** The Drizzle table name (`from`, `insert`, `delete` target). */
   readonly table: string | undefined;
   /** What `values(...)` was given, for inserts. */
@@ -86,9 +86,15 @@ export function recordingDb(respond: (request: SelectRequest) => unknown[] = () 
     return builder(call, () => []);
   };
 
+  const update = (table: Table) => {
+    const call = start("update");
+    call.table = getTableName(table);
+    return builder(call, () => []);
+  };
+
   return {
     calls,
-    layer: fakeDb({ select, insert, delete: remove }),
+    layer: fakeDb({ select, insert, delete: remove, update }),
     /** The values of every insert into `table`, in call order. */
     inserted: (table: string) =>
       calls.filter((call) => call.op === "insert" && call.table === table).flatMap((c) => c.values),

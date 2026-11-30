@@ -19,6 +19,9 @@ import { AppConfig } from "@config/env/service";
 import { embeddingClassifierConfig } from "@config/embeddings";
 import { prefetchArticleExtractionsForFeedItems } from "@modules/articles/reader/extraction/prefetch";
 import { runArticleExtractionForUser } from "@modules/articles/reader/extraction/workflow";
+import { FeedSearch } from "@adapters/search/service";
+import { projectFeedProfileToSearch } from "@modules/feeds/profile/project";
+import { refreshFeedProfile } from "@modules/feeds/profile/refresh";
 import { OpmlFeeds } from "@modules/opml/feeds";
 import {
   runOpmlImportFeedJob,
@@ -61,7 +64,13 @@ function promiseLogger(log: AppLoggerShape): LogSink {
 }
 
 /** What the extraction Effects need; captured once so each job runs against the same services. */
-type ExtractionServices = AppConfig | AppLogger | Db | HttpClient.HttpClient | JobQueue;
+type ExtractionServices =
+  | AppConfig
+  | AppLogger
+  | Db
+  | FeedSearch
+  | HttpClient.HttpClient
+  | JobQueue;
 
 const noop = () => undefined;
 
@@ -314,6 +323,26 @@ export const makeJobHandler = Effect.gen(function* () {
           if (result.status === "retry")
             return yield* Effect.fail(toJobFailure(new Error(result.errorCode)));
           return yield* completed("worker.translation.finished", startedAt, message, result);
+        }
+        case "feed.profile.refresh": {
+          const changed = yield* refreshFeedProfile(job.payload.feedId).pipe(
+            Effect.provideContext(services),
+          );
+          // Search is best-effort: a Meilisearch outage must not fail (and retry) a profile that
+          // is already stored. The next refresh that changes the profile projects it again.
+          yield* projectFeedProfileToSearch(job.payload.feedId).pipe(
+            Effect.provideContext(services),
+            Effect.catch((error) =>
+              log.warn("worker.job.feed_profile.search_failed", {
+                feedId: job.payload.feedId,
+                error: serializeError(error),
+              }),
+            ),
+          );
+          return yield* completed("worker.job.feed_profile.completed", startedAt, message, {
+            feedId: job.payload.feedId,
+            changed,
+          });
         }
         case "article.extract":
           return yield* extractArticle({ ...message, job }, startedAt);

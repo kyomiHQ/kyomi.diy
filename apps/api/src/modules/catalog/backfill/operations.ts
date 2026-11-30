@@ -1,4 +1,6 @@
 import { Effect, Result } from "effect";
+import { activeEmbeddingModelId } from "@config/embeddings";
+import { markFeedProfilesStale } from "@modules/feeds/profile/stale";
 import { AppLogger } from "@adapters/logger/service";
 import { currentDate } from "@shared/effect/clock";
 import { failureMessage } from "../errors";
@@ -166,6 +168,7 @@ export const runCategoryBackfill = Effect.fn("catalog.backfill.run")(function* (
     assignmentsRewritten: 0,
     assignmentsDroppedUnmapped: 0,
     itemEmbeddingFailures: 0,
+    profilesMarkedStale: 0,
   };
   const now = yield* currentDate;
   const context: RunContext = { args, classifier, stats, now };
@@ -210,6 +213,14 @@ export const runCategoryBackfill = Effect.fn("catalog.backfill.run")(function* (
     if (!args.all || args.feedId || feedRows.length < args.batchSize) {
       break;
     }
+  }
+
+  // Topics come from the keyword rows and the active encoder's rows, so only a run that wrote one
+  // of those changes any profile. A run for a retired model leaves profiles as they are.
+  const affectsProfiles =
+    classifier.method === "keyword" || classifier.model.modelId === activeEmbeddingModelId();
+  if (args.apply && affectsProfiles) {
+    stats.profilesMarkedStale = yield* markFeedProfilesStale(classifier.model.modelId, now);
   }
 
   return stats;

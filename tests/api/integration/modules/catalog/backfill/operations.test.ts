@@ -257,4 +257,33 @@ describe("runCategoryBackfill", () => {
     expect(stats).toMatchObject({ assignmentsScanned: 1, assignmentsRewritten: 1 });
     expect(db.calls.filter((call) => call.op !== "select")).toEqual([]);
   });
+
+  describe("flagging profiles stale", () => {
+    const updates = (db: ReturnType<typeof database>) => db.count("update", "feed_profiles");
+
+    test("an applied keyword run flags the profiles it touched", async () => {
+      const db = database({ feeds: [[feed("feed-1")]], items: [item("item-1", "feed-1")] });
+
+      await run(["--apply"], db).result();
+
+      expect(updates(db)).toBe(1);
+    });
+
+    test("an applied run for the active encoder flags them too", async () => {
+      const db = database();
+
+      await run(["--apply", "--embedding"], db).result();
+
+      expect(updates(db)).toBe(1);
+    });
+
+    test("a dry run flags nothing", async () => {
+      const db = database({ feeds: [[feed("feed-1")]], items: [item("item-1", "feed-1")] });
+
+      const stats = await run([], db).result();
+
+      expect(updates(db)).toBe(0);
+      expect(stats.profilesMarkedStale).toBe(0);
+    });
+  });
 });
