@@ -43,6 +43,8 @@ export type BackfillStats = {
   assignmentsRewritten: number;
   assignmentsDroppedUnmapped: number;
   itemEmbeddingFailures: number;
+  /** Feed profiles flagged `stale` because their category labels were rewritten. */
+  profilesMarkedStale: number;
 };
 
 export type BackfillFeedRow = {
