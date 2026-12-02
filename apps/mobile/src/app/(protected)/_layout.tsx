@@ -1,41 +1,49 @@
-import { Stack } from "expo-router/stack";
+import { createStackNavigator } from "nitro-ui-navigation";
 import { useEffect, useRef } from "react";
+import { View } from "nitro-ui-renderer";
 import { ToastViewport } from "@ui/toast";
 import { prefetchInitialExploreArticles } from "@modules/articles/lib/requests";
 import { useBufferedProgressRetry } from "@modules/reader/hooks/use-buffered-progress-retry";
-
+import TabsLayout from "./(tabs)/_layout";
+import FolderRoute from "./folders/[folder]";
+import SettingsLayout from "./settings/_layout";
+import NotFound from "../+not-found";
+const Protected = createStackNavigator<{
+  HomeTabs: undefined;
+  Folder: { folder: string };
+  SettingsModal: undefined;
+  NotFound: { path?: string };
+}>();
 export default function AppLayout() {
-  const hasPrefetchedRef = useRef(false);
-
+  const prefetched = useRef(false);
   useBufferedProgressRetry();
-
   useEffect(() => {
-    if (hasPrefetchedRef.current) return;
-
-    hasPrefetchedRef.current = true;
-    prefetchInitialExploreArticles();
+    if (!prefetched.current) {
+      prefetched.current = true;
+      prefetchInitialExploreArticles();
+    }
   }, []);
-
   return (
-    <>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-
-        {/* The folder's feeds sit under the native header, which carries its name and the back button. */}
-        <Stack.Screen
-          name="folders/[folder]"
-          options={{
-            headerBackButtonDisplayMode: "minimal",
-            headerShadowVisible: false,
-            headerShown: true,
-          }}
+    <View layout={{ flex: 1 }}>
+      <Protected.Navigator screenOptions={{ headerShown: false }}>
+        <Protected.Screen name="HomeTabs" component={TabsLayout} />
+        <Protected.Screen
+          name="Folder"
+          component={FolderRoute}
+          options={{ headerShown: true, title: "Folder" }}
         />
-
-        {/* The settings stack owns its header (Stack.Toolbar needs the nested one), so this stays off. */}
-        <Stack.Screen name="settings" options={{ presentation: "modal" }} />
-      </Stack>
-      {/* Last, so it paints over the screens. Toasts sit at the top, below the status bar. */}
+        <Protected.Screen
+          name="SettingsModal"
+          component={SettingsLayout}
+          options={{ presentation: "modal" }}
+        />
+        <Protected.Screen
+          name="NotFound"
+          component={NotFound}
+          options={{ headerShown: true, title: "Not found" }}
+        />
+      </Protected.Navigator>
       <ToastViewport defaultPosition="topCenter" />
-    </>
+    </View>
   );
 }

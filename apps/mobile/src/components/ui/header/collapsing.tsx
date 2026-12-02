@@ -1,372 +1,156 @@
+// Preserve exact existing scroll thresholds/transforms; native style fields follow renderer View.ts.
 import type { PropsWithChildren, ReactNode } from "react";
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Animated, {
-  Extrapolation,
-  interpolate,
-  useAnimatedStyle,
-  useReducedMotion,
-  type SharedValue,
-} from "react-native-reanimated";
-import * as Haptics from "expo-haptics";
-import { GlassContainer, GlassView } from "expo-glass-effect";
-import { ProgressiveBlur, CHROME_BLUR_BLEED } from "@ui/liquid-glass/progressive-blur";
-import { useTheme } from "@ui/liquid-glass/hooks/use-theme";
+import { View, useSafeAreaInsets, useColorScheme, type SharedViewProps } from "nitro-ui-renderer";
+import { LiquidGlassContainerView } from "nitro-ui-glass";
+import { Text } from "../text";
+import { Pressable } from "../pressable";
+import { ProgressiveBlur, CHROME_BLUR_BLEED } from "../liquid-glass/progressive-blur";
+import { useTheme } from "../liquid-glass/hooks/use-theme";
+import { useReducedMotion } from "../../../hooks/use-reduced-motion";
 import { FONT_STYLES } from "@/theme/fonts";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
-
-export const COMPACT_NAV_HEIGHT = 48;
-export const COLLAPSE_DISTANCE = 52;
-export const EXPANDED_TITLE_HEIGHT = 44;
-
-/** Scroll offset over which the blur behind the header fades in, so it reads as content slides under. */
-const BLUR_FADE_END = 16;
-
-const COMPACT_FADE_START = 24;
-const COMPACT_FADE_END = 46;
-
-const EXPANDED_FADE_START = 0;
-const EXPANDED_FADE_MID = 28;
-const EXPANDED_FADE_END = 48;
-
-// ============================================================================
-// Header Action Button (Native Liquid Glass Pill)
-// ============================================================================
-
-export type HeaderActionButtonProps = {
-  icon: ReactNode;
-  label: string;
-  onPress?: () => void;
-  style?: StyleProp<ViewStyle>;
-  disabled?: boolean;
-};
-
-export function HeaderActionButton({
-  disabled = false,
-  icon,
-  label,
-  onPress,
-  style,
-}: HeaderActionButtonProps) {
-  const isDark = useColorScheme() === "dark";
-
-  const buttonContent = (
-    <>
-      <GlassView
-        colorScheme={isDark ? "dark" : "light"}
-        glassEffectStyle="regular"
-        isInteractive
-        pointerEvents="none"
-        style={styles.glassButtonSurface}
-      />
-      <View style={styles.actionIconWrapper}>{icon}</View>
-    </>
-  );
-
-  if (!onPress) {
-    return (
-      <View
-        accessibilityLabel={label}
-        accessibilityRole="button"
-        accessibilityState={{ disabled }}
-        pointerEvents="none"
-        style={[styles.actionButton, { opacity: disabled ? 0.4 : 1 }, style]}
-      >
-        {buttonContent}
-      </View>
-    );
-  }
-
-  const handlePress = () => {
-    if (disabled) return;
-    if (Platform.OS === "ios") {
-      void Haptics.selectionAsync();
-    }
-    onPress();
-  };
-
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      hitSlop={6}
-      onPress={handlePress}
-      style={({ pressed }) => [
-        styles.actionButton,
-        {
-          opacity: pressed ? 0.72 : disabled ? 0.4 : 1,
-        },
-        style,
-      ]}
-    >
-      {buttonContent}
-    </Pressable>
-  );
-}
-
-// ============================================================================
-// Collapsing Header (Fixed Top Navigation Chrome with Inline Title & Actions)
-// ============================================================================
-
+import { useScrollOffset, type ScrollState } from "./scroll";
+export { HeaderActionButton, type HeaderActionButtonProps } from "./action";
+export const COMPACT_NAV_HEIGHT = 48,
+  COLLAPSE_DISTANCE = 52,
+  EXPANDED_TITLE_HEIGHT = 44;
 export type CollapsingHeaderProps = PropsWithChildren<{
   title: string;
-  scrollY: SharedValue<number>;
+  scrollY: ScrollState;
   actions?: ReactNode;
-  style?: StyleProp<ViewStyle>;
+  layout?: SharedViewProps["layout"];
+  style?: SharedViewProps["style"];
 }>;
-
+function interpolate(y: number, inputs: number[], outputs: number[]) {
+  if (y <= inputs[0]) return outputs[0];
+  for (let i = 1; i < inputs.length; i++)
+    if (y <= inputs[i])
+      return (
+        outputs[i - 1] +
+        ((outputs[i] - outputs[i - 1]) * (y - inputs[i - 1])) / (inputs[i] - inputs[i - 1])
+      );
+  return outputs.at(-1)!;
+}
 export function CollapsingHeader({
   actions,
   children,
   scrollY,
   style,
+  layout,
   title,
 }: CollapsingHeaderProps) {
-  const insets = useSafeAreaInsets();
-  const { foreground } = getMobileSurfaceTheme(useColorScheme());
-  const { scheme } = useTheme();
-  const shouldReduceMotion = useReducedMotion();
-
-  const totalHeaderHeight = insets.top + COMPACT_NAV_HEIGHT;
-
-  // Progressive blur behind the chrome once content scrolls under it, for title and action contrast.
-  const blurStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(
-      Math.max(0, scrollY.value),
-      [0, BLUR_FADE_END],
-      [0, 1],
-      Extrapolation.CLAMP,
-    ),
-  }));
-
-  // Large title animation: inline on the left, fades out and translates up on scroll
-  const largeTitleStyle = useAnimatedStyle(() => {
-    const y = Math.max(0, scrollY.value);
-    const opacity = interpolate(
-      y,
-      [EXPANDED_FADE_START, EXPANDED_FADE_MID, EXPANDED_FADE_END],
-      [1, 0.35, 0],
-      Extrapolation.CLAMP,
-    );
-
-    if (shouldReduceMotion) {
-      return { opacity };
-    }
-
-    const translateY = interpolate(
-      y,
-      [EXPANDED_FADE_START, EXPANDED_FADE_END],
-      [0, -8],
-      Extrapolation.CLAMP,
-    );
-
-    const scale = interpolate(
-      y,
-      [EXPANDED_FADE_START, EXPANDED_FADE_END],
-      [1, 0.96],
-      Extrapolation.CLAMP,
-    );
-
-    return {
-      opacity,
-      transform: [{ translateY }, { scale }],
-    };
-  });
-
-  // Centered compact title animation: fades in at center as scroll continues
-  const compactTitleStyle = useAnimatedStyle(() => {
-    const y = Math.max(0, scrollY.value);
-    const opacity = interpolate(
-      y,
-      [COMPACT_FADE_START, COMPACT_FADE_END],
-      [0, 1],
-      Extrapolation.CLAMP,
-    );
-
-    if (shouldReduceMotion) {
-      return { opacity };
-    }
-
-    const translateY = interpolate(
-      y,
-      [COMPACT_FADE_START, COMPACT_FADE_END],
-      [3, 0],
-      Extrapolation.CLAMP,
-    );
-
-    return {
-      opacity,
-      transform: [{ translateY }],
-    };
-  });
-
+  const insets = useSafeAreaInsets(),
+    theme = getMobileSurfaceTheme(useColorScheme()),
+    { scheme } = useTheme();
+  const reduce = useReducedMotion(),
+    y = Math.max(0, useScrollOffset(scrollY)),
+    height = insets.top + COMPACT_NAV_HEIGHT;
   return (
-    <View
+    <Pressable
+      accessible={false}
       pointerEvents="box-none"
-      style={[
-        styles.fixedHeaderRoot,
-        {
-          height: totalHeaderHeight,
-          paddingTop: insets.top,
-        },
-        style,
-      ]}
+      layout={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: 0,
+        height,
+        paddingTop: insets.top,
+        ...layout,
+      }}
+      style={style}
     >
-      <Animated.View
-        pointerEvents="none"
-        style={[
-          {
-            height: totalHeaderHeight + CHROME_BLUR_BLEED,
-            left: 0,
-            position: "absolute",
-            right: 0,
-            top: 0,
-          },
-          blurStyle,
-        ]}
+      <View
+        isUserInteractionEnabled={false}
+        layout={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 0,
+          height: height + CHROME_BLUR_BLEED,
+        }}
+        style={{ opacity: interpolate(y, [0, 16], [0, 1]) }}
       >
-        <ProgressiveBlur direction="top" style={{ flex: 1 }} tint={scheme} />
-      </Animated.View>
-
-      {/* Large Title (Inline on the Left, Vertically Centered with Actions) */}
-      <Animated.View
+        <ProgressiveBlur direction="top" tint={scheme} layout={{ flex: 1 }} />
+      </View>
+      <Pressable
+        accessible={false}
         accessibilityRole="header"
         pointerEvents="none"
-        style={[
-          styles.largeTitleContainer,
-          {
-            bottom: 0,
-            height: COMPACT_NAV_HEIGHT,
-          },
-          largeTitleStyle,
-        ]}
+        layout={{
+          justifyContent: "center",
+          left: 20,
+          position: "absolute",
+          bottom: 0,
+          height: COMPACT_NAV_HEIGHT,
+        }}
+        style={{
+          opacity: interpolate(y, [0, 28, 48], [1, 0.35, 0]),
+          ...(reduce
+            ? {}
+            : {
+                translateY: interpolate(y, [0, 48], [0, -8]),
+                scale: interpolate(y, [0, 48], [1, 0.96]),
+              }),
+        }}
       >
         <Text
+          accessibilityRole="header"
           accessibilityLabel={title}
           allowFontScaling={false}
           numberOfLines={1}
-          style={[styles.expandedTitleText, FONT_STYLES.largeTitle, { color: foreground }]}
+          {...FONT_STYLES.largeTitle}
+          color={theme.foreground}
+          tracking={-0.45}
         >
           {title}
         </Text>
-      </Animated.View>
-
-      {/* Absolutely Centered Compact Title (Fades In on Scroll) */}
-      <Animated.View
+      </Pressable>
+      <Pressable
         accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
+        accessible={false}
         pointerEvents="none"
-        style={[
-          styles.compactTitleContainer,
-          {
-            bottom: 0,
-            height: COMPACT_NAV_HEIGHT,
-          },
-          compactTitleStyle,
-        ]}
+        layout={{
+          alignItems: "center",
+          justifyContent: "center",
+          left: 0,
+          right: 0,
+          position: "absolute",
+          bottom: 0,
+          height: COMPACT_NAV_HEIGHT,
+        }}
+        style={{
+          opacity: interpolate(y, [24, 46], [0, 1]),
+          ...(reduce ? {} : { translateY: interpolate(y, [24, 46], [3, 0]) }),
+        }}
       >
         <Text
           allowFontScaling={false}
           numberOfLines={1}
-          style={[styles.compactTitleText, FONT_STYLES.compactTitle, { color: foreground }]}
+          {...FONT_STYLES.compactTitle}
+          color={theme.foreground}
+          tracking={-0.25}
         >
           {title}
         </Text>
-      </Animated.View>
-
-      {/* Trailing Action Controls (Inline on the Right with GlassContainer) */}
+      </Pressable>
       {actions ? (
-        <GlassContainer
+        <LiquidGlassContainerView
           spacing={8}
-          style={[
-            styles.actionsContainer,
-            {
-              bottom: 0,
-              height: COMPACT_NAV_HEIGHT,
-            },
-          ]}
+          layout={{
+            alignItems: "center",
+            flexDirection: "row",
+            gap: 8,
+            position: "absolute",
+            right: 18,
+            bottom: 0,
+            height: COMPACT_NAV_HEIGHT,
+          }}
         >
           {actions}
-        </GlassContainer>
+        </LiquidGlassContainerView>
       ) : null}
-
       {children}
-    </View>
+    </Pressable>
   );
 }
-
-// ============================================================================
-// Styles
-// ============================================================================
-
-const styles = StyleSheet.create({
-  actionButton: {
-    alignItems: "center",
-    borderRadius: 19,
-    height: 38,
-    justifyContent: "center",
-    overflow: "hidden",
-    position: "relative",
-    width: 38,
-  },
-  actionIconWrapper: {
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 1,
-  },
-  actionsContainer: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 8,
-    position: "absolute",
-    right: 18,
-    zIndex: 3,
-  },
-  compactTitleContainer: {
-    alignItems: "center",
-    justifyContent: "center",
-    left: 0,
-    position: "absolute",
-    right: 0,
-    zIndex: 2,
-  },
-  compactTitleText: {
-    letterSpacing: -0.25,
-  },
-  expandedTitleText: {
-    letterSpacing: -0.45,
-  },
-  fixedHeaderRoot: {
-    backgroundColor: "transparent",
-    left: 0,
-    position: "absolute",
-    right: 0,
-    top: 0,
-    zIndex: 10,
-  },
-  glassButtonSurface: {
-    borderRadius: 19,
-    bottom: 0,
-    left: 0,
-    position: "absolute",
-    right: 0,
-    top: 0,
-  },
-  largeTitleContainer: {
-    justifyContent: "center",
-    left: 20,
-    position: "absolute",
-    zIndex: 1,
-  },
-});

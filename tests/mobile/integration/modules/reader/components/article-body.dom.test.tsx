@@ -1,37 +1,25 @@
 // Value: protects=a link tapped in the DOM article body opens in the system browser instead of loading the publisher's page inside the reader's WebView;
 //   fails_when=a link is left to navigate the WebView (which would then show an attacker page in the reader chrome with the bridge exposed), a non-web scheme reaches the host, or a footnote link stops scrolling;
 //   why_new=the Android reader and the iOS fallback render every article link through this component and nothing tested what a tap does;
-//   seam=the real component and the real article renderer in jsdom, with the native openUrl action stubbed;
+//   seam=the actual self-contained browser producer and typed document/message bridge in jsdom; only the native URL launcher is replaced;
 //   no_claim=green does not prove the WebView's own navigation (iOS long-press menu, other load paths) or Custom Tabs on a device.
 import { afterEach, describe, expect, mock, test } from "bun:test";
-import { createElement } from "react";
-import { createDomPage } from "../../../lib/dom-page";
-import { mockMobileAuth, mockReactNative } from "../../../lib/module-mocks";
-
-// React Native cannot load under bun.
-mockReactNative();
-mockMobileAuth();
-
-const { default: ArticleBody } =
-  await import("../../../../../../apps/mobile/src/modules/reader/components/article-body.dom");
-
+import { createReaderBrowserPage } from "../../../lib/reader-browser-page";
 const openUrl = mock((_url: string) => undefined);
-let page: ReturnType<typeof createDomPage> | undefined;
+let page: ReturnType<typeof createReaderBrowserPage> | undefined;
 
 async function mountArticle(contentHtml: string) {
-  page = createDomPage();
-  return page.mount(
-    createElement(ArticleBody, {
-      bottomInset: 0,
-      colorScheme: "light",
-      faviconUrls: [],
-      feedTitle: "Feed",
-      fontSizePx: 17,
-      openUrl,
-      reader: { bodyKind: "html", contentBaseUrl: "https://example.com/post", contentHtml },
-      title: "Title",
-    }),
-  );
+  page = createReaderBrowserPage(openUrl);
+  return page.mount({
+    kind: "article",
+    id: "article-fixture",
+    platform: "android",
+    apiOrigin: "https://api.pages.test",
+    faviconUrls: [],
+    feedTitle: "Feed",
+    title: "Title",
+    reader: { bodyKind: "html", contentBaseUrl: "https://example.com/post", contentHtml },
+  });
 }
 
 afterEach(async () => {

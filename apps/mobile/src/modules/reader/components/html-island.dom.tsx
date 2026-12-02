@@ -1,7 +1,4 @@
-"use dom";
-
 import { useMemo, type CSSProperties } from "react";
-import type { DOMProps } from "expo/dom";
 import { sanitizeArticleHtmlFragment } from "@pages/reader/sanitization";
 // KaTeX with its fonts inlined: the exported WebView bundle does not ship `fonts/KaTeX_*.woff2`.
 import "@pages/reader/web/katex-offline.css";
@@ -21,7 +18,6 @@ type HtmlIslandProps = {
   readonly title: string;
   /** Opens a web link in the system browser; the island never loads a link itself. */
   readonly openUrl: (url: string) => void;
-  readonly dom?: DOMProps;
 };
 
 /**

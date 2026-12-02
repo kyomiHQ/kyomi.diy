@@ -1,3 +1,4 @@
+import { clearMemoryDeviceStorage } from "../../../lib/native-boundaries";
 // Value: protects=an article-state change that fails rolls the list back to what it was, and never writes a list back that sign-out or another account has replaced since;
 //   fails_when=the rollback restores the previous account's articles into a cleared cache (where the persister saves them for the next account), or overwrites another account's list, or stops undoing a failed change;
 //   why_new=the optimistic update snapshotted the lists and restored them on any failure, with nothing guarding against clearUserData in between;
@@ -14,17 +15,15 @@ import {
   spyOn,
   test,
 } from "bun:test";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { act, createElement } from "react";
+import { QueryClientProvider, act, createElement } from "../../../lib/mobile-runtime";
 import { createDomPage } from "../../../lib/dom-page";
 import { createMemoryLocalStorage, installWindowStorage } from "../../../lib/memory-local-storage";
-import { mockMobileAuth, mockReactNative } from "../../../lib/module-mocks";
+import { mockMobileAuth } from "../../../lib/module-mocks";
 import { article } from "../../auth/lib/account-data";
 
 const SUBSCRIBED = ["inbox", "articles", "subscribed"];
 const EXPLORE = ["inbox", "articles", "explore"];
 
-mockReactNative();
 mockMobileAuth();
 
 const { queryClient } = await import("../../../../../../apps/mobile/src/lib/query/client");
@@ -83,6 +82,7 @@ afterAll(() => {
 beforeEach(async () => {
   consoleError = spyOn(console, "error").mockImplementation(() => {});
   localStorage.clear();
+  clearMemoryDeviceStorage();
   queryClient.clear();
   globalThis.fetch = mock(
     () => new Promise<Response>((resolve) => (respond = resolve)),

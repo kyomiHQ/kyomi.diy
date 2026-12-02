@@ -1,3 +1,8 @@
+import {
+  clearMemoryDeviceStorage,
+  memoryStore,
+  nativePlatform,
+} from "../../../lib/native-boundaries";
 // Value: protects=signing out removes the previous account's cached articles, reading history, reading position and queued progress writes from memory and from the device, also when the sign-out request fails after the client already dropped the local session;
 //   fails_when=logout leaves any of those behind, so the next account on the device sees them or replays them under its own session;
 //   why_new=useLogout only called signOut, so every persisted store survived a sign-out and nothing tested it;
@@ -14,15 +19,13 @@ import {
   spyOn,
   test,
 } from "bun:test";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { createElement, renderToStaticMarkup } from "../../../lib/mobile-runtime";
+
 import { createMemoryLocalStorage, installWindowStorage } from "../../../lib/memory-local-storage";
-import { mockMobileAuth, mockReactNative } from "../../../lib/module-mocks";
+import { mockMobileAuth } from "../../../lib/module-mocks";
 import { recentIds as readRecentIds, seedAccount } from "../../auth/lib/account-data";
 
-type AlertButton = { onPress?: () => void; style?: string; text?: string };
-
-const alertSpy = mock((_title: string, _message: string, _buttons: AlertButton[]) => undefined);
+const confirmSpy = nativePlatform.confirm;
 const signOut = mock(async (): Promise<{ error: unknown }> => ({ error: null }));
 const fetchMock = mock(
   async (_url: string, _init: RequestInit) => new Response("down", { status: 503 }),
@@ -30,7 +33,6 @@ const fetchMock = mock(
 const originalFetch = globalThis.fetch;
 let consoleError: ReturnType<typeof spyOn>;
 
-mockReactNative({ Alert: { alert: alertSpy } });
 mockMobileAuth({ signOut });
 
 const { queryClient, persister } =
@@ -75,8 +77,6 @@ function mountLogout() {
 /** Taps "Log out" and confirms the alert. */
 async function confirmLogout() {
   mountLogout().confirmLogout();
-  const buttons = alertSpy.mock.calls.at(-1)?.[2] ?? [];
-  buttons.find((button) => button.style === "destructive")?.onPress?.();
   await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
@@ -93,10 +93,12 @@ beforeEach(async () => {
   // The stubbed API failing is expected; the client logs each failure.
   consoleError = spyOn(console, "error").mockImplementation(() => {});
   localStorage.clear();
+  clearMemoryDeviceStorage();
   queryClient.clear();
   signOut.mockClear();
   signOut.mockImplementation(async () => ({ error: null }));
-  alertSpy.mockClear();
+  confirmSpy.mockClear();
+  confirmSpy.mockImplementation(async () => true);
   fetchMock.mockClear();
   fetchMock.mockImplementation(async () => new Response("down", { status: 503 }));
   globalThis.fetch = fetchMock as unknown as typeof fetch;
@@ -110,6 +112,18 @@ afterEach(() => {
 });
 
 describe("logging out", () => {
+  test("cancel leaves the current account intact and confirms the existing destructive copy", async () => {
+    confirmSpy.mockImplementation(async () => false);
+    await confirmLogout();
+    expect(confirmSpy.mock.calls.at(-1)).toEqual([
+      "Log out?",
+      "You'll need to sign in again to access your feeds.",
+      "Log out",
+    ]);
+    expect(signOut).not.toHaveBeenCalled();
+    expect(recentIds()).toEqual(["a1"]);
+    expect(isSessionOwner("user-a")).toBe(true);
+  });
   test("leaves nothing of the previous account in memory or on the device", async () => {
     expect(recentIds()).toEqual(["a1"]);
     expect(readReaderPosition("a1")).toBe(7);
@@ -122,7 +136,13 @@ describe("logging out", () => {
     expect(recentIds()).toEqual([]);
     expect(readReaderPosition("a1")).toBeUndefined();
     expect(
-      [...localStorage.raw.keys()].filter((key) => !key.startsWith("pages:appearance:")),
+      [
+        "query-cache",
+        "recent-articles",
+        "reader-position",
+        "reading-progress",
+        "session-owner",
+      ].flatMap((id) => [...memoryStore(id).keys()]),
     ).toEqual([]);
   });
 

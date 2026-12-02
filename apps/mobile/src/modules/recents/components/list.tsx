@@ -1,36 +1,48 @@
-import { AnimatedLegendList } from "@legendapp/list/reanimated";
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useRef, type ComponentRef } from "react";
-import { Platform, Pressable, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { SharedValue } from "react-native-reanimated";
+// https://nitro-ui.com/docs/components/list — stable source, typed recycling pools, explicit padding.
+// Scroll/reset/drag callbacks use the app-owned native observer because List has no onScroll/ref API.
+import {
+  List,
+  View,
+  createListDataSource,
+  useColorScheme,
+  useSafeAreaInsets,
+  type ListItem,
+  type ListRenderers,
+  type ViewRef,
+} from "nitro-ui-renderer";
+import { Platform } from "nitro-ui-core";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { router, useFocusEffect } from "@lib/navigation";
+import { nativePlatform } from "@lib/platform";
+import { Text } from "@ui/text";
+import { Pressable } from "@ui/pressable";
+import type { ScrollState } from "@ui/header/scroll";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
+import { getMobileSurfaceTheme } from "@/theme/surfaces";
 import { getTabBarOcclusionHeight } from "@ui/tab-bar/lib/styles";
-import { useOptionalTabBarMinimize, useTabBarMinimizeScroll } from "@ui/tab-bar/hooks/use-minimize";
+import {
+  useOptionalTabBarMinimize,
+  useTabBarMinimizeNativeScroll,
+} from "@ui/tab-bar/hooks/use-minimize";
 import { FeedFavicon } from "@modules/articles/components/feed-favicon";
 import { feedItemTypography } from "@modules/articles/lib/layout";
 import { formatArticleTimestamp } from "@modules/articles/lib/format-timestamp";
 import { FONT_STYLES } from "@/theme/fonts";
 import { getFeedSourceLabel } from "@modules/articles/lib/source-label";
 import type { RecentArticle } from "../lib/history";
-import {
-  getRecentHistoryInitialOffset,
-  resetRecentHistoryScroll,
-  type NativeScrollable,
-} from "../lib/scroll-position";
+import { getRecentHistoryInitialOffset } from "../lib/scroll-position";
 import { filterRecentArticles, type RecentRange } from "../lib/range";
 import { useRecentArticles } from "../lib/store";
 import { RecentHistoryEmptyState } from "./empty-state";
-
 const ESTIMATED_ROW_SIZE = 116;
-
+type Rows = { article: { article: RecentArticle; first: boolean }; empty: null };
 type RecentListProps = {
   headerHeight: number;
   onScrollBeginDrag: () => void;
   onScrollReset: () => void;
   range?: RecentRange;
-  scrollY: SharedValue<number>;
+  scrollY: ScrollState;
 };
-
 export function RecentList({
   headerHeight,
   onScrollBeginDrag,
@@ -39,80 +51,107 @@ export function RecentList({
   scrollY,
 }: RecentListProps) {
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const allArticles = useRecentArticles();
   const articles = useMemo(() => filterRecentArticles(allArticles, range), [allArticles, range]);
   const isIOS = Platform.OS === "ios";
-  // Without a header of our own (pushed under a native stack header) iOS insets the list itself.
   const insetsAutomatically = isIOS && headerHeight === 0;
-  // Pushed under a native header there is no tab bar to clear: iOS adds the safe area itself.
-  const bottomReserve = headerHeight === 0 ? 0 : getTabBarOcclusionHeight(insets);
+  const bottomReserve = headerHeight === 0 ? insets.bottom : getTabBarOcclusionHeight(insets);
+  const paddingTop = insetsAutomatically ? insets.top : headerHeight;
   const initialScrollOffset = getRecentHistoryInitialOffset(headerHeight, isIOS);
-  const listRef = useRef<ComponentRef<typeof AnimatedLegendList<RecentArticle>>>(null);
-  const sharedValues = useMemo(() => ({ scrollOffset: scrollY }), [scrollY]);
+  const host = useRef<ViewRef | null>(null);
+  const dragging = useRef(false);
   const resetTabBarMinimize = useOptionalTabBarMinimize()?.reset;
-  const minimizeScrollHandler = useTabBarMinimizeScroll(scrollY);
-
+  // Native Nitro List uses padding rather than RN contentInset. Preserve the original logical
+  // negative resting offset consumed by header/minimize code while raw native offset rests at zero.
+  const onScroll = useTabBarMinimizeNativeScroll(scrollY, { offset: initialScrollOffset });
+  const source = useMemo(
+    () =>
+      createListDataSource<Rows>({
+        isContentEqualByType: {
+          article: (a, b) => a.data.article === b.data.article && a.data.first === b.data.first,
+          empty: () => true,
+        },
+      }),
+    [],
+  );
+  useEffect(() => {
+    const rows: ListItem<Rows>[] = articles.length
+      ? articles.map((article, index) => ({
+          type: "article",
+          key: article.id,
+          data: { article, first: index === 0 },
+        }))
+      : [
+          {
+            type: "empty",
+            key: "empty",
+            data: null,
+            height: Math.max(0, height - paddingTop - bottomReserve),
+          },
+        ];
+    source.replaceData(rows);
+  }, [source, articles, height, paddingTop, bottomReserve]);
+  useEffect(() => {
+    if (!host.current) return;
+    nativePlatform.configureScroll(host.current, {
+      insetAdjustment: "never",
+      indicatorInsets: { top: headerHeight, bottom: bottomReserve },
+    });
+    const subscription = nativePlatform.observeScroll(host.current, (event) => {
+      if (event.dragging && !dragging.current) onScrollBeginDrag();
+      dragging.current = event.dragging;
+      onScroll(event);
+    });
+    return () => subscription.remove();
+  }, [onScroll, onScrollBeginDrag, headerHeight, bottomReserve]);
   useFocusEffect(
     useCallback(() => {
-      // Tab routes remain mounted. Recents is a chronological destination, so
-      // each visit starts at the latest viewed item rather than restoring a
-      // previous reading position.
       onScrollReset();
       resetTabBarMinimize?.();
       if (insetsAutomatically) return;
       scrollY.set(initialScrollOffset);
-      resetRecentHistoryScroll(
-        listRef.current?.getNativeScrollRef() as NativeScrollable | undefined,
-        initialScrollOffset,
-      );
+      if (host.current) nativePlatform.scrollTo(host.current, 0, false);
     }, [initialScrollOffset, insetsAutomatically, onScrollReset, resetTabBarMinimize, scrollY]),
   );
-
+  const renderers = useMemo<ListRenderers<Rows>>(
+    () => ({
+      article: ({ item }) => (
+        <RecentHistoryItem article={item.data.article} isFirst={item.data.first} />
+      ),
+      empty: () => <RecentHistoryEmptyState />,
+    }),
+    [],
+  );
   return (
-    <AnimatedLegendList
-      automaticallyAdjustContentInsets={insetsAutomatically}
-      automaticallyAdjustsScrollIndicatorInsets={insetsAutomatically}
-      contentContainerStyle={
-        isIOS
-          ? { flexGrow: articles.length === 0 ? 1 : undefined }
-          : {
-              flexGrow: articles.length === 0 ? 1 : undefined,
-              paddingBottom: bottomReserve,
-              paddingTop: headerHeight,
-            }
-      }
-      contentInset={isIOS ? { bottom: bottomReserve, top: headerHeight } : undefined}
-      contentInsetAdjustmentBehavior={insetsAutomatically ? "automatic" : "never"}
-      data={articles}
-      estimatedItemSize={ESTIMATED_ROW_SIZE}
-      initialScrollOffset={isIOS ? initialScrollOffset : undefined}
-      keyExtractor={(article) => article.id}
-      ListEmptyComponent={<RecentHistoryEmptyState />}
-      onScroll={minimizeScrollHandler}
-      onScrollBeginDrag={onScrollBeginDrag}
-      renderItem={({ item, index }: { item: RecentArticle; index: number }) => (
-        <RecentHistoryItem article={item} isFirst={index === 0} />
-      )}
-      recycleItems
-      ref={listRef}
-      scrollIndicatorInsets={isIOS ? { bottom: bottomReserve, top: headerHeight } : undefined}
-      sharedValues={sharedValues}
-    />
+    <View ref={host} layout={{ flex: 1 }}>
+      <List
+        dataSource={source}
+        renderers={renderers}
+        estimatedItemSize={ESTIMATED_ROW_SIZE}
+        contentPadding={{ top: paddingTop, bottom: bottomReserve }}
+      />
+    </View>
   );
 }
-
 function RecentHistoryItem({ article, isFirst }: { article: RecentArticle; isFirst: boolean }) {
+  const theme = getMobileSurfaceTheme(useColorScheme());
+  const separator = useColorScheme() === "dark" ? "rgba(255,255,255,0.056)" : "rgba(0,0,0,0.056)";
   const { metaFontSizePx, titleFontSizePx, titleLineHeightPx } = feedItemTypography;
   const sourceLabel = getFeedSourceLabel(article.link, article.feedTitle);
   const viewedLabel = `Viewed ${formatArticleTimestamp(article.viewedAt)}`;
-
   return (
-    <View className="relative">
-      {!isFirst ? <View className="absolute top-0 right-5 left-5 h-px bg-border/70" /> : null}
+    <View layout={{ position: "relative" }}>
+      {!isFirst ? (
+        <View
+          layout={{ position: "absolute", top: 0, right: 20, left: 20, height: 1 }}
+          style={{ background: separator }}
+        />
+      ) : null}
       <Pressable
         accessibilityLabel={`${article.title}. ${viewedLabel}`}
         accessibilityRole="button"
-        className="active:opacity-70"
+        pressedOpacity={0.7}
         onPress={() =>
           router.push({
             pathname: "/(protected)/(tabs)/(inbox)/[article]",
@@ -120,8 +159,8 @@ function RecentHistoryItem({ article, isFirst }: { article: RecentArticle; isFir
           })
         }
       >
-        <View className="gap-3 px-5 py-5">
-          <View className="min-w-0 flex-row items-center gap-3">
+        <View layout={{ gap: 12, paddingHorizontal: 20, paddingVertical: 20 }}>
+          <View layout={{ minWidth: 0, flexDirection: "row", alignItems: "center", gap: 12 }}>
             <FeedFavicon
               faviconUrl={article.feedFaviconUrl}
               feedUrl={article.feedUrl ?? article.link}
@@ -130,26 +169,30 @@ function RecentHistoryItem({ article, isFirst }: { article: RecentArticle; isFir
               title={article.feedTitle}
             />
             <Text
-              className="min-w-0 flex-1 text-muted-foreground/95"
+              {...FONT_STYLES.meta}
+              fontSize={metaFontSizePx}
+              color={theme.mutedForeground}
+              style={{ opacity: 0.95 }}
+              layout={{ minWidth: 0, flex: 1 }}
               numberOfLines={1}
-              style={[FONT_STYLES.meta, { fontSize: metaFontSizePx }]}
             >
               {sourceLabel}
             </Text>
           </View>
           <Text
-            className="text-foreground"
+            {...FONT_STYLES.screenTitle}
+            fontSize={titleFontSizePx}
+            lineHeight={titleLineHeightPx}
+            color={theme.foreground}
             numberOfLines={2}
-            style={[
-              FONT_STYLES.screenTitle,
-              { fontSize: titleFontSizePx, lineHeight: titleLineHeightPx },
-            ]}
           >
             {article.title}
           </Text>
           <Text
-            className="text-muted-foreground/80"
-            style={[FONT_STYLES.meta, { fontSize: metaFontSizePx }]}
+            {...FONT_STYLES.meta}
+            fontSize={metaFontSizePx}
+            color={theme.mutedForeground}
+            style={{ opacity: 0.8 }}
           >
             {viewedLabel}
           </Text>

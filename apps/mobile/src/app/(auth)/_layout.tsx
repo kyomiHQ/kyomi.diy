@@ -1,5 +1,2 @@
-import { Stack } from "expo-router/stack";
-
-export default function AuthLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
-}
+// Auth navigation is registered explicitly in App.tsx; Android preserves its local native sheet.
+export { EmailScreenIOS as EmailScreen } from "@modules/auth/native-screens";

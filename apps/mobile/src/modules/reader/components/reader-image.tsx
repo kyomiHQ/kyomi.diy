@@ -1,16 +1,11 @@
-import { Image } from "expo-image";
-import { Pressable } from "react-native";
+import { View } from "nitro-ui-renderer";
+import { Pressable } from "@ui/pressable";
 import type { ReaderImageRenderProps } from "@pages/reader/native";
 import { resolveMobileApiUrl } from "@/lib/api";
-
+import { RemoteImage } from "@ui/remote-image";
 export function readerImageProxyUrl(sourceUrl: string): string {
   return resolveMobileApiUrl(`/api/reader-image?url=${encodeURIComponent(sourceUrl)}`);
 }
-
-/**
- * The renderer reserves the box from stored dimensions; expo-image fills it and cross-fades from the
- * thumbhash. `transition` is zero under reduce motion so nothing animates on load.
- */
 export function createReaderImageRenderer(options: {
   readonly background: string;
   readonly reduceMotion: boolean;
@@ -24,25 +19,26 @@ export function createReaderImageRenderer(options: {
     radius,
   }: ReaderImageRenderProps) {
     const content = (
-      <Image
-        accessibilityIgnoresInvertColors
-        accessibilityLabel={accessibilityLabel}
-        accessible={Boolean(accessibilityLabel)}
-        contentFit={fit}
-        placeholder={image.placeholder ? { thumbhash: image.placeholder } : undefined}
-        recyclingKey={image.src}
-        source={{ uri: readerImageProxyUrl(image.src) }}
-        style={{
-          aspectRatio,
-          backgroundColor: options.background,
-          borderRadius: radius,
-          width: "100%",
-        }}
-        transition={options.reduceMotion ? 0 : 160}
-      />
+      <View
+        layout={{ aspectRatio, width: "100%", overflow: "hidden" }}
+        style={{ background: options.background, cornerRadius: radius }}
+      >
+        <RemoteImage
+          key={image.src}
+          url={readerImageProxyUrl(image.src)}
+          placeholder={image.placeholder}
+          recyclingKey={image.src}
+          resizeMode={fit}
+          sourceAspectRatio={image.width && image.height ? image.width / image.height : undefined}
+          accessibilityLabel={accessibilityLabel}
+          accessible={Boolean(accessibilityLabel)}
+          ignoresInvertColors
+          transition={options.reduceMotion ? 0 : 160}
+          layout={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}
+        />
+      </View>
     );
-    if (!onPress) return content;
-    return (
+    return onPress ? (
       <Pressable
         accessibilityLabel={accessibilityLabel ?? "Image"}
         accessibilityRole="imagebutton"
@@ -50,6 +46,8 @@ export function createReaderImageRenderer(options: {
       >
         {content}
       </Pressable>
+    ) : (
+      content
     );
   };
 }

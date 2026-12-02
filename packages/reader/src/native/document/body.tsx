@@ -1,4 +1,11 @@
-import { FlatList, View, type FlatListProps, type ViewToken } from "react-native";
+import {
+  List,
+  View,
+  createListDataSource,
+  type ListProps,
+  type ListItem,
+  type ViewRef,
+} from "nitro-ui-renderer";
 import {
   forwardRef,
   useCallback,
@@ -15,44 +22,24 @@ import { ReaderNativeProvider, type ReaderNativeHost } from "./context";
 import { planDocument, type ReaderSegment } from "./plan";
 import type { ReaderNativeTheme } from "./theme";
 import { useReadingTracking, type NativeReadingSample } from "./tracking";
-
-/** How long a restore may take to land before the body is shown regardless. */
-const RESTORE_REVEAL_FALLBACK_MS = 1_500;
-
-export type NativeDocumentBodyHandle = {
-  scrollToAnchor: (anchor: string) => boolean;
-};
-
+const RESTORE_REVEAL_FALLBACK_MS = 1500;
+type Rows = { header: null; segment: ReaderSegment };
+export type NativeDocumentBodyHandle = { scrollToAnchor: (anchor: string) => boolean };
 export type NativeDocumentBodyProps = {
   document: ReaderDocument;
   theme: ReaderNativeTheme;
   host: ReaderNativeHost;
-  /** Horizontal padding applied to every row; `full` media bleeds into it. */
   inset: number;
-  header?: ReactElement | null | undefined;
-  /** Space reserved under the last block (tab bar, home indicator). */
-  bottomInset?: number | undefined;
-  /** Restore with the segment index saved from `onScrollIndexChange`; stable across font changes. */
-  initialIndex?: number | undefined;
-  onScrollIndexChange?: ((index: number) => void) | undefined;
-  /**
-   * Restore to this reading progress (0..1, the reading line within the article body) once laid
-   * out. Takes precedence over `initialIndex`, which is ignored when this is set.
-   */
-  initialProgress?: number | undefined;
-  /** Reading progress samples, measured the way the DOM reader measures them. */
-  onReadingProgress?: ((sample: NativeReadingSample) => void) | undefined;
-  /** Fires once, after the first rows are laid out. */
-  onFirstContentLayout?: (() => void) | undefined;
-  listProps?: Partial<FlatListProps<ReaderSegment>> | undefined;
+  header?: ReactElement | null;
+  bottomInset?: number;
+  initialIndex?: number;
+  onScrollIndexChange?: (index: number) => void;
+  initialProgress?: number;
+  onReadingProgress?: (sample: NativeReadingSample) => void;
+  onFirstContentLayout?: () => void;
+  listProps?: Partial<Omit<ListProps<Rows>, "dataSource" | "renderers">>;
 };
-
-const VIEWABILITY = { itemVisiblePercentThreshold: 10 } as const;
-
-/**
- * Block-group virtualization: each row is a paragraph run or a single block, so rows are large
- * enough to keep the row count small and small enough to unmount off-screen media.
- */
+/** Stock recycling List; native geometry supplies the original10% viewability/progress contract. */
 export const NativeDocumentBody = forwardRef<NativeDocumentBodyHandle, NativeDocumentBodyProps>(
   function NativeDocumentBody(props, ref) {
     const {
@@ -65,19 +52,38 @@ export const NativeDocumentBody = forwardRef<NativeDocumentBodyHandle, NativeDoc
       initialIndex,
       initialProgress,
       listProps,
+      onScrollIndexChange,
+      onFirstContentLayout,
+      onReadingProgress,
     } = props;
-    const { onScrollIndexChange, onFirstContentLayout, onReadingProgress } = props;
     const plan = useMemo(() => planDocument(document), [document]);
-    const listRef = useRef<FlatList<ReaderSegment>>(null);
-    const laidOut = useRef(false);
-    // The body is ready to show once its first block has laid out and, when a position is being
-    // restored, once that restore has settled; the screen keeps its skeleton up until then.
+    const container = useRef<ViewRef | null>(null),
+      headerRef = useRef<ViewRef | null>(null);
+    const source = useMemo(() => createListDataSource<Rows>(), []);
+    const rows = useMemo<ListItem<Rows>[]>(
+      () => [
+        { type: "header", key: "header", data: null },
+        ...plan.segments.map((data) => ({ type: "segment" as const, key: data.key, data })),
+      ],
+      [plan],
+    );
+    useEffect(() => {
+      source.replaceData(rows);
+    }, [source, rows]);
     const revealed = useRef(false);
     const reveal = useCallback(() => {
       if (revealed.current) return;
       revealed.current = true;
       onFirstContentLayout?.();
     }, [onFirstContentLayout]);
+    const listRef = useRef({
+      scrollToOffset: ({ offset, animated = false }: { offset: number; animated?: boolean }) => {
+        if (container.current) host.native.scrollTo(container.current, offset, animated);
+      },
+    });
+    listRef.current.scrollToOffset = ({ offset, animated = false }) => {
+      if (container.current) host.native.scrollTo(container.current, offset, animated);
+    };
     const tracking = useReadingTracking({
       bottomInset,
       initialProgress,
@@ -87,95 +93,119 @@ export const NativeDocumentBody = forwardRef<NativeDocumentBodyHandle, NativeDoc
     });
     useEffect(() => {
       if (initialProgress === undefined) return;
-      // A restore that never lands (nothing to scroll to, an early touch) must not hold the body back.
-      const fallback = setTimeout(reveal, RESTORE_REVEAL_FALLBACK_MS);
-      return () => clearTimeout(fallback);
+      const timer = setTimeout(reveal, RESTORE_REVEAL_FALLBACK_MS);
+      return () => clearTimeout(timer);
     }, [initialProgress, reveal]);
-
     const scrollToAnchor = useCallback(
       (anchor: string) => {
         const index = plan.anchorIndex[anchor];
         if (index === undefined) return false;
-        listRef.current?.scrollToIndex({ animated: !theme.reduceMotion, index, viewPosition: 0 });
+        if (container.current)
+          host.native.scrollToListIndex(container.current, index + 1, 0, !theme.reduceMotion);
         return true;
       },
-      [plan, theme.reduceMotion],
+      [plan, host, theme.reduceMotion],
     );
     useImperativeHandle(ref, () => ({ scrollToAnchor }), [scrollToAnchor]);
-
     const value = useMemo(
       () => ({
         theme,
         host: { ...host, scrollToAnchor: host.scrollToAnchor ?? scrollToAnchor },
         footnotes: plan.footnotes,
       }),
-      [host, plan.footnotes, scrollToAnchor, theme],
+      [theme, host, scrollToAnchor, plan],
     );
-
-    const onViewableItemsChanged = useCallback(
-      ({ viewableItems }: { viewableItems: ViewToken[] }) => {
-        const first = viewableItems.find((item) => item.index !== null)?.index;
-        if (first !== null && first !== undefined) onScrollIndexChange?.(first);
-      },
-      [onScrollIndexChange],
-    );
-
-    const renderItem = useCallback(
-      ({ item, index }: { item: ReaderSegment; index: number }) => (
-        <View
-          onLayout={
-            index === 0 && onFirstContentLayout
-              ? () => {
-                  if (laidOut.current) return;
-                  laidOut.current = true;
-                  if (initialProgress === undefined) reveal();
-                }
-              : undefined
+    const latest = useRef({ tracking, onScrollIndexChange, reveal, initialProgress });
+    latest.current = { tracking, onScrollIndexChange, reveal, initialProgress };
+    useEffect(() => {
+      const view = container.current;
+      if (!view) return;
+      let dragging = false;
+      let content = -1,
+        viewport = -1,
+        headerHeight = -1;
+      host.native.configureScroll(view, { insetAdjustment: "automatic" });
+      const subscription = host.native.observeScroll(view, (metrics) => {
+        const current = latest.current;
+        if (metrics.dragging && !dragging) current.tracking.onScrollBeginDrag();
+        dragging = metrics.dragging;
+        current.tracking.onScroll(metrics.y);
+        const height = headerRef.current?.getFrame().height;
+        if (height !== undefined && height !== headerHeight) {
+          headerHeight = height;
+          current.tracking.onHeaderLayout(height);
+        }
+        if (viewport !== metrics.viewportHeight) {
+          viewport = metrics.viewportHeight;
+          current.tracking.onLayout(viewport);
+        }
+        if (content !== metrics.contentHeight) {
+          content = metrics.contentHeight;
+          current.tracking.onContentSizeChange(content);
+        }
+        const visible = host.native.getVisibleListItems(view, 10);
+        const first = visible.find((item) => {
+          if (!item.key) return item.index > 0;
+          try {
+            const [type, key] = JSON.parse(item.key);
+            return type === "segment" && plan.segments.some((segment) => segment.key === key);
+          } catch {
+            return false;
           }
-          style={{ alignSelf: "center", marginBottom: theme.blockGap, width: theme.columnWidth }}
-        >
-          {item.kind === "prose" ? (
-            <ProseRun blocks={item.blocks} />
-          ) : (
-            <BlockView block={item.block} />
-          )}
-        </View>
-      ),
-      [initialProgress, onFirstContentLayout, reveal, theme.blockGap, theme.columnWidth],
+        });
+        if (first) {
+          let index = first.index - 1;
+          if (first.key) {
+            try {
+              const [, key] = JSON.parse(first.key);
+              index = plan.segments.findIndex((segment) => segment.key === key);
+            } catch {}
+          }
+          if (index >= 0) current.onScrollIndexChange?.(index);
+          if (current.initialProgress === undefined) current.reveal();
+        }
+      });
+      return () => subscription.remove();
+    }, [host.native, plan]);
+    const renderers = useMemo(
+      () => ({
+        header: () => <View ref={headerRef}>{header}</View>,
+        segment: ({ item }: { item: ListItem<Rows, "segment"> }) => (
+          <View
+            key={item.key}
+            ref={(view) => {
+              if (view)
+                host.native.configureAccessibility(view, {
+                  identifier: "pages.reader.list:" + JSON.stringify(["segment", item.key]),
+                });
+            }}
+            layout={{ alignSelf: "center", marginBottom: theme.blockGap, width: theme.columnWidth }}
+          >
+            {item.data.kind === "prose" ? (
+              <ProseRun blocks={item.data.blocks} />
+            ) : (
+              <BlockView block={item.data.block} />
+            )}
+          </View>
+        ),
+      }),
+      [header, host, theme],
     );
-
+    const restore =
+      initialProgress === undefined && initialIndex && initialIndex < plan.segments.length
+        ? { type: "segment" as const, key: plan.segments[initialIndex]!.key }
+        : undefined;
     return (
       <ReaderNativeProvider value={value}>
-        <FlatList
-          ref={listRef}
-          // The header's height is where the article body starts, for progress measures.
-          ListHeaderComponent={<View onLayout={tracking.onHeaderLayout}>{header}</View>}
-          contentContainerStyle={{ paddingBottom: bottomInset, paddingHorizontal: inset }}
-          data={plan.segments}
-          initialNumToRender={6}
-          initialScrollIndex={
-            initialProgress === undefined && initialIndex && initialIndex < plan.segments.length
-              ? initialIndex
-              : undefined
-          }
-          keyExtractor={(item) => item.key}
-          maxToRenderPerBatch={4}
-          onScrollToIndexFailed={({ averageItemLength, index }) => {
-            // Rows past the measured window have no layout yet: jump near, then retry.
-            listRef.current?.scrollToOffset({ animated: false, offset: averageItemLength * index });
-            setTimeout(() => listRef.current?.scrollToIndex({ animated: false, index }), 50);
-          }}
-          onContentSizeChange={tracking.onContentSizeChange}
-          onLayout={tracking.onLayout}
-          onScroll={tracking.onScroll}
-          onScrollBeginDrag={tracking.onScrollBeginDrag}
-          onViewableItemsChanged={onViewableItemsChanged}
-          renderItem={renderItem}
-          scrollEventThrottle={16}
-          viewabilityConfig={VIEWABILITY}
-          windowSize={7}
-          {...listProps}
-        />
+        <View ref={container} layout={{ flex: 1 }}>
+          <List
+            dataSource={source}
+            renderers={renderers}
+            contentPadding={{ bottom: bottomInset, left: inset, right: inset }}
+            anchorItem={restore}
+            {...listProps}
+          />
+        </View>
       </ReaderNativeProvider>
     );
   },

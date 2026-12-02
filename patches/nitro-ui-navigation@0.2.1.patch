@@ -1,0 +1,35 @@
+diff --git a/Sources/NitroUINavigation/HybridNavigationStack.swift b/Sources/NitroUINavigation/HybridNavigationStack.swift
+--- a/Sources/NitroUINavigation/HybridNavigationStack.swift
++++ b/Sources/NitroUINavigation/HybridNavigationStack.swift
+@@ -18,6 +18,7 @@
+   // Each presented modal sits in its own navigation controller, which shows its title bar.
+   private var presentedModals: [(screen: HybridNavigationScreen, controller: UINavigationController)] = []
+   private var isClosingModals = false
++  private var isAttached = false
+   private var expectedCount = 0
+   private var listeners: [UUID: any Callback<Double, Void>] = [:]
+ 
+@@ -42,9 +43,14 @@
+     view.addSubview(navigationController.view)
+     navigationController.didMove(toParent: parentController)
+     delegate.updatePopGestures(in: navigationController)
++    isAttached = true
++    updateModals(animated: false)
+   }
+ 
+   func removeFromParent() throws {
++    isAttached = false
++    navigationController.dismiss(animated: false)
++    presentedModals.removeAll()
+     delegate.restorePopGestures()
+     navigationController.willMove(toParent: nil)
+     navigationController.view.removeFromSuperview()
+@@ -131,7 +137,7 @@
+ 
+   private func updateModals(animated: Bool) {
+     // UIKit can't open a sheet while one is closing, so changes that come in meanwhile run once it's closed.
+-    if isClosingModals { return }
++    if !isAttached || isClosingModals { return }
+     let modals = screens.filter { $0 !== screens.first && $0.presentation == .modal }
+     // Sheets stack, so only the open ones that match from the bottom can stay.
+     var kept = 0

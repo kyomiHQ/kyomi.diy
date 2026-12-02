@@ -1,0 +1,11 @@
+diff --git a/src/index.ts b/src/index.ts
+index be53b8700520428a48d654c5a24bdbf793bab661..9f8a34d276b7a9b9560b37f9b017034aa60c70b3 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -55,3 +55,6 @@ export { type Animator } from './specs/Animations/Animator.nitro'
+ export { AnimationCurve } from './specs/Animations/AnimationCurve'
+ 
+ export * from './components/Image/Image'
++
++// Native toolbar roots use the same context-preserving portals as List.
++export { RendererContext } from "./contexts/RendererContext";

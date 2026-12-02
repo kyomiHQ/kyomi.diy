@@ -1,17 +1,18 @@
-import ExpoModulesCore
 import UIKit
 
-final class TabBarView: ExpoView {
-  let onTabPress = EventDispatcher()
-  let onSearchActiveChange = EventDispatcher()
-  let onSearchQueryChange = EventDispatcher()
-  let onSearchSubmit = EventDispatcher()
-  let onComposerActiveChange = EventDispatcher()
-  let onComposerQueryChange = EventDispatcher()
-  let onComposerSubmit = EventDispatcher()
-  let onSwitcherFolderAction = EventDispatcher()
-  let onReaderToolPress = EventDispatcher()
-  let onReaderFontSizeChange = EventDispatcher()
+final class TabBarView: UIView {
+  @available(*, unavailable)
+  required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
+  var onTabPress: ([String: Any]) -> Void = { _ in }
+  var onSearchActiveChange: ([String: Any]) -> Void = { _ in }
+  var onSearchQueryChange: ([String: Any]) -> Void = { _ in }
+  var onSearchSubmit: ([String: Any]) -> Void = { _ in }
+  var onComposerActiveChange: ([String: Any]) -> Void = { _ in }
+  var onComposerQueryChange: ([String: Any]) -> Void = { _ in }
+  var onComposerSubmit: ([String: Any]) -> Void = { _ in }
+  var onSwitcherFolderAction: ([String: Any]) -> Void = { _ in }
+  var onReaderToolPress: ([String: Any]) -> Void = { _ in }
+  var onReaderFontSizeChange: ([String: Any]) -> Void = { _ in }
 
   private let hostingView = TabBarHostingView(frame: .zero)
   private lazy var readerTracker = ReaderTransitionTracker(model: model, host: self)
@@ -20,8 +21,8 @@ final class TabBarView: ExpoView {
     hostingView.model
   }
 
-  required init(appContext: AppContext? = nil) {
-    super.init(appContext: appContext)
+  override init(frame: CGRect) {
+    super.init(frame: frame)
     backgroundColor = .clear
     addSubview(hostingView)
 

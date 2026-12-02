@@ -1,3 +1,4 @@
+import { clearMemoryDeviceStorage } from "../../../lib/native-boundaries";
 // Value: protects=the data one account caches on a device (articles, history, positions, queued progress) never reaches another account, whether the first one signed out, was revoked, or the device holds data of an unknown owner;
 //   fails_when=a different account signs in and still sees or replays what the previous one left, or the same account loses its data on a restart;
 //   why_new=nothing tied cached data to an account, so only an explicit sign-out could have cleaned up, and it did not;
@@ -15,7 +16,7 @@ import {
   test,
 } from "bun:test";
 import { createMemoryLocalStorage, installWindowStorage } from "../../../lib/memory-local-storage";
-import { mockMobileAuth, mockReactNative } from "../../../lib/module-mocks";
+import { mockMobileAuth } from "../../../lib/module-mocks";
 import { recentIds as readRecentIds, seedAccount } from "./account-data";
 
 const fetchMock = mock(
@@ -24,7 +25,6 @@ const fetchMock = mock(
 const originalFetch = globalThis.fetch;
 let consoleError: ReturnType<typeof spyOn>;
 
-mockReactNative();
 mockMobileAuth();
 
 const { persister, queryClient } =
@@ -89,6 +89,7 @@ beforeEach(async () => {
   // The stubbed API failing is expected; the client logs each failure.
   consoleError = spyOn(console, "error").mockImplementation(() => {});
   localStorage.clear();
+  clearMemoryDeviceStorage();
   queryClient.clear();
   fetchMock.mockImplementation(async () => new Response("down", { status: 503 }));
   globalThis.fetch = fetchMock as unknown as typeof fetch;

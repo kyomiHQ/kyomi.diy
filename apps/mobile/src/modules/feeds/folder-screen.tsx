@@ -1,54 +1,77 @@
-import { Stack } from "expo-router";
-import { FlatList, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+// Native List renderer/data keys: https://nitro-ui.com/docs/components/list.
+import { useEffect, useMemo } from "react";
+import {
+  List,
+  View,
+  useColorScheme,
+  useSafeAreaInsets,
+  createListDataSource,
+  type ListItem,
+  type ListRenderers,
+} from "nitro-ui-renderer";
+import { Stack } from "@lib/navigation";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
+import { getMobileSurfaceTheme } from "@/theme/surfaces";
 import { EmptyStateView } from "@modules/inbox/components/empty-states";
-import { Skeleton } from "@ui/skeleton";
 import { FeedRow, FeedRowSkeleton } from "./components/feed-row";
 import { useFolderFeeds } from "./hooks/use-folder-feeds";
-
-/** One placeholder row per width. */
+import type { SubscribedFeed } from "./lib/api";
 const SKELETON_TITLE_WIDTHS = ["52%", "38%", "64%", "44%", "58%", "34%"] as const;
-
-type FolderScreenProps = {
-  readonly folderId: string;
-};
-
-/** The feeds filed in one folder, under the native stack header that carries its name. */
-export function FolderScreen({ folderId }: FolderScreenProps) {
+type Rows = { feed: SubscribedFeed; skeleton: `${number}%`; empty: null };
+export function FolderScreen({ folderId }: { readonly folderId: string }) {
   const { feeds, folder, isLoading, move, otherFolders, unfollow } = useFolderFeeds(folderId);
   const { height } = useWindowDimensions();
-  // The native stack header sits above the list; EmptyState subtracts this to centre in the rest.
-  const topContentInset = useSafeAreaInsets().top + 44;
-
+  const insets = useSafeAreaInsets();
+  const theme = getMobileSurfaceTheme(useColorScheme());
+  const topContentInset = insets.top + 44;
+  const source = useMemo(
+    () =>
+      createListDataSource<Rows>({
+        isContentEqualByType: {
+          feed: (a, b) => a.data === b.data,
+          skeleton: (a, b) => a.data === b.data,
+          empty: () => true,
+        },
+      }),
+    [],
+  );
+  useEffect(() => {
+    const rows: ListItem<Rows>[] = feeds.length
+      ? feeds.map((feed) => ({ type: "feed", key: feed.feedId, data: feed }))
+      : isLoading
+        ? SKELETON_TITLE_WIDTHS.map((width, index) => ({
+            type: "skeleton",
+            key: String(index),
+            data: width,
+          }))
+        : [{ type: "empty", key: "empty", data: null }];
+    source.replaceData(rows);
+  }, [source, feeds, isLoading]);
+  const renderers = useMemo<ListRenderers<Rows>>(
+    () => ({
+      feed: ({ item }) => (
+        <FeedRow
+          feed={item.data}
+          onMove={(folderId) => move({ feedId: item.data.feedId, folderId })}
+          onUnfollow={() => unfollow(item.data.feedId)}
+          otherFolders={otherFolders}
+        />
+      ),
+      skeleton: ({ item }) => <FeedRowSkeleton titleWidth={item.data} />,
+      empty: () => (
+        <EmptyStateView height={height} topContentInset={topContentInset} variant="folder-empty" />
+      ),
+    }),
+    [height, topContentInset, move, unfollow, otherFolders],
+  );
   return (
-    <View className="flex-1 bg-background">
+    <View layout={{ flex: 1 }} style={{ background: theme.background }}>
       <Stack.Screen options={{ title: folder?.name ?? "Folder" }} />
-      <FlatList
-        contentContainerClassName="pb-4"
-        contentInsetAdjustmentBehavior="automatic"
-        data={feeds}
-        keyExtractor={(feed) => feed.feedId}
-        ListEmptyComponent={
-          isLoading ? (
-            <Skeleton.Repeat count={SKELETON_TITLE_WIDTHS.length}>
-              {(index) => <FeedRowSkeleton titleWidth={SKELETON_TITLE_WIDTHS[index]} />}
-            </Skeleton.Repeat>
-          ) : (
-            <EmptyStateView
-              height={height}
-              topContentInset={topContentInset}
-              variant="folder-empty"
-            />
-          )
-        }
-        renderItem={({ item }) => (
-          <FeedRow
-            feed={item}
-            onMove={(targetFolderId) => move({ feedId: item.feedId, folderId: targetFolderId })}
-            onUnfollow={() => unfollow(item.feedId)}
-            otherFolders={otherFolders}
-          />
-        )}
+      <List
+        dataSource={source}
+        renderers={renderers}
+        estimatedItemSize={56}
+        contentPadding={{ top: insets.top, bottom: insets.bottom + 16 }}
       />
     </View>
   );

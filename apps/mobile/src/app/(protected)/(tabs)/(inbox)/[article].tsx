@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "@lib/navigation";
 import { ReaderScreen } from "@/modules/reader/screen";
 
 export default function ArticleRoute() {

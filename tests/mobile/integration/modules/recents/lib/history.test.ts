@@ -19,6 +19,7 @@ const article = (id: string, articleType: "feed" | "clip" = "feed"): ArticleList
   isRead: false,
   isSaved: false,
   lastViewedAt: null,
+  readingProgress: null,
   link: `https://example.com/${id}`,
   publishedAt: "2026-08-05T12:00:00.000Z",
   summary: null,

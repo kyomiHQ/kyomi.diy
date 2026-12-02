@@ -1,3 +1,5 @@
+import { Platform } from "nitro-ui-core";
+import { NATIVE_READER } from "../../.nitro/public-config";
 import { NATIVE_DOCUMENT_VERSION, isSupportedDocumentVersion } from "@pages/reader/native";
 import { readerDocumentSchema, type ReaderDocument } from "@pages/reader/document";
 import type { ReaderContent } from "@pages/reader";
@@ -5,12 +7,11 @@ import type { ArticleDetailDto } from "@pages/reader/schemas/article";
 
 /**
  * Native KDM reader flag. Build-time (`EXPO_PUBLIC_*`), so the reader never flips renderers mid-session.
- * On by default on iOS, where the native reader measured 0 hitches against the DOM reader's 5 on a
- * long article. Set `EXPO_PUBLIC_PAGES_NATIVE_READER=0` to fall back to the DOM WebView reader.
- * Other platforms stay on DOM until they are measured.
+ * Retains the existing iOS rollout default. Nitro frame pacing has not yet been benchmarked.
+ * Set `EXPO_PUBLIC_PAGES_NATIVE_READER=0` to fall back to the DOM WebView reader.
+ * Other platforms retain the browser reader until native rendering is validated.
  */
-export const NATIVE_READER_ENABLED =
-  process.env.EXPO_OS === "ios" && process.env.EXPO_PUBLIC_PAGES_NATIVE_READER !== "0";
+export const NATIVE_READER_ENABLED = Platform.OS === "ios" && NATIVE_READER !== "0";
 
 /** Approved API contract: the highest KDM version this client renders; absent or 0 means no document. */
 export const READER_DOCUMENT_VERSION_HEADER = "X-Pages-Document-Version";

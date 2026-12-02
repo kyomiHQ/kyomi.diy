@@ -1,44 +1,51 @@
-import { useEffect, useRef, useState } from "react";
-import { Animated, Easing, Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect, useRef, useState, useMemo } from "react";
+import { View, ScrollView, ScrollViewContent, type ViewRef } from "nitro-ui-renderer";
+import { Pressable } from "@pages/ui/native/pressable";
 import type { ReaderBlock } from "../../core/document";
 import { useReaderNative } from "./context";
 import { CheckIcon, CopyIcon } from "./icons";
 import { resolveCodeLines } from "./style";
-
+import { emptyRichContent } from "./rich-model";
+import { RichText, measureRichContentWidth } from "./rich-text";
+import { ReaderMotion } from "../specs/ReaderMotion.nitro";
 type CodeBlock = Extract<ReaderBlock, { type: "code" }>;
-
-const COPIED_MS = 1500;
-/**
- * The web button's icon swap (`styles.css`, `.rcb-icon`): the outgoing glyph shrinks to a quarter of
- * its size as it fades, the incoming one grows from that, over 300ms on the same ease-out curve. React
- * Native has no blur filter on iOS, so the web's 4px blur is the one part left out.
- */
-const SWAP_MS = 300;
-const SWAP_EASING = Easing.bezier(0.2, 0, 0, 1);
-const SWAP_SCALE = 0.25;
-
+const COPIED_MS = 1500,
+  SWAP_MS = 300,
+  SWAP_SCALE = 0.25;
 function CopyButton({ value }: { readonly value: string }) {
   const { theme, host } = useReaderNative();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  // 0 shows the copy glyph, 1 the check. A timing value retargets from where it is, so pressing
-  // again mid-swap reverses smoothly instead of restarting.
-  const [swap] = useState(() => new Animated.Value(0));
+  const copy = useRef<ViewRef | null>(null),
+    check = useRef<ViewRef | null>(null);
+  const motion = useMemo(() => new ReaderMotion(), []);
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
-    Animated.timing(swap, {
-      duration: theme.reduceMotion ? 150 : SWAP_MS,
-      easing: SWAP_EASING,
-      toValue: copied ? 1 : 0,
-      useNativeDriver: true,
-    }).start();
-  }, [copied, swap, theme.reduceMotion]);
+    const duration = theme.reduceMotion ? 150 : SWAP_MS;
+    const a = copy.current
+      ? motion.animate(
+          copy.current,
+          copied ? 0 : 1,
+          theme.reduceMotion ? 1 : copied ? SWAP_SCALE : 1,
+          duration,
+        )
+      : undefined;
+    const b = check.current
+      ? motion.animate(
+          check.current,
+          copied ? 1 : 0,
+          theme.reduceMotion ? 1 : copied ? 1 : SWAP_SCALE,
+          duration,
+        )
+      : undefined;
+    return () => {
+      a?.remove();
+      b?.remove();
+    };
+  }, [copied, theme.reduceMotion, motion]);
   const copyText = host.copyText;
   if (!copyText) return null;
   const color = copied ? theme.colors.foreground : theme.colors.muted;
-  // Reduce Motion keeps the cross-fade and drops the scale.
-  const scale = (from: number, to: number) =>
-    theme.reduceMotion ? 1 : swap.interpolate({ inputRange: [0, 1], outputRange: [from, to] });
   const layer = {
     alignItems: "center",
     height: 28,
@@ -51,6 +58,7 @@ function CopyButton({ value }: { readonly value: string }) {
       accessibilityLabel={copied ? "Copied" : "Copy code"}
       accessibilityRole="button"
       hitSlop={14}
+      pressedOpacity={theme.reduceMotion ? 1 : 0.5}
       onPress={() => {
         void Promise.resolve(copyText(value)).then(() => {
           setCopied(true);
@@ -58,56 +66,68 @@ function CopyButton({ value }: { readonly value: string }) {
           timer.current = setTimeout(() => setCopied(false), COPIED_MS);
         });
       }}
-      style={({ pressed }) => ({
-        alignItems: "center",
-        height: 28,
-        justifyContent: "center",
-        opacity: pressed && !theme.reduceMotion ? 0.5 : 1,
-        width: 28,
-      })}
+      layout={{ alignItems: "center", height: 28, justifyContent: "center", width: 28 }}
     >
-      <Animated.View
-        style={[
-          layer,
-          {
-            opacity: swap.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
-            transform: [{ scale: scale(1, SWAP_SCALE) }],
-          },
-        ]}
-      >
+      <View ref={copy} layout={layer}>
         <CopyIcon color={color} size={16} />
-      </Animated.View>
-      <Animated.View
-        style={[layer, { opacity: swap, transform: [{ scale: scale(SWAP_SCALE, 1) }] }]}
+      </View>
+      <View
+        ref={check}
+        layout={layer}
+        style={{ opacity: 0, scale: theme.reduceMotion ? 1 : SWAP_SCALE }}
       >
         <CheckIcon color={color} size={16} />
-      </Animated.View>
+      </View>
     </Pressable>
   );
 }
-
-/** Tokens are precomputed by the compiler; this only maps them to nested `Text`. */
 export function CodeBlockView({ block }: { readonly block: CodeBlock }) {
-  const { theme, host } = useReaderNative();
+  const native = useReaderNative();
+  const { theme, host } = native;
   const fontSize = theme.fontSize * 0.82;
   const lines = resolveCodeLines(block, theme.scheme);
-  // As on the web: the filename, else the language the highlighter used, always shown.
-  // Colour inferred without a language (no hint, filename or context) must not read "Plain text".
   const header = block.filename ?? block.label;
-
+  const content = useMemo(() => {
+    const out = emptyRichContent();
+    lines.forEach((line, index) => {
+      for (const token of line.tokens)
+        out.runs.push({
+          text: token.text,
+          style: {
+            ...(line.emphasized ? { backgroundColor: theme.colors.highlight } : {}),
+            ...token.style,
+          },
+        });
+      if (index < lines.length - 1)
+        out.runs.push({
+          text: "\n",
+          style: line.emphasized ? { backgroundColor: theme.colors.highlight } : undefined,
+        });
+    });
+    return out;
+  }, [lines, theme.colors.highlight]);
+  const typography = {
+    color: theme.colors.foreground,
+    fontFamily: theme.fonts.mono,
+    fontSize,
+    lineHeight: fontSize * 1.55,
+  };
+  const width = useMemo(
+    () => measureRichContentWidth(content, typography, native) + 24,
+    [content, typography, native],
+  );
   return (
     <View
+      layout={{ borderWidth: 1, overflow: "hidden" }}
       style={{
-        backgroundColor: theme.colors.codeBackground,
+        background: theme.colors.codeBackground,
         borderColor: theme.colors.border,
-        borderRadius: 10,
-        borderWidth: 1,
-        overflow: "hidden",
+        cornerRadius: 10,
       }}
     >
       {header || host.copyText ? (
         <View
-          style={{
+          layout={{
             alignItems: "center",
             flexDirection: "row",
             justifyContent: "space-between",
@@ -116,56 +136,33 @@ export function CodeBlockView({ block }: { readonly block: CodeBlock }) {
           }}
         >
           {header ? (
-            <Text
+            <RichText
               accessibilityRole="header"
-              maxFontSizeMultiplier={theme.maxFontSizeMultiplier}
               numberOfLines={1}
-              // The web's `.reader-code-lang-label`: sans, medium, 0.8125em, the foreground at 62%.
-              style={{
+              layout={{ flex: 1 }}
+              typography={{
                 color: theme.colors.muted,
-                flex: 1,
                 fontFamily: theme.fonts.sans,
                 fontSize: theme.fontSize * 0.8125,
               }}
             >
               {header}
-            </Text>
+            </RichText>
           ) : (
-            <View style={{ flex: 1 }} />
+            <View layout={{ flex: 1 }} />
           )}
           <CopyButton value={block.value} />
         </View>
       ) : null}
-      <ScrollView
-        accessibilityLabel={`${block.label} code`}
-        contentContainerStyle={{ padding: 12 }}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-      >
-        <Text
-          maxFontSizeMultiplier={theme.maxFontSizeMultiplier}
-          selectable
-          style={{
-            color: theme.colors.foreground,
-            fontFamily: theme.fonts.mono,
-            fontSize,
-            lineHeight: fontSize * 1.55,
-          }}
-        >
-          {lines.map((line, lineIndex) => (
-            <Text
-              key={lineIndex}
-              style={line.emphasized ? { backgroundColor: theme.colors.highlight } : undefined}
-            >
-              {line.tokens.map((token, tokenIndex) => (
-                <Text key={tokenIndex} style={token.style}>
-                  {token.text}
-                </Text>
-              ))}
-              {lineIndex < lines.length - 1 ? "\n" : ""}
-            </Text>
-          ))}
-        </Text>
+      <ScrollView layout={{ flex: 0 }} showsHorizontalScrollIndicator={false}>
+        <ScrollViewContent layout={{ width, padding: 12, flexDirection: "row" }}>
+          <RichText
+            accessibilityLabel={`${block.label} code`}
+            selectable
+            typography={typography}
+            content={content}
+          />
+        </ScrollViewContent>
       </ScrollView>
     </View>
   );

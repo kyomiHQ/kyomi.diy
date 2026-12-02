@@ -1,4 +1,4 @@
-import type { ColorSchemeName } from "react-native";
+import type { ColorSchemeName } from "nitro-ui-renderer";
 
 export const readerCanvas = {
   dark: "#202020",

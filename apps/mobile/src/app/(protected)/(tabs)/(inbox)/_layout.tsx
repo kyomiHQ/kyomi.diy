@@ -1,16 +1,23 @@
-import { Stack } from "expo-router/stack";
-import { Platform } from "react-native";
-
+import { createStackNavigator } from "nitro-ui-navigation";
+import { Platform } from "nitro-ui-core";
+import { router } from "@lib/navigation";
+import InboxRoute from "./index";
+import ArticleRoute from "./[article]";
+const Inbox = createStackNavigator<{ index: undefined; "[article]": { article: string } }>();
+// An inactive retained Inbox can still own Android native Back; dispatch from the actual focused tree.
 export default function InboxLayout() {
   return (
-    <Stack screenOptions={{ headerLargeTitle: true }}>
-      <Stack.Screen
+    <Inbox.Navigator initialRouteName="index">
+      <Inbox.Screen
         name="index"
-        options={
-          Platform.OS === "ios" ? { headerShown: false } : { headerShown: true, title: "My Feeds" }
-        }
+        component={InboxRoute}
+        options={{ headerShown: Platform.OS === "android", title: "My Feeds" }}
       />
-      <Stack.Screen name="[article]" options={{ headerShown: false }} />
-    </Stack>
+      <Inbox.Screen
+        name="[article]"
+        component={ArticleRoute}
+        options={{ headerShown: false, onAndroidBackPress: router.back }}
+      />
+    </Inbox.Navigator>
   );
 }

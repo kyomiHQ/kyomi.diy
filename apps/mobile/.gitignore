@@ -37,3 +37,15 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
+
+# Nitro native build output and generated public configuration
+.nitro/
+
+# Native app host user state
+**/xcuserdata/
+**/Package.resolved
+native/android/.gradle/
+native/android/.kotlin/
+native/android/local.properties
+native/android/**/build/
+native/android/**/.cxx/

@@ -1,13 +1,13 @@
-import { Platform } from "react-native";
-import * as Haptics from "expo-haptics";
+// Native capability binding: https://nitro-ui.com/docs/native-modules
+import { Platform } from "nitro-ui-core";
+import { nativePlatform } from "@lib/platform";
 
-/** Haptics affirm an optimistic saved-state toggle without delaying the mutation. */
 export function triggerSavedToggleHaptic(nextIsSaved: boolean): Promise<void> {
-  if (Platform.OS === "android") {
-    return Haptics.performAndroidHapticsAsync(
-      nextIsSaved ? Haptics.AndroidHaptics.Toggle_On : Haptics.AndroidHaptics.Toggle_Off,
-    ).catch(() => undefined);
+  const kind = Platform.OS === "android" ? (nextIsSaved ? "toggle-on" : "toggle-off") : "selection";
+  // Haptic failures do not fail the saved-state mutation, matching the existing boundary.
+  try {
+    return Promise.resolve(nativePlatform.haptic(kind)).catch(() => undefined);
+  } catch {
+    return Promise.resolve();
   }
-
-  return Haptics.selectionAsync().catch(() => undefined);
 }

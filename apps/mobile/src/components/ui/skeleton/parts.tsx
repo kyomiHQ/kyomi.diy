@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { View } from "react-native";
+import { View } from "nitro-ui-renderer";
 import { Skeleton as SkeletonBlock } from "./block";
 import type { SkeletonLinesProps } from "./types";
 
@@ -23,7 +23,7 @@ export function SkeletonLines({
   ...props
 }: SkeletonLinesProps) {
   return (
-    <View style={{ gap }}>
+    <View layout={{ gap }}>
       {keyedWidths(widths).map(({ key, width }) => (
         <SkeletonBlock height={lineHeight} key={key} radius={radius} width={width} {...props} />
       ))}

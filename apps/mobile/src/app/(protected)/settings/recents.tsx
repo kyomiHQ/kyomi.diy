@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack } from "@lib/navigation";
 import { useState } from "react";
 import { RecentsScreen } from "@modules/recents/screen";
 import { RECENT_RANGES, type RecentRange } from "@modules/recents/lib/range";

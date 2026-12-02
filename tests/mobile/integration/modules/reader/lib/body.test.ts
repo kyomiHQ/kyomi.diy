@@ -7,13 +7,37 @@ const { readerDocumentHeaders, selectReaderBody, toHtmlReaderContent } =
 const { startReaderTrace } =
   await import("../../../../../../apps/mobile/src/modules/reader/lib/metrics");
 
-const html = { bodyKind: "html" as const, contentHtml: "<p>x</p>" };
-const withDocument = (document: unknown, documentVersion = 1) => ({
-  ...html,
-  bodyKind: "document" as const,
-  document,
-  documentVersion,
-});
+import { readerContentSchema } from "../../../../../../packages/reader/src/schemas/reader";
+const common = {
+  contentStatus: "ready",
+  contentSource: "extracted_html",
+  contentBaseUrl: null,
+  title: null,
+  byline: null,
+  excerpt: null,
+  siteName: null,
+  language: null,
+  publishedTime: null,
+  notice: null,
+  extractionErrorCode: null,
+  extractionErrorMessage: null,
+  shouldExtract: false,
+  contentMarkdown: null,
+  contentText: null,
+  fallbackSummary: null,
+  fallbackReason: null,
+};
+const html = readerContentSchema.parse({ ...common, bodyKind: "html", contentHtml: "<p>x</p>" });
+if (html.bodyKind !== "html") throw new Error("Invalid HTML fixture");
+const withDocument = (document: unknown, documentVersion = 1) =>
+  readerContentSchema.parse({
+    ...html,
+    bodyKind: "document",
+    document,
+    documentVersion,
+    compilerVersion: "fixture-v1",
+    fallbackBodyKind: "html",
+  });
 
 describe("selectReaderBody", () => {
   test("uses the DOM body when the flag is off", () => {

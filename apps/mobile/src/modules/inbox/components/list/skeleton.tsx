@@ -1,5 +1,6 @@
 import { type ReactElement } from "react";
-import { useWindowDimensions, View } from "react-native";
+import { useColorScheme, View } from "nitro-ui-renderer";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
 import { Skeleton } from "@ui/skeleton";
 import { feedItemTypography } from "@modules/articles/lib/layout";
 
@@ -22,6 +23,9 @@ export function ListSkeleton({
   topContentInset,
 }: ListSkeletonProps) {
   const { height } = useWindowDimensions();
+  const dark = useColorScheme() === "dark";
+  // Existing --border8% multiplied by the border/70 utility; paint alpha only.
+  const separator = dark ? "rgba(255,255,255,0.056)" : "rgba(0,0,0,0.056)";
 
   const { titleLineHeightPx, summaryLineHeightPx, metaFontSizePx } = feedItemTypography;
   const rowCount = height
@@ -32,18 +36,36 @@ export function ListSkeleton({
     : 6;
 
   return (
-    <View style={{ paddingBottom: tabBarOcclusionHeight, paddingTop: topContentInset }}>
+    <View layout={{ paddingBottom: tabBarOcclusionHeight, paddingTop: topContentInset }}>
       {ListHeaderComponent}
       <Skeleton.Repeat count={rowCount}>
         {(index) => (
-          <View className="relative">
+          <View layout={{ position: "relative" }}>
             {index > 0 ? (
-              <View className="absolute top-0 right-5 left-5 h-px bg-border/70" />
+              <View
+                layout={{ position: "absolute", top: 0, right: 20, left: 20, height: 1 }}
+                style={{ background: separator }}
+              />
             ) : null}
 
-            <View className="gap-4 px-5 pt-5 pb-2.5">
-              <View className="flex-row items-center justify-between gap-4">
-                <View className="min-w-0 flex-1 flex-row items-center gap-3">
+            <View layout={{ gap: 16, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 10 }}>
+              <View
+                layout={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 16,
+                }}
+              >
+                <View
+                  layout={{
+                    minWidth: 0,
+                    flex: 1,
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 12,
+                  }}
+                >
                   {/* A squircle like the favicon it stands in for. */}
                   <Skeleton height={22} radius={5.5} width={22} />
                   <Skeleton height={Math.max(13, metaFontSizePx)} radius={4} width={112} />
@@ -53,11 +75,20 @@ export function ListSkeleton({
               <Skeleton.Lines lineHeight={titleLineHeightPx} widths={TITLE_LINE_WIDTHS} />
             </View>
 
-            <View className="px-5">
+            <View layout={{ paddingHorizontal: 20 }}>
               <Skeleton.Lines lineHeight={summaryLineHeightPx} widths={SUMMARY_LINE_WIDTHS} />
             </View>
 
-            <View className="mt-3 flex-row items-center gap-1.5 px-5 pb-4">
+            <View
+              layout={{
+                marginTop: 12,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                paddingHorizontal: 20,
+                paddingBottom: 16,
+              }}
+            >
               <Skeleton height={20} radius="round" width={64} />
               <Skeleton height={20} radius="round" width={96} />
             </View>

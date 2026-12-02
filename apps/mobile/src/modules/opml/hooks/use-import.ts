@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import * as DocumentPicker from "expo-document-picker";
+import { nativePlatform } from "@lib/platform";
 import { useEffect, useState } from "react";
 import { mobileApiErrorMessage } from "@/lib/api";
 import { articleListQueryKeys } from "@modules/articles/queries/keys";
@@ -19,19 +19,12 @@ const OPML_IMPORT_QUERY_KEY = ["opml", "import"] as const;
 
 /** Opens the file picker and queues what it returns; `null` when nothing was picked. */
 async function pickAndQueueImport() {
-  const picked = await DocumentPicker.getDocumentAsync({
-    copyToCacheDirectory: true,
-    multiple: false,
-    type: "*/*",
-  });
-  const asset = picked.canceled ? undefined : picked.assets[0];
-  if (!asset) return null;
-  if (asset.size !== undefined && asset.size > MAX_FILE_BYTES) {
+  const picked = await nativePlatform.pickDocument();
+  if (!picked) return null;
+  if (picked.size > MAX_FILE_BYTES) {
     throw new Error("That file is too large to be an OPML export.");
   }
-  const response = await fetch(asset.uri);
-  if (!response.ok) throw new Error("That file could not be read.");
-  return await startOpmlImport({ filename: asset.name, xml: await response.text() });
+  return await startOpmlImport({ filename: picked.name, xml: picked.content });
 }
 
 type ImportPhase = "error" | "starting" | "idle" | "done" | "stopped" | "running";

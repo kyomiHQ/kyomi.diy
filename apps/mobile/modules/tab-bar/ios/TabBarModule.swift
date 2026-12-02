@@ -1,164 +1,35 @@
-import ExpoModulesCore
+// Preserves TabBarModule.swift model conversions; only Expo registration is replaced.
+// Source pattern: https://nitro-ui.com/docs/native-modules and NitroUINavigation/HybridNavigationTabs.swift.
+import Foundation
+import UIKit
 import SwiftUI
+import NitroModules
+import NitroUIRenderer
 
-public class TabBarModule: Module {
-  public func definition() -> ModuleDefinition {
-    Name("TabBar")
-
-    // Geometry React Native needs to place the bar and inset content.
-    Constant("containerHeight") { Double(TabBarMetrics.containerHeight) }
-    Constant("edgeInset") { Double(TabBarMetrics.edgeInset) }
-    Constant("keyboardGap") { Double(TabBarMetrics.keyboardGap) }
-
-    View(TabBarView.self) {
-      Events(
-        "onTabPress", "onSearchActiveChange", "onSearchQueryChange", "onSearchSubmit",
-        "onComposerActiveChange", "onComposerQueryChange", "onComposerSubmit",
-        "onSwitcherFolderAction", "onReaderToolPress", "onReaderFontSizeChange"
-      )
-
-      Prop("tabs") { (view: TabBarView, tabs: [TabItemRecord]) in
-        view.model.tabs = tabs.map(\.item)
-      }
-
-      Prop("selectedIndex") { (view: TabBarView, selectedIndex: Int) in
-        view.model.selectedIndex = selectedIndex
-      }
-
-      Prop("switcher") { (view: TabBarView, switcher: SwitcherRecord?) in
-        view.model.switcher = switcher?.switcher
-      }
-
-      Prop("switcherFolders") { (view: TabBarView, folders: [SwitcherFolderRecord]?) in
-        view.model.switcherFolders = (folders ?? []).map(\.folder)
-      }
-
-      Prop("switcherFeeds") { (view: TabBarView, feeds: [SwitcherFeedRecord]?) in
-        view.model.switcherFeeds = (feeds ?? []).map(\.feed)
-      }
-
-      Prop("searchIcon") { (view: TabBarView, icon: IconRecord?) in
-        view.model.searchIcon = icon?.icon
-      }
-
-      Prop("composerIcon") { (view: TabBarView, icon: IconRecord?) in
-        view.model.composerIcon = icon?.icon
-      }
-
-      Prop("composerAddIcon") { (view: TabBarView, icon: IconRecord?) in
-        view.model.composerAddIcon = icon?.icon
-      }
-
-      Prop("composerAddedIcon") { (view: TabBarView, icon: IconRecord?) in
-        view.model.composerAddedIcon = icon?.icon
-      }
-
-      Prop("addIcon") { (view: TabBarView, icon: IconRecord?) in
-        view.model.addIcon = icon?.icon
-      }
-
-      Prop("addIconColor") { (view: TabBarView, color: UIColor?) in
-        view.model.addIconColor = color.map { Color(uiColor: $0) } ?? Color.black.opacity(0.85)
-      }
-
-      Prop("minimized") { (view: TabBarView, minimized: Bool?) in
-        view.model.minimized = minimized ?? false
-      }
-
-      Prop("activeTintColor") { (view: TabBarView, color: UIColor?) in
-        view.model.activeTint = color.map { Color(uiColor: $0) } ?? .accentColor
-      }
-
-      Prop("composerKind") { (view: TabBarView, kind: String?) in
-        view.model.composerKind = kind.flatMap(ComposerKind.init(rawValue:)) ?? .follow
-      }
-
-      Prop("composerFeeds") { (view: TabBarView, feeds: [ComposerFeedRecord]?) in
-        view.model.composerFeeds = (feeds ?? []).map(\.feed)
-      }
-
-      Prop("composerFolders") { (view: TabBarView, folders: [ComposerFolderRecord]?) in
-        view.model.composerFolders = (folders ?? []).map(\.folder)
-      }
-
-      Prop("composerMessage") { (view: TabBarView, message: String?) in
-        view.model.composerMessage = message
-      }
-
-      Prop("composerStatus") { (view: TabBarView, status: String?) in
-        view.model.composerStatus = status.flatMap(ComposerStatus.init(rawValue:)) ?? .idle
-      }
-
-      // The reader's tools; omitted, the capsule is the tab bar.
-      Prop("reader") { (view: TabBarView, reader: ReaderRecord?) in
-        view.model.applyReader(reader?.state)
-      }
-
-      Prop("searchPlaceholder") { (view: TabBarView, placeholder: String?) in
-        view.model.searchPlaceholder = placeholder ?? "Search"
-      }
-    }
-
-    View(IconMenuView.self) {
-      Events("onSelect")
-
-      Prop("items") { (view: IconMenuView, items: [IconMenuItemRecord]) in
-        view.items = items
-      }
-
-      Prop("symbol") { (view: IconMenuView, symbol: String?) in
-        view.symbol = symbol
-      }
-
-      Prop("tintColor") { (view: IconMenuView, color: UIColor?) in
-        view.tint = color
-      }
-    }
-  }
+func pagesColor(_ value: Double) -> UIColor? {
+  guard let packed = UInt32(exactly: value) else { return nil }
+  return UIColor(red: CGFloat((packed >> 24) & 255) / 255,
+                 green: CGFloat((packed >> 16) & 255) / 255,
+                 blue: CGFloat((packed >> 8) & 255) / 255,
+                 alpha: CGFloat(packed & 255) / 255)
 }
 
-struct IconPathRecord: Record {
-  @Field var d: String = ""
-  @Field var fillRule: String? = nil
-  /// Set for line glyphs, in viewBox units; omitted for filled paths.
-  @Field var strokeWidth: Double? = nil
-}
-
-struct IconRecord: Record {
-  @Field var viewBox: String = "0 0 24 24"
-  /// Clockwise rotation in degrees.
-  @Field var rotation: Double = 0
-  @Field var paths: [IconPathRecord] = []
+extension IconRecord {  /// Clockwise rotation in degrees.
 
   var icon: TabBarIcon {
-    TabBarIcon(viewBox: viewBox, rotation: rotation, paths: paths.map { (d: $0.d, evenOdd: $0.fillRule == "evenodd", strokeWidth: $0.strokeWidth.map { CGFloat($0) }) })
+    TabBarIcon(viewBox: viewBox, rotation: rotation ?? 0, paths: paths.map { (d: $0.d, evenOdd: $0.fillRule == "evenodd", strokeWidth: $0.strokeWidth.map { CGFloat($0) }) })
   }
+
 }
 
-struct TabItemRecord: Record {
-  @Field var key: String = ""
-  @Field var label: String = ""
-  @Field var icon: IconRecord = IconRecord()
-  @Field var selectedIcon: IconRecord = IconRecord()
-
+extension TabItemRecord {
   var item: TabBarItem {
     TabBarItem(id: key, label: label, icon: icon.icon, selectedIcon: selectedIcon.icon)
   }
+
 }
 
-struct SwitcherRecord: Record {
-  @Field var title: String = ""
-  @Field var label: String = ""
-  @Field var hint: String = ""
-  @Field var icon: IconRecord = IconRecord()
-  @Field var editIcon: IconRecord = IconRecord()
-  @Field var sortIcon: IconRecord = IconRecord()
-  @Field var reorderIcon: IconRecord = IconRecord()
-  @Field var importIcon: IconRecord = IconRecord()
-  @Field var renameIcon: IconRecord = IconRecord()
-  @Field var deleteIcon: IconRecord = IconRecord()
-  @Field var addIcon: IconRecord = IconRecord()
-
+extension SwitcherRecord {
   var switcher: TabBarSwitcher {
     TabBarSwitcher(
       title: title, label: label, hint: hint, icon: icon.icon,
@@ -166,16 +37,12 @@ struct SwitcherRecord: Record {
       importIcon: importIcon.icon, renameIcon: renameIcon.icon, deleteIcon: deleteIcon.icon, addIcon: addIcon.icon
     )
   }
+
 }
 
-struct SwitcherFolderRecord: Record {
-  @Field var id: String = ""
-  @Field var name: String = ""
-  @Field var feedCount: Int = 0
-  @Field var createdAt: String = ""
-
+extension SwitcherFolderRecord {
   var folder: SwitcherFolder {
-    SwitcherFolder(id: id, name: name, feedCount: feedCount, createdAt: Self.date(createdAt))
+    SwitcherFolder(id: id, name: name, feedCount: Int(feedCount), createdAt: Self.date(createdAt))
   }
 
   /// Instants arrive as ISO 8601, with or without fractional seconds.
@@ -185,69 +52,43 @@ struct SwitcherFolderRecord: Record {
     fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
     return fractional.date(from: value) ?? plain.date(from: value) ?? .distantPast
   }
+
 }
 
-struct SwitcherFeedRecord: Record {
-  @Field var id: String = ""
-  @Field var folderId: String = ""
-  @Field var title: String = ""
-  @Field var faviconUrl: String? = nil
-
+extension SwitcherFeedRecord {
   var feed: SwitcherFeed {
     SwitcherFeed(id: id, folderID: folderId, title: title, faviconURL: faviconUrl.flatMap(URL.init(string:)))
   }
+
 }
 
-struct ComposerFeedRecord: Record {
-  @Field var id: String = ""
-  @Field var feedId: String? = nil
-  @Field var url: String = ""
-  @Field var title: String = ""
-  @Field var detail: String? = nil
-  @Field var faviconUrl: String? = nil
-  @Field var isSubscribed: Bool = false
-
+extension ComposerFeedRecord {
   var feed: ComposerFeed {
     ComposerFeed(
       id: id, feedID: feedId, url: url, title: title, detail: detail,
       faviconURL: faviconUrl.flatMap(URL.init(string:)), isSubscribed: isSubscribed
     )
   }
+
 }
 
-struct ComposerFolderRecord: Record {
-  @Field var id: String = ""
-  @Field var name: String = ""
-
+extension ComposerFolderRecord {
   var folder: ComposerFolder { ComposerFolder(id: id, name: name) }
+
 }
 
-struct ReaderToolRecord: Record {
-  @Field var key: String = ""
-  @Field var label: String = ""
-  @Field var icon: IconRecord = IconRecord()
-  @Field var selectedIcon: IconRecord? = nil
-  @Field var selected: Bool = false
-  @Field var selectedTint: UIColor? = nil
-  @Field var disabled: Bool = false
-
+extension ReaderToolRecord {
   var tool: ReaderTool {
     ReaderTool(
       id: key, label: label, icon: icon.icon, selectedIcon: (selectedIcon ?? icon).icon,
       isSelected: selected, isEnabled: !disabled,
-      selectedTint: selectedTint.map { Color(uiColor: $0) }
+      selectedTint: selectedTint.flatMap { pagesColor($0).map { Color(uiColor: $0) } }
     )
   }
+
 }
 
-struct ReaderRecord: Record {
-  @Field var tools: [ReaderToolRecord] = []
-  @Field var fontSize: Double = 17
-  @Field var minFontSize: Double = 14
-  @Field var maxFontSize: Double = 22
-  @Field var fontSizeLabel: String = "Text size"
-  @Field var shareUrl: String? = nil
-
+extension ReaderRecord {
   var state: ReaderState {
     // A degenerate range would crash the slider; fall back to a single step above the minimum.
     let upper = max(maxFontSize, minFontSize + 1)
@@ -255,5 +96,174 @@ struct ReaderRecord: Record {
       tools: tools.map(\.tool), fontSize: fontSize, fontRange: minFontSize...upper, fontLabel: fontSizeLabel,
       shareURL: shareUrl
     )
+  }
+
+}
+
+// Bare NitroUI invokes native view setters synchronously on the main thread.
+// Keep the existing @MainActor SwiftUI model isolated without an asynchronous dispatch hop.
+final class HybridPagesTabBar: HybridPagesTabBarSpec {
+  static var containerHeight: Double { Double(TabBarMetrics.containerHeight) }
+  static var edgeInset: Double { Double(TabBarMetrics.edgeInset) }
+  static var keyboardGap: Double { Double(TabBarMetrics.keyboardGap) }
+  typealias AllowedChildrenType = Never
+  let view = TabBarView(frame: .zero)
+  let layoutNode = LayoutNode()
+  var parentReference: (any HybridViewSpec)?
+  var gestureRecognizers: [any HybridGestureRecognizerSpec] = []
+
+  private var _tabs: [TabItemRecord] = []
+  var tabs: [TabItemRecord] {
+    get { _tabs }
+    set { MainActor.assumeIsolated { _tabs = newValue; view.model.tabs = newValue.map(\.item) } }
+  }
+  private var _selectedIndex: Double = 0
+  var selectedIndex: Double {
+    get { _selectedIndex }
+    set { MainActor.assumeIsolated { _selectedIndex = newValue; view.model.selectedIndex = Int(newValue) } }
+  }
+  private var _switcher: SwitcherRecord? = nil
+  var switcher: SwitcherRecord? {
+    get { _switcher }
+    set { MainActor.assumeIsolated { _switcher = newValue; view.model.switcher = newValue?.switcher } }
+  }
+  private var _switcherFolders: [SwitcherFolderRecord]? = nil
+  var switcherFolders: [SwitcherFolderRecord]? {
+    get { _switcherFolders }
+    set { MainActor.assumeIsolated { _switcherFolders = newValue; view.model.switcherFolders = (newValue ?? []).map(\.folder) } }
+  }
+  private var _switcherFeeds: [SwitcherFeedRecord]? = nil
+  var switcherFeeds: [SwitcherFeedRecord]? {
+    get { _switcherFeeds }
+    set { MainActor.assumeIsolated { _switcherFeeds = newValue; view.model.switcherFeeds = (newValue ?? []).map(\.feed) } }
+  }
+  private var _searchIcon: IconRecord? = nil
+  var searchIcon: IconRecord? {
+    get { _searchIcon }
+    set { MainActor.assumeIsolated { _searchIcon = newValue; view.model.searchIcon = newValue?.icon } }
+  }
+  private var _composerIcon: IconRecord? = nil
+  var composerIcon: IconRecord? {
+    get { _composerIcon }
+    set { MainActor.assumeIsolated { _composerIcon = newValue; view.model.composerIcon = newValue?.icon } }
+  }
+  private var _composerAddIcon: IconRecord? = nil
+  var composerAddIcon: IconRecord? {
+    get { _composerAddIcon }
+    set { MainActor.assumeIsolated { _composerAddIcon = newValue; view.model.composerAddIcon = newValue?.icon } }
+  }
+  private var _composerAddedIcon: IconRecord? = nil
+  var composerAddedIcon: IconRecord? {
+    get { _composerAddedIcon }
+    set { MainActor.assumeIsolated { _composerAddedIcon = newValue; view.model.composerAddedIcon = newValue?.icon } }
+  }
+  private var _addIcon: IconRecord? = nil
+  var addIcon: IconRecord? {
+    get { _addIcon }
+    set { MainActor.assumeIsolated { _addIcon = newValue; view.model.addIcon = newValue?.icon } }
+  }
+  private var _addIconColor: Double? = nil
+  var addIconColor: Double? {
+    get { _addIconColor }
+    set { MainActor.assumeIsolated { _addIconColor = newValue; view.model.addIconColor = newValue.flatMap(pagesColor).map { Color(uiColor: $0) } ?? Color.black.opacity(0.85) } }
+  }
+  private var _minimized: Bool? = nil
+  var minimized: Bool? {
+    get { _minimized }
+    set { MainActor.assumeIsolated { _minimized = newValue; view.model.minimized = newValue ?? false } }
+  }
+  private var _activeTintColor: Double? = nil
+  var activeTintColor: Double? {
+    get { _activeTintColor }
+    set { MainActor.assumeIsolated { _activeTintColor = newValue; view.model.activeTint = newValue.flatMap(pagesColor).map { Color(uiColor: $0) } ?? .accentColor } }
+  }
+  private var _searchPlaceholder: String? = nil
+  var searchPlaceholder: String? {
+    get { _searchPlaceholder }
+    set { MainActor.assumeIsolated { _searchPlaceholder = newValue; view.model.searchPlaceholder = newValue ?? "Search" } }
+  }
+  private var _composerKind: String? = nil
+  var composerKind: String? {
+    get { _composerKind }
+    set { MainActor.assumeIsolated { _composerKind = newValue; view.model.composerKind = newValue.flatMap(ComposerKind.init(rawValue:)) ?? .follow } }
+  }
+  private var _composerFeeds: [ComposerFeedRecord]? = nil
+  var composerFeeds: [ComposerFeedRecord]? {
+    get { _composerFeeds }
+    set { MainActor.assumeIsolated { _composerFeeds = newValue; view.model.composerFeeds = (newValue ?? []).map(\.feed) } }
+  }
+  private var _composerFolders: [ComposerFolderRecord]? = nil
+  var composerFolders: [ComposerFolderRecord]? {
+    get { _composerFolders }
+    set { MainActor.assumeIsolated { _composerFolders = newValue; view.model.composerFolders = (newValue ?? []).map(\.folder) } }
+  }
+  private var _composerStatus: String? = nil
+  var composerStatus: String? {
+    get { _composerStatus }
+    set { MainActor.assumeIsolated { _composerStatus = newValue; view.model.composerStatus = newValue.flatMap(ComposerStatus.init(rawValue:)) ?? .idle } }
+  }
+  private var _composerMessage: String? = nil
+  var composerMessage: String? {
+    get { _composerMessage }
+    set { MainActor.assumeIsolated { _composerMessage = newValue; view.model.composerMessage = newValue } }
+  }
+  private var _reader: ReaderRecord? = nil
+  var reader: ReaderRecord? {
+    get { _reader }
+    set { MainActor.assumeIsolated { _reader = newValue; view.model.applyReader(newValue?.state) } }
+  }
+  var onTabPress: (any Callback<TabPressEvent, Void>)?
+  var onSearchActiveChange: (any Callback<SearchActiveChangeEvent, Void>)?
+  var onSearchQueryChange: (any Callback<SearchQueryChangeEvent, Void>)?
+  var onSearchSubmit: (any Callback<SearchSubmitEvent, Void>)?
+  var onComposerActiveChange: (any Callback<ComposerActiveChangeEvent, Void>)?
+  var onComposerQueryChange: (any Callback<ComposerQueryChangeEvent, Void>)?
+  var onComposerSubmit: (any Callback<ComposerSubmitEvent, Void>)?
+  var onSwitcherFolderAction: (any Callback<SwitcherFolderActionEvent, Void>)?
+  var onReaderToolPress: (any Callback<ReaderToolPressEvent, Void>)?
+  var onReaderFontSizeChange: (any Callback<ReaderFontSizeChangeEvent, Void>)?
+
+  override init() throws {
+    try super.init()
+    view.onTabPress = { [weak self] event in
+      do { try self?.onTabPress?.callSync(TabPressEvent(index: (event["index"] as? NSNumber)?.doubleValue ?? 0)) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onSearchActiveChange = { [weak self] event in
+      do { try self?.onSearchActiveChange?.callSync(SearchActiveChangeEvent(active: event["active"] as? Bool ?? false)) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onSearchQueryChange = { [weak self] event in
+      do { try self?.onSearchQueryChange?.callSync(SearchQueryChangeEvent(query: event["query"] as? String ?? "")) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onSearchSubmit = { [weak self] event in
+      do { try self?.onSearchSubmit?.callSync(SearchSubmitEvent(query: event["query"] as? String ?? "")) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onComposerActiveChange = { [weak self] event in
+      do { try self?.onComposerActiveChange?.callSync(ComposerActiveChangeEvent(active: event["active"] as? Bool ?? false)) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onComposerQueryChange = { [weak self] event in
+      do { try self?.onComposerQueryChange?.callSync(ComposerQueryChangeEvent(query: event["query"] as? String ?? "")) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onComposerSubmit = { [weak self] event in
+      do { try self?.onComposerSubmit?.callSync(ComposerSubmitEvent(feedId: event["feedId"] as? String ?? "", url: event["url"] as? String ?? "", folderId: event["folderId"] as? String ?? "")) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onSwitcherFolderAction = { [weak self] event in
+      do { try self?.onSwitcherFolderAction?.callSync(SwitcherFolderActionEvent(action: event["action"] as? String ?? "", folderId: event["folderId"] as? String ?? "", name: event["name"] as? String ?? "")) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onReaderToolPress = { [weak self] event in
+      do { try self?.onReaderToolPress?.callSync(ReaderToolPressEvent(key: event["key"] as? String ?? "")) }
+      catch { UIErrorHandler.report(error) }
+    }
+    view.onReaderFontSizeChange = { [weak self] event in
+      do { try self?.onReaderFontSizeChange?.callSync(ReaderFontSizeChangeEvent(size: (event["size"] as? NSNumber)?.doubleValue ?? 0, committed: event["committed"] as? Bool ?? false)) }
+      catch { UIErrorHandler.report(error) }
+    }
   }
 }

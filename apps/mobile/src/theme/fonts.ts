@@ -1,215 +1,214 @@
-import { Platform, type TextStyle } from "react-native";
+// Bundled font props: https://nitro-ui.com/docs/components/text
+import { Platform } from "nitro-ui-core";
+import type { TextProps } from "nitro-ui-renderer";
+import { Label } from "nitro-ui-renderer/hybrids";
+import { nativePlatform } from "@lib/platform";
+import interRegular from "@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf";
+import interMedium from "@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf";
+import interSemibold from "@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf";
+import interBold from "@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf";
+import newsreaderRegular from "@expo-google-fonts/newsreader/400Regular/Newsreader_400Regular.ttf";
+import jetbrainsRegular from "@expo-google-fonts/jetbrains-mono/400Regular/JetBrainsMono_400Regular.ttf";
 
-// Use the fonts' PostScript names so SwiftUI's Font.custom resolves each face.
-export const FONT_FAMILIES = {
-  inter: {
-    regular: "Inter-Regular",
-    medium: "Inter-Medium",
-    semibold: "Inter-SemiBold",
-    bold: "Inter-Bold",
-  },
-  // Reader typography matches the web reader: Newsreader for prose and headings, JetBrains Mono for code.
-  newsreader: {
-    regular: "Newsreader-Regular",
-    italic: "Newsreader-Italic",
-    semibold: "Newsreader-SemiBold",
-    semiboldItalic: "Newsreader-SemiBoldItalic",
-    bold: "Newsreader-Bold",
-    boldItalic: "Newsreader-BoldItalic",
-  },
-  jetbrainsMono: {
-    regular: "JetBrainsMono-Regular",
-    medium: "JetBrainsMono-Medium",
-  },
-} as const;
+import newsreaderItalic from "@expo-google-fonts/newsreader/400Regular_Italic/Newsreader_400Regular_Italic.ttf";
+import newsreaderSemibold from "@expo-google-fonts/newsreader/600SemiBold/Newsreader_600SemiBold.ttf";
+import newsreaderSemiboldItalic from "@expo-google-fonts/newsreader/600SemiBold_Italic/Newsreader_600SemiBold_Italic.ttf";
+import newsreaderBold from "@expo-google-fonts/newsreader/700Bold/Newsreader_700Bold.ttf";
+import newsreaderBoldItalic from "@expo-google-fonts/newsreader/700Bold_Italic/Newsreader_700Bold_Italic.ttf";
+import jetbrainsMedium from "@expo-google-fonts/jetbrains-mono/500Medium/JetBrainsMono_500Medium.ttf";
 
-export const FONT_WEIGHTS = {
-  regular: "400",
-  medium: "500",
-  semibold: "600",
-  bold: "700",
-} as const;
-
-export const SWIFT_FONT_WEIGHTS = {
-  regular: "regular",
-  medium: "medium",
-  semibold: "semibold",
-  bold: "bold",
-} as const;
+import { FONT_FAMILIES, FONT_WEIGHTS, SWIFT_FONT_WEIGHTS, createFontSizes } from "./font-tokens";
+export { FONT_FAMILIES, FONT_WEIGHTS, SWIFT_FONT_WEIGHTS } from "./font-tokens";
+export const FONT_SIZES = createFontSizes(Platform.OS);
 
 function platformValue<T>(ios: T, android: T): T {
-  return Platform.select({ android, default: ios, ios }) ?? ios;
+  return Platform.OS === "android" ? android : ios;
 }
-
-/**
- * App typography follows Apple's 17pt body baseline and Material 3's 16sp
- * body baseline. Native text still scales with the user's accessibility size.
- */
-export const FONT_SIZES = {
-  largeTitle: platformValue(34, 32),
-  navigationTitle: platformValue(28, 24),
-  toolbarTitle: 20,
-  compactTitle: 17,
-  hero: platformValue(30, 28),
-  screenTitle: 24,
-  sectionTitle: platformValue(22, 24),
-  bodyLarge: platformValue(17, 16),
-  body: 16,
-  bodyMedium: platformValue(15, 14),
-  bodySmall: platformValue(13, 12),
-  button: platformValue(17, 14),
-  input: platformValue(17, 16),
-  otp: 22,
-  meta: 14,
-  readerSource: 14,
-  readerBody: platformValue(17, 16),
-  readerTitleMin: platformValue(30, 24),
-  readerTitleMax: platformValue(40, 32),
-  badgeDefault: 15,
-  badgeLarge: 17,
-  badgeSmall: 13,
-  badgeExtraSmall: 10,
-} as const;
 
 export const FONT_STYLES = {
   largeTitle: {
-    fontFamily: FONT_FAMILIES.inter.bold,
+    font: interBold,
     fontSize: FONT_SIZES.largeTitle,
-    fontWeight: FONT_WEIGHTS.bold,
+    fontWeight: SWIFT_FONT_WEIGHTS.bold,
     lineHeight: platformValue(41, 40),
   },
   navigationTitle: {
-    fontFamily: FONT_FAMILIES.inter.bold,
+    font: interBold,
     fontSize: FONT_SIZES.navigationTitle,
-    fontWeight: FONT_WEIGHTS.bold,
+    fontWeight: SWIFT_FONT_WEIGHTS.bold,
     lineHeight: platformValue(34, 32),
   },
   toolbarTitle: {
-    fontFamily: FONT_FAMILIES.inter.semibold,
+    font: interSemibold,
     fontSize: FONT_SIZES.toolbarTitle,
-    fontWeight: FONT_WEIGHTS.semibold,
+    fontWeight: SWIFT_FONT_WEIGHTS.semibold,
     lineHeight: 24,
   },
   compactTitle: {
-    fontFamily: FONT_FAMILIES.inter.semibold,
+    font: interSemibold,
     fontSize: FONT_SIZES.compactTitle,
-    fontWeight: FONT_WEIGHTS.semibold,
+    fontWeight: SWIFT_FONT_WEIGHTS.semibold,
     lineHeight: platformValue(22, 20),
   },
   hero: {
-    fontFamily: FONT_FAMILIES.inter.semibold,
+    font: interSemibold,
     fontSize: FONT_SIZES.hero,
-    fontWeight: FONT_WEIGHTS.semibold,
+    fontWeight: SWIFT_FONT_WEIGHTS.semibold,
     lineHeight: platformValue(36, 34),
   },
   screenTitle: {
-    fontFamily: FONT_FAMILIES.inter.semibold,
+    font: interSemibold,
     fontSize: FONT_SIZES.screenTitle,
-    fontWeight: FONT_WEIGHTS.semibold,
+    fontWeight: SWIFT_FONT_WEIGHTS.semibold,
     lineHeight: platformValue(29, 32),
   },
   sectionTitle: {
-    fontFamily: FONT_FAMILIES.inter.semibold,
+    font: interSemibold,
     fontSize: FONT_SIZES.sectionTitle,
-    fontWeight: FONT_WEIGHTS.semibold,
+    fontWeight: SWIFT_FONT_WEIGHTS.semibold,
     lineHeight: platformValue(28, 32),
   },
   bodyLarge: {
-    fontFamily: FONT_FAMILIES.inter.regular,
+    font: interRegular,
     fontSize: FONT_SIZES.bodyLarge,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(24, 24),
   },
   body: {
-    fontFamily: FONT_FAMILIES.inter.regular,
+    font: interRegular,
     fontSize: FONT_SIZES.body,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(22, 24),
   },
   bodyMedium: {
-    fontFamily: FONT_FAMILIES.inter.regular,
+    font: interRegular,
     fontSize: FONT_SIZES.bodyMedium,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(21, 20),
   },
   bodyMediumMedium: {
-    fontFamily: FONT_FAMILIES.inter.medium,
+    font: interMedium,
     fontSize: FONT_SIZES.bodyMedium,
-    fontWeight: FONT_WEIGHTS.medium,
+    fontWeight: SWIFT_FONT_WEIGHTS.medium,
     lineHeight: platformValue(21, 20),
   },
   bodySmall: {
-    fontFamily: FONT_FAMILIES.inter.regular,
+    font: interRegular,
     fontSize: FONT_SIZES.bodySmall,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(18, 16),
   },
   button: {
-    fontFamily: FONT_FAMILIES.inter.semibold,
+    font: interSemibold,
     fontSize: FONT_SIZES.button,
-    fontWeight: FONT_WEIGHTS.semibold,
+    fontWeight: SWIFT_FONT_WEIGHTS.semibold,
     lineHeight: platformValue(22, 20),
   },
   input: {
-    fontFamily: FONT_FAMILIES.inter.regular,
+    font: interRegular,
     fontSize: FONT_SIZES.input,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(24, 24),
   },
   otp: {
-    fontFamily: FONT_FAMILIES.inter.semibold,
+    font: interSemibold,
     fontSize: FONT_SIZES.otp,
-    fontWeight: FONT_WEIGHTS.semibold,
+    fontWeight: SWIFT_FONT_WEIGHTS.semibold,
     lineHeight: platformValue(27, 28),
   },
   meta: {
-    fontFamily: FONT_FAMILIES.inter.medium,
+    font: interMedium,
     fontSize: FONT_SIZES.meta,
-    fontWeight: FONT_WEIGHTS.medium,
+    fontWeight: SWIFT_FONT_WEIGHTS.medium,
     lineHeight: platformValue(18, 20),
   },
   readerSource: {
-    fontFamily: FONT_FAMILIES.inter.regular,
+    font: interRegular,
     fontSize: FONT_SIZES.readerSource,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(18, 20),
   },
   readerBody: {
-    fontFamily: FONT_FAMILIES.newsreader.regular,
+    font: newsreaderRegular,
     fontSize: FONT_SIZES.readerBody,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(29, 27),
   },
   error: {
-    fontFamily: FONT_FAMILIES.inter.regular,
+    font: interRegular,
     fontSize: FONT_SIZES.bodySmall,
-    fontWeight: FONT_WEIGHTS.regular,
+    fontWeight: SWIFT_FONT_WEIGHTS.regular,
     lineHeight: platformValue(18, 16),
   },
   badgeDefault: {
-    fontFamily: FONT_FAMILIES.inter.medium,
+    font: interMedium,
     fontSize: FONT_SIZES.badgeDefault,
-    fontWeight: FONT_WEIGHTS.medium,
+    fontWeight: SWIFT_FONT_WEIGHTS.medium,
     lineHeight: 18,
   },
   badgeLarge: {
-    fontFamily: FONT_FAMILIES.inter.medium,
+    font: interMedium,
     fontSize: FONT_SIZES.badgeLarge,
-    fontWeight: FONT_WEIGHTS.medium,
+    fontWeight: SWIFT_FONT_WEIGHTS.medium,
     lineHeight: 20,
   },
   badgeSmall: {
-    fontFamily: FONT_FAMILIES.inter.medium,
+    font: interMedium,
     fontSize: FONT_SIZES.badgeSmall,
-    fontWeight: FONT_WEIGHTS.medium,
+    fontWeight: SWIFT_FONT_WEIGHTS.medium,
     lineHeight: 16,
   },
   badgeExtraSmall: {
-    fontFamily: FONT_FAMILIES.inter.medium,
+    font: interMedium,
     fontSize: FONT_SIZES.badgeExtraSmall,
-    fontWeight: FONT_WEIGHTS.medium,
+    fontWeight: SWIFT_FONT_WEIGHTS.medium,
     lineHeight: 12,
   },
-} satisfies Record<string, TextStyle>;
+} satisfies Record<string, Pick<TextProps, "font" | "fontSize" | "fontWeight" | "lineHeight">>;
 
 export type MobileFontStyle = (typeof FONT_STYLES)[keyof typeof FONT_STYLES];
+
+// Stock Label resolves packaged fonts in both development and release; register those
+// resolved faces for the existing SwiftUI Font.custom PostScript names used by native controls.
+let registered = false;
+export function registerMobileFonts(): void {
+  if (registered) return;
+  const assets = [
+    interRegular,
+    interMedium,
+    interSemibold,
+    interBold,
+    newsreaderRegular,
+    newsreaderItalic,
+    newsreaderSemibold,
+    newsreaderSemiboldItalic,
+    newsreaderBold,
+    newsreaderBoldItalic,
+    jetbrainsRegular,
+    jetbrainsMedium,
+  ];
+  const probes = assets.map((font) => {
+    const label = new Label();
+    label.font = font;
+    label.fontSize = 17;
+    label.afterUpdate();
+    return label;
+  });
+  nativePlatform.registerFonts(probes);
+  registered = true;
+}
+
+export const FONT_ASSETS_BY_FAMILY = {
+  [FONT_FAMILIES.inter.regular]: interRegular,
+  [FONT_FAMILIES.inter.medium]: interMedium,
+  [FONT_FAMILIES.inter.semibold]: interSemibold,
+  [FONT_FAMILIES.inter.bold]: interBold,
+  [FONT_FAMILIES.newsreader.regular]: newsreaderRegular,
+  [FONT_FAMILIES.newsreader.italic]: newsreaderItalic,
+  [FONT_FAMILIES.newsreader.semibold]: newsreaderSemibold,
+  [FONT_FAMILIES.newsreader.semiboldItalic]: newsreaderSemiboldItalic,
+  [FONT_FAMILIES.newsreader.bold]: newsreaderBold,
+  [FONT_FAMILIES.newsreader.boldItalic]: newsreaderBoldItalic,
+  [FONT_FAMILIES.jetbrainsMono.regular]: jetbrainsRegular,
+  [FONT_FAMILIES.jetbrainsMono.medium]: jetbrainsMedium,
+} as const;

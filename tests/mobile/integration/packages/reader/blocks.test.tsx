@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { html } from "./render";
+import {
+  html,
+  nativeRecords,
+  richRecords,
+  readerNativeServices,
+  dispatchRichAction,
+} from "./render";
 import {
   readerDocumentSchema,
   type ReaderBlock,
@@ -17,6 +23,7 @@ const theme = native.createReaderNativeTheme({
   fontSize: 17,
 });
 const host = {
+  native: readerNativeServices,
   openUrl: (url: string) => void opened.push(url),
   openFootnote: (footnote: { id: string }) => void footnotes.push(footnote.id),
   renderImage: (props: {
@@ -62,23 +69,38 @@ describe("native block rendering", () => {
   test("paragraph renders nested inlines, selectable, with link and footnote roles", () => {
     const out = render(blocksByType.paragraph);
     expect(out).toContain("bold");
-    expect(out).toContain('data-selectable="true"');
-    expect(out).toContain('data-role="link"');
+    expect(richRecords().some((record) => record.selectable === true)).toBe(true);
+    expect(richRecords().some((record) => record.runs.some((run) => !!run.action))).toBe(true);
     expect(out).toContain("H₂O x²");
     expect(out).toContain("inline()");
-    expect(out).toContain('data-label="Footnote 1"');
+    expect(
+      richRecords()
+        .flatMap((record) => record.runs)
+        .some((run) => run.accessibilityLabel === "Footnote 1"),
+    ).toBe(true);
+    const record = richRecords().find((record) => record.runs.some((run) => run.text === "link"))!;
+    opened.length = 0;
+    footnotes.length = 0;
+    dispatchRichAction(record, record.runs.find((run) => run.text === "link")!.action!);
+    dispatchRichAction(
+      record,
+      record.runs.find((run) => run.accessibilityLabel === "Footnote 1")!.action!,
+    );
+    expect(opened).toEqual(["https://example.com/a"]);
+    expect(footnotes).toEqual(["fn-1"]);
   });
 
   test("heading exposes the header role", () => {
-    expect(render(blocksByType.heading)).toContain('data-role="header"');
+    render(blocksByType.heading);
+    expect(nativeRecords.some((record) => record.accessibility?.role === "header")).toBe(true);
   });
 
   test("ordered list honours start and task state", () => {
     const out = render(blocksByType.list);
     expect(out).toContain("3.");
-    expect(out).toContain('data-label="Done"');
-    expect(out).toContain('data-label="To do"');
-    expect(out).toContain('data-role="list"');
+    expect(nativeRecords.some((record) => record.accessibility?.label === "Done")).toBe(true);
+    expect(nativeRecords.some((record) => record.accessibility?.label === "To do")).toBe(true);
+    expect(nativeRecords.some((record) => record.accessibility?.role === "list")).toBe(true);
   });
 
   test("quote, pull quote, callout, details and definition list render their text", () => {
@@ -89,21 +111,22 @@ describe("native block rendering", () => {
     expect(callout).toContain("Callout body");
     const details = render(blocksByType.details);
     expect(details).toContain("Hidden body");
-    expect(details).toContain('data-expanded="true"');
+    expect(nativeRecords.some((record) => record.accessibility?.expanded === true)).toBe(true);
     const definition = render(blocksByType.definitionList);
     expect(definition).toContain("Term");
     expect(definition).toContain("Definition");
   });
 
   test("divider is hidden from screen readers", () => {
-    expect(render(blocksByType.divider)).toContain("no-hide-descendants");
+    render(blocksByType.divider);
+    expect(nativeRecords.some((record) => record.accessibility?.hidden === true)).toBe(true);
   });
 
   test("code renders stored tokens without a highlighter", () => {
     const out = render(blocksByType.code);
     expect(out).toContain("a.ts");
     expect(out).toContain("const");
-    expect(out).toContain('data-selectable="true"');
+    expect(richRecords().some((record) => record.selectable === true)).toBe(true);
   });
 
   test("table renders header and multi-block cells", () => {
@@ -128,7 +151,8 @@ describe("native block rendering", () => {
   });
 
   test("video and audio fall back to an external player button", () => {
-    expect(render(blocksByType.video)).toContain('data-label="Play video"');
+    render(blocksByType.video);
+    expect(nativeRecords.some((record) => record.accessibility?.label === "Play video")).toBe(true);
     expect(render(blocksByType.audio)).toContain("Episode 1");
   });
 
@@ -138,7 +162,7 @@ describe("native block rendering", () => {
     expect(card).toContain("Ada");
     const bare = render({ ...blocksByType.embed, snapshot: undefined });
     expect(bare).toContain("Bluesky");
-    expect(bare).toContain('data-role="link"');
+    expect(nativeRecords.some((record) => record.accessibility?.role === "link")).toBe(true);
   });
 
   test("an unsnapshotted player waits for a tap before mounting its island", () => {
@@ -148,7 +172,9 @@ describe("native block rendering", () => {
       snapshot: undefined,
       frameUrl: "https://www.youtube-nocookie.com/embed/x",
     });
-    expect(out).toContain("Load YouTube player");
+    expect(
+      nativeRecords.some((record) => record.accessibility?.label === "Load YouTube player"),
+    ).toBe(true);
     expect(out).not.toContain("<iframe");
   });
 
@@ -176,11 +202,13 @@ describe("native block rendering", () => {
     const svg = `<svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="2ex" height="1ex" viewBox="0 0 2 1"><g stroke="currentColor" fill="currentColor"></g></svg>`;
     const para = (...children: unknown[]) =>
       ({ type: "paragraph", children }) as unknown as ReaderBlock;
-    const withSvg = render(para({ type: "math", tex: "x^{\\alpha}", svg }));
-    expect(withSvg).toContain('data-role="image"');
-    expect(withSvg).toContain('data-label="x^{\\alpha}"');
-    expect(withSvg).toContain("data-xml");
-    expect(withSvg).not.toContain("currentColor");
+    render(para({ type: "math", tex: "x^{\\alpha}", svg }));
+    const attachments = richRecords()
+      .flatMap((record) => record.runs)
+      .flatMap((run) => (run.attachment ? [run.attachment] : []));
+    expect(attachments).toHaveLength(1);
+    expect(attachments[0]!.label).toBe("x^{\\alpha}");
+    expect(attachments[0]!.svg).not.toContain("currentColor");
     expect(
       render(para({ type: "math", mathml: "<math><mi>y</mi><mo>=</mo><mn>2</mn></math>" })),
     ).toContain("y=2");

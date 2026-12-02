@@ -4,7 +4,8 @@
   "workspaces": [
     "apps/*",
     "packages/*",
-    "tests"
+    "tests",
+    "apps/mobile/modules/*"
   ],
   "scripts": {
     "build": "turbo run build",
@@ -41,7 +42,7 @@
     "ci:test:web": "bun scripts/ci/prepare-env.ts && SKIP_ENV_VALIDATION=true bun run test:web:integration",
     "ci:test:api": "bun scripts/ci/prepare-env.ts && SKIP_ENV_VALIDATION=true bun run test:api:integration",
     "ci:build:web": "bun scripts/ci/prepare-env.ts && SKIP_ENV_VALIDATION=true bunx turbo run build --filter=@pages/web --filter=@pages/www && bun scripts/ci/check-breakpoint-css.ts && bun scripts/ci/check-bundle-budget.ts",
-    "ci:build:mobile": "bun scripts/ci/prepare-env.ts && cd apps/mobile && EXPO_PUBLIC_AUTH_ORIGIN=https://ci.pages.invalid SKIP_ENV_VALIDATION=true EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- expo export --platform ${MOBILE_PLATFORM:-ios} --output-dir dist",
+    "ci:build:mobile": "bun scripts/ci/prepare-env.ts && EXPO_PUBLIC_AUTH_ORIGIN=https://ci.pages.invalid SKIP_ENV_VALIDATION=true bun run --cwd apps/mobile build",
     "ci:build": "bun scripts/ci/prepare-env.ts && EXPO_PUBLIC_AUTH_ORIGIN=https://ci.pages.invalid SKIP_ENV_VALIDATION=true bun run build && bun scripts/ci/check-breakpoint-css.ts && bun scripts/ci/check-bundle-budget.ts",
     "ci:docker:build": "docker build --build-arg BUN_VERSION=1.3.14 -f apps/api/Dockerfile -t pages-api:ci . && docker build --build-arg BUN_VERSION=1.3.14 -f apps/web/Dockerfile -t pages-web:ci .",
     "clean": "turbo run clean --force && rm -rf node_modules",
@@ -109,6 +110,15 @@
     ]
   },
   "packageManager": "bun@1.3.14",
+  "patchedDependencies": {
+    "nitro-networking@0.2.1": "patches/nitro-networking@0.2.1.patch",
+    "nitro-ui-bundler@0.2.1": "patches/nitro-ui-bundler@0.2.1.patch",
+    "nitro-ui-renderer@0.2.1": "patches/nitro-ui-renderer@0.2.1.patch",
+    "nitro-ui-cli@0.2.1": "patches/nitro-ui-cli@0.2.1.patch",
+    "nitro-ui-runtime@0.2.1": "patches/nitro-ui-runtime@0.2.1.patch",
+    "better-auth@1.7.26": "patches/better-auth@1.7.26.patch",
+    "nitro-ui-navigation@0.2.1": "patches/nitro-ui-navigation@0.2.1.patch"
+  },
   "reactDoctor": {
     "ignore": {
       "files": [

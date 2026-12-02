@@ -2,40 +2,12 @@
 // Value: protects=the tab bar collapses on a downward run, expands on an upward run or near the top, and ignores end-of-list rubber-banding;
 //   fails_when=a collapse/expand threshold, the near-top reset, run reset on a direction flip or the overscroll clamp (incl. bottom inset) changes;
 //   why_new=the direction rules became a UI-thread worklet with overscroll clamping and no test drove them through the exported scroll hooks;
-//   seam=none;
-//   no_claim=green does not prove Reanimated runs these worklets on the UI thread or the bar animates.
-import { beforeEach, describe, expect, mock, test } from "bun:test";
-import { createElement, useMemo } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+//   seam=real app-owned ScrollState and minimize hooks driven through the native observer callback shape;
+//   no_claim=green does not prove native scroll observation delivery or native tab bar animation.
+import { describe, expect, test } from "bun:test";
+import { createElement, renderToStaticMarkup } from "../../../../lib/mobile-runtime";
 
-type Box<T> = { value: T; get: () => T; set: (next: T) => void };
-
-function box<T>(initial: T): Box<T> {
-  const shared: Box<T> = {
-    value: initial,
-    get: () => shared.value,
-    set: (next) => {
-      shared.value = next;
-    },
-  };
-  return shared;
-}
-
-// Reanimated's UI-thread runtime does not exist under bun. These fakes keep the hook plumbing but
-// run the worklets inline: shared values are plain boxes, and the scroll hooks hand back the
-// handlers they were given so the test can drive the real code with scroll events.
-let nativeScrollHandler: ((event: { y: number; maxY: number }) => void) | undefined;
-
-mock.module("react-native-reanimated", () => ({
-  useSharedValue: <T>(initial: T) => useMemo(() => box(initial), []),
-  useAnimatedScrollHandler: (handlers: unknown) => handlers,
-  useHandler: () => ({ context: {}, doDependenciesDiffer: false }),
-  useEvent: (handler: (event: { y: number; maxY: number }) => void) => {
-    nativeScrollHandler = handler;
-    return handler;
-  },
-}));
-
+import { createScrollState } from "../../../../../../../apps/mobile/src/components/ui/header/scroll";
 const minimize =
   await import("../../../../../../../apps/mobile/src/components/ui/tab-bar/hooks/use-minimize");
 const {
@@ -49,33 +21,18 @@ const {
 } = minimize;
 
 type ScrollGeometry = { contentHeight?: number; layoutHeight?: number; insetBottom?: number };
-type ScrollHandlers = {
-  onScroll: (event: {
-    contentOffset: { y: number };
-    contentSize: { height: number };
-    contentInset: { bottom: number };
-    layoutMeasurement: { height: number };
-  }) => void;
-};
-type ScrollYArg = Parameters<typeof useTabBarMinimizeScroll>[0];
-
+type ScrollHandler = ReturnType<typeof useTabBarMinimizeScroll>;
 // A tall list in a shorter viewport: the scrollable range ends at offset 9200.
 const TALL: Required<ScrollGeometry> = { contentHeight: 10_000, layoutHeight: 800, insetBottom: 0 };
 
-beforeEach(() => {
-  nativeScrollHandler = undefined;
-});
-
 function mountScrollHook(options: { provider: boolean }) {
-  const scrollY = box(0);
+  const scrollY = createScrollState(0);
   let controls: ReturnType<typeof useOptionalTabBarMinimize>;
-  let handlers: ScrollHandlers | undefined;
+  let handler: ScrollHandler | undefined;
 
   function Probe() {
     controls = useOptionalTabBarMinimize();
-    handlers = useTabBarMinimizeScroll(
-      scrollY as unknown as ScrollYArg,
-    ) as unknown as ScrollHandlers;
+    handler = useTabBarMinimizeScroll(scrollY);
     return null;
   }
 
@@ -87,15 +44,10 @@ function mountScrollHook(options: { provider: boolean }) {
 
   return {
     scrollY,
-    minimized: () => controls?.minimizedSV.get(),
+    minimized: () => controls?.getSnapshot(),
     scroll(y: number, geometry: ScrollGeometry = {}) {
       const { contentHeight, layoutHeight, insetBottom } = { ...TALL, ...geometry };
-      handlers?.onScroll({
-        contentOffset: { y },
-        contentSize: { height: contentHeight },
-        contentInset: { bottom: insetBottom },
-        layoutMeasurement: { height: layoutHeight },
-      });
+      handler?.({ y, maxY: Math.max(contentHeight - layoutHeight + insetBottom, 0) });
     },
   };
 }
@@ -240,12 +192,13 @@ describe("useTabBarMinimizeScroll outside a TabBarMinimizeProvider", () => {
 
 describe("useTabBarMinimizeNativeScroll", () => {
   function mountNativeHook(options: { offset?: number; onScroll?: (y: number) => void }) {
-    const scrollY = box(0);
+    const scrollY = createScrollState(0);
     let controls: ReturnType<typeof useOptionalTabBarMinimize>;
+    let handler: ScrollHandler | undefined;
 
     function Probe() {
       controls = useOptionalTabBarMinimize();
-      useTabBarMinimizeNativeScroll(scrollY as unknown as ScrollYArg, options);
+      handler = useTabBarMinimizeNativeScroll(scrollY, options);
       return null;
     }
 
@@ -253,8 +206,8 @@ describe("useTabBarMinimizeNativeScroll", () => {
 
     return {
       scrollY,
-      minimized: () => controls?.minimizedSV.get(),
-      scroll: (y: number, maxY: number) => nativeScrollHandler?.({ y, maxY }),
+      minimized: () => controls?.getSnapshot(),
+      scroll: (y: number, maxY: number) => handler?.({ y, maxY }),
     };
   }
 

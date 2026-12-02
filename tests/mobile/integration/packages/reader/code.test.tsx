@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { html } from "./render";
+import {
+  html,
+  nativeRecords,
+  richRecords,
+  readerNativeServices,
+  nativeMeasurementReply,
+} from "./render";
 import {
   readerDocumentSchema,
   type ReaderBlock,
@@ -35,10 +41,11 @@ function render(code: CodeBlock, scheme: "light" | "dark" = "light") {
       value={{
         theme: theme(scheme),
         host: {
+          native: readerNativeServices,
           copyText: () => undefined,
           openUrl: () => undefined,
           openFootnote: () => undefined,
-          renderImage: () => null,
+          renderImage: () => <img alt="Fixture image" />,
           renderIsland: () => null,
         },
         footnotes: native.planDocument(doc).footnotes,
@@ -50,16 +57,13 @@ function render(code: CodeBlock, scheme: "light" | "dark" = "light") {
 }
 
 /** The text a reader could select: tags dropped, entities decoded. */
-function visibleCode(markup: string): string {
-  const scroller = markup.slice(markup.indexOf('data-label="'));
-  const body = scroller.slice(scroller.indexOf('code">') + 6);
-  return body
-    .replace(/<[^>]*>/g, "")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&#x27;", "'")
-    .replaceAll("&amp;", "&");
+function visibleCode(_markup: string): string {
+  return (
+    richRecords()
+      .find((record) => record.accessibility?.label?.endsWith(" code"))
+      ?.runs.map((run) => run.text)
+      .join("") ?? ""
+  );
 }
 
 const displayed = (code: CodeBlock, scheme: "light" | "dark" = "light") =>
@@ -163,9 +167,28 @@ describe("CodeBlockView", () => {
     const value = "const a = 1;\n\tconst b = '<x>' & \"y\";\n\nend";
     const out = render(block(value));
     expect(visibleCode(out)).toBe(value);
-    expect(out).toContain('data-selectable="true"');
-    expect(out.match(/data-pressable="true"/g)).toHaveLength(1);
-    expect(out).toContain('data-label="Copy code"');
+    expect(
+      nativeMeasurementReply.calls.some(
+        (json) =>
+          (JSON.parse(json) as { text: string }[]).map((run) => run.text).join("") === value,
+      ),
+    ).toBe(true);
+    expect(
+      nativeRecords.some(
+        (record) =>
+          (record.view.layout as { width?: number } | undefined)?.width ===
+          nativeMeasurementReply.width + 24,
+      ),
+    ).toBe(true);
+
+    expect(richRecords().some((record) => record.selectable === true)).toBe(true);
+    expect(
+      nativeRecords.filter(
+        (record) =>
+          record.kind === "PagesInteractionView" && typeof record.view.onPress === "function",
+      ),
+    ).toHaveLength(1);
+    expect(nativeRecords.some((record) => record.accessibility?.label === "Copy code")).toBe(true);
   });
 
   test("the on-screen text of real highlighter output equals the value", async () => {

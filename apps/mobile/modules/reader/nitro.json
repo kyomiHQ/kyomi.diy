@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "reader"],
+  "apple": {
+    "moduleName": "PagesReader"
+  },
+  "android": {
+    "namespace": ["app", "reader"],
+    "cxxLibName": "PagesReader"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

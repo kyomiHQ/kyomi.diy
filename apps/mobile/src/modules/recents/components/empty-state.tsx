@@ -1,26 +1,25 @@
-import { Text, useColorScheme, View } from "react-native";
+// Typography/layout: https://nitro-ui.com/docs/layout and /docs/components/text
+import { Text, View, useColorScheme } from "nitro-ui-renderer";
 import { EmptyStateIcon } from "@/components/icons/empty-state";
 import { EMPTY_STATES } from "@modules/inbox/components/empty-states";
 import { FONT_STYLES } from "@/theme/fonts";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
 
-/** Follows the Import OPML empty state: a glyph in the dashed circle, one line of text below. */
 export function RecentHistoryEmptyState() {
   const theme = getMobileSurfaceTheme(useColorScheme());
-
   return (
     <View
-      className="flex-1 items-center justify-center gap-5 pb-24"
-      style={{ paddingHorizontal: 32 }}
+      layout={{
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 20,
+        paddingBottom: 96,
+        paddingHorizontal: 32,
+      }}
     >
       <EmptyStateIcon scene="recents" size={176} />
-      {/* React Native has no `text-wrap: balance`, so the two lines are broken by hand. */}
-      <Text
-        style={[
-          FONT_STYLES.bodyMediumMedium,
-          { color: theme.mutedForeground, textAlign: "center" },
-        ]}
-      >
+      <Text {...FONT_STYLES.bodyMediumMedium} color={theme.mutedForeground} textAlign="center">
         {EMPTY_STATES.recents.description}
       </Text>
     </View>

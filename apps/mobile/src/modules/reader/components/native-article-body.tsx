@@ -1,8 +1,11 @@
-import * as Clipboard from "expo-clipboard";
-import { Image } from "expo-image";
+import { Platform as NativeFontPlatform, Platform } from "nitro-ui-core";
+import { nativePlatform } from "@lib/platform";
+import { RemoteImage } from "@ui/remote-image";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { Platform, Share, Text, View, useWindowDimensions } from "react-native";
-import { useReducedMotion } from "react-native-reanimated";
+import { View } from "nitro-ui-renderer";
+import { Text } from "@ui/text";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
+import { useReducedMotion } from "@hooks/use-reduced-motion";
 import {
   NativeDocumentBody,
   createReaderNativeTheme,
@@ -14,14 +17,16 @@ import {
 import type { ReaderDocument } from "@pages/reader/document";
 import { normalizeSafeHttpUrl } from "@pages/reader/core";
 import { openExternalLink } from "@/lib/external-link";
-import { FONT_FAMILIES } from "@/theme/fonts";
-import { mobileReaderLayout } from "../lib/layout";
+import { FONT_FAMILIES, FONT_ASSETS_BY_FAMILY } from "@/theme/fonts";
+import { getMobileReaderLayout } from "../lib/layout";
 import { readerCanvas } from "../lib/theme";
 import { writeReaderPosition } from "../lib/position";
-import HtmlIsland from "./html-island.dom";
+import HtmlIsland from "./html-island";
 import { FootnoteSheet } from "./footnote-sheet";
 import { ImageViewer, type ImageViewerState } from "./image-viewer";
 import { createReaderImageRenderer } from "./reader-image";
+
+const mobileReaderLayout = getMobileReaderLayout(NativeFontPlatform.OS);
 
 type NativeArticleBodyProps = {
   readonly articleId: string;
@@ -44,7 +49,7 @@ function shareUrl(raw: string) {
   const url = normalizeSafeHttpUrl(raw);
   if (!url) return;
 
-  void Share.share(Platform.OS === "ios" ? { url } : { message: url });
+  void nativePlatform.share(Platform.OS === "ios" ? { url } : { message: url });
 }
 
 export function NativeArticleBody({
@@ -61,7 +66,7 @@ export function NativeArticleBody({
   title,
   topInset,
 }: NativeArticleBodyProps) {
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const listRef = useRef<NativeDocumentBodyHandle>(null);
   const [viewer, setViewer] = useState<ImageViewerState | null>(null);
@@ -75,6 +80,7 @@ export function NativeArticleBody({
         colors: { background: readerCanvas[colorScheme] },
         blockGap: mobileReaderLayout.body.blockGapPx,
         fontSize: fontSizePx,
+        fontScale,
         fonts: {
           body: FONT_FAMILIES.newsreader.regular,
           heading: FONT_FAMILIES.newsreader.semibold,
@@ -89,15 +95,17 @@ export function NativeArticleBody({
         reduceMotion,
         scheme: colorScheme,
       }),
-    [colorScheme, fontSizePx, inset, reduceMotion, width],
+    [colorScheme, fontSizePx, fontScale, inset, reduceMotion, width],
   );
 
   const host = useMemo<ReaderNativeHost>(
     () => ({
+      native: nativePlatform,
+      resolveFont: (family) => FONT_ASSETS_BY_FAMILY[family as keyof typeof FONT_ASSETS_BY_FAMILY],
       openFootnote: setFootnote,
       openImage: (image, caption) => setViewer({ caption, image }),
       copyText: async (text) => {
-        await Clipboard.setStringAsync(text);
+        nativePlatform.copyText(text);
       },
       openUrl: openExternalLink,
       renderImage: createReaderImageRenderer({
@@ -108,7 +116,6 @@ export function NativeArticleBody({
         <HtmlIsland
           aspectRatio={island.kind === "embed" ? island.aspectRatio : undefined}
           colorScheme={colorScheme}
-          dom={{ matchContents: true, scrollEnabled: false }}
           fontSizePx={fontSizePx}
           frameUrl={island.kind === "embed" ? island.frameUrl : undefined}
           html={island.kind === "embed" ? undefined : island.html}
@@ -141,8 +148,7 @@ export function NativeArticleBody({
   const faviconUrl = faviconUrls[0];
   const header = (
     <View
-      accessible={false}
-      style={{
+      layout={{
         alignSelf: "center",
         marginBottom: mobileReaderLayout.headerBottomMarginPx,
         paddingTop: topInset + inset,
@@ -150,7 +156,7 @@ export function NativeArticleBody({
       }}
     >
       <View
-        style={{
+        layout={{
           alignItems: "center",
           flexDirection: "row",
           gap: 8,
@@ -158,21 +164,20 @@ export function NativeArticleBody({
         }}
       >
         {faviconUrl ? (
-          <Image
-            accessibilityElementsHidden
-            contentFit="contain"
-            source={{ uri: faviconUrl }}
-            style={{ borderRadius: 3, height: 20, width: 20 }}
+          <RemoteImage
+            url={faviconUrl}
+            accessible={false}
+            resizeMode="contain"
+            layout={{ height: 20, width: 20 }}
+            style={{ cornerRadius: 3 }}
           />
         ) : null}
         <Text
           maxFontSizeMultiplier={theme.maxFontSizeMultiplier}
-          style={{
-            color: theme.colors.muted,
-            fontFamily: FONT_FAMILIES.inter.semibold,
-            fontSize: mobileReaderLayout.source.fontSizePx,
-            letterSpacing: 0.14,
-          }}
+          color={theme.colors.muted}
+          font={FONT_ASSETS_BY_FAMILY[FONT_FAMILIES.inter.semibold]}
+          fontSize={mobileReaderLayout.source.fontSizePx}
+          tracking={0.14}
         >
           {feedTitle}
         </Text>
@@ -181,15 +186,13 @@ export function NativeArticleBody({
         accessibilityRole="header"
         maxFontSizeMultiplier={1.6}
         selectable
-        style={{
-          color: theme.colors.foreground,
-          fontFamily: FONT_FAMILIES.inter.semibold,
-          fontSize: mobileReaderLayout.title.minFontSizePx + 4,
-          letterSpacing: -0.012 * (mobileReaderLayout.title.minFontSizePx + 4),
-          lineHeight: Math.round(
-            (mobileReaderLayout.title.minFontSizePx + 4) * mobileReaderLayout.title.lineHeight,
-          ),
-        }}
+        color={theme.colors.foreground}
+        font={FONT_ASSETS_BY_FAMILY[FONT_FAMILIES.inter.semibold]}
+        fontSize={mobileReaderLayout.title.minFontSizePx + 4}
+        tracking={-0.012 * (mobileReaderLayout.title.minFontSizePx + 4)}
+        lineHeight={Math.round(
+          (mobileReaderLayout.title.minFontSizePx + 4) * mobileReaderLayout.title.lineHeight,
+        )}
       >
         {title}
       </Text>
@@ -197,7 +200,7 @@ export function NativeArticleBody({
   );
 
   return (
-    <View style={{ backgroundColor: readerCanvas[colorScheme], flex: 1 }}>
+    <View style={{ background: readerCanvas[colorScheme] }} layout={{ flex: 1 }}>
       <NativeDocumentBody
         // A new article or recompiled document remounts the body, so block-local state (open
         // details, gallery page) never carries over by position.

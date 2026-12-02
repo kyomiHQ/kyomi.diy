@@ -40,3 +40,7 @@ packages/catalog/**/*.db
 # Host compilation caches are not image inputs.
 packages/ingest/encoders/target
 packages/ingest/encoders/dist
+
+# Nitro native build/codegen outputs stay on the host.
+**/.nitro
+apps/mobile/modules/*/node_modules

@@ -1,0 +1,3 @@
+// Same exact native SVG codec as the app image host; Gradle deduplicates this coordinate.
+// NitroUI runtime applies this file for app-owned modules (build.gradle.kts lines124-128).
+dependencies { implementation 'com.caverock:androidsvg-aar:1.4' }

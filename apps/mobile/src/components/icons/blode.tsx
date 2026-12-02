@@ -1,46 +1,32 @@
+import { IconImage, type IconImageProps } from "./image";
 import { BLODE_STROKE_WIDTH, type BlodeNativeIcon } from "@pages/ui/icons/blode-native";
-import Svg, { Path, type SvgProps } from "react-native-svg";
-
-export type BlodeIconProps = Omit<SvgProps, "color" | "height" | "viewBox" | "width"> & {
-  readonly color?: string;
-  readonly icon: BlodeNativeIcon;
-  readonly size?: number;
-  readonly strokeWidth?: number;
+import { getBlodeAsset } from "./assets/blode";
+export type BlodeIconProps = Omit<IconImageProps, "image" | "children"> & {
+  color?: string;
+  icon: BlodeNativeIcon;
+  size?: number;
+  strokeWidth?: number;
 };
-
-/** Draws renderer-neutral Blode geometry, so native never imports the DOM icon components. */
+/** Same shared path data, compiled as Nitro-supported SVG assets and tinted natively. */
 export function BlodeIcon({
   color = "currentColor",
   icon,
   size = 20,
   strokeWidth = BLODE_STROKE_WIDTH,
+  layout,
+  style,
   ...props
 }: BlodeIconProps) {
+  if (strokeWidth !== BLODE_STROKE_WIDTH)
+    throw new Error("Generate a matching SVG asset before using a custom Blode stroke width.");
   return (
-    <Svg
-      accessibilityElementsHidden
-      color={color}
-      height={size}
-      importantForAccessibility="no-hide-descendants"
-      viewBox={icon.viewBox}
-      width={size}
+    <IconImage
       {...props}
-    >
-      {icon.paths.map((path) =>
-        path.stroke ? (
-          <Path
-            d={path.d}
-            fill="none"
-            key={path.d}
-            stroke="currentColor"
-            strokeLinecap={path.stroke.linecap}
-            strokeLinejoin={path.stroke.linejoin}
-            strokeWidth={strokeWidth}
-          />
-        ) : (
-          <Path d={path.d} fill="currentColor" fillRule={path.fillRule} key={path.d} />
-        ),
-      )}
-    </Svg>
+      image={getBlodeAsset(icon)}
+      resizeMode="contain"
+      isUserInteractionEnabled={false}
+      layout={{ width: size, height: size, ...layout }}
+      style={{ tintColor: color === "currentColor" ? undefined : color, ...style }}
+    />
   );
 }

@@ -29,7 +29,11 @@
     "./native/motion": "./src/native/motion.ts",
     "./native/theme": "./src/native/theme.ts",
     "./globals.css": "./src/styles/globals.css",
-    "./styles/*": "./src/styles/*"
+    "./styles/*": "./src/styles/*",
+    "./native/text": "./src/native/text.tsx",
+    "./native/pressable": "./src/native/pressable.tsx",
+    "./native/accessibility": "./src/native/accessibility.ts",
+    "./native/selectable-text-host": "./src/native/selectable-text-host.tsx"
   },
   "scripts": {
     "audit:primitives": "bun scripts/audit-primitives.ts",
@@ -63,7 +67,17 @@
     "typescript": "^5.7.2"
   },
   "peerDependencies": {
+    "@pages/mobile-platform": "workspace:*",
+    "nitro-ui-renderer": "0.2.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@pages/mobile-platform": {
+      "optional": true
+    },
+    "nitro-ui-renderer": {
+      "optional": true
+    }
   }
 }

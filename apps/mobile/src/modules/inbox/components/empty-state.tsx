@@ -1,12 +1,12 @@
+// Layout/Text args mapped from https://nitro-ui.com/docs/layout and /docs/components/text.
 import type { ReactNode } from "react";
-import { Text, useColorScheme, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Text, View, useColorScheme, useSafeAreaInsets } from "nitro-ui-renderer";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
 import { getTabBarOcclusionHeight } from "@ui/tab-bar/lib/styles";
 import { FONT_STYLES } from "@/theme/fonts";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
 
 const EMPTY_HORIZONTAL_INSET_RATIO = 22 / 390;
-
 type EmptyStateProps = {
   asset: ReactNode;
   description: ReactNode;
@@ -14,8 +14,6 @@ type EmptyStateProps = {
   height: number;
   topContentInset: number;
 };
-
-/** Shared empty-state layout for inbox views with different content and artwork. */
 export function EmptyState({
   asset,
   description,
@@ -29,33 +27,33 @@ export function EmptyState({
   const horizontalInset = width * EMPTY_HORIZONTAL_INSET_RATIO;
   const contentWidth = Math.max(0, width - horizontalInset * 2);
   const availableHeight = Math.max(0, height - topContentInset - getTabBarOcclusionHeight(insets));
-
   return (
     <View
-      className="items-center justify-center gap-5"
-      style={{ height: availableHeight, paddingHorizontal: horizontalInset }}
+      layout={{
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 20,
+        height: availableHeight,
+        paddingHorizontal: horizontalInset,
+      }}
     >
       {asset}
-      <View className="items-center gap-2" style={{ width: contentWidth }}>
+      <View layout={{ alignItems: "center", gap: 8, width: contentWidth }}>
         <Text
+          {...FONT_STYLES.screenTitle}
+          color={theme.foreground}
+          textAlign="center"
           numberOfLines={1}
-          style={{
-            ...FONT_STYLES.screenTitle,
-            color: theme.foreground,
-            textAlign: "center",
-          }}
         >
           {header}
         </Text>
-        <Text
-          style={{
-            ...FONT_STYLES.bodyMediumMedium,
-            color: theme.mutedForeground,
-            textAlign: "center",
-          }}
-        >
-          {description}
-        </Text>
+        {typeof description === "string" || typeof description === "number" ? (
+          <Text {...FONT_STYLES.bodyMediumMedium} color={theme.mutedForeground} textAlign="center">
+            {String(description)}
+          </Text>
+        ) : (
+          description
+        )}
       </View>
     </View>
   );

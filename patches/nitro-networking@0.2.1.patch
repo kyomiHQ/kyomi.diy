@@ -1,0 +1,47 @@
+diff --git a/Sources/NitroUINetworking/HybridNetworking.swift b/Sources/NitroUINetworking/HybridNetworking.swift
+index 23b912528c611e76b85fb626919c925f914cb238..ac215ba84bc211bbd219d122034601f0dd27c077 100644
+--- a/Sources/NitroUINetworking/HybridNetworking.swift
++++ b/Sources/NitroUINetworking/HybridNetworking.swift
+@@ -10,6 +10,8 @@ final class HybridNetworking: HybridNetworkingSpec {
+       return .rejected(with: error)
+     }
+     var request = URLRequest(url: url)
++    // Pages owns its session cookie in protected storage (the prior app used credentials: omit).
++    request.httpShouldHandleCookies = false
+     let method = options?.method ?? .get
+     request.httpMethod = method.stringValue
+     request.allHTTPHeaderFields = options?.headers
+diff --git a/Sources/NitroUINetworking/NetworkingTaskDelegate.swift b/Sources/NitroUINetworking/NetworkingTaskDelegate.swift
+index ec3743ffc7c1f86e9bad3926ba3404c978b510d6..e0180fb948a00322da42a48f49c01c5159cb301c 100644
+--- a/Sources/NitroUINetworking/NetworkingTaskDelegate.swift
++++ b/Sources/NitroUINetworking/NetworkingTaskDelegate.swift
+@@ -32,6 +32,7 @@ class NetworkingTaskDelegate: NSObject, URLSessionTaskDelegate {
+       }
+       if crossedOrigin {
+         redirectRequest.setValue(nil, forHTTPHeaderField: "Authorization")
++        redirectRequest.setValue(nil, forHTTPHeaderField: "Cookie")
+       } else {
+         // URLSession can remove Authorization even on same-origin redirects.
+         for (name, value) in headers {
+diff --git a/android/src/main/java/com/margelo/nitro/networking/FetchRequest.kt b/android/src/main/java/com/margelo/nitro/networking/FetchRequest.kt
+index f19cd025421cbf3673ebbb6cc837bcd46604d06b..3a20c6a11b0542a7cc12482c123b893a000c2cf4 100644
+--- a/android/src/main/java/com/margelo/nitro/networking/FetchRequest.kt
++++ b/android/src/main/java/com/margelo/nitro/networking/FetchRequest.kt
+@@ -97,7 +97,7 @@ internal class FetchRequest(
+ 
+   private fun startRequest(engine: CronetEngine, url: String, data: RequestData) {
+     if (terminal.get()) return
+-    if (data.headers.keys.any { it.equals("Authorization", ignoreCase = true) }) authorizedRequest = data
++    if (data.headers.keys.any { (it.equals("Authorization", ignoreCase = true) || it.equals("Cookie", ignoreCase = true)) }) authorizedRequest = data
+     val builder = engine.newUrlRequestBuilder(url, this, CronetTransport.directExecutor)
+     builder.allowDirectExecutor()
+     builder.setHttpMethod(data.method.stringValue)
+@@ -147,7 +147,7 @@ internal class FetchRequest(
+       val destination = originOf(newLocationUrl)
+       if (source == null || source != destination) {
+         // Cronet cannot remove an individual request header in followRedirect().
+-        val headers = next.headers.filterKeys { !it.equals("Authorization", ignoreCase = true) }
++        val headers = next.headers.filterKeys { !it.equals("Authorization", ignoreCase = true) && !it.equals("Cookie", ignoreCase = true) }
+         val redirected = next.copy(headers = headers)
+         authorizedRequest = null
+         this.request = null

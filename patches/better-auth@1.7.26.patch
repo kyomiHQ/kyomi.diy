@@ -1,0 +1,13 @@
+diff --git a/dist/client/config.mjs b/dist/client/config.mjs
+index 09a35eba597d09b36ae3da3e6b3f8a15d2be901c..1be80e7731b07be58e3a52f00805cf6c3d3a85cb 100644
+--- a/dist/client/config.mjs
++++ b/dist/client/config.mjs
+@@ -21,7 +21,7 @@ const resolvePublicAuthUrl = (basePath) => {
+ };
+ const matchesSessionSignal = (path) => path === "/sign-out" || path === "/update-user" || path === "/update-session" || path === "/sign-up/email" || path === "/sign-in/email" || path === "/delete-user" || path === "/verify-email" || path === "/revoke-sessions" || path === "/revoke-session" || path === "/revoke-other-sessions" || path === "/change-email" || path === "/change-password";
+ const getClientConfig = (options, loadEnv) => {
+-	const isCredentialsSupported = "credentials" in Request.prototype;
++	const isCredentialsSupported = typeof Request !== "undefined" && "credentials" in Request.prototype;
+ 	const baseURL = getBaseURL(options?.baseURL, options?.basePath, void 0, loadEnv) ?? resolvePublicAuthUrl(options?.basePath) ?? "/api/auth";
+ 	const pluginsFetchPlugins = options?.plugins?.flatMap((plugin) => plugin.fetchPlugins).filter((pl) => pl !== void 0) || [];
+ 	const lifeCyclePlugin = {

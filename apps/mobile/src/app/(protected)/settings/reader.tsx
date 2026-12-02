@@ -1,4 +1,5 @@
-import { Text, useColorScheme, View } from "react-native";
+import { useColorScheme, View } from "nitro-ui-renderer";
+import { Text } from "@ui/text";
 import { SettingsDetailToolbar } from "@modules/settings/components/detail-toolbar";
 import { FONT_STYLES } from "@/theme/fonts";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
@@ -9,15 +10,19 @@ export default function ReaderRoute() {
   return (
     <>
       <View
-        className="flex-1 items-center justify-center gap-2 px-8"
-        style={{ backgroundColor: theme.background }}
+        layout={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 8,
+          paddingHorizontal: 32,
+        }}
+        style={{ background: theme.background }}
       >
-        <Text style={[FONT_STYLES.sectionTitle, { color: theme.foreground, textAlign: "center" }]}>
+        <Text {...FONT_STYLES.sectionTitle} color={theme.foreground} textAlign="center">
           Reader
         </Text>
-        <Text
-          style={[FONT_STYLES.bodyLarge, { color: theme.mutedForeground, textAlign: "center" }]}
-        >
+        <Text {...FONT_STYLES.bodyLarge} color={theme.mutedForeground} textAlign="center">
           Customize typography, layout, and reading behavior.
         </Text>
       </View>

@@ -1,6 +1,6 @@
-import CoreGraphics
-import SwiftUI
-import UIKit
+public import CoreGraphics
+public import SwiftUI
+public import UIKit
 
 /// Vector icon geometry received from `@pages/ui`, parsed once when the prop
 /// arrives so drawing never re-reads SVG path data.

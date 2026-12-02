@@ -1,35 +1,34 @@
-import { Text, useWindowDimensions } from "react-native";
+import { useMemo } from "react";
 import { keyedByContent } from "../../core/keys";
 import type { ReaderSegment } from "./plan";
 import { useReaderNative } from "./context";
-import { renderInlines } from "./inline";
+import { renderInlines } from "./inline-runs";
+import { appendRichContent, emptyRichContent } from "./rich-model";
+import { RichText } from "./rich-text";
 import { useBodyTextStyle } from "./style";
-
-/** One native `Text` for consecutive paragraphs, so selection and copy span them. */
+/** One actual native attributed text view preserves selection and copy across paragraphs. */
 export function ProseRun({
   blocks,
 }: {
   readonly blocks: Extract<ReaderSegment, { kind: "prose" }>["blocks"];
 }) {
-  const { theme, host, footnotes } = useReaderNative();
-  const { fontScale } = useWindowDimensions();
+  const native = useReaderNative();
+  const { theme } = native;
   const base = useBodyTextStyle();
-  // The second newline is styled smaller so the gap between paragraphs matches `blockGap`
-  // instead of a full blank line.
-  const gap = { fontSize: theme.blockGap, lineHeight: theme.blockGap };
-  return (
-    <Text maxFontSizeMultiplier={theme.maxFontSizeMultiplier} selectable style={base}>
-      {keyedByContent(blocks).map(({ item: block, key, position: index }) => (
-        <Text key={key}>
-          {index > 0 ? (
-            <>
-              {"\n"}
-              <Text style={gap}>{"\n"}</Text>
-            </>
-          ) : null}
-          {renderInlines(block.children, { theme, host, footnotes, fontScale }, `r${index}`)}
-        </Text>
-      ))}
-    </Text>
-  );
+  const content = useMemo(() => {
+    const out = emptyRichContent();
+    for (const { item: block, position: index } of keyedByContent(blocks)) {
+      if (index > 0)
+        out.runs.push(
+          { text: "\n" },
+          { text: "\n", style: { fontSize: theme.blockGap, lineHeight: theme.blockGap } },
+        );
+      appendRichContent(
+        out,
+        renderInlines(block.children, { ...native, fontScale: theme.fontScale }, `r${index}`),
+      );
+    }
+    return out;
+  }, [blocks, native, theme]);
+  return <RichText selectable typography={base} content={content} />;
 }

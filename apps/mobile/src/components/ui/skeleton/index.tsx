@@ -2,8 +2,7 @@ import { Skeleton as SkeletonBlock } from "./block";
 import { SkeletonLines, SkeletonRepeat } from "./parts";
 
 /**
- * The one skeleton primitive. `Skeleton` is a single placeholder block (animated by Moti on iOS and
- * Android, flat on web: see `block.native.tsx` and `block.tsx`), with the parts every placeholder
+ * The one skeleton primitive. `Skeleton` is a single placeholder block (animated by the Nitro main-thread runtime on iOS and Android), with the parts every placeholder
  * layout is built from:
  *
  * - `Skeleton.Group` toggles every skeleton under it together.

@@ -1,18 +1,19 @@
 {
   "extends": "../../packages/tsconfig/node.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["../../apps/mobile/src/*"],
-      "@modules/*": ["../../apps/mobile/src/modules/*"],
-      "@hooks/*": ["../../apps/mobile/src/hooks/*"],
-      "@lib/*": ["../../apps/mobile/src/lib/*"],
-      "@ui/*": ["../../apps/mobile/src/components/ui/*"],
-      "@tests/*": ["../*"],
-      "@pages/ui/*": ["../../packages/ui/src/*"]
+      "@/*": ["./../../apps/mobile/src/*"],
+      "@modules/*": ["./../../apps/mobile/src/modules/*"],
+      "@hooks/*": ["./../../apps/mobile/src/hooks/*"],
+      "@lib/*": ["./../../apps/mobile/src/lib/*"],
+      "@ui/*": ["./../../apps/mobile/src/components/ui/*"],
+      "@tests/*": ["./../*"],
+      "@pages/ui/*": ["./../../packages/ui/src/*"],
+      "nitro-mmkv": ["../../apps/mobile/node_modules/nitro-mmkv/src/index.ts"],
+      "nitro-ui-renderer": ["../../apps/mobile/node_modules/nitro-ui-renderer/src/index.ts"]
     },
     "types": ["bun"]
   },
-  "include": ["integration/**/*.ts", "integration/**/*.tsx", "../../apps/mobile/uniwind-types.d.ts"]
+  "include": ["integration/**/*.ts", "integration/**/*.tsx"]
 }

@@ -1,38 +1,45 @@
-import { Stack } from "expo-router/stack";
-import { useTheme } from "@ui/liquid-glass/hooks/use-theme";
-import { ProgressiveBlur } from "@ui/liquid-glass/progressive-blur";
-
-export const unstable_settings = {
-  anchor: "index",
+import { createStackNavigator } from "nitro-ui-navigation";
+import { SettingsHeaderBackground } from "@lib/navigation";
+import { type ComponentType } from "react";
+import Index from "./index";
+import Recents from "./recents";
+import ImportOPML from "./import-opml";
+import Billing from "./billing";
+import Personalization from "./personalization";
+import Reader from "./reader";
+import Advanced from "./advanced";
+import Feedback from "./feedback";
+const routes = {
+  index: Index,
+  recents: Recents,
+  "import-opml": ImportOPML,
+  billing: Billing,
+  personalization: Personalization,
+  reader: Reader,
+  advanced: Advanced,
+  feedback: Feedback,
 };
-
+const Settings = createStackNavigator<{ [key in keyof typeof routes]: undefined }>();
+function withHeader(Component: ComponentType) {
+  return function SettingsNativeRoute() {
+    return (
+      <>
+        <Component />
+        <SettingsHeaderBackground />
+      </>
+    );
+  };
+}
+const screens = Object.entries(routes).map(([name, component]) => ({
+  name: name as keyof typeof routes,
+  component: withHeader(component),
+}));
 export default function SettingsLayout() {
-  const { scheme } = useTheme();
-
-  // One header for the whole modal: transparent over a progressive blur, with an empty centre so
-  // only the toolbar's title and close button show (otherwise it falls back to the route name).
-  const blurHeader = {
-    headerBackground: () => <ProgressiveBlur direction="top" style={{ flex: 1 }} tint={scheme} />,
-    headerBlurEffect: "none" as const,
-    headerShadowVisible: false,
-    headerShown: true,
-    headerTitle: "",
-    headerTransparent: true,
-  } as const;
-
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen
-        name="index"
-        options={{ ...blurHeader, headerBackVisible: false, title: "Settings" }}
-      />
-      <Stack.Screen name="recents" options={blurHeader} />
-      <Stack.Screen name="import-opml" options={blurHeader} />
-      <Stack.Screen name="billing" options={blurHeader} />
-      <Stack.Screen name="personalization" options={blurHeader} />
-      <Stack.Screen name="reader" options={blurHeader} />
-      <Stack.Screen name="advanced" options={blurHeader} />
-      <Stack.Screen name="feedback" options={blurHeader} />
-    </Stack>
+    <Settings.Navigator initialRouteName="index" screenOptions={{ headerShown: true, title: "" }}>
+      {screens.map((screen) => (
+        <Settings.Screen key={screen.name} name={screen.name} component={screen.component} />
+      ))}
+    </Settings.Navigator>
   );
 }

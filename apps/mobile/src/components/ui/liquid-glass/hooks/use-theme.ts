@@ -1,4 +1,4 @@
-import { useColorScheme } from "react-native";
+import { useColorScheme } from "nitro-ui-renderer";
 import { getMobileSurfaceTheme, type MobileSurfaceTheme } from "@/theme/surfaces";
 
 type Theme = {

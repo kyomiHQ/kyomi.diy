@@ -1,3 +1,4 @@
+import { clearMemoryDeviceStorage } from "../../../lib/native-boundaries";
 // Value: protects=the app shows signed-in screens only after the cached data belongs to the signed-in account, and a failed or missing session never wipes the data of an account that is still signed in;
 //   fails_when=a different account's first render can read the previous account's cache, the same account flashes a pending screen on every start, or a transient auth error destroys the offline queue;
 //   why_new=the gate only mirrored the session, so a user switch that skipped sign-out exposed the previous account's data;
@@ -14,11 +15,10 @@ import {
   spyOn,
   test,
 } from "bun:test";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { createElement, renderToStaticMarkup } from "../../../lib/mobile-runtime";
 import { createDomPage } from "../../../lib/dom-page";
 import { createMemoryLocalStorage, installWindowStorage } from "../../../lib/memory-local-storage";
-import { mockMobileAuth, mockReactNative } from "../../../lib/module-mocks";
+import { mockMobileAuth } from "../../../lib/module-mocks";
 import { recentIds as readRecentIds, seedAccount } from "../lib/account-data";
 
 type Session = { data: unknown; isPending: boolean };
@@ -30,7 +30,6 @@ const fetchMock = mock(
 const originalFetch = globalThis.fetch;
 let consoleError: ReturnType<typeof spyOn>;
 
-mockReactNative();
 mockMobileAuth({ useSession: () => session });
 
 const { queryClient } = await import("../../../../../../apps/mobile/src/lib/query/client");
@@ -106,6 +105,7 @@ beforeEach(() => {
   // The stubbed API failing is expected; the client logs each failure.
   consoleError = spyOn(console, "error").mockImplementation(() => {});
   localStorage.clear();
+  clearMemoryDeviceStorage();
   queryClient.clear();
   clearUserData();
   fetchMock.mockImplementation(async () => new Response("down", { status: 503 }));

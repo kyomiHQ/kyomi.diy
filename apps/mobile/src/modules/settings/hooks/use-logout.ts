@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert } from "react-native";
+import { nativePlatform } from "@lib/platform";
 import { authClient } from "@/lib/auth";
 import { clearUserData } from "@modules/auth/lib/user-data";
 
@@ -36,10 +36,11 @@ export function useLogout() {
   function confirmLogout() {
     if (isLoggingOut) return;
 
-    Alert.alert("Log out?", "You'll need to sign in again to access your feeds.", [
-      { text: "Cancel", style: "cancel" },
-      { onPress: () => void logout(), style: "destructive", text: "Log out" },
-    ]);
+    void nativePlatform
+      .confirm("Log out?", "You'll need to sign in again to access your feeds.", "Log out")
+      .then((confirmed) => {
+        if (confirmed) logout();
+      });
   }
 
   return { confirmLogout, errorMessage, isLoggingOut };

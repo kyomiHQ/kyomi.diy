@@ -31,6 +31,8 @@ export type ReaderNativeTheme = {
   colors: ReaderNativeColors;
   fonts: ReaderNativeFonts;
   fontSize: number;
+  /** Actual system font multiplier; SVG attachments follow the same cap as text. */
+  fontScale: number;
   lineHeight: number;
   /** Space between blocks, in px. */
   blockGap: number;
@@ -105,6 +107,7 @@ export type CreateReaderNativeThemeInput = {
   /** The horizontal inset the list applies; `full` placements bleed into it. */
   inset: number;
   fontSize: number;
+  fontScale?: number;
   /** Space between blocks, in px. Defaults to following `fontSize`; pass one to keep it fixed. */
   blockGap?: number;
   contentWidth?: ReaderContentWidth;
@@ -124,6 +127,7 @@ export function createReaderNativeTheme(input: CreateReaderNativeThemeInput): Re
     colors: { ...base, ...input.colors },
     fonts: { ...DEFAULT_NATIVE_READER_FONTS, ...input.fonts },
     fontSize: input.fontSize,
+    fontScale: input.fontScale ?? 1,
     lineHeight: input.lineHeight ?? 1.68,
     blockGap: input.blockGap ?? Math.round(input.fontSize * 1.15),
     columnWidth,

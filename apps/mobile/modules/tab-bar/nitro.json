@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "tabbar"],
+  "apple": {
+    "moduleName": "PagesTabBar"
+  },
+  "android": {
+    "namespace": ["app", "tabbar"],
+    "cxxLibName": "PagesTabBar"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}
