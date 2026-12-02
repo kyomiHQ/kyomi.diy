@@ -182,8 +182,26 @@ describe("ingest feed-text", () => {
     expect(buildStoredFeedContent(null)).toMatchObject({ contentSource: "link_only" });
   });
 
-  test("buildStoredFeedContent strips event handlers from text that is not HTML", () => {
-    expect(buildStoredFeedContent(`see onclick="x" here`).content).toBe("see here");
+  test("buildStoredFeedContent preserves event-handler examples in plain prose", () => {
+    for (const prose of [`see onclick="x" here`, "see onload='x' here", "see onclick=x here"]) {
+      expect(buildStoredFeedContent(prose)).toMatchObject({
+        content: prose,
+        contentText: prose,
+        contentHtml: null,
+        contentSource: "text_fallback",
+      });
+    }
+  });
+
+  test.each([
+    '<p onclick="x">Read</p>',
+    "<p onload='x'>Read</p>",
+    "<p onclick=x>Read</p>",
+    '<p o onfoo="x"nclick="x">Read</p>',
+  ])("compiles actual HTML event attributes through the shared policy: %s", (html) => {
+    const body = buildStoredFeedContent(html);
+    expect(body.contentHtml).toBe("<p>Read</p>");
+    expect(body.contentText).toBe("Read");
   });
 });
 

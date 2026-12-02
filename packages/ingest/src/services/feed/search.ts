@@ -21,7 +21,9 @@ function normalizeSearchSyncConfig(
     return null;
   }
 
-  const baseUrl = config.url.replace(/\/+$/, "");
+  let end = config.url.length;
+  while (end > 0 && config.url[end - 1] === "/") end -= 1;
+  const baseUrl = config.url.slice(0, end);
   const indexUid = config.indexUid?.trim() || "feeds";
   const headers: Record<string, string> = {
     "Content-Type": "application/json",

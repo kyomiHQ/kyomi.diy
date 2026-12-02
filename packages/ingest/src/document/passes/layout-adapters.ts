@@ -133,7 +133,8 @@ const wordpress: LayoutAdapter = {
 const substack: LayoutAdapter = {
   name: "substack",
   matches: (root, context) =>
-    hostOf(context).endsWith("substack.com") ||
+    hostOf(context) === "substack.com" ||
+    hostOf(context).endsWith(".substack.com") ||
     root.querySelector(".captioned-image-container, .footnote") !== null,
   apply: (root) => {
     for (const container of Array.from(root.querySelectorAll(".captioned-image-container"))) {
