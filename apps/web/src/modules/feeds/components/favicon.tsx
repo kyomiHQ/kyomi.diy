@@ -1,8 +1,8 @@
 "use client";
 
-import { RssIcon } from "@kyomi/ui/icons/blode";
-import { Favicon, type FaviconShape } from "@kyomi/ui/components/favicon";
-import { cn } from "@kyomi/ui/lib/utils";
+import { RssIcon } from "@pages/ui/icons/blode";
+import { Favicon, type FaviconShape } from "@pages/ui/components/favicon";
+import { cn } from "@pages/ui/lib/utils";
 import { useCallback, useEffect, useState } from "react";
 import { useFavicon } from "@modules/feeds/hooks/use-favicon";
 import { prewarmFaviconUrl } from "@modules/feeds/lib/favicon/cache";

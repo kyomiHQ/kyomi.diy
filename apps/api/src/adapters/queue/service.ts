@@ -7,7 +7,7 @@ import {
   toRedisStreamFieldList,
   type Job,
   type QueueOptions,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { Redis } from "@adapters/redis/service";
 import { AppConfig } from "@config/env/service";
 import type { RedisError } from "@shared/effect/errors";
@@ -44,7 +44,7 @@ export type JobQueueShape = {
 };
 
 /** The job queue's producer side, over the `Redis` service and `JOB_STREAM_MAX_LENGTH`. */
-export class JobQueue extends Context.Service<JobQueue, JobQueueShape>()("kyomi/JobQueue") {
+export class JobQueue extends Context.Service<JobQueue, JobQueueShape>()("pages/JobQueue") {
   static readonly layer = Layer.effect(
     JobQueue,
     Effect.gen(function* () {

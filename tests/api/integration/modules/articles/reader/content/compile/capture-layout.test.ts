@@ -1,5 +1,7 @@
+import { LAYOUT_ADAPTERS } from "../../../../../../../../packages/ingest/src/document/passes/layout-adapters";
+import { parseArticleFragment } from "../../../../../../../../packages/ingest/src/document/context";
 import { describe, expect, test } from "bun:test";
-import { compileArticleHtml } from "@kyomi/ingest/document";
+import { compileArticleHtml } from "@pages/ingest/document";
 import { runPass } from "./run-pass";
 
 const IMG = (name: string) => `<img src="/${name}.jpg" alt="">`;
@@ -17,7 +19,7 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<figure class="wp-block-image ${token}">${IMG("a")}</figure>`,
     );
-    expect(html).toContain(`data-kyomi-placement="${placement}"`);
+    expect(html).toContain(`data-pages-placement="${placement}"`);
   });
 
   test("leaves centered and unmarked media without a placement", () => {
@@ -25,12 +27,12 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<figure class="aligncenter">${IMG("a")}</figure><figure>${IMG("b")}</figure>`,
     );
-    expect(html).not.toContain("data-kyomi-placement");
+    expect(html).not.toContain("data-pages-placement");
   });
 
   test("reads the legacy align attribute on images", () => {
     const { html } = runPass("capture-layout", `<p><img src="/a.jpg" alt="" align="right"></p>`);
-    expect(html).toContain('data-kyomi-placement="end"');
+    expect(html).toContain('data-pages-placement="end"');
   });
 
   test("marks galleries with at least two images, as carousels when the class says so", () => {
@@ -46,9 +48,9 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<figure class="wp-block-gallery">${IMG("a")}</figure>`,
     ).html;
-    expect(grid).toContain('data-kyomi-gallery="grid"');
-    expect(carousel).toContain('data-kyomi-gallery="carousel"');
-    expect(single).not.toContain("data-kyomi-gallery");
+    expect(grid).toContain('data-pages-gallery="grid"');
+    expect(carousel).toContain('data-pages-gallery="carousel"');
+    expect(single).not.toContain("data-pages-gallery");
   });
 
   test("marks only the outermost Ghost gallery wrapper", () => {
@@ -56,7 +58,7 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<figure class="kg-card kg-gallery-card"><div class="kg-gallery-container"><div class="kg-gallery-row">${IMG("a")}${IMG("b")}</div></div></figure>`,
     );
-    expect(html.match(/data-kyomi-gallery/g)).toHaveLength(1);
+    expect(html.match(/data-pages-gallery/g)).toHaveLength(1);
   });
 
   test("records media-text direction", () => {
@@ -68,8 +70,8 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<div class="wp-block-media-text has-media-on-the-right"><figure>${IMG("a")}</figure><div><p>Text</p></div></div>`,
     ).html;
-    expect(start).toContain('data-kyomi-media-text="start"');
-    expect(end).toContain('data-kyomi-media-text="end"');
+    expect(start).toContain('data-pages-media-text="start"');
+    expect(end).toContain('data-pages-media-text="end"');
   });
 
   test.each([
@@ -88,7 +90,7 @@ describe("capture-layout (pass 7)", () => {
     [`<div class="callout"><p>Unlabelled</p></div>`, "note"],
   ])("labels callout %#", (markup, variant) => {
     const { html } = runPass("capture-layout", markup);
-    expect(html).toContain(`data-kyomi-callout="${variant}"`);
+    expect(html).toContain(`data-pages-callout="${variant}"`);
   });
 
   test("marks the callout title element", () => {
@@ -96,7 +98,7 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<div class="admonition note"><p class="admonition-title">Note</p><p>Body</p></div>`,
     );
-    expect(html).toContain('data-kyomi-role="callout-title"');
+    expect(html).toContain('data-pages-role="callout-title"');
   });
 
   test("does not treat a section with headings as a callout", () => {
@@ -104,7 +106,7 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<div class="alert"><h2>Big section</h2><p>Body</p></div>`,
     );
-    expect(html).not.toContain("data-kyomi-callout");
+    expect(html).not.toContain("data-pages-callout");
   });
 
   test("labels pullquotes, captions, credits, sidenotes, and footnotes", () => {
@@ -114,11 +116,11 @@ describe("capture-layout (pass 7)", () => {
        <p class="wp-caption-text">Caption</p>
        <span class="photo-credit">Credit</span>
        <span class="sidenote">Aside</span>
-       <section class="footnotes"><ol><li id="kyomi-fn1">Note</li></ol></section>
-       <div class="footnote"><a id="kyomi-fn2" href="#kyomi-r2">2</a><div><p>Body</p></div></div>`,
+       <section class="footnotes"><ol><li id="pages-fn1">Note</li></ol></section>
+       <div class="footnote"><a id="pages-fn2" href="#pages-r2">2</a><div><p>Body</p></div></div>`,
     );
     for (const role of ["pullquote", "caption", "credit", "sidenote", "footnotes", "footnote"]) {
-      expect(html).toContain(`data-kyomi-role="${role}"`);
+      expect(html).toContain(`data-pages-role="${role}"`);
     }
   });
 
@@ -127,7 +129,7 @@ describe("capture-layout (pass 7)", () => {
       "capture-layout",
       `<section class="footnotes"><div class="footnote">N</div></section>`,
     );
-    expect(html.match(/data-kyomi-role="footnote"/g)).toBeNull();
+    expect(html.match(/data-pages-role="footnote"/g)).toBeNull();
   });
 
   describe("publisher adapters", () => {
@@ -136,7 +138,7 @@ describe("capture-layout (pass 7)", () => {
         "capture-layout",
         `<figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://docs.example.org/g"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Guide</div><div class="kg-bookmark-description">About it.</div><div class="kg-bookmark-metadata"><span class="kg-bookmark-publisher">Docs</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://docs.example.org/og.png" alt=""></div></a></figure>`,
       );
-      expect(html).toContain('data-kyomi-role="bookmark"');
+      expect(html).toContain('data-pages-role="bookmark"');
       expect(html).toContain("<p>About it.</p>");
       expect(html).toContain("<p>Docs</p>");
     });
@@ -179,11 +181,26 @@ describe("capture-layout (pass 7)", () => {
 
   test("hints survive sanitizing and forged ones do not", () => {
     const compiled = compileArticleHtml(
-      `<figure class="alignwide" data-kyomi-placement="full">${IMG("a")}</figure><p data-kyomi-role="pullquote">Forged</p>`,
+      `<figure class="alignwide" data-pages-placement="full">${IMG("a")}</figure><p data-pages-role="pullquote">Forged</p>`,
       { baseUrl: "https://example.com/" },
     ).html;
-    expect(compiled).toContain('data-kyomi-placement="wide"');
-    expect(compiled).not.toContain('data-kyomi-placement="full"');
-    expect(compiled).not.toContain("data-kyomi-role");
+    expect(compiled).toContain('data-pages-placement="wide"');
+    expect(compiled).not.toContain('data-pages-placement="full"');
+    expect(compiled).not.toContain("data-pages-role");
   });
+});
+
+test("Substack adapter respects hostname label boundaries", () => {
+  const adapter = LAYOUT_ADAPTERS.find(({ name }) => name === "substack")!;
+  for (const [host, matches] of [
+    ["substack.com", true],
+    ["blog.substack.com", true],
+    ["evilsubstack.com", false],
+    ["substack.com.evil.test", false],
+  ] as const) {
+    const { root, context } = parseArticleFragment("<p>article</p>", {
+      baseUrl: `https://${host}`,
+    });
+    expect(adapter.matches(root, context)).toBe(matches);
+  }
 });

@@ -1,4 +1,4 @@
-import { RssNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { RssNativeIcon } from "@pages/ui/icons/blode-native";
 import { BlodeIcon, type BlodeIconProps } from "./blode";
 
 export type RssIconProps = Omit<BlodeIconProps, "icon">;

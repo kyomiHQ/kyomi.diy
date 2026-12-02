@@ -32,7 +32,7 @@ export const Route = createFileRoute("/onboarding")({
     return state;
   },
   head: () => ({
-    meta: [{ title: "Get started · Kyomi" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Get started · Pages" }, { name: "robots", content: "noindex" }],
   }),
   component: OnboardingRoute,
 });

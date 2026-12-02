@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Effect } from "effect";
 import { PgDialect } from "drizzle-orm/pg-core";
-import type { EmbeddingClassifierConfig } from "@kyomi/ingest";
+import type { EmbeddingClassifierConfig } from "@pages/ingest";
 import {
   inferFeedCategories,
   inferItemCategories,

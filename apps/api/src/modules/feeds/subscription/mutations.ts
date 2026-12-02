@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { and, eq, inArray } from "drizzle-orm";
-import { feedSubscriptions, folders } from "@kyomi/db";
+import { feedSubscriptions, folders } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { currentDate } from "@shared/effect/clock";

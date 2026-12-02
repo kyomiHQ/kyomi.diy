@@ -4,7 +4,7 @@ import {
   documentInvariantIssues,
   validate,
   type DocumentDraft,
-} from "@kyomi/ingest/document";
+} from "@pages/ingest/document";
 import { runThrough } from "./document-helpers";
 
 async function draftOf(html: string): Promise<DocumentDraft> {
@@ -35,11 +35,11 @@ describe("validate (pass 18)", () => {
     const draft = await draftOf(`<h2 id="a">A</h2><p>x</p>`);
     draft.blocks.push({
       type: "paragraph",
-      anchor: "kyomi-a",
+      anchor: "pages-a",
       children: [{ type: "text", value: "dup" }],
     });
     expect(validate(draft)).toBeNull();
-    expect(draft.diagnostics.warnings[0]).toBe("validation-failed:duplicate-anchor:kyomi-a");
+    expect(draft.diagnostics.warnings[0]).toBe("validation-failed:duplicate-anchor:pages-a");
   });
 
   test("rejects a footnote reference that resolves to no footnote", async () => {

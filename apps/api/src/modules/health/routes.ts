@@ -21,7 +21,7 @@ async function readiness(run: Run<Db | AppLogger>, set: { status?: number | stri
 }
 
 export function healthPlugin(runtime: HealthRuntime) {
-  return new Elysia({ name: "kyomi.health" })
+  return new Elysia({ name: "pages.health" })
     .use(requestObservationPlugin(runtime))
     .use(effectPlugin(runtime))
     .get("/health", ({ runEffect }) => runEffect(getHealth))

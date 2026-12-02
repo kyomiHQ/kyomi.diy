@@ -4,9 +4,9 @@ import {
   ARTICLE_DOCUMENT_PASSES,
   compileArticleDocument,
   compileArticleHtml,
-} from "@kyomi/ingest/document";
-import { readerDocumentSchema } from "@kyomi/reader/document";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+} from "@pages/ingest/document";
+import { readerDocumentSchema } from "@pages/reader/document";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 
 const BASE = "https://example.com/posts/entry";
 

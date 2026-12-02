@@ -76,7 +76,7 @@ struct TabBarSelector: UIViewRepresentable {
     }
   }
 
-  /// The selection platter tint from Kyomi's original bar.
+  /// The selection platter tint from Pages's original bar.
   private static let lensTint = UIColor { traits in
     traits.userInterfaceStyle == .dark
       ? UIColor(white: 0, alpha: 0.32)

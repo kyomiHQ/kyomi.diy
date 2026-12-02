@@ -5,7 +5,7 @@ import {
   feedItemUserState,
   feedItems,
   feedUserStats,
-} from "@kyomi/db";
+} from "@pages/db";
 import { and, eq, sql } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 import { BadRequest, Forbidden } from "@shared/effect/errors";

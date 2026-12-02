@@ -13,10 +13,10 @@ export type EmailOTPMessage = {
 };
 
 const WORDING = {
-  "sign-in": { subject: "Your Kyomi sign-in code", noun: "sign-in code" },
-  "change-email": { subject: "Confirm your new Kyomi email", noun: "confirmation code" },
+  "sign-in": { subject: "Your Pages sign-in code", noun: "sign-in code" },
+  "change-email": { subject: "Confirm your new Pages email", noun: "confirmation code" },
   "verify-current-email": {
-    subject: "Confirm your Kyomi email change",
+    subject: "Confirm your Pages email change",
     noun: "confirmation code",
   },
 } as const;
@@ -25,8 +25,8 @@ export function createEmailOTPBody({ otp, purpose = "sign-in" }: EmailOTPMessage
   const { subject, noun } = WORDING[purpose];
   return {
     subject,
-    text: `Your Kyomi ${noun} is ${otp}\n\nThis code expires in 5 minutes. If you did not request this, you can ignore this email.`,
-    html: `<p>Your Kyomi ${noun} is:</p><p style="font-size:24px;font-weight:600;letter-spacing:4px;">${otp}</p><p>This code expires in 5 minutes. If you did not request this, you can ignore this email.</p>`,
+    text: `Your Pages ${noun} is ${otp}\n\nThis code expires in 5 minutes. If you did not request this, you can ignore this email.`,
+    html: `<p>Your Pages ${noun} is:</p><p style="font-size:24px;font-weight:600;letter-spacing:4px;">${otp}</p><p>This code expires in 5 minutes. If you did not request this, you can ignore this email.</p>`,
   };
 }
 

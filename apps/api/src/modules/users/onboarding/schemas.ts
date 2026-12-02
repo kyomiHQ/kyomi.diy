@@ -1,8 +1,8 @@
-import { CANONICAL_CATEGORY_LABELS } from "@kyomi/db";
+import { CANONICAL_CATEGORY_LABELS } from "@pages/db";
 import { z } from "zod";
 import { Unprocessable } from "@shared/effect/errors";
-import { starterBundles as bundles } from "@kyomi/ingest/ingestion/starter-bundles";
-import { modelLanguage } from "@kyomi/reader/schemas/translation";
+import { starterBundles as bundles } from "@pages/ingest/ingestion/starter-bundles";
+import { modelLanguage } from "@pages/reader/schemas/translation";
 
 export const handle = z
   .string()

@@ -6,7 +6,7 @@ const API_ORIGIN = "http://api.internal:8000";
 const KB = 1024;
 
 function faviconRequest(search = "?domain=https%3A%2F%2Fexample.com&v=2", init: RequestInit = {}) {
-  return new Request(`https://kyomi.test/api/favicon${search}`, init);
+  return new Request(`https://pages.test/api/favicon${search}`, init);
 }
 
 function stubApi(response: Response | (() => Response)) {
@@ -91,7 +91,7 @@ describe("proxyFavicon", () => {
       new Response("x", {
         headers: {
           "content-type": "image/png",
-          "set-cookie": "kyomi.session=stolen; Path=/",
+          "set-cookie": "pages.session=stolen; Path=/",
           "content-disposition": "attachment; filename=evil.html",
           "content-security-policy": "default-src *",
           "x-powered-by": "api",
@@ -160,7 +160,7 @@ describe("proxyFavicon", () => {
     await proxyFavicon(
       faviconRequest("?domain=https%3A%2F%2Fexample.com&v=2&path=%2Fapi%2Fauth%2Fsign-out", {
         headers: {
-          cookie: "kyomi.session=secret",
+          cookie: "pages.session=secret",
           authorization: "Bearer secret",
           accept: "image/avif,image/*",
         },

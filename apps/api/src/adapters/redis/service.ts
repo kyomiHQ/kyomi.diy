@@ -57,7 +57,7 @@ export function makeRedis(client: RedisClient): RedisShape {
 }
 
 /** Redis through ioredis. The connection is owned by the layer's scope and closed on release. */
-export class Redis extends Context.Service<Redis, RedisShape>()("kyomi/Redis") {
+export class Redis extends Context.Service<Redis, RedisShape>()("pages/Redis") {
   static readonly layer = Layer.effect(
     Redis,
     Effect.gen(function* () {

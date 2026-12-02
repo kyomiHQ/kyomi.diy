@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { ReaderImage } from "@kyomi/reader/document";
+import type { ReaderImage } from "@pages/reader/document";
 import { readerImageProxyUrl } from "./reader-image";
 
 export type ImageViewerState = {

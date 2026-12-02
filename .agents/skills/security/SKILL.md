@@ -1,11 +1,11 @@
 ---
 name: security
-description: Assess, design, implement, review, or verify security-sensitive Kyomi changes. Use for authentication, authorization, sessions, cookies, trusted origins, OAuth and password recovery, public API routes, user or organization data access, secrets and environment files, logging and redaction, rate limits, queue payloads, outbound feed or favicon requests, SSRF controls, untrusted article HTML and URLs, third-party providers, database migrations, WebView bridges, native storage, dependency risk, or any change to a trust boundary across web, mobile, API, packages, and Docker. Not a substitute for a formal security scan when the user requests one.
+description: Assess, design, implement, review, or verify security-sensitive Pages changes. Use for authentication, authorization, sessions, cookies, trusted origins, OAuth and password recovery, public API routes, user or organization data access, secrets and environment files, logging and redaction, rate limits, queue payloads, outbound feed or favicon requests, SSRF controls, untrusted article HTML and URLs, third-party providers, database migrations, WebView bridges, native storage, dependency risk, or any change to a trust boundary across web, mobile, API, packages, and Docker. Not a substitute for a formal security scan when the user requests one.
 ---
 
 # Security
 
-Protect Kyomi's actual trust boundaries while preserving legitimate product behavior.
+Protect Pages's actual trust boundaries while preserving legitimate product behavior.
 
 ## Establish the contract
 
@@ -18,7 +18,7 @@ Protect Kyomi's actual trust boundaries while preserving legitimate product beha
 4. Separate a confirmed reachable vulnerability from a hardening opportunity or unsupported
    hypothesis.
 
-## Preserve Kyomi controls
+## Preserve Pages controls
 
 - Treat browser and Expo route guards as navigation behavior, never data authorization.
 - Authenticate and authorize every user-owned read or mutation at the API boundary. Scope access by

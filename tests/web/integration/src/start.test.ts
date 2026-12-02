@@ -9,7 +9,7 @@ type ServerOptions = {
 };
 type RequestMiddleware = { options: { server: (ctx: ServerOptions) => unknown } };
 
-const ORIGIN = "https://kyomi.test";
+const ORIGIN = "https://pages.test";
 const REACHED_HANDLER = Symbol("reached handler");
 
 /** Runs a request through the request middleware the app registers, as Start's handler does. */
@@ -42,7 +42,7 @@ describe("server function CSRF protection", () => {
   ])("refuses a mutating request that is %s", async (_name, headers) => {
     const { result, reachedHandler } = await send(SERVER_FN, {
       method: "POST",
-      headers: { ...headers, origin: "https://evil.example", cookie: "kyomi.session=victim" },
+      headers: { ...headers, origin: "https://evil.example", cookie: "pages.session=victim" },
       body: JSON.stringify({ data: { itemId: "x", isRead: true } }),
     });
 

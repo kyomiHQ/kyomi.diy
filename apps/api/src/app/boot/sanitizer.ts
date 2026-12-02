@@ -1,5 +1,5 @@
 import { Console, Data, Effect } from "effect";
-import { articleClips, articleExtractionCache, feedItems } from "@kyomi/db";
+import { articleClips, articleExtractionCache, feedItems } from "@pages/db";
 import { and, asc, eq, gt, isNotNull, isNull, ne, or, sql } from "drizzle-orm";
 import {
   ARTICLE_HTML_SANITIZER_VERSION,

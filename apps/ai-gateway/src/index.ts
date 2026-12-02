@@ -1,8 +1,8 @@
 /**
- * Kyomi's private Workers AI gateway serves translation and evaluation chat.
+ * Pages's private Workers AI gateway serves translation and evaluation chat.
  * The API owns public authorization and durable work; this Worker validates separate
  * TRANSLATIONS_TOKEN and CHAT_TOKEN service credentials and invokes allowlisted models.
- * Embeddings run locally in @kyomi/ingest and are not served by this gateway.
+ * Embeddings run locally in @pages/ingest and are not served by this gateway.
  *
  * Local development: `bunx wrangler dev`. Deploy: `bunx wrangler deploy`, after setting
  * each enabled route's token with `bunx wrangler secret put <TOKEN_NAME>`.

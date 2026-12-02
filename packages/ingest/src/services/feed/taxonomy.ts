@@ -1,4 +1,4 @@
-import { MISCELLANEOUS_CATEGORY_LABEL } from "@kyomi/db";
+import { MISCELLANEOUS_CATEGORY_LABEL } from "@pages/db";
 
 export const CATEGORY_CLASSIFIER_PROVENANCE = "classifier";
 
@@ -35,7 +35,7 @@ export const MIXED_FEED_HOSTS = new Set([
   "slashdot.org",
 ]);
 
-// Every `label` here must be one of the canonical labels in `@kyomi/db`'s
+// Every `label` here must be one of the canonical labels in `@pages/db`'s
 // `CANONICAL_CATEGORY_LABELS` so classifier output never needs a second normalization pass.
 export const CATEGORY_TAXONOMY: readonly CategoryTaxonomyEntry[] = [
   {

@@ -6,8 +6,8 @@ import {
   feeds,
   mapCategoryLabelToCanonical,
   toCategorySlug,
-} from "@kyomi/db";
-import { canonicalWinsOnConflictSql } from "@kyomi/ingest";
+} from "@pages/db";
+import { canonicalWinsOnConflictSql } from "@pages/ingest";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { FeedSearch, type FeedSearchDocument } from "@adapters/search/service";

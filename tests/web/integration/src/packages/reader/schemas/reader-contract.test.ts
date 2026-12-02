@@ -3,7 +3,7 @@ import {
   articleDetailSchema,
   cursorListResponseSchema,
   readerContentSchema,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 
 const base = {
   contentStatus: "ready",

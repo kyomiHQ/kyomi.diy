@@ -32,7 +32,7 @@ import {
 } from "@expo/ui/swift-ui/modifiers";
 import { useCallback, useRef } from "react";
 import { mobileColors } from "@/theme/colors";
-import { LockNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { LockNativeIcon } from "@pages/ui/icons/blode-native";
 import { BlodeIcon } from "@/components/icons/blode";
 import { EmailFormStep, OTPFormStep, type EmailStepTheme } from "./components/steps.ios";
 import { OTP_LENGTH } from "./constants";

@@ -15,7 +15,7 @@ type RateLimitState = {
   ttlMs: number;
 };
 
-const RATE_LIMIT_KEY_PREFIX = "kyomi:rate-limit";
+const RATE_LIMIT_KEY_PREFIX = "pages:rate-limit";
 const MEMORY_PRUNE_INTERVAL = Duration.minutes(1);
 const rateLimitEvalScript = `
 local current = redis.call("INCR", KEYS[1])
@@ -43,7 +43,7 @@ export type RateLimiterShape = {
  * The in-memory fallback and its pruning fiber belong to the layer's scope.
  */
 export class RateLimiter extends Context.Service<RateLimiter, RateLimiterShape>()(
-  "kyomi/RateLimiter",
+  "pages/RateLimiter",
 ) {
   static readonly layer = Layer.effect(
     RateLimiter,

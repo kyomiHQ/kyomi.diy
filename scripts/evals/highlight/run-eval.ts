@@ -3,7 +3,7 @@
  * the stored blocks (one `{id, col, block}` object per line) and re-runs the compiler's
  * highlighter over them.
  *
- *   docker exec kyomi-postgres psql -U postgres -d kyomi -Atc "select jsonb_build_object('id', f.id::text,
+ *   docker exec pages-postgres psql -U postgres -d pages -Atc "select jsonb_build_object('id', f.id::text,
  *     'col', 'content_document', 'block', b)::text from feed_items f, jsonb_path_query(f.content_document,
  *     'lax $.**.blocks[*] ? (@.type==\"code\")') b" > code.jsonl
  *   bun scripts/evals/highlight/run-eval.ts code.jsonl [--reverse]

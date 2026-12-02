@@ -1,5 +1,5 @@
 import { Context, Effect, Layer } from "effect";
-import { classifyFeedEmbedding, classifyItemEmbeddings, embedItemVectors } from "@kyomi/ingest";
+import { classifyFeedEmbedding, classifyItemEmbeddings, embedItemVectors } from "@pages/ingest";
 import { UpstreamError } from "@shared/effect/errors";
 
 type FeedInput = Parameters<typeof classifyFeedEmbedding>[0];
@@ -31,7 +31,7 @@ export type EmbeddingsShape = {
 
 const upstream = (operation: string) => (cause: unknown) => new UpstreamError({ operation, cause });
 
-export class Embeddings extends Context.Service<Embeddings, EmbeddingsShape>()("kyomi/Embeddings") {
+export class Embeddings extends Context.Service<Embeddings, EmbeddingsShape>()("pages/Embeddings") {
   static readonly layer = Layer.succeed(
     Embeddings,
     Embeddings.of({

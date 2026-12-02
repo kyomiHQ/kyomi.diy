@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { PgDialect } from "drizzle-orm/pg-core";
-import { isCanonicalCategoryLabel, MISCELLANEOUS_CATEGORY_LABEL } from "@kyomi/db";
+import { isCanonicalCategoryLabel, MISCELLANEOUS_CATEGORY_LABEL } from "@pages/db";
 import { buildCategoryLabelsSql, categoryLabelsFor } from "@modules/articles/read/labels";
 import { toArticleListItems } from "@modules/articles/read/list/query";
 import type { ArticleListRawRow } from "@modules/articles/read/list/dedupe";

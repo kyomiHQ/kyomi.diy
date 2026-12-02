@@ -8,8 +8,8 @@ import {
   PageTextNativeIcon,
   TitleCaseFilledNativeIcon,
   TitleCaseNativeIcon,
-} from "@kyomi/ui/icons/blode-native";
-import { kyomiNativeBrand } from "@kyomi/ui/native/theme";
+} from "@pages/ui/icons/blode-native";
+import { pagesNativeBrand } from "@pages/ui/native/theme";
 import { toTabBarIcon } from "@ui/tab-bar/lib/icon";
 import type { TabBarReaderTool } from "../../../../modules/tab-bar";
 import type { ReaderArticle } from "./article";
@@ -21,7 +21,7 @@ export type ReaderMode = ReaderArticle["reader"]["activeMode"];
  * identifier, which is how the native tab bar recognises the reader's own screen among the stack's
  * transitions. Keep it in step with `ReaderTransitionTracker.screenIdentifier`.
  */
-export const READER_SCREEN_ID = "kyomi.reader.screen";
+export const READER_SCREEN_ID = "pages.reader.screen";
 
 /** The tools of the reader bar, in the order they sit on it. `textSize` is handled natively. */
 export const READER_TOOL_KEYS = ["save", "share", "mode", "textSize", "original"] as const;
@@ -62,7 +62,7 @@ export function buildReaderTools(article: ReaderArticle | undefined): readonly T
       label: article?.isSaved ? "Remove from saved" : "Save article",
       selected: article?.isSaved ?? false,
       // A saved article takes the palette's blue (mizu), apart from the matcha of the other tools.
-      selectedTint: kyomiNativeBrand.mizu.color,
+      selectedTint: pagesNativeBrand.mizu.color,
       icon: toTabBarIcon(BookmarkNativeIcon),
       selectedIcon: toTabBarIcon(BookmarkFilledNativeIcon),
     },

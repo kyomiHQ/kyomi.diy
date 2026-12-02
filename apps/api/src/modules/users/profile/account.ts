@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { eq } from "drizzle-orm";
-import { users } from "@kyomi/db";
+import { users } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { NotFound } from "@shared/effect/errors";
 import { CurrentUser } from "@shared/effect/request";

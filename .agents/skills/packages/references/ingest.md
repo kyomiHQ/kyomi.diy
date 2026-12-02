@@ -25,13 +25,13 @@ src/
   validated KDM document; async because Shiki loads grammars lazily) or `compileArticleHtml` when
   only HTML is needed. Read paths re-apply only
   the policy; never run compiler passes on stored HTML, because pass 2 strips the compiler's own
-  `data-kyomi-*` hints.
+  `data-pages-*` hints.
 - Changing the policy or a pass's output bumps `ARTICLE_HTML_SANITIZER_VERSION` and needs a
   recorded corpus baseline (`tests/api/fixtures/articles/corpus/README.md`).
-- Import the article policy from `@kyomi/reader/sanitization` and the KDM schema from
-  `@kyomi/reader/document`; `packages/reader` must never import `@kyomi/ingest`.
+- Import the article policy from `@pages/reader/sanitization` and the KDM schema from
+  `@pages/reader/document`; `packages/reader` must never import `@pages/ingest`.
 - Never import `apps/api` internals from this package.
-- Export only stable contracts through declared `@kyomi/ingest` subpaths.
+- Export only stable contracts through declared `@pages/ingest` subpaths.
 - Preserve job compatibility deliberately during producer/consumer rollouts. Define retirement
   conditions for legacy fields or job types.
 

@@ -13,7 +13,7 @@ import { DefaultErrorPage } from "@/app/error";
 import { AppRuntimeEffects } from "@/app/runtime-effects";
 import { ArrivalScope } from "@modules/onboarding/components/arrival-scope";
 import { DefaultNotFoundPage } from "@/app/not-found";
-import { AnchoredToastProvider, ToastProvider } from "@kyomi/ui/components/toast";
+import { AnchoredToastProvider, ToastProvider } from "@pages/ui/components/toast";
 import PostHogProvider from "@integrations/posthog/provider";
 import { getAuthBootstrapState } from "@lib/auth/api";
 import type { AuthCapabilities } from "@lib/auth/capabilities";
@@ -31,7 +31,7 @@ type RootLoaderData = {
   authCapabilities: AuthCapabilities;
 };
 
-const REACT_SCAN_STORAGE_KEY = "kyomi:dev:react-scan";
+const REACT_SCAN_STORAGE_KEY = "pages:dev:react-scan";
 const REACT_SCAN_QUERY_PARAM = "react-scan";
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
@@ -59,11 +59,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Kyomi",
+        title: "Pages",
       },
       {
         name: "apple-mobile-web-app-title",
-        content: "Kyomi",
+        content: "Pages",
       },
     ],
     links: [
@@ -150,7 +150,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     }
 
     const existingScript = document.querySelector<HTMLScriptElement>(
-      'script[data-kyomi-react-scan="true"]',
+      'script[data-pages-react-scan="true"]',
     );
     if (existingScript) {
       return;
@@ -158,7 +158,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 
     const script = document.createElement("script");
     script.crossOrigin = "anonymous";
-    script.dataset.kyomiReactScan = "true";
+    script.dataset.pagesReactScan = "true";
     script.src = "https://unpkg.com/react-scan/dist/auto.global.js";
     document.head.appendChild(script);
 

@@ -8,7 +8,7 @@ import {
   LanguagesIcon,
   MinusIcon,
   PlusIcon,
-} from "@kyomi/ui/icons/blode";
+} from "@pages/ui/icons/blode";
 import {
   AnimatePresence,
   LazyMotion,
@@ -17,16 +17,16 @@ import {
   m,
   useReducedMotion,
   springTransition,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 import {
   Toolbar as ToolbarRoot,
   ToolbarGroup,
   ToolbarSeparator,
-} from "@kyomi/ui/components/toolbar";
-import { TextMorph } from "@kyomi/ui/components/text-morph";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@kyomi/ui/components/tooltip";
+} from "@pages/ui/components/toolbar";
+import { TextMorph } from "@pages/ui/components/text-morph";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@pages/ui/components/tooltip";
 import type { ToolbarProps } from "@modules/reader/lib/toolbar";
-import { cn } from "@kyomi/ui/lib/utils";
+import { cn } from "@pages/ui/lib/utils";
 import {
   ContentWidthButton,
   FocusAnimatedAction,

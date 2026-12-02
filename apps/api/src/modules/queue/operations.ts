@@ -4,7 +4,7 @@ import {
   parseJobMessageFields,
   streamFieldsToRecord,
   type Job,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { AppLogger } from "@adapters/logger/service";
 import { JobQueue } from "@adapters/queue/service";
 import { Redis } from "@adapters/redis/service";

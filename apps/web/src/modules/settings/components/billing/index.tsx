@@ -1,8 +1,8 @@
 "use client";
 
-import { ReceiptBillIcon } from "@kyomi/ui/icons/blode";
-import { Button } from "@kyomi/ui/components/button";
-import { SidebarMenuButton, SidebarMenuItem } from "@kyomi/ui/components/sidebar";
+import { ReceiptBillIcon } from "@pages/ui/icons/blode";
+import { Button } from "@pages/ui/components/button";
+import { SidebarMenuButton, SidebarMenuItem } from "@pages/ui/components/sidebar";
 
 const billingSection = {
   description: "Review your workspace plan, payment method, and billing history.",

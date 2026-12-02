@@ -12,7 +12,7 @@ import {
 import { fakeRedis } from "@api-tests/support/layers";
 import { failureWith, runWith } from "./fixtures";
 
-const META_KEY = "kyomi:opml:task:task-1:meta";
+const META_KEY = "pages:opml:task:task-1:meta";
 
 /**
  * A fake ioredis for the task state: `multi()` chains record their commands and answer `exec`
@@ -84,7 +84,7 @@ describe("opml task state", () => {
 
     expect(redis.commands[0]).toEqual([
       "hincrby",
-      "kyomi:opml:task:task-1:counters",
+      "pages:opml:task:task-1:counters",
       "subscribed",
       1,
     ]);

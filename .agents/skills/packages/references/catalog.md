@@ -9,7 +9,7 @@ data.
 feed/                         Importable Python enrichment helpers
 processing/
   stage-*/                    Ordered source-processing stages
-  export_catalog_for_kyomi.py Canonical JSONL export
+  export_catalog_for_pages.py Canonical JSONL export
   exports/                    Generated, ignored output
 inputs/                       Source datasets
 category_map/                 Mapping data

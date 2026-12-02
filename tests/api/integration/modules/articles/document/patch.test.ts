@@ -4,7 +4,7 @@ import {
   patchStoredDocument,
   withoutEnrichmentFields,
 } from "@modules/articles/document/patch";
-import type { ReaderDocument } from "@kyomi/reader/document";
+import type { ReaderDocument } from "@pages/reader/document";
 import { fakeDocument, runWithDb, TEST_COMPILER_VERSION } from "./helpers";
 
 function fakeRow(row: Record<string, unknown> | undefined) {

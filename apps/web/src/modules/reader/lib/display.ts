@@ -2,7 +2,7 @@ import type {
   ArticleDetailDto,
   ReaderContentDto,
   ReaderDefaultModeDto,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 import type { ReaderMode } from "./mode";
 
 /**

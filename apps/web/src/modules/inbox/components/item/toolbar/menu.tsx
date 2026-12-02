@@ -1,9 +1,9 @@
 "use client";
 
-import { EllipsisIcon, ExternalLinkIcon, EyeOffIcon, FlagIcon } from "@kyomi/ui/icons/blode";
-import { Menu, MenuPopup, MenuTrigger } from "@kyomi/ui/components/menu";
-import { ToolbarButton } from "@kyomi/ui/components/toolbar";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@kyomi/ui/components/tooltip";
+import { EllipsisIcon, ExternalLinkIcon, EyeOffIcon, FlagIcon } from "@pages/ui/icons/blode";
+import { Menu, MenuPopup, MenuTrigger } from "@pages/ui/components/menu";
+import { ToolbarButton } from "@pages/ui/components/toolbar";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@pages/ui/components/tooltip";
 import { ItemToolbarMenuItem } from "./menu-item";
 import { ItemActionButton, type ItemToolbarCorners } from "./button";
 

@@ -10,7 +10,7 @@ export function captureRouteError(error: unknown) {
 export function captureHydrationError(error: unknown, componentStack?: string) {
   if (typeof window === "undefined" || !posthog.__loaded) return;
   posthog.captureException(error instanceof Error ? error : new Error(String(error)), {
-    kyomi_hydration_recovery: true,
+    pages_hydration_recovery: true,
     component_stack: componentStack,
   });
 }
@@ -18,7 +18,7 @@ export function captureHydrationError(error: unknown, componentStack?: string) {
 /** One event per page lifecycle with its vitals, marks and server timing. */
 export function capturePagePerf(properties: Record<string, unknown>) {
   if (typeof window === "undefined" || !posthog.__loaded) return;
-  posthog.capture("kyomi_page_perf", properties, { transport: "sendBeacon" });
+  posthog.capture("pages_page_perf", properties, { transport: "sendBeacon" });
 }
 
 /** Count a displayed reader body using only presentation enums. */
@@ -28,5 +28,5 @@ export function captureReaderBody(properties: {
   contentSource: string;
 }) {
   if (typeof window === "undefined" || !posthog.__loaded) return;
-  posthog.capture("kyomi_reader_body_visible", properties);
+  posthog.capture("pages_reader_body_visible", properties);
 }

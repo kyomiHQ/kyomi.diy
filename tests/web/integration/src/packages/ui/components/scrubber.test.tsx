@@ -3,7 +3,7 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Scrubber, useScrubberScroll } from "@kyomi/ui/components/scrubber";
+import { Scrubber, useScrubberScroll } from "@pages/ui/components/scrubber";
 
 beforeEach(() => {
   vi.stubGlobal(

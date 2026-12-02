@@ -39,8 +39,8 @@
 
 ### Explicitly not in scope
 
-- Replacing Kyomi's read-time RSS inbox with Facebook/X/Reddit-style fan-out-on-write, ranking, recommendations, or per-user timeline materialization. That changes the product model and needs a separate product/design decision.
-- Feed-item retention, partitioning, or deletion. Retention must first define whether Kyomi is an archive and what users may expect to remain available.
+- Replacing Pages's read-time RSS inbox with Facebook/X/Reddit-style fan-out-on-write, ranking, recommendations, or per-user timeline materialization. That changes the product model and needs a separate product/design decision.
+- Feed-item retention, partitioning, or deletion. Retention must first define whether Pages is an archive and what users may expect to remain available.
 - In-memory infinite-scroll windowing. This needs an anchor-preserving virtual-list design; it must not be hidden behind `maxPages`.
 - The asynchronous article-extraction work already on `chore/perf-updates`. That lowers refresh duration, but it does not replace lifecycle fencing; rebase/merge it independently after this plan's tests pass.
 
@@ -557,7 +557,7 @@ This is deliberately two independently shippable tracks. Do not combine their co
 **Interfaces:**
 
 - Export `prepareHotCacheState(state: DehydratedState): DehydratedState` for direct deterministic tests.
-- Set `HOT_CACHE_KEY` to `kyomi:hot-query-cache:v2`, retain `HOT_CACHE_LEGACY_KEY = "kyomi:hot-query-cache:v1"` only for one-time deletion.
+- Set `HOT_CACHE_KEY` to `pages:hot-query-cache:v2`, retain `HOT_CACHE_LEGACY_KEY = "pages:hot-query-cache:v1"` only for one-time deletion.
 - Persist at most 8 inbox-list query scopes, one first page per list scope, and 20 item-detail queries; retain existing folder/feed/sidebar hot-query behavior.
 
 - [ ] **Step 1: Write deterministic persistence-shape tests.**

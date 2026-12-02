@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Linking, Share } from "react-native";
-import { normalizeSafeHttpUrl } from "@kyomi/reader/core";
+import { normalizeSafeHttpUrl } from "@pages/reader/core";
 import { fetchMobileApiJson } from "@/lib/api";
 import { toast } from "@ui/toast";
 import { triggerSavedToggleHaptic } from "../lib/haptics";
 import { useArticleStateMutation } from "@modules/inbox/hooks/use-state";
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 
 function showActionError(message: string) {
   toast.error(message);

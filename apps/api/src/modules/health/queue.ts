@@ -4,7 +4,7 @@ import {
   JOBS_CONSUMER_GROUP,
   OPML_JOBS_STREAM_KEY,
   countScheduledRetries,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { Redis } from "@adapters/redis/service";
 import { RedisError } from "@shared/effect/errors";
 import type { QueueHealthSnapshot } from "./types";

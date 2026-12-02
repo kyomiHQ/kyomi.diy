@@ -4,7 +4,7 @@ import { hasLikelyMarkdownMath } from "./math";
 
 export { hasLikelyMarkdownMath };
 
-/** Render Markdown with the shared Kyomi URL and link policy. */
+/** Render Markdown with the shared Pages URL and link policy. */
 export function readerMarkdownToHtml(
   markdown: string,
   options?: ReaderMarkdownRenderOptions,

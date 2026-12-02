@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL_ID, encodeTexts } from "@kyomi/ingest";
+import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL_ID, encodeTexts } from "@pages/ingest";
 
 const norm = (vector: readonly number[]) =>
   Math.sqrt(vector.reduce((sum, value) => sum + value * value, 0));

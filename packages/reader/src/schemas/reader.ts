@@ -65,9 +65,9 @@ const readerFallbackSchema = readerContentCommonSchema.extend({
 });
 
 /**
- * A compiled document the client declared support for with `x-kyomi-document-version`. The body
+ * A compiled document the client declared support for with `x-pages-document-version`. The body
  * it was compiled from stays populated (`fallbackBodyKind` names which), so a client falls back
- * without refetching. `document` is validated by the renderer (`@kyomi/reader/document`), not
+ * without refetching. `document` is validated by the renderer (`@pages/reader/document`), not
  * here, so a document from a newer schema still parses and its fallback body renders.
  */
 const readerDocumentBodySchema = readerContentCommonSchema.extend({

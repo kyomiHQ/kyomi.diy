@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Effect, Layer } from "effect";
 import { PgDialect } from "drizzle-orm/pg-core";
-import { feedItems, feeds } from "@kyomi/db";
+import { feedItems, feeds } from "@pages/db";
 import {
   formatUrlRepairReport,
   repairStoredUrls,

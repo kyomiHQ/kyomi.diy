@@ -4,7 +4,7 @@ import {
   type ReaderBlock,
   type ReaderDocument,
   type ReaderInline,
-} from "@kyomi/reader/document";
+} from "@pages/reader/document";
 import { warn, type DocumentDraft } from "../document-draft";
 import { isAllowedFrameUrl } from "../embed-frames";
 import { mapAllInlines, walkBlocks } from "../kdm-tree";

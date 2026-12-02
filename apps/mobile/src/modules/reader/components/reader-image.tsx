@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { Pressable } from "react-native";
-import type { ReaderImageRenderProps } from "@kyomi/reader/native";
+import type { ReaderImageRenderProps } from "@pages/reader/native";
 import { resolveMobileApiUrl } from "@/lib/api";
 
 export function readerImageProxyUrl(sourceUrl: string): string {

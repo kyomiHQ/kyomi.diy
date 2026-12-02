@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Circle, G, Path, Rect } from "react-native-svg";
-import { BLODE_STROKE_WIDTH } from "@kyomi/ui/icons/blode-native";
+import { BLODE_STROKE_WIDTH } from "@pages/ui/icons/blode-native";
 import { Bar, Surface, type Scene, type SceneContext } from "./parts";
 
 /**

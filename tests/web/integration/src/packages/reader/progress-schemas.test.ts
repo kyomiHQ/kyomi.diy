@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { createActiveTimer, createReadingSession } from "@kyomi/reader/core";
+import { createActiveTimer, createReadingSession } from "@pages/reader/core";
 import {
   articleDetailSchema,
   articleListItemSchema,
   readingProgressUpdateBodySchema,
-} from "@kyomi/reader/schemas/article";
-import { userPreferencesSchema } from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas/article";
+import { userPreferencesSchema } from "@pages/reader/schemas";
 
 const SESSION_ID = "6f1c1f0e-4f55-4c1a-8f0e-2d4e9b7a1c11";
 

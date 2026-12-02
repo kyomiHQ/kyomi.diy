@@ -1,18 +1,18 @@
 "use client";
 
 import type { RefObject } from "react";
-import { Badge } from "@kyomi/ui/components/badge";
+import { Badge } from "@pages/ui/components/badge";
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@kyomi/ui/components/empty";
-import { EmptyStateIcon } from "@kyomi/ui/icons/empty-state";
+} from "@pages/ui/components/empty";
+import { EmptyStateIcon } from "@pages/ui/icons/empty-state";
 import type { useViewport } from "@modules/inbox/hooks/use-viewport";
 import type { InboxFilter, InboxItem } from "@modules/articles/lib/api";
-import type { InboxDensityDto, InboxTimestampDisplayDto } from "@kyomi/reader/schemas";
+import type { InboxDensityDto, InboxTimestampDisplayDto } from "@pages/reader/schemas";
 import { VirtualizedRows, SkeletonRows, type RowsPaginationState } from "./rows";
 
 const EMPTY_STATE_BODY_COPY =

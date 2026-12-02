@@ -11,7 +11,7 @@ const { memoryAdapter } = await import(
   Bun.resolveSync("better-auth/adapters/memory", authAdapterDir)
 );
 
-const ORIGIN = "http://auth.kyomi.test";
+const ORIGIN = "http://auth.pages.test";
 
 type Row = Record<string, unknown>;
 type TestDatabase = Record<"user" | "session" | "account" | "verification", Row[]>;

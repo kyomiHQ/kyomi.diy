@@ -1,12 +1,12 @@
-# Kyomi Mobile Native UI Foundation Implementation Plan
+# Pages Mobile Native UI Foundation Implementation Plan
 
 > **For agentic workers:** Use `subagent-driven-development` when parallel tasks do not touch the
 > same files. Advance the existing checkboxes in order. Preserve unrelated GitButler work and stop
 > if dependency-owned lockfile changes cannot be isolated.
 
 **Goal:** Upgrade `apps/mobile` to the latest Expo SDK 57-compatible dependency set and establish a
-small, production-shaped Kyomi mobile foundation. One React tree must delegate to SwiftUI on iOS
-and Material 3 Expressive Jetpack Compose on Android while reusing only renderer-neutral Kyomi
+small, production-shaped Pages mobile foundation. One React tree must delegate to SwiftUI on iOS
+and Material 3 Expressive Jetpack Compose on Android while reusing only renderer-neutral Pages
 contracts from `packages/ui`.
 
 **Architecture:** Expo Router owns navigation and route composition. The inbox screen uses the
@@ -16,7 +16,7 @@ they do not duplicate screen hierarchy. `packages/ui` shares the matcha brand ac
 renderer-neutral Blode RSS path, and exact motion-effect semantics. SwiftUI and Compose retain
 their own curves, physics, press feedback, typography, accessibility, and system surfaces.
 
-**Design posture:** Quiet at rest, expressive in response. Kyomi's web and mobile products share a
+**Design posture:** Quiet at rest, expressive in response. Pages's web and mobile products share a
 restrained, list-first product language rather than identical pixels. The resting inbox is flat and
 content-led. Native identity appears through navigation, controls, press/ripple feedback,
 overscroll, accessibility, and platform motion—not through decorative cardification.
@@ -33,7 +33,7 @@ The prior Office Hours choices are resolved as follows:
   architecture clearly without pretending a static fixture is production inbox integration.
 - Use universal `@expo/ui` first. Introduce an iOS or Android component fork only when the installed
   SDK's public types or live behavior demonstrate a real gap.
-- Preserve a strong platform identity and strong Kyomi parity at the same time:
+- Preserve a strong platform identity and strong Pages parity at the same time:
   - **Shared:** information hierarchy, matcha accent, Blode geometry, motion intent, visible
     effect category, reduced-motion result, empty/loading/error vocabulary when those states land.
   - **Platform-owned:** navigation chrome, controls, system typography, semantic surfaces, press
@@ -53,9 +53,9 @@ The prior Office Hours choices are resolved as follows:
   `@expo/ui/swift-ui` or `@expo/ui/jetpack-compose` are allowed only in narrow platform seams.
 - Do not add a custom Expo native module unless the post-upgrade public API cannot express a
   required behavior and the gap is documented.
-- Import shared code only through public `@kyomi/*` exports. Remove aliases that point directly at
+- Import shared code only through public `@pages/*` exports. Remove aliases that point directly at
   `packages/ui/src`.
-- Do not import the browser `@kyomi/ui/motion`, DOM Blode React components, CSS, web fonts,
+- Do not import the browser `@pages/ui/motion`, DOM Blode React components, CSS, web fonts,
   web radii, or web surface palette into the native graph.
 - Share Blode path data, not a web React component. Render it with `react-native-svg` inside the
   narrow React Native host boundary required by `@expo/ui`.
@@ -125,7 +125,7 @@ apps/mobile
   src/app/
     └─ Expo Router route composition only
   src/components/blode-icon.tsx
-    └─ react-native-svg renderer consuming @kyomi/ui path data
+    └─ react-native-svg renderer consuming @pages/ui path data
   src/hooks/use-reduced-motion.ts
     └─ AccessibilityInfo subscription
   src/modules/inbox/
@@ -146,8 +146,8 @@ screen.tsx
 Dependency direction:
 
 ```text
-apps/mobile → @kyomi/ui/native/*
-apps/mobile → @kyomi/ui/icons/blode-native
+apps/mobile → @pages/ui/native/*
+apps/mobile → @pages/ui/icons/blode-native
 packages/ui native contracts → no app, React, DOM, CSS, or native runtime
 ```
 
@@ -184,13 +184,13 @@ The scaffold is acceptable only when all of the following are true on both platf
 **Files:**
 
 - Read only: GitButler workspace state
-- Temporary snapshot: `/private/tmp/kyomi-mobile-bun-lock-before-sdk57`
+- Temporary snapshot: `/private/tmp/pages-mobile-bun-lock-before-sdk57`
 - No repository edit
 
 **Produces:** evidence of existing `bun.lock` ownership and a byte-for-byte pre-upgrade snapshot.
 
 - [x] Run `but diff` and record the current mobile-plan and `bun.lock` ownership.
-- [x] Copy `bun.lock` to `/private/tmp/kyomi-mobile-bun-lock-before-sdk57`.
+- [x] Copy `bun.lock` to `/private/tmp/pages-mobile-bun-lock-before-sdk57`.
 - [x] Record:
 
   ```bash
@@ -251,7 +251,7 @@ runtime.
 - [x] Add the workspace dependency through Bun:
 
   ```bash
-  bun add --cwd apps/mobile '@kyomi/ui@workspace:*'
+  bun add --cwd apps/mobile '@pages/ui@workspace:*'
   ```
 
 - [x] Remove template-only dependencies:
@@ -269,9 +269,9 @@ runtime.
 - [x] Replace the route source in Task 3 in the same working checkpoint before deleting the
       Uniwind CSS entrypoint and Metro wrapper. Never leave `_layout.tsx` importing a deleted file.
 - [x] Normalize `apps/mobile/app.json`:
-  - `name`: `Kyomi`
-  - `slug`: `kyomi`
-  - `scheme`: `kyomi`
+  - `name`: `Pages`
+  - `slug`: `pages`
+  - `scheme`: `pages`
   - `orientation`: `default`
   - `userInterfaceStyle`: `automatic`
   - keep Expo Router plugin and React Compiler experiment
@@ -295,7 +295,7 @@ runtime.
 Acceptance:
 
 - `bunx expo install --check` is clean after all dependency work.
-- `apps/mobile` declares `@kyomi/ui` as a workspace dependency.
+- `apps/mobile` declares `@pages/ui` as a workspace dependency.
 - No mobile alias bypasses public exports.
 - No unused Uniwind/MMKV/Nitro runtime remains.
 - The lockfile diff is attributable or explicitly held from checkpointing.
@@ -315,15 +315,15 @@ Acceptance:
 **Public interfaces:**
 
 ```ts
-// @kyomi/ui/native/theme
-export const kyomiNativeBrand: {
+// @pages/ui/native/theme
+export const pagesNativeBrand: {
   readonly matcha: {
     readonly color: "#a8d480";
     readonly onColor: "#17240c";
   };
 };
 
-// @kyomi/ui/icons/blode-native
+// @pages/ui/icons/blode-native
 export type BlodeNativePath = {
   readonly d: string;
   readonly fillRule?: "evenodd" | "nonzero";
@@ -336,7 +336,7 @@ export type BlodeNativeIcon = {
 
 export const RssNativeIcon: BlodeNativeIcon;
 
-// @kyomi/ui/native/motion
+// @pages/ui/native/motion
 export type NativeMotionIntent = "selection-change";
 export type NativeMotionEffect = "selection-surface-fade" | "selection-surface-instant";
 
@@ -381,9 +381,9 @@ export function resolveNativeMotionEffect(
 
   ```bash
   bun -e 'await Promise.all([
-    import("@kyomi/ui/icons/blode-native"),
-    import("@kyomi/ui/native/motion"),
-    import("@kyomi/ui/native/theme"),
+    import("@pages/ui/icons/blode-native"),
+    import("@pages/ui/native/motion"),
+    import("@pages/ui/native/theme"),
   ])'
   ```
 
@@ -510,7 +510,7 @@ Static acceptance:
   ```
 
 - [x] Inspect the generated identifiers and schemes:
-  - app name/slug/scheme are Kyomi;
+  - app name/slug/scheme are Pages;
   - existing placeholder package identifiers remain unchanged;
   - iOS minimum and Android compile/target levels match SDK 57;
   - Hermes and the New Architecture remain enabled if selected by Expo.
@@ -569,7 +569,7 @@ Bundle acceptance:
 - Only the corresponding `row.<platform>.tsx` resolves for each native target.
 - Web resolves `row.tsx`.
 - No opposite-platform view-config error appears.
-- No browser-only `@kyomi/ui` module enters a native bundle.
+- No browser-only `@pages/ui` module enters a native bundle.
 
 ### Native build checks
 
@@ -641,7 +641,7 @@ static/bundle proof separately from missing live proof.
 - Blode remains visible on both platforms through shared renderer-neutral geometry.
 - Shared contracts contain exact matcha and selection effect semantics, with no shared physics.
 - Normal and reduced selection outcomes are exhaustively mapped on both platforms.
-- The resting design is flat/list-first and visually consistent with Kyomi web's product language.
+- The resting design is flat/list-first and visually consistent with Pages web's product language.
 - Android is expressive in interaction, not cardified at rest.
 - Package export-map resolution, boundary checks, typechecks, lint, focused tests, and three-platform
   bundles pass.

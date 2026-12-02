@@ -30,7 +30,7 @@ describe("openExternalLink", () => {
     "intent://scan/#Intent;scheme=zxing;end",
     "tel:+15555550100",
     "sms:+15555550100",
-    "kyomi://settings",
+    "pages://settings",
     "mailto:",
     "mailto: someone@example.com",
     "//attacker.example",

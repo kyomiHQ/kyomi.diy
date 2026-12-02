@@ -1,6 +1,6 @@
-# @kyomi/mobile
+# @pages/mobile
 
-The Kyomi mobile client. Expo Router composes routes while universal `@expo/ui` delegates native
+The Pages mobile client. Expo Router composes routes while universal `@expo/ui` delegates native
 controls to SwiftUI on iOS and Material 3 Expressive Jetpack Compose on Android.
 
 ## Layout
@@ -15,7 +15,7 @@ src/
   modules/             Product domains with universal screens and selective platform seams.
 ```
 
-Authentication reuses the web app's runtime-neutral contracts through `@kyomi/auth`: field
+Authentication reuses the web app's runtime-neutral contracts through `@pages/auth`: field
 defaults and validators, safe return targets, session classification, and capability parsing.
 Better Auth remains server-authoritative. The native client stores Better Auth's cookie/session
 cache in SecureStore and never persists passwords or reset tokens. While the cached session is
@@ -30,9 +30,9 @@ one controller model but use paired renderers:
 - Material 3 Expressive `OutlinedTextField`, buttons, and `LoadingIndicator` on Android;
 - a React Native fallback for the static web export.
 
-Password reset remains gated by the same `x-kyomi-auth-capabilities` response header as web. Google
+Password reset remains gated by the same `x-pages-auth-capabilities` response header as web. Google
 OAuth is intentionally unavailable in mobile until its callback and distribution contract are
-enabled. The button uses Google's official Super G from `@kyomi/ui/icons/google`, not a Blode icon.
+enabled. The button uses Google's official Super G from `@pages/ui/icons/google`, not a Blode icon.
 
 Auth follows the same domain-oriented shape as web:
 
@@ -52,12 +52,12 @@ modules/auth/
 
 ## Shared UI boundary
 
-Mobile consumes renderer-neutral contracts through public `@kyomi/ui` subpaths:
+Mobile consumes renderer-neutral contracts through public `@pages/ui` subpaths:
 
-- `@kyomi/ui/native/theme` for the proven matcha accent;
-- `@kyomi/ui/native/motion` for one-to-one visible effect and reduced-motion semantics;
-- `@kyomi/ui/icons/blode-native` for generated Blode path geometry (fill and stroke paths).
-- `@kyomi/ui/icons/google` for the official shared Google brand asset.
+- `@pages/ui/native/theme` for the proven matcha accent;
+- `@pages/ui/native/motion` for one-to-one visible effect and reduced-motion semantics;
+- `@pages/ui/icons/blode-native` for generated Blode path geometry (fill and stroke paths).
+- `@pages/ui/icons/google` for the official shared Google brand asset.
 
 SwiftUI and Compose own timing, easing, springs, controls, accessibility, and press feedback.
 Mobile does not import the browser motion wrapper, DOM Blode components, or browser CSS.
@@ -100,7 +100,7 @@ the API origin at build time and run without Metro. Simulators fall back to `loc
 
 Restart Metro after changing the value. The API already listens on all interfaces by default, and
 Docker publishes only the API port to the host network; Postgres, Redis, Garage, and Meilisearch
-remain bound to loopback. On the iPhone, enable Kyomi under Settings → Privacy & Security → Local
+remain bound to loopback. On the iPhone, enable Pages under Settings → Privacy & Security → Local
 Network if iOS asks for permission.
 
 ### Any-network development (tunnel mode)
@@ -109,7 +109,7 @@ Shared networks (campus, office, hotel) commonly block device-to-device traffic,
 LAN defaults above for both Metro and the API. Tunnel both hops instead:
 
 1. Start Metro with `bun run --cwd apps/mobile start:tunnel` (no `REACT_NATIVE_PACKAGER_HOSTNAME`
-   override, so the Expo tunnel is used) and open the QR code or printed `exp+kyomi://` URL in the
+   override, so the Expo tunnel is used) and open the QR code or printed `exp+pages://` URL in the
    installed development build. Works on any Wi-Fi or cellular.
 2. Expose the API through a tunnel with a **stable** origin so `EXPO_PUBLIC_AUTH_ORIGIN` is set
    once and never requires a rebuild per network:
@@ -125,7 +125,7 @@ Release builds reject a non-HTTPS authentication origin.
 
 ## Design rule
 
-Kyomi is quiet at rest and expressive in response. Inbox rows stay contiguous, flat, and
+Pages is quiet at rest and expressive in response. Inbox rows stay contiguous, flat, and
 content-led. Android expression comes from ripple, overscroll, typography, tonal response, and
 native motion—not resting cards. Blode icons remain bare and unboxed. Matcha is a restrained accent
 and low-alpha selected surface.
@@ -136,7 +136,7 @@ and low-alpha selected surface.
   persistence, and reader rendering remain local architecture fixtures.
 - The fixture is not production-list performance proof. Benchmark representative inbox sizes on
   physical devices before connecting real data.
-- Replace the development `kyomi://` auth callback with verified Universal Links and Android App
+- Replace the development `pages://` auth callback with verified Universal Links and Android App
   Links before distribution so another installed app cannot claim password-reset or OAuth
   callbacks.
 - `com.anonymous.mobile` is retained on both platforms and must be replaced before distribution.
@@ -152,10 +152,10 @@ article actions, and Recents history.
 
 ## Reader renderers and baseline measurement
 
-The reader has two body renderers. The native KDM renderer (`@kyomi/reader/native`, wired in
+The reader has two body renderers. The native KDM renderer (`@pages/reader/native`, wired in
 `modules/reader/components/native-article-body.tsx`) is the default on iOS; the DOM WebView reader
 (`article-body.dom.tsx`) is the default elsewhere. Native is chosen only when **all** hold: the build is
-iOS and `EXPO_PUBLIC_KYOMI_NATIVE_READER` is not `0` at build time, the article carries
+iOS and `EXPO_PUBLIC_PAGES_NATIVE_READER` is not `0` at build time, the article carries
 a document body, its `version` is one `isSupportedDocumentVersion` accepts, and it passes
 `readerDocumentSchema`. Anything else falls back to the DOM body. The request header that announces the
 supported version and the `bodyKind: "document"` member of `reader.selected` follow the approved API contract and live in `src/lib/reader-document.ts`
@@ -172,9 +172,9 @@ index (`reader-position` MMKV store). The article is validated against `articleD
 ### Measure DOM vs. native on a device
 
 1. Build a development build (`bun run ios:device`) with
-   `EXPO_PUBLIC_KYOMI_READER_METRICS=1 EXPO_PUBLIC_KYOMI_READER_FIXTURE=long`. The fixture swaps any
+   `EXPO_PUBLIC_PAGES_READER_METRICS=1 EXPO_PUBLIC_PAGES_READER_FIXTURE=long`. The fixture swaps any
    opened article for a 400-paragraph article, rendered as HTML (DOM) and as KDM (native) so both
-   show identical content. Native is the default on iOS; set `EXPO_PUBLIC_KYOMI_NATIVE_READER=0` for the DOM run.
+   show identical content. Native is the default on iOS; set `EXPO_PUBLIC_PAGES_NATIVE_READER=0` for the DOM run.
 2. Open the article and read the `[reader-metrics]` console line (Metro log): `renderer`,
    `timeToFirstContentMs` (article data available → first content laid out; for the DOM path this is
    the first animation frame after React mounted in the WebView, so it understates WebView paint),

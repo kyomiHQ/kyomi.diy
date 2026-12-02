@@ -68,7 +68,7 @@ describe("API request logging", () => {
     await expect(
       forwardRequestToApi(
         new Request(
-          "https://kyomi.test/api/auth/callback/google?code=SECRET-CODE&state=SECRET-STATE",
+          "https://pages.test/api/auth/callback/google?code=SECRET-CODE&state=SECRET-STATE",
         ),
       ),
     ).rejects.toThrow("Unable to reach the server.");

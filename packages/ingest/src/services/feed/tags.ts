@@ -1,5 +1,5 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { feedItemTagAssignments, toCategorySlug } from "@kyomi/db";
+import { feedItemTagAssignments, toCategorySlug } from "@pages/db";
 import type { FeedIngestDatabase, ParsedFeedItem } from "./types";
 
 const SOURCE_TAG_PROVENANCE = "feed";

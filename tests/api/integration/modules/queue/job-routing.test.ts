@@ -7,7 +7,7 @@ import {
   getStreamKeyForJobType,
   normalizeQueueOptions,
   parseJob,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 
 describe("queue routing", () => {
   test("routes feed refresh jobs separately from OPML jobs", () => {

@@ -10,13 +10,13 @@ import { ARTICLE_EMBED_PROVIDERS } from "./article-policy";
 
 /**
  * Compiler-assigned anchor ids. The prefix keeps them clear of globals and of the bare ids a
- * publisher writes, but not of ids an app writes for itself: the compiler derives `kyomi-<slug>`
- * from every publisher id (`id="command-description"` becomes `kyomi-command-description`), so
+ * publisher writes, but not of ids an app writes for itself: the compiler derives `pages-<slug>`
+ * from every publisher id (`id="command-description"` becomes `pages-command-description`), so
  * this rule accepts any such id. App code must not give its own elements ids that start with
- * `kyomi-`; `useId()` ids cannot collide.
+ * `pages-`; `useId()` ids cannot collide.
  */
-const KYOMI_ANCHOR = /^kyomi-[a-z0-9][a-z0-9-]{0,63}$/;
-const KYOMI_FRAGMENT = /^#kyomi-[a-z0-9][a-z0-9-]{0,63}$/;
+const PAGES_ANCHOR = /^pages-[a-z0-9][a-z0-9-]{0,63}$/;
+const PAGES_FRAGMENT = /^#pages-[a-z0-9][a-z0-9-]{0,63}$/;
 const MAX_SRCSET_CANDIDATES = 8;
 /** Renderers reserve space from `width`/`height`; outside these bounds the box would be absurd. */
 const MAX_DIMENSION = 16_384;
@@ -27,7 +27,7 @@ const EMBED_PROVIDERS = new Set<string>(ARTICLE_EMBED_PROVIDERS);
 
 /** True for a compiler-made in-page link, which URL resolvers must leave relative. */
 export function isArticleFragmentHref(value: string): boolean {
-  return KYOMI_FRAGMENT.test(value.trim());
+  return PAGES_FRAGMENT.test(value.trim());
 }
 
 function isSafeHttpUrl(value: string): boolean {
@@ -43,8 +43,8 @@ const VALUE_RULES: Record<string, (value: string) => boolean> = {
   href: (value) => isSafeHttpUrl(value) || isArticleFragmentHref(value),
   src: isSafeHttpUrl,
   poster: isSafeHttpUrl,
-  "data-kyomi-url": isSafeHttpUrl,
-  id: MATCHES(KYOMI_ANCHOR),
+  "data-pages-url": isSafeHttpUrl,
+  id: MATCHES(PAGES_ANCHOR),
   lang: MATCHES(/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8}){0,4}$/),
   dir: MATCHES(/^(?:ltr|rtl|auto)$/i),
   align: MATCHES(/^(?:left|center|right)$/i),
@@ -62,17 +62,17 @@ const VALUE_RULES: Record<string, (value: string) => boolean> = {
   sizes: BOUNDED(256),
   media: BOUNDED(256),
   type: MATCHES(/^[a-z0-9.+-]+\/[a-z0-9.+-]+(?:;[^<>"]{0,96})?$/i),
-  "data-kyomi-embed": (value) => EMBED_PROVIDERS.has(value),
-  "data-kyomi-lang": MATCHES(/^[A-Za-z0-9+#._-]{1,64}$/),
+  "data-pages-embed": (value) => EMBED_PROVIDERS.has(value),
+  "data-pages-lang": MATCHES(/^[A-Za-z0-9+#._-]{1,64}$/),
   // oxlint-disable-next-line no-control-regex -- rejecting control characters is the point
-  "data-kyomi-filename": MATCHES(/^[^\u0000-\u001f<>"]{1,256}$/),
-  "data-kyomi-lines": MATCHES(/^\d[\d,\s-]{0,63}$/),
-  "data-kyomi-checked": MATCHES(/^(?:true|false)$/),
-  "data-kyomi-placement": MATCHES(/^(?:wide|full|start|end)$/),
-  "data-kyomi-gallery": MATCHES(/^(?:grid|carousel)$/),
-  "data-kyomi-media-text": MATCHES(/^(?:start|end)$/),
-  "data-kyomi-callout": MATCHES(/^(?:note|tip|important|warning|caution)$/),
-  "data-kyomi-role": MATCHES(
+  "data-pages-filename": MATCHES(/^[^\u0000-\u001f<>"]{1,256}$/),
+  "data-pages-lines": MATCHES(/^\d[\d,\s-]{0,63}$/),
+  "data-pages-checked": MATCHES(/^(?:true|false)$/),
+  "data-pages-placement": MATCHES(/^(?:wide|full|start|end)$/),
+  "data-pages-gallery": MATCHES(/^(?:grid|carousel)$/),
+  "data-pages-media-text": MATCHES(/^(?:start|end)$/),
+  "data-pages-callout": MATCHES(/^(?:note|tip|important|warning|caution)$/),
+  "data-pages-role": MATCHES(
     /^(?:pullquote|caption|credit|footnotes|footnote|sidenote|bookmark|callout-title)$/,
   ),
 };

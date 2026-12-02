@@ -4,7 +4,7 @@ import {
   MAX_CLASSIFIER_LABELS,
   scoreItemEmbeddings,
   type EmbeddingClassifierConfig,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { cachedEmbeddings, embeddingsCacheFile } from "./embedding-cache";
 import {
   accumulateConfusion,

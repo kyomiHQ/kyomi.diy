@@ -3,9 +3,9 @@
 import {
   ChevronTriangleDownMediumFilledIcon,
   ChevronTriangleUpMediumFilledIcon,
-} from "@kyomi/ui/icons/blode";
-import { Button } from "@kyomi/ui/components/button";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@kyomi/ui/components/tooltip";
+} from "@pages/ui/icons/blode";
+import { Button } from "@pages/ui/components/button";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@pages/ui/components/tooltip";
 import { Toolbar as ReaderToolbarRoot } from "@modules/reader/components/toolbar";
 import type { ToolbarModel } from "@modules/reader/lib/toolbar";
 

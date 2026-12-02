@@ -1,4 +1,4 @@
-import { XNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { XNativeIcon } from "@pages/ui/icons/blode-native";
 import { BlodeIcon, type BlodeIconProps } from "./blode";
 
 export type CloseIconProps = Omit<BlodeIconProps, "icon">;

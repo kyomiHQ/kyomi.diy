@@ -13,7 +13,7 @@ describe("auth capabilities", () => {
         googleOAuthEnabled: true,
         nodeEnv: "production",
         resendApiKey: "re_test",
-        emailFrom: "Kyomi <auth@example.com>",
+        emailFrom: "Pages <auth@example.com>",
       }),
     ).toEqual({
       google: true,

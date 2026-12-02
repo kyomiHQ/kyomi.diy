@@ -7,7 +7,7 @@
 import { afterAll, afterEach, beforeEach, describe, expect, mock, spyOn, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 import { mockMobileAuth, mockReactNative } from "../../../lib/module-mocks";
 
 const openURL = mock(async (_url: string) => true);
@@ -181,7 +181,7 @@ describe("useArticleRowActions routing", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0] ?? [];
-    expect(url).toBe("https://api.kyomi.test/api/v1/articles/a%2Fb%20c/reports/broken");
+    expect(url).toBe("https://api.pages.test/api/v1/articles/a%2Fb%20c/reports/broken");
     expect(init?.method).toBe("POST");
     expect(init?.body).toBe(JSON.stringify({ reason: "broken_article" }));
     expect(new Headers(init?.headers).get("content-type")).toBe("application/json");
@@ -215,7 +215,7 @@ const HOSTILE_LINKS = [
   "file:///etc/hosts",
   "data:text/html,<script>alert(1)</script>",
   "intent://scan/#Intent;scheme=zxing;end",
-  "kyomi://settings",
+  "pages://settings",
   "not a url",
   "",
 ] as const;

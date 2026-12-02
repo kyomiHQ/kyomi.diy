@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@kyomi/ui/lib/utils";
+import { cn } from "@pages/ui/lib/utils";
 import { Fragment, type ComponentType } from "react";
 import type { ReaderBlock, ReaderTableCell } from "../../core/document";
 import { keyedByContent } from "../../core/keys";
@@ -124,7 +124,7 @@ function List({ block, id }: { block: BlockOf<"list">; id: string | undefined })
   return (
     <Tag id={id} start={block.ordered ? block.start : undefined}>
       {keyedByContent(block.items).map(({ item, key }) => (
-        <li data-kyomi-checked={item.checked === null ? undefined : String(item.checked)} key={key}>
+        <li data-pages-checked={item.checked === null ? undefined : String(item.checked)} key={key}>
           <Flow blocks={item.children} />
         </li>
       ))}

@@ -4,7 +4,7 @@ import {
   runDocumentBackfillScope,
   type DocumentBackfillScope,
 } from "@modules/articles/document/backfill";
-import { currentCompilerVersion } from "@kyomi/ingest/lib/stored-document";
+import { currentCompilerVersion } from "@pages/ingest/lib/stored-document";
 import { AppLogger } from "@adapters/logger/service";
 import { AppLive } from "../runtime";
 import { runMain } from "../setup/main";

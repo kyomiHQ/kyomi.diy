@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Transition, type TransitionProps } from "@kyomi/ui/components/transition";
+import { Transition, type TransitionProps } from "@pages/ui/components/transition";
 
 export function Feed({
   detail,

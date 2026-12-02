@@ -5,7 +5,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import type { InboxListPage } from "@modules/articles/lib/api";
 import { dropCorruptHotQueries, prepareHotCacheState } from "@lib/query/cache";
 
-const HOT_CACHE_KEY = "kyomi:hot-query-cache:v2";
+const HOT_CACHE_KEY = "pages:hot-query-cache:v2";
 const HOT_CACHE_SCHEMA = 3;
 
 type HotCacheState = Parameters<typeof prepareHotCacheState>[0];

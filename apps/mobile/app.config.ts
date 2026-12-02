@@ -4,7 +4,7 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
 // Metro was loaded from, so this no longer depends on a build-time origin.
 const localNetworkInfoPlist = {
   NSLocalNetworkUsageDescription:
-    "Kyomi connects to your local development server during development.",
+    "Pages connects to your local development server during development.",
   NSBonjourServices: ["_expo._tcp"],
   NSAppTransportSecurity: {
     NSAllowsLocalNetworking: true,
@@ -20,14 +20,14 @@ const localNetworkInfoPlist = {
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  scheme: "kyomi",
+  scheme: "pages",
   userInterfaceStyle: "automatic",
   orientation: "default",
   web: {
     output: "static",
   },
-  name: "Kyomi",
-  slug: "kyomi",
+  name: "Pages",
+  slug: "pages",
   experiments: {
     reactCompiler: true,
   },

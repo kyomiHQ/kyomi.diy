@@ -134,7 +134,7 @@ export function registerOpmlRoutes(
           status: 200,
           headers: {
             "content-type": "application/xml; charset=utf-8",
-            "content-disposition": 'attachment; filename="kyomi-subscriptions.opml"',
+            "content-disposition": 'attachment; filename="pages-subscriptions.opml"',
           },
         }),
       {

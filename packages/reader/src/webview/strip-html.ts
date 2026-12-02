@@ -1,44 +1,29 @@
-import { replaceSpans } from "../shared/scan";
+import { Sanitizer } from "neosanitize";
+import { isTrustedKatexStyle } from "../web/document/katex-html";
+import {
+  ARTICLE_HTML_ALLOWED_ATTR,
+  ARTICLE_HTML_ALLOWED_TAGS,
+  ARTICLE_HTML_TAG_ATTRS,
+} from "../sanitization/article-policy";
 
-const SCRIPT_OPEN = /<script\b/gi;
-
-/**
- * Removes `<script\b[^>]*\/>`. The tag ends at the first `>` after the name, so one cached
- * position serves every opener before it.
- */
-function stripSelfClosingScripts(html: string): string {
-  let out = "";
-  let cursor = 0;
-  let tagEnd = -1;
-  SCRIPT_OPEN.lastIndex = 0;
-  for (let open = SCRIPT_OPEN.exec(html); open; open = SCRIPT_OPEN.exec(html)) {
-    if (tagEnd < SCRIPT_OPEN.lastIndex) {
-      tagEnd = html.indexOf(">", SCRIPT_OPEN.lastIndex);
-      if (tagEnd === -1) {
-        break;
-      }
-    }
-    if (html[tagEnd - 1] === "/") {
-      out += html.slice(cursor, open.index);
-      cursor = tagEnd + 1;
-      SCRIPT_OPEN.lastIndex = cursor;
-    }
-  }
-  return out + html.slice(cursor);
-}
-
-/**
- * Lightweight hardening for WebView HTML strings (no full DOM parser).
- * API `contentHtml` should already be sanitized; this catches obvious injections from
- * markdown/HTML hybrids. Native shells should still enforce CSP and block remote scripts.
- */
-export function stripDangerousMarkupForWebViewFragment(html: string): string {
-  let out = replaceSpans(
-    html,
-    { open: SCRIPT_OPEN, close: /<\/script>/gi, skipTag: true },
-    () => "",
+// WebView Markdown includes compiler-generated KaTeX layout. Keep its span styles and
+// drawing primitives. Styles must pass the same strict property/value policy as trusted math.
+const policy = Sanitizer.builder()
+  .allow([...ARTICLE_HTML_ALLOWED_TAGS])
+  .allow("*", ARTICLE_HTML_ALLOWED_ATTR)
+  .allow("span", ["style"])
+  .allow("svg", ["xmlns", "width", "height", "viewBox", "preserveAspectRatio"])
+  .allow("path", ["d"])
+  .allow("line", ["x1", "y1", "x2", "y2", "stroke-width"])
+  .transformAttribute(({ name, value }) =>
+    name === "style" && !isTrustedKatexStyle(value) ? null : undefined,
   );
-  out = stripSelfClosingScripts(out);
-  out = out.replace(/\son[a-zA-Z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
-  return out;
+for (const [tag, attributes] of Object.entries(ARTICLE_HTML_TAG_ATTRS)) {
+  policy.allow(tag, attributes);
+}
+const sanitizer = policy.build();
+
+/** Parse untrusted HTML before embedding it; regex deletion can create new executable markup. */
+export function stripDangerousMarkupForWebViewFragment(html: string): string {
+  return sanitizer.sanitize(html);
 }

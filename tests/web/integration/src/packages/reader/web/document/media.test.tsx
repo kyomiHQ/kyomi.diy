@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import type { ReaderBlock } from "@kyomi/reader/document";
-import { RenderDocument } from "@kyomi/reader/web";
+import type { ReaderBlock } from "@pages/reader/document";
+import { RenderDocument } from "@pages/reader/web";
 import { documentOf, everyBlock } from "./fixtures";
 import { renderBlocks } from "./render";
 
@@ -179,7 +179,7 @@ describe("embeds", () => {
     expect(frame.getAttribute("sandbox")).toContain("allow-scripts");
     expect(frame.getAttribute("sandbox")).not.toContain("allow-top-navigation");
     expect(frame.getAttribute("referrerpolicy")).toBe("strict-origin-when-cross-origin");
-    expect(body.querySelector("figure[data-kyomi-embed='youtube'] figcaption")?.textContent).toBe(
+    expect(body.querySelector("figure[data-pages-embed='youtube'] figcaption")?.textContent).toBe(
       "A talk.",
     );
   });
@@ -203,7 +203,7 @@ describe("embeds", () => {
 
   test("a snapshot renders author, text and a link back without any provider script", () => {
     const { body } = renderBlocks([embeds[1]!]);
-    const card = body.querySelector("figure[data-kyomi-embed='bluesky']")!;
+    const card = body.querySelector("figure[data-pages-embed='bluesky']")!;
     expect(card.textContent).toContain("Ada");
     expect(card.textContent).toContain("@ada.example");
     expect(card.textContent).toContain("Snapshot post text.");
@@ -215,7 +215,7 @@ describe("embeds", () => {
 
   test("a provider with neither frame nor snapshot degrades to a link card", () => {
     const { body } = renderBlocks([embeds[2]!]);
-    const link = body.querySelector("figure[data-kyomi-embed='tiktok'] a")!;
+    const link = body.querySelector("figure[data-pages-embed='tiktok'] a")!;
     expect(link.getAttribute("href")).toBe("https://www.tiktok.com/@a/video/123");
   });
 

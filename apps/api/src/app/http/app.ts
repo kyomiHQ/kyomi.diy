@@ -15,7 +15,7 @@ import { registerRoutes } from "./router";
  */
 export function createApp({ runtime }: { runtime: AppRuntime }) {
   const app = new Elysia({
-    name: "@kyomi/api",
+    name: "@pages/api",
   });
 
   registerPlugins(app, runtime);

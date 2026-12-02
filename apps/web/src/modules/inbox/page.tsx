@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
-import { starterBundles } from "@kyomi/ingest/ingestion/starter-bundles";
+import { starterBundles } from "@pages/ingest/ingestion/starter-bundles";
 import {
   InboxPreferencesBootstrapProvider,
   type InboxPreferences,

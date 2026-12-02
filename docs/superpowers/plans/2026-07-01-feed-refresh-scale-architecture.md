@@ -2,7 +2,7 @@
 
 > **For agentic workers:** Execute this plan in order. Do not skip the red test steps. Keep each commit checkpoint small enough to revert independently.
 
-**Goal:** Make Kyomi's feed refresh pipeline understandable, observable, and safe to scale from the current single local worker shape to horizontally scaled workers and large feed catalogs.
+**Goal:** Make Pages's feed refresh pipeline understandable, observable, and safe to scale from the current single local worker shape to horizontally scaled workers and large feed catalogs.
 
 **Architecture:** Split scheduling from execution, add atomic Postgres claims, add the missing read/scheduler indexes, bound Redis Stream growth, route long-running imports away from refresh jobs, and make worker concurrency/backpressure explicit.
 
@@ -40,7 +40,7 @@ Observed behavior:
 - Feed queries and scheduler queries lack the indexes needed for large catalogs. Current schema has unique constraints but not operational indexes on refresh due dates, subscription fanout, or inbox sort/filter paths.
 - Successful scheduled feed refreshes always set the next refresh to one hour. At 500K hourly feeds this implies about 139 refreshes/sec; at 1M hourly feeds, about 278 refreshes/sec. The current defaults enqueue at most dozens per minute.
 - `runFeedRefresh` may also enrich newly inserted items and calls Meili sync after each refresh. That makes scheduled refresh cost vary by feed and can amplify downstream load.
-- There is no per-host politeness limiter. A large refresh wave can overload a domain or get Kyomi blocked.
+- There is no per-host politeness limiter. A large refresh wave can overload a domain or get Pages blocked.
 
 Primary discrepancies:
 
@@ -291,7 +291,7 @@ import {
   OPML_JOBS_STREAM_KEY,
   getStreamKeyForJobType,
   normalizeQueueOptions,
-} from "@kyomi/worker";
+} from "@pages/worker";
 
 describe("queue routing", () => {
   test("routes feed refresh jobs separately from OPML jobs", () => {
@@ -323,7 +323,7 @@ export const FEED_REFRESH_JOBS_STREAM_KEY = "jobs:feed-refresh";
 export const OPML_JOBS_STREAM_KEY = "jobs:opml";
 export const JOBS_STREAM_KEY = FEED_REFRESH_JOBS_STREAM_KEY;
 
-export const JOBS_CONSUMER_GROUP = "kyomi-workers";
+export const JOBS_CONSUMER_GROUP = "pages-workers";
 export const JOBS_DEAD_LETTER_STREAM_KEY = "jobs:dead-letter";
 
 export function getStreamKeyForJobType(jobType: JobType): string {
@@ -511,8 +511,8 @@ Create `apps/api/src/app/jobs/refresh-scheduler.ts`:
 ```ts
 import { inArray, sql } from "drizzle-orm";
 import type { Redis } from "ioredis";
-import { feeds } from "@kyomi/db/schema";
-import { publishJob } from "@kyomi/worker";
+import { feeds } from "@pages/db/schema";
+import { publishJob } from "@pages/worker";
 import { db } from "@/database";
 import { env } from "@/config/env";
 import { logger } from "@/lib/logger";
@@ -961,7 +961,7 @@ Create `tests/api/integration/modules/feeds/host-limit.test.ts`:
 
 ```ts
 import { describe, expect, test } from "bun:test";
-import { createHostRateLimiter, createMemoryHostRateLimitStore } from "@kyomi/worker/ingestion";
+import { createHostRateLimiter, createMemoryHostRateLimitStore } from "@pages/worker/ingestion";
 
 describe("host rate limiter", () => {
   test("serializes same-host work across limiter instances sharing one store", async () => {
@@ -991,7 +991,7 @@ Create `tests/api/integration/modules/feeds/feed-refresh-policy.test.ts`:
 
 ```ts
 import { describe, expect, test } from "bun:test";
-import { shouldEnrichInsertedItems } from "@kyomi/worker/ingestion";
+import { shouldEnrichInsertedItems } from "@pages/worker/ingestion";
 
 describe("feed refresh policy", () => {
   test("does not enrich scheduled system refreshes by default", () => {
@@ -1305,7 +1305,7 @@ import {
   FEED_REFRESH_JOBS_STREAM_KEY,
   JOBS_CONSUMER_GROUP,
   OPML_JOBS_STREAM_KEY,
-} from "@kyomi/worker";
+} from "@pages/worker";
 
 export type QueueHealthRedis = {
   xlen(stream: string): Promise<number>;

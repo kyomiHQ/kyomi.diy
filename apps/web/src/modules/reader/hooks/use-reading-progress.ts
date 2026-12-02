@@ -8,8 +8,8 @@ import {
   createReadingSession,
   progressFromScroll,
   scrollTopForProgress,
-} from "@kyomi/reader/core";
-import type { ReadingPositionDto } from "@kyomi/reader/schemas/article";
+} from "@pages/reader/core";
+import type { ReadingPositionDto } from "@pages/reader/schemas/article";
 import { saveReadingProgress } from "@modules/articles/lib/api";
 import { updateReadingProgressCaches } from "@modules/articles/queries/cache";
 import { findReaderBody, measureReaderBody } from "@modules/reader/lib/progress";

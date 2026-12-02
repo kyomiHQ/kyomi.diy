@@ -1,4 +1,4 @@
-import type { ReadingProgressUpdateBody } from "@kyomi/reader/schemas/article";
+import type { ReadingProgressUpdateBody } from "@pages/reader/schemas/article";
 import type { AppStorage } from "@lib/storage";
 
 /** The body of `PUT /api/v1/articles/:articleId/progress`. */

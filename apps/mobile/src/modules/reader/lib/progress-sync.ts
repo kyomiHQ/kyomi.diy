@@ -1,4 +1,4 @@
-import type { ReadingProgressDto } from "@kyomi/reader/schemas/article";
+import type { ReadingProgressDto } from "@pages/reader/schemas/article";
 import type { ProgressBuffer, ProgressUpdate } from "./progress-buffer";
 
 export type ReadingProgressResult = ReadingProgressDto;

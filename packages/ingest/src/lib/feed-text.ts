@@ -10,7 +10,7 @@ import {
   stripTagMarkup,
 } from "./text-scan";
 import { compileArticleHtml } from "../document";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 import type { ParsedFeedItem } from "../services/feed/types";
 
 /**
@@ -47,10 +47,7 @@ function sanitizeStoredContent(value: string | null, baseUrl: string | null): st
   }
   const sanitized = looksLikeHtml(value)
     ? compileArticleHtml(value, { baseUrl }).html
-    : removeScriptsAndStyles(value)
-        .replace(/\son\w+="[^"]*"/gi, "")
-        .replace(/\son\w+='[^']*'/gi, "")
-        .trim();
+    : removeScriptsAndStyles(value).trim();
   return sanitized || null;
 }
 

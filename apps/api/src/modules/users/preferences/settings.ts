@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { eq } from "drizzle-orm";
-import { userPreferences } from "@kyomi/db";
+import { userPreferences } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { BadRequest } from "@shared/effect/errors";
 import { currentDate } from "@shared/effect/clock";

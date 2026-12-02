@@ -1,5 +1,5 @@
 {
-  "name": "@kyomi/api",
+  "name": "@pages/api",
   "version": "1.0.50",
   "private": true,
   "module": "src/index.ts",
@@ -29,9 +29,9 @@
   "dependencies": {
     "@elysiajs/cors": "^1.4.0",
     "@elysiajs/swagger": "^1.3.1",
-    "@kyomi/db": "workspace:*",
-    "@kyomi/ingest": "workspace:*",
-    "@kyomi/reader": "workspace:*",
+    "@pages/db": "workspace:*",
+    "@pages/ingest": "workspace:*",
+    "@pages/reader": "workspace:*",
     "@mozilla/readability": "^0.6.0",
     "@sinclair/typebox": "0.34.48",
     "@t3-oss/env-core": "^0.13.10",

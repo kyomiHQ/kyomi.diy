@@ -8,7 +8,7 @@ import {
   feedItems,
   feedUserStats,
   feeds,
-} from "@kyomi/db";
+} from "@pages/db";
 import { and, desc, eq, gte, inArray, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import type { ReadingStateRow } from "@modules/articles/progress/write";
 import { categoryLabelsFor } from "@modules/articles/read/labels";

@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { and, eq, inArray, lt, or, sql } from "drizzle-orm";
-import { opmlImports } from "@kyomi/db";
+import { opmlImports } from "@pages/db";
 import { Db } from "@adapters/db/service";
 
 const RECONCILE_PREPARE_BATCH = 20;

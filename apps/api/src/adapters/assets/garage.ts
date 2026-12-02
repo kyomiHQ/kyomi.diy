@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { Clock, Context, Effect, Layer } from "effect";
-import { imageAssets } from "@kyomi/db";
+import { imageAssets } from "@pages/db";
 import { AppConfig } from "@config/env/service";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
@@ -13,7 +13,7 @@ type AssetStore = {
   put: (source: string, asset: Asset, ttl: number, validators: Validators) => Effect.Effect<void>;
 };
 const disabled: AssetStore = { get: () => Effect.succeed(null), put: () => Effect.void };
-export const Assets = Context.Reference<AssetStore>("kyomi/Assets", {
+export const Assets = Context.Reference<AssetStore>("pages/Assets", {
   defaultValue: () => disabled,
 });
 const digest = (value: string | Uint8Array) => createHash("sha256").update(value).digest("hex");

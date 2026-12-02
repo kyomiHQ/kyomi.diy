@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { and, eq, gt, or } from "drizzle-orm";
-import { opmlImportItems, opmlImports } from "@kyomi/db";
+import { opmlImportItems, opmlImports } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { BadRequest } from "@shared/effect/errors";
 import { decodeOpmlFailureCursor, encodeOpmlFailureCursor } from "../cursor/failure";

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { compileArticleDocument } from "@kyomi/ingest/document";
-import { readerDocumentSchema } from "@kyomi/reader/document";
-import { isSafeMathSvg, MAX_MATH_SVG_LENGTH } from "@kyomi/reader/document/math-svg";
+import { compileArticleDocument } from "@pages/ingest/document";
+import { readerDocumentSchema } from "@pages/reader/document";
+import { isSafeMathSvg, MAX_MATH_SVG_LENGTH } from "@pages/reader/document/math-svg";
 
 type Inline = { type: string; tex?: string; svg?: string; mathml?: string; children?: Inline[] };
 

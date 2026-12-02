@@ -11,7 +11,7 @@ import type {
   OpmlUrlFailure,
 } from "./types";
 
-const PREFIX = "kyomi:opml";
+const PREFIX = "pages:opml";
 
 function taskBaseKey(taskId: string): string {
   return `${PREFIX}:task:${taskId}`;

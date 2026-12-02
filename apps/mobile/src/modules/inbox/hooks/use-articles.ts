@@ -10,7 +10,7 @@ import {
   exploreArticlesQueryKey,
   subscribedArticlesQueryKey,
 } from "@modules/articles/queries/keys";
-import type { ArticleListItemDto, CursorListResponseDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto, CursorListResponseDto } from "@pages/reader/schemas/article";
 
 export type ArticleScope = "subscribed" | "explore";
 

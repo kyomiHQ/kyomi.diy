@@ -2,13 +2,13 @@
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Dialog, DialogBackdrop, DialogPortal, DialogPrimitive } from "@kyomi/ui/components/dialog";
+import { Dialog, DialogBackdrop, DialogPortal, DialogPrimitive } from "@pages/ui/components/dialog";
 import {
   AnchoredToastProvider,
   ToastProvider,
   anchoredToastManager,
   toastManager,
-} from "@kyomi/ui/components/toast";
+} from "@pages/ui/components/toast";
 
 function toastNode(selector: string): Element {
   const node = document.querySelector(selector);

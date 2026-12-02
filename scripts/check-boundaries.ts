@@ -115,7 +115,7 @@ function checkFile(root: string, file: string): Violation[] {
     ) {
       violations.push({ file, specifier, reason: "packages must not import app internals" });
     }
-    if (specifier.includes("/src/") && specifier.startsWith("@kyomi/")) {
+    if (specifier.includes("/src/") && specifier.startsWith("@pages/")) {
       violations.push({
         file,
         specifier,
@@ -127,7 +127,7 @@ function checkFile(root: string, file: string): Violation[] {
       (specifier.startsWith("@modules/") ||
         specifier.startsWith("@adapters/") ||
         specifier.startsWith("@shared/") ||
-        specifier.startsWith("@kyomi/api"))
+        specifier.startsWith("@pages/api"))
     ) {
       violations.push({ file, specifier, reason: "ingest must not import API/http modules" });
     }

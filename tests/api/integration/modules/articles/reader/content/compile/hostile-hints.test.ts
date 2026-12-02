@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { compileArticleDocument } from "@kyomi/ingest/document";
+import { compileArticleDocument } from "@pages/ingest/document";
 import {
   languageFromContent,
   languageFromFilename,

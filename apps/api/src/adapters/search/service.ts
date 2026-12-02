@@ -46,7 +46,7 @@ export type FeedSearchShape = {
  * call; the index is created once per layer (concurrent first calls wait for the same creation, a
  * failed one is retried by the next call). Every request has a finite timeout.
  */
-export class FeedSearch extends Context.Service<FeedSearch, FeedSearchShape>()("kyomi/FeedSearch") {
+export class FeedSearch extends Context.Service<FeedSearch, FeedSearchShape>()("pages/FeedSearch") {
   static readonly layer = Layer.effect(
     FeedSearch,
     Effect.gen(function* () {

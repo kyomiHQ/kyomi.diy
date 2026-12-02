@@ -30,7 +30,7 @@ describe("RateLimiter", () => {
 
     expect(evalMock.mock.calls[0]?.slice(1)).toEqual([
       1,
-      "kyomi:rate-limit:test.bucket:user-1",
+      "pages:rate-limit:test.bucket:user-1",
       "60000",
     ]);
   });

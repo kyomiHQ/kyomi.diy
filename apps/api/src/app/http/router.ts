@@ -9,7 +9,7 @@ import { createApiV1Router } from "./v1";
 /** Root HTTP plugin: operational endpoints + versioned product API. */
 export function createHttpRouter(runtime: AppRuntime) {
   return new Elysia({
-    name: "kyomi.http",
+    name: "pages.http",
   })
     .use(healthPlugin(runtime))
     .use(faviconPlugin(runtime))

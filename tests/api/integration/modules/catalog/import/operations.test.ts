@@ -10,7 +10,7 @@ import { UpstreamError } from "@shared/effect/errors";
 import { fakeDb, recordingLogger } from "@api-tests/support/layers";
 import { recordingDb } from "../fakes";
 
-const directory = mkdtempSync(join(tmpdir(), "kyomi-catalog-import-"));
+const directory = mkdtempSync(join(tmpdir(), "pages-catalog-import-"));
 afterAll(() => rmSync(directory, { recursive: true, force: true }));
 
 let fileCount = 0;

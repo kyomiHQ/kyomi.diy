@@ -1,5 +1,5 @@
-import { formatRemainingMinutes, isContinuingReading } from "@kyomi/reader/core";
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import { formatRemainingMinutes, isContinuingReading } from "@pages/reader/core";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 
 export const CONTINUE_READING_LABEL = "Continue reading";
 

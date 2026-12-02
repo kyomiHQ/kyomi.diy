@@ -4,7 +4,7 @@
 // hint and filename stripped from the block under test, and scores the result against that
 // hint. It needs no database: export the corpus once with the query below, then run
 //
-//   docker exec kyomi-postgres psql -U postgres -d kyomi -Atc \
+//   docker exec pages-postgres psql -U postgres -d pages -Atc \
 //     "select json_build_object('id', id, 'body', coalesce(content_raw, content)) \
 //      from feed_items where coalesce(content_raw, content) like '%<pre%'" > corpus.jsonl
 //   bun scripts/evals/code-language/run-eval.ts --corpus corpus.jsonl [--sample 60] [--seed 1]
@@ -21,14 +21,14 @@ import {
   createDraft,
   createLowerContext,
   lowerHtml,
-} from "@kyomi/ingest/document";
+} from "@pages/ingest/document";
 import {
   classifyCode,
   collectCodeEntries,
   priorFrom,
 } from "../../../packages/ingest/src/document/code-classify";
 import { resolveLanguage } from "../../../packages/ingest/src/document/code-language";
-import { ARTICLE_DOCUMENT_PASSES } from "@kyomi/ingest/document";
+import { ARTICLE_DOCUMENT_PASSES } from "@pages/ingest/document";
 
 type Row = { id: string; f?: string; body?: string; b?: string };
 

@@ -48,12 +48,12 @@ describe("compiler pass: strip-chrome", () => {
     const { html } = runPass(
       "strip-chrome",
       `<figure><span>Press enter or click to view image in full size</span><img src="a.png" alt=""></figure>
-       <h2 id="kyomi-config">Configuration<a href="#kyomi-config">​</a></h2>
-       <pre><code><a id="kyomi-line-1" href="#kyomi-line-1"></a>./install.sh <a href="#kyomi-line-1">ref</a></code></pre>`,
+       <h2 id="pages-config">Configuration<a href="#pages-config">​</a></h2>
+       <pre><code><a id="pages-line-1" href="#pages-line-1"></a>./install.sh <a href="#pages-line-1">ref</a></code></pre>`,
     );
 
     expect(html).not.toContain("Press enter");
-    expect(html).toContain('<h2 id="kyomi-config">Configuration</h2>');
+    expect(html).toContain('<h2 id="pages-config">Configuration</h2>');
     expect(html).toContain("<pre><code>./install.sh ref</code></pre>");
   });
 

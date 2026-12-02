@@ -59,7 +59,7 @@ const listSessions = Effect.fn("auth.listSessions")(function* (
 
 export function authRoutes(runtime: AuthRuntime) {
   return new Elysia({
-    name: "kyomi.auth.routes",
+    name: "pages.auth.routes",
   })
     .use(requestObservationPlugin(runtime))
     .use(effectPlugin(runtime))

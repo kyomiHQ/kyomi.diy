@@ -82,4 +82,4 @@ computed by Base UI, Motion, or a browser measurement are instance state.
 
 - CSS variables and namespaced utilities use Tailwind's `@theme inline` and `@theme static` behavior. [Tailwind theme variables](https://tailwindcss.com/docs/theme)
 - Base UI supplies unstyled React parts, state selectors and positioned CSS variables. [Base UI styling](https://base-ui.com/react/handbook/styling)
-- Coss is a source registry. Kyomi's component files are locally owned. [Coss UI introduction](https://coss.com/ui/docs)
+- Coss is a source registry. Pages's component files are locally owned. [Coss UI introduction](https://coss.com/ui/docs)

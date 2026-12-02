@@ -5,7 +5,7 @@ import {
   HttpClientRequest,
   type HttpClientResponse,
 } from "effect/http";
-import { pinnedFetch } from "@kyomi/ingest/lib/outbound";
+import { pinnedFetch } from "@pages/ingest/lib/outbound";
 import { UpstreamError } from "@shared/effect/errors";
 import { assertHttpOrHttpsUrl } from "./http";
 import { checkOutboundUrl, UnsafeOutboundUrl } from "./outbound";

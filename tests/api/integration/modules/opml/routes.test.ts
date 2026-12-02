@@ -315,7 +315,7 @@ describe("GET /opml/export", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("application/xml; charset=utf-8");
     expect(response.headers.get("content-disposition")).toBe(
-      'attachment; filename="kyomi-subscriptions.opml"',
+      'attachment; filename="pages-subscriptions.opml"',
     );
     expect(await response.text()).toContain("https://example.com/route.xml");
   });

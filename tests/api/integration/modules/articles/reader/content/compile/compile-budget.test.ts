@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { compileArticleDocument, compileArticleHtml } from "@kyomi/ingest/document";
+import { compileArticleDocument, compileArticleHtml } from "@pages/ingest/document";
 import {
   highlightCode,
   MAX_DOCUMENT_HIGHLIGHT_MS,
@@ -106,7 +106,7 @@ describe("compile passes scale linearly", () => {
       { baseUrl: BASE },
     ).html;
 
-    expect(html).toContain('data-kyomi-filename="app.ts"');
+    expect(html).toContain('data-pages-filename="app.ts"');
   });
 });
 

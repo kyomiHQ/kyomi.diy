@@ -2,10 +2,10 @@
 
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
-import type { InboxDensityDto, InboxTimestampDisplayDto } from "@kyomi/reader/schemas";
+import type { InboxDensityDto, InboxTimestampDisplayDto } from "@pages/reader/schemas";
 import { Item } from "@modules/inbox/components/item";
 import type { InboxFilter, InboxItem } from "@modules/articles/lib/api";
-import { Skeleton } from "@kyomi/ui/components/skeleton";
+import { Skeleton } from "@pages/ui/components/skeleton";
 import { getSectionClassNames, getTypography } from "@modules/articles/lib/typography";
 import {
   DEFAULT_SKELETON_ROWS,

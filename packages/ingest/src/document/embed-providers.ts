@@ -1,4 +1,4 @@
-import type { ARTICLE_EMBED_PROVIDERS } from "@kyomi/reader/sanitization";
+import type { ARTICLE_EMBED_PROVIDERS } from "@pages/reader/sanitization";
 
 export type EmbedProvider = (typeof ARTICLE_EMBED_PROVIDERS)[number];
 

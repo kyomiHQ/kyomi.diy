@@ -1,7 +1,7 @@
 "use client";
 
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@kyomi/ui/components/empty";
-import { getUserSafeErrorMessage } from "@kyomi/reader/lib/errors";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@pages/ui/components/empty";
+import { getUserSafeErrorMessage } from "@pages/reader/lib/errors";
 
 export function ErrorState({ error }: { error: unknown }) {
   return (

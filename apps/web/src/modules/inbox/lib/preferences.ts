@@ -4,7 +4,7 @@ import type {
   InboxPreferencesDto,
   InboxTimestampDisplayDto,
   InboxTimestampHourCycleDto,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 import { getUserPreferences, updateUserPreferences } from "@modules/preferences/lib/api";
 
 const MIN_INBOX_FONT_SIZE_PX = 14;

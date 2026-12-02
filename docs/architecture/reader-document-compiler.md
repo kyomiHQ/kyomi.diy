@@ -1,19 +1,19 @@
 # Reader Document Compiler
 
 Status: accepted 2026-10-20. Phase 0 shipped passes 2–6, 8, and 9 in
-`packages/ingest/src/document/` (`@kyomi/ingest/document`), wired into feed refresh, extraction, and
+`packages/ingest/src/document/` (`@pages/ingest/document`), wired into feed refresh, extraction, and
 clip writes (plan: `docs/superpowers/plans/2026-10-20-reader-sanitizer-v2.md`). Phase 1 compiler
 (2026-10-24) adds pass 7 and the Stage C passes 10–18 behind `compileArticleDocument`, which returns
 the sanitized HTML and a validated KDM document; storing, serving, and rendering the document are
 tracked in their own sessions. The schema is `packages/reader/src/core/document/`, exported as
-`@kyomi/reader/document`.
+`@pages/reader/document`.
 
 ## Goal
 
-Compile every article body once, at ingest, into the Kyomi Document Model (KDM): a typed,
+Compile every article body once, at ingest, into the Pages Document Model (KDM): a typed,
 renderer-neutral tree. The target is semantic fidelity with the source: every element the author
 published appears in order with its intent (wide image, pull quote, gallery, footnote, embed,
-math, code language) rendered in Kyomi typography. Pixel fidelity stays the job of "Original" mode.
+math, code language) rendered in Pages typography. Pixel fidelity stays the job of "Original" mode.
 
 The compiler replaces work that is currently split across three places and runs after paint:
 
@@ -29,10 +29,10 @@ The compiler replaces work that is currently split across three places and runs 
 | Concern                                                      | Owner                                                                                  |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | KDM schema and types (runtime-neutral contract)              | `packages/reader/src/core/document/`                                                   |
-| Compiler and passes (Node-only: linkedom, Shiki, KaTeX)      | `packages/ingest/src/document/`, exported as `@kyomi/ingest/document`                  |
+| Compiler and passes (Node-only: linkedom, Shiki, KaTeX)      | `packages/ingest/src/document/`, exported as `@pages/ingest/document`                  |
 | Calling the compiler on refresh, extraction, clips, backfill | `apps/api` ingestion and `articles/reader/extraction`                                  |
 | `content_document`, `document_version`, retained raw source  | `packages/db/src/schema/articles.ts`                                                   |
-| Renderers                                                    | `packages/reader/src/web` (React blocks on `@kyomi/ui`), `packages/reader/src/webview` |
+| Renderers                                                    | `packages/reader/src/web` (React blocks on `@pages/ui`), `packages/reader/src/webview` |
 
 Markdown stays on `@tanstack/markdown` (exact pin, per decision D1-A in
 `docs/superpowers/plans/2026-09-13-tanstack-markdown-migration.md`). Its AST is lowered to KDM
@@ -45,10 +45,10 @@ Phase 0 runs pass 4 (`unlazy-media`) before pass 3 (`resolve-urls`) so promoted 
 resolved too; see `ARTICLE_COMPILE_PASSES` in `packages/ingest/src/document/compile.ts`.
 
 Status: passes 2–9 (stage B) and 10–18 (stage C) are shipped. Beyond the table, pass 3 also
-rewrites ids to `kyomi-` anchors and fixes in-page links, pass 6 also records task-list state
-(`li[data-kyomi-checked]`) and drops Chroma line-number gutters and publisher token colours, and
+rewrites ids to `pages-` anchors and fixes in-page links, pass 6 also records task-list state
+(`li[data-pages-checked]`) and drops Chroma line-number gutters and publisher token colours, and
 pass 8 also drops `label` and MathML `annotation-xml`. Pass 7 also labels callouts, pullquotes,
-captions, credits, sidenotes, and footnote containers (`data-kyomi-callout`, `data-kyomi-role`),
+captions, credits, sidenotes, and footnote containers (`data-pages-callout`, `data-pages-role`),
 because the sanitizer removes the classes they come from; its publisher adapters (Ghost, WordPress,
 Substack) rewrite bookmark cards, toggles, classic captions, and player chrome. The new hints are
 why `ARTICLE_HTML_SANITIZER_VERSION` is `article-html-v3`. Pass 11 groups the images of one
@@ -56,7 +56,7 @@ paragraph into a gallery. Pass 12 matches footnote bodies by anchor, so Markdown
 lists, Substack footnotes, and authored sidenotes share one path. Pass 10 lowers a one-row
 LaTeXML-style equation table to a display `math` block. Pass 13 uses Shiki's Oniguruma engine; the
 JavaScript engine tokenized a language differently on its first call. Read paths never run these
-passes; they re-apply the policy and strip `data-kyomi-*` unless the row's stored sanitizer version
+passes; they re-apply the policy and strip `data-pages-*` unless the row's stored sanitizer version
 is current. Stage A and B operate on a linkedom DOM, stage C on KDM.
 
 `compileArticleDocument(input)` (async) runs stages A–C and returns
@@ -74,18 +74,18 @@ HTML body is always returned. `ARTICLE_COMPILER_VERSION` is `${sanitizer version
 ### Stage B: DOM passes (HTML path, before and through sanitizing)
 
 Several fidelity signals (iframe `src`, publisher classes, `data-*` language hints) are deleted by
-the sanitizer, so they are captured first as compiler-owned `data-kyomi-*` attributes.
+the sanitizer, so they are captured first as compiler-owned `data-pages-*` attributes.
 
 | #   | Pass                 | Does                                                                                                                                                                                                                                                                                                                  | Security note                                                      |
 | --- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| 2   | `strip-reserved`     | Removes every incoming `data-kyomi-*` attribute and `kyomi-*` element.                                                                                                                                                                                                                                                | Required: otherwise a feed could forge compiler hints.             |
+| 2   | `strip-reserved`     | Removes every incoming `data-pages-*` attribute and `pages-*` element.                                                                                                                                                                                                                                                | Required: otherwise a feed could forge compiler hints.             |
 | 3   | `resolve-urls`       | Absolutizes `href`, `src`, `srcset`, `poster` against `baseUrl`; drops non-http(s). Keeps `#fragment` links for pass 11.                                                                                                                                                                                              | Replaces the two duplicated resolvers.                             |
 | 4   | `unlazy-media`       | Promotes `data-src`, `data-srcset`, `data-lazy-src`, and `<noscript>` fallback images to real attributes.                                                                                                                                                                                                             | Many publishers ship placeholder `src` values.                     |
-| 5   | `recognize-embeds`   | Turns provider iframes, `blockquote.twitter-tweet` / `instagram-media` / `tiktok-embed` / `bluesky-embed`, Gist scripts, and bare-link paragraphs into `figure[data-kyomi-embed][data-kyomi-url]` holding a plain link to the post; a CMS figure that holds only the embed is reused.                                 | Only the canonical URL survives; source iframe `src` is discarded. |
-| 6   | `capture-code-hints` | Reads `language-*`, `lang-*`, `highlight-source-*`, `brush:`, `data-lang`, WordPress and Prism hints, filenames from titles or captions, and highlighted lines into `data-kyomi-lang`, `-filename`, `-lines`.                                                                                                         |                                                                    |
-| 7   | `capture-layout`     | Maps `alignwide`/`alignfull`/`alignleft`/`alignright`, Ghost `kg-width-*`, `wp-block-gallery`, `wp-block-media-text`, Substack and Medium figure markup into `data-kyomi-placement` / `-gallery` / `-media-text`. Publisher adapters (keyed by host or `generator` meta) hook in here.                                |                                                                    |
+| 5   | `recognize-embeds`   | Turns provider iframes, `blockquote.twitter-tweet` / `instagram-media` / `tiktok-embed` / `bluesky-embed`, Gist scripts, and bare-link paragraphs into `figure[data-pages-embed][data-pages-url]` holding a plain link to the post; a CMS figure that holds only the embed is reused.                                 | Only the canonical URL survives; source iframe `src` is discarded. |
+| 6   | `capture-code-hints` | Reads `language-*`, `lang-*`, `highlight-source-*`, `brush:`, `data-lang`, WordPress and Prism hints, filenames from titles or captions, and highlighted lines into `data-pages-lang`, `-filename`, `-lines`.                                                                                                         |                                                                    |
+| 7   | `capture-layout`     | Maps `alignwide`/`alignfull`/`alignleft`/`alignright`, Ghost `kg-width-*`, `wp-block-gallery`, `wp-block-media-text`, Substack and Medium figure markup into `data-pages-placement` / `-gallery` / `-media-text`. Publisher adapters (keyed by host or `generator` meta) hook in here.                                |                                                                    |
 | 8   | `strip-chrome`       | Removes carousel dots, share bars, author cards, newsletter CTAs, Medium "click to view" placeholders. Counts each removal in `diagnostics.droppedElements`.                                                                                                                                                          | Conservative: never matches whole-article wrappers.                |
-| 9   | `sanitize`           | neosanitize with the v2 allowlist (adds `b i u s del ins kbd var small cite q time dl dt dd caption tfoot picture source video audio`, extended MathML, `srcset sizes start datetime poster id`). Keeps `data-kyomi-*` hints only because pass 2 guaranteed they are compiler-made; `kyomi-*` elements never survive. | Bumps `ARTICLE_HTML_SANITIZER_VERSION`.                            |
+| 9   | `sanitize`           | neosanitize with the v2 allowlist (adds `b i u s del ins kbd var small cite q time dl dt dd caption tfoot picture source video audio`, extended MathML, `srcset sizes start datetime poster id`). Keeps `data-pages-*` hints only because pass 2 guaranteed they are compiler-made; `pages-*` elements never survive. | Bumps `ARTICLE_HTML_SANITIZER_VERSION`.                            |
 
 ### Stage C: lowering and KDM passes
 
@@ -96,7 +96,7 @@ the sanitizer, so they are captured first as compiler-owned `data-kyomi-*` attri
 | 12  | `footnotes` | Collects definitions (`.footnotes`, `#fn*` targets, Markdown `[^n]`), rewrites references to `footnoteRef`, assigns stable `fn-*` anchors, marks sidenotes when the source authored them.                                                                                 |
 | 13  | `code`      | Resolves the language: explicit hint, then filename extension, then shebang or modeline, else `null` with `languageSource: "none"`. A server-side classifier is deferred (decision 7). Highlights with pinned Shiki into dual-theme tokens; skips tokens past a size cap. |
 | 14  | `math`      | Finds explicit delimiters in text outside code. TeX → KaTeX `htmlAndMathml` with `trust: false` and expansion limits into `rendered`; render errors keep `tex` only. Publisher MathML is kept as `mathml`. No implicit-TeX guessing in prose.                             |
-| 15  | `embeds`    | Lowers `kyomi-embed` to `embed` blocks. Builds `frameUrl` only from the provider allowlist template (e.g. `youtube-nocookie.com/embed/{id}`). Unknown providers become `linkCard`.                                                                                        |
+| 15  | `embeds`    | Lowers `pages-embed` to `embed` blocks. Builds `frameUrl` only from the provider allowlist template (e.g. `youtube-nocookie.com/embed/{id}`). Unknown providers become `linkCard`.                                                                                        |
 | 16  | `normalize` | Merges adjacent text, trims whitespace, drops empty nodes, unwraps nested links, removes a leading heading equal to `meta.title`, shifts headings so the shallowest is 2, moves a duplicated hero image to `meta.leadImage`.                                              |
 | 17  | `derive`    | Fills `features`, `wordCount`, `readingMinutes`, and `diagnostics.htmlBlocks`.                                                                                                                                                                                            |
 | 18  | `validate`  | `readerDocumentSchema.parse` plus invariants Zod cannot express (below). On failure, persist nothing new and fall back to the current `text` body with a warning.                                                                                                         |
@@ -150,7 +150,7 @@ the sanitizer, so they are captured first as compiler-owned `data-kyomi-*` attri
 3. **Math output:** stored KaTeX `htmlAndMathml`, with KaTeX CSS loaded only when
    `features.math`. Temml MathML-only output was rejected for browser-dependent rendering.
 4. **Table cells** hold blocks, so publisher tables with lists survive.
-5. **Entrypoint:** `@kyomi/reader/document`, so importing `@kyomi/reader/core` does not pull in Zod.
+5. **Entrypoint:** `@pages/reader/document`, so importing `@pages/reader/core` does not pull in Zod.
 6. **`html` escape hatch:** kept, counted in `diagnostics.htmlBlocks`, and driven toward zero by
    the corpus.
 7. **Language classifier:** deferred. Phase 1 ships the explicit, filename, and shebang chain only;

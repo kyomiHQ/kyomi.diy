@@ -1,6 +1,6 @@
 import { Clock, Duration, Effect, Schedule } from "effect";
 import { and, eq, sql } from "drizzle-orm";
-import { feeds } from "@kyomi/db";
+import { feeds } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { JobQueue } from "@adapters/queue/service";

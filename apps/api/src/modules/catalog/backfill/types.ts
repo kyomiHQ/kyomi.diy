@@ -1,4 +1,4 @@
-import type { ClassifierModelInfo, EmbeddingClassifierConfig } from "@kyomi/ingest";
+import type { ClassifierModelInfo, EmbeddingClassifierConfig } from "@pages/ingest";
 
 export type BackfillClassifierMethod = "keyword" | "embedding";
 

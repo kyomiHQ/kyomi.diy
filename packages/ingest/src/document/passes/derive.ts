@@ -1,4 +1,4 @@
-import type { ReaderDocument, ReaderEmbedProvider, ReaderInline } from "@kyomi/reader/document";
+import type { ReaderDocument, ReaderEmbedProvider, ReaderInline } from "@pages/reader/document";
 import type { DocumentDraft, DocumentPass } from "../document-draft";
 import { blocksText, mapOwnInlines, mapInlineTree, walkBlocks } from "../kdm-tree";
 

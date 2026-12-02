@@ -2,7 +2,7 @@
 
 import { act, renderHook, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { ToastProvider, toastManager } from "@kyomi/ui/components/toast";
+import { ToastProvider, toastManager } from "@pages/ui/components/toast";
 import { queryKeys } from "@lib/query/keys";
 import { useInboxArrival } from "@modules/onboarding/hooks/use-inbox-arrival";
 
@@ -30,7 +30,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
   }),
 }));
 
-vi.mock("@kyomi/ui/hooks/use-media-query", () => ({ useMediaQuery: () => false }));
+vi.mock("@pages/ui/hooks/use-media-query", () => ({ useMediaQuery: () => false }));
 vi.mock("@integrations/better-auth/provider", () => ({
   useAuth: () => ({ user: { id: "reader" } }),
 }));

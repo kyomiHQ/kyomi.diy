@@ -2,10 +2,10 @@ import { DateTime, Effect } from "effect";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { JobQueue } from "@adapters/queue/service";
-import { feedItems } from "@kyomi/db";
+import { feedItems } from "@pages/db";
 import { serializeError } from "@shared/errors/serialize";
 import { and, eq, inArray, isNull } from "drizzle-orm";
-import type { ArticleExtractionJob } from "@kyomi/ingest";
+import type { ArticleExtractionJob } from "@pages/ingest";
 
 type ExtractionPrefetchReason = NonNullable<ArticleExtractionJob["payload"]["reason"]>;
 

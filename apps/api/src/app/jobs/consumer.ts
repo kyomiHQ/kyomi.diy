@@ -1,5 +1,5 @@
 import { Effect, Layer } from "effect";
-import { ARTICLE_TRANSLATION_JOBS_STREAM_KEY, FEED_REFRESH_JOBS_STREAM_KEY } from "@kyomi/ingest";
+import { ARTICLE_TRANSLATION_JOBS_STREAM_KEY, FEED_REFRESH_JOBS_STREAM_KEY } from "@pages/ingest";
 import { TRANSLATION_LEASE_MS } from "@modules/articles/reader/translations/store";
 import { developmentSchemaReady } from "@adapters/db/guard";
 import { AppLogger } from "@adapters/logger/service";

@@ -72,7 +72,7 @@ test.skipIf(!url)(
 test.skipIf(!url)(
   "a first subscription fetches the full feed despite a preview ETag",
   async () => {
-    const { runFeedRefresh } = await import("@kyomi/ingest");
+    const { runFeedRefresh } = await import("@pages/ingest");
     const network = globalThis.fetch;
     const seen: (string | null)[] = [];
     const source = "https://93.184.216.34";

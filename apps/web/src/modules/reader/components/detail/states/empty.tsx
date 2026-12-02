@@ -6,8 +6,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@kyomi/ui/components/empty";
-import { EmptyStateIcon } from "@kyomi/ui/icons/empty-state";
+} from "@pages/ui/components/empty";
+import { EmptyStateIcon } from "@pages/ui/icons/empty-state";
 
 const EMPTY_STATE_BODY_COPY =
   "Stories from your feeds appear here so you can preview them before opening the original source.";

@@ -7,5 +7,5 @@
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource-variable/newsreader/wght.css";
 @import "@fontsource-variable/newsreader/wght-italic.css";
-@import "@kyomi/reader/web/styles.css";
-@import "@kyomi/ui/globals.css";
+@import "@pages/reader/web/styles.css";
+@import "@pages/ui/globals.css";

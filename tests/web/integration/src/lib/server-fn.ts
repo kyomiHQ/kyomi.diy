@@ -26,4 +26,4 @@ export function createServerFn() {
   return builder;
 }
 
-export const getRequestHeaders = () => new Headers({ cookie: "kyomi.session=victim" });
+export const getRequestHeaders = () => new Headers({ cookie: "pages.session=victim" });

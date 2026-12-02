@@ -1,4 +1,4 @@
-import type { ReaderDocument } from "@kyomi/reader/document";
+import type { ReaderDocument } from "@pages/reader/document";
 import {
   ARTICLE_COMPILER_VERSION,
   compileArticleDocument,

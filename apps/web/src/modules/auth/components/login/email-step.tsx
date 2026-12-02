@@ -1,8 +1,8 @@
-import { Button } from "@kyomi/ui/components/button";
+import { Button } from "@pages/ui/components/button";
 import { AccountHeading } from "./layout";
-import { Form } from "@kyomi/ui/components/form";
-import { Field, FieldError, FieldLabel } from "@kyomi/ui/components/field";
-import { InputPrimitive } from "@kyomi/ui/components/input";
+import { Form } from "@pages/ui/components/form";
+import { Field, FieldError, FieldLabel } from "@pages/ui/components/field";
+import { InputPrimitive } from "@pages/ui/components/input";
 import { getFieldErrorMessage } from "@modules/auth/schema";
 import type { useEmailForm } from "./hooks";
 
@@ -15,7 +15,7 @@ export function EmailStep({
 }) {
   return (
     <>
-      <AccountHeading title={register ? "Create your Kyomi account" : "Sign in to Kyomi"}>
+      <AccountHeading title={register ? "Create your Pages account" : "Sign in to Pages"}>
         {register
           ? "Enter your email to get started."
           : "Enter your email to receive a sign-in code."}

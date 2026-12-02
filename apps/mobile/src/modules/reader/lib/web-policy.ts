@@ -1,4 +1,4 @@
-import { normalizeSafeHttpUrl } from "@kyomi/reader/core";
+import { normalizeSafeHttpUrl } from "@pages/reader/core";
 
 /**
  * Navigation policy for the Expo DOM components (`*.dom.tsx`), which run in a WebView.

@@ -1,4 +1,4 @@
-# @kyomi/web
+# @pages/web
 
 the web client. built with TanStack Start.
 
@@ -51,6 +51,6 @@ env is loaded with `dotenvx` from `docker/.env` and `apps/web/.env`. there is no
 
 ## notes
 
-- UI primitives come from `@kyomi/ui/components/*` (see `packages/ui/README.md`).
-- article rendering comes from `@kyomi/reader`.
+- UI primitives come from `@pages/ui/components/*` (see `packages/ui/README.md`).
+- article rendering comes from `@pages/reader`.
 - `src/routeTree.gen.ts` is generated; don't edit it by hand.

@@ -116,7 +116,7 @@ export function createReaderMarkdownExtension(
   openLinksInNewTab = true,
 ): MarkdownExtension {
   return {
-    name: "kyomi-reader-markdown",
+    name: "pages-reader-markdown",
     transformDocument: (document) => transformDocument(document, baseUrl),
     renderHtml: (node, context) => {
       if (node.type !== "link" || !openLinksInNewTab) {

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
-import { useSquircle } from "@kyomi/ui/lib/squircle";
-import { cn } from "@kyomi/ui/lib/utils";
+import { useSquircle } from "@pages/ui/lib/squircle";
+import { cn } from "@pages/ui/lib/utils";
 
 const MAX_VISIBLE_CHIPS = 2;
 

@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { articleClips, feedItemUserState, feedItems, feedSubscriptions } from "@kyomi/db";
+import { articleClips, feedItemUserState, feedItems, feedSubscriptions } from "@pages/db";
 import { and, eq, gte, inArray, lt, sql, type SQL } from "drizzle-orm";
 import { currentDate } from "@shared/effect/clock";
 import { Db, type Database } from "@adapters/db/service";

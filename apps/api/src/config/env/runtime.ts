@@ -1,5 +1,5 @@
 import { createEnv } from "@t3-oss/env-core";
-import { isBlockedOutboundHostname } from "@kyomi/ingest/lib/outbound";
+import { isBlockedOutboundHostname } from "@pages/ingest/lib/outbound";
 import z from "zod";
 
 const booleanFromEnv = z.preprocess((value) => {
@@ -312,7 +312,7 @@ export function loadEnv(source: RawEnv = process.env) {
       FEATURE_SELF_HOSTING_SETUP: booleanFromEnv.default(false),
 
       // Public developer API settings.
-      PUBLIC_API_KEY_PREFIX: z.string().min(1).default("kyomi_pk_"),
+      PUBLIC_API_KEY_PREFIX: z.string().min(1).default("pages_pk_"),
       PUBLIC_API_DEFAULT_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
       PUBLIC_API_DEFAULT_RATE_LIMIT_PER_DAY: z.coerce.number().int().positive().default(10_000),
 

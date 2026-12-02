@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Effect } from "effect";
-import { EMBEDDING_CLASSIFIER_MODEL_ID } from "@kyomi/ingest";
+import { EMBEDDING_CLASSIFIER_MODEL_ID } from "@pages/ingest";
 import { parseBackfillArgs, summarizeBackfill } from "@modules/catalog/backfill/cli";
 
 const parse = (...flags: string[]) =>

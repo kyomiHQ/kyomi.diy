@@ -1,6 +1,6 @@
 import type { Env } from "@config/env/runtime";
 
-export const AUTH_CAPABILITIES_HEADER = "x-kyomi-auth-capabilities";
+export const AUTH_CAPABILITIES_HEADER = "x-pages-auth-capabilities";
 
 export type AuthCapabilities = {
   google: boolean;

@@ -7,7 +7,7 @@ import {
   logApiResponseError,
   resolveApiUrl,
 } from "@lib/api";
-import { formatErrorForLog, readResponseErrorSummary } from "@kyomi/reader/lib/errors";
+import { formatErrorForLog, readResponseErrorSummary } from "@pages/reader/lib/errors";
 import {
   AUTH_CAPABILITIES_HEADER,
   DEFAULT_AUTH_CAPABILITIES,

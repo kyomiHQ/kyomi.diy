@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
 import { patch } from "@modules/users/onboarding/schemas";
-import { starterBundles as bundles } from "@kyomi/ingest/ingestion/starter-bundles";
+import { starterBundles as bundles } from "@pages/ingest/ingestion/starter-bundles";
 import { TakenUsernames } from "@modules/users/onboarding/usernames";
 
 test("drafts accept individual fields and report invalid selections", () => {
-  expect(patch.parse({ username: " @Kyomi_User " })).toEqual({ username: "kyomi_user" });
+  expect(patch.parse({ username: " @Pages_User " })).toEqual({ username: "pages_user" });
   expect(patch.parse({ bundleIds: ["design", "climate", "culture", "business"] })).toEqual({
     bundleIds: ["design", "climate", "culture", "business"],
   });

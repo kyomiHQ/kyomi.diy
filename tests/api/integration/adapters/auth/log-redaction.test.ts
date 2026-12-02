@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { drizzle } from "drizzle-orm/node-postgres";
-import * as schema from "@kyomi/db";
+import * as schema from "@pages/db";
 import { createAuth } from "@adapters/auth/instance";
 import { loadEnv } from "@config/env/runtime";
 import type { Database } from "@adapters/db/service";
@@ -14,7 +14,7 @@ import type { Database } from "@adapters/db/service";
 const VICTIM = "victim@example.com";
 const env = loadEnv({
   NODE_ENV: "test",
-  DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/kyomi_test",
+  DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/pages_test",
   REDIS_URL: "redis://127.0.0.1:6379",
   WEB_ORIGIN: "http://localhost:3000",
   BETTER_AUTH_SECRET: "k9Zq!x7Lm2#Vb8Rt4Yw6Uc1Nd3Hf5Jg0Pa",

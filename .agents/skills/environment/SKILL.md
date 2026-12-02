@@ -1,6 +1,6 @@
 ---
 name: environment
-description: Add, change, validate, encrypt, document, or debug Kyomi environment variables and feature flags. Use for docker/.env and docker/.env.example, apps/api/.env and its typed runtime schema, apps/web/.env and browser-safe configuration, dotenvx get or set workflows, encrypted values and key handling, Compose configuration, Drizzle environment loading, CI environment preparation, Turbo task environment contracts, missing or paired configuration, and distinguishing public values from secrets. Pair with the owning app or package skill and security for secret or trust-boundary changes.
+description: Add, change, validate, encrypt, document, or debug Pages environment variables and feature flags. Use for docker/.env and docker/.env.example, apps/api/.env and its typed runtime schema, apps/web/.env and browser-safe configuration, dotenvx get or set workflows, encrypted values and key handling, Compose configuration, Drizzle environment loading, CI environment preparation, Turbo task environment contracts, missing or paired configuration, and distinguishing public values from secrets. Pair with the owning app or package skill and security for secret or trust-boundary changes.
 ---
 
 # Environment
@@ -60,7 +60,7 @@ bun run dotenvx get KEY -f apps/api/.env
 
 - Select `docker/.env`, `apps/api/.env`, or `apps/web/.env` according to ownership.
 - Let `dotenvx set` encrypt by default. Append `--plain` only when plaintext is intentionally safe.
-- Do not use generic `bunx` examples for encrypted Kyomi get or set operations.
+- Do not use generic `bunx` examples for encrypted Pages get or set operations.
 - Do not print, paste, decrypt, or request a real secret in agent logs or chat. Ask the repository
   owner to run `set` in a trusted shell when plaintext must stay outside the agent context.
 - Never commit `.env.keys`, `DOTENV_PRIVATE_KEY`, decrypted output, or production credentials.

@@ -4,8 +4,8 @@ import { usePreferredLocale } from "@lib/locale";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
-import { logClientError, readResponseErrorSummary } from "@kyomi/reader/lib/errors";
-import { toastManager } from "@kyomi/ui/components/toast";
+import { logClientError, readResponseErrorSummary } from "@pages/reader/lib/errors";
+import { toastManager } from "@pages/ui/components/toast";
 import {
   authSessionsQueryKey,
   parseSessionsResponse,

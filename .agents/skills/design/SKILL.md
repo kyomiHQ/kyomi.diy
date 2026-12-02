@@ -1,6 +1,6 @@
 ---
 name: design
-description: Shape, implement, critique, audit, or polish Kyomi interfaces across apps/web, apps/mobile, packages/ui, and packages/reader. Use for information architecture, typography, color, layout, responsive reader and inbox behavior, accessibility, component states, icons, motion, gestures, focus treatment, shared design tokens, Tailwind or Uniwind styling, WebView presentation, visual review, and deciding whether presentation belongs in an app, packages/ui, or packages/reader. Pair with web or mobile for implementation and packages for shared-system changes.
+description: Shape, implement, critique, audit, or polish Pages interfaces across apps/web, apps/mobile, packages/ui, and packages/reader. Use for information architecture, typography, color, layout, responsive reader and inbox behavior, accessibility, component states, icons, motion, gestures, focus treatment, shared design tokens, Tailwind or Uniwind styling, WebView presentation, visual review, and deciding whether presentation belongs in an app, packages/ui, or packages/reader. Pair with web or mobile for implementation and packages for shared-system changes.
 ---
 
 # Design
@@ -33,7 +33,7 @@ Build a coherent reading experience across web and mobile without erasing platfo
   main-column content, not sidebar placement.
 - Use line Blode icons by default and `*FilledIcon` variants for active persisted state. Give actions
   tooltips where labels are not visible.
-- Use `@kyomi/ui/motion` and lazy Motion features. Prefer CSS for simple local state changes and
+- Use `@pages/ui/motion` and lazy Motion features. Prefer CSS for simple local state changes and
   Motion for coordinated presence, layout, gesture, or scroll behavior.
 - Keep motion purposeful, interruptible when intent can reverse, frequency-aware, and inexpensive.
 - Preserve outside-only focus halos without clipping and keep nested control geometry concentric.

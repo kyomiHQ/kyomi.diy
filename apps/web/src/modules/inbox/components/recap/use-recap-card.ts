@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, type Dispatch } from "react";
-import { toastManager } from "@kyomi/ui/components/toast";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { toastManager } from "@pages/ui/components/toast";
+import { logClientError } from "@pages/reader/lib/errors";
 import { exportOpml } from "@modules/feeds/lib/api";
 import type { InboxRecapDto } from "@modules/inbox/lib/recap/schema";
 import type {

@@ -1,5 +1,5 @@
 /** The API lists its enabled sign-in methods in this header on every auth response. */
-export const AUTH_CAPABILITIES_HEADER = "x-kyomi-auth-capabilities";
+export const AUTH_CAPABILITIES_HEADER = "x-pages-auth-capabilities";
 
 export type AuthCapabilities = {
   google: boolean;

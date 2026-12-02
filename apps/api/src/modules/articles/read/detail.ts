@@ -5,7 +5,7 @@ import {
   feedItems,
   feedSubscriptions,
   feeds,
-} from "@kyomi/db";
+} from "@pages/db";
 import { and, eq, sql, type SQL } from "drizzle-orm";
 import { Db, type Database } from "@adapters/db/service";
 import { AppConfig } from "@config/env/service";

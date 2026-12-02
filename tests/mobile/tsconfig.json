@@ -10,7 +10,7 @@
       "@lib/*": ["../../apps/mobile/src/lib/*"],
       "@ui/*": ["../../apps/mobile/src/components/ui/*"],
       "@tests/*": ["../*"],
-      "@kyomi/ui/*": ["../../packages/ui/src/*"]
+      "@pages/ui/*": ["../../packages/ui/src/*"]
     },
     "types": ["bun"]
   },

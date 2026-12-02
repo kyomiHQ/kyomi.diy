@@ -10,7 +10,7 @@ This repository follows a monorepo shape modeled after larger production repos:
 
 ## Boundary Rules
 
-The public landing page lives in `apps/www`. It uses SvelteKit and the CSS exports of `@kyomi/ui`.
+The public landing page lives in `apps/www`. It uses SvelteKit and the CSS exports of `@pages/ui`.
 
 1. `apps/web` should contain route/view composition and UI wiring, not core domain rules.
 2. `apps/api` should contain transport/orchestration boundaries, not reusable business logic.
@@ -21,10 +21,10 @@ The public landing page lives in `apps/www`. It uses SvelteKit and the CSS expor
 
 ## Shared UI (`packages/ui`)
 
-- `src/components/*.tsx`: Kyomi-owned Base UI primitives (import `@kyomi/ui/components/button`, etc.); multi-file primitives live in `src/components/<name>/index.tsx`.
-- `src/hooks/`, `src/lib/`, `src/native/`: shared hooks, utilities (`@kyomi/ui/lib/motion`, `lib/utils`), and native-safe contracts.
-- `src/styles/`: `globals.css` entrypoint (`@kyomi/ui/globals.css`) plus token and CSS modules (`@kyomi/ui/styles/*`). See `packages/ui/README.md`.
-- `src/icons/`: product illustrations and empty-state artwork (`@kyomi/ui/icons/…`). See `src/icons/README.md` before adding new icons.
+- `src/components/*.tsx`: Pages-owned Base UI primitives (import `@pages/ui/components/button`, etc.); multi-file primitives live in `src/components/<name>/index.tsx`.
+- `src/hooks/`, `src/lib/`, `src/native/`: shared hooks, utilities (`@pages/ui/lib/motion`, `lib/utils`), and native-safe contracts.
+- `src/styles/`: `globals.css` entrypoint (`@pages/ui/globals.css`) plus token and CSS modules (`@pages/ui/styles/*`). See `packages/ui/README.md`.
+- `src/icons/`: product illustrations and empty-state artwork (`@pages/ui/icons/…`). See `src/icons/README.md` before adding new icons.
 
 ## Current Shared Baselines
 

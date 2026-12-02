@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Validate, review, document, and checkpoint Kyomi changes. Use after web, mobile, API, package, test, environment, security, design, dependency, migration, Docker, or documentation work; for choosing focused verification, checking repository structure and package exports, running formatting, linting, typechecking, boundary checks, tests, builds, Drizzle drift checks, environment checks, and Compose validation; for distinguishing product regressions from unrelated dirty-workspace or environment failures; and for creating a focused local GitButler checkpoint. Not for designing architecture or test behavior, and not for pushing or opening a pull request unless the user asks.
+description: Validate, review, document, and checkpoint Pages changes. Use after web, mobile, API, package, test, environment, security, design, dependency, migration, Docker, or documentation work; for choosing focused verification, checking repository structure and package exports, running formatting, linting, typechecking, boundary checks, tests, builds, Drizzle drift checks, environment checks, and Compose validation; for distinguishing product regressions from unrelated dirty-workspace or environment failures; and for creating a focused local GitButler checkpoint. Not for designing architecture or test behavior, and not for pushing or opening a pull request unless the user asks.
 ---
 
 # QA

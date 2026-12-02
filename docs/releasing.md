@@ -1,6 +1,6 @@
-# Releasing Kyomi
+# Releasing Pages
 
-Kyomi uses one repository release version for a snapshot of the complete product. Git tags use
+Pages uses one repository release version for a snapshot of the complete product. Git tags use
 `vMAJOR.MINOR.PATCH`, for example `v0.1.0-alpha.1`. The version on a GitHub release identifies
 the tagged commit; existing private workspace package versions have their own histories and are not
 the release source of truth.

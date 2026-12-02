@@ -2,7 +2,7 @@ import {
   FAVICON_PROXY_VERSION,
   type FaviconHostStore,
   type FaviconResolutionSource,
-} from "@kyomi/ingest/favicon";
+} from "@pages/ingest/favicon";
 
 export const ORIGIN = "https://93.184.216.34";
 

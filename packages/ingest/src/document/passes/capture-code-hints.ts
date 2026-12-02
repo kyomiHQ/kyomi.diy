@@ -131,14 +131,14 @@ function unwrapLineNumberTables(root: HTMLElement): void {
 function captureTaskState(root: HTMLElement): void {
   for (const box of Array.from(root.querySelectorAll("li > input[type='checkbox']"))) {
     const item = box.parentElement;
-    if (item && !item.hasAttribute("data-kyomi-checked")) {
-      item.setAttribute("data-kyomi-checked", box.hasAttribute("checked") ? "true" : "false");
+    if (item && !item.hasAttribute("data-pages-checked")) {
+      item.setAttribute("data-pages-checked", box.hasAttribute("checked") ? "true" : "false");
     }
   }
 }
 
 /**
- * Pass 6. Records code-block language, filename, and highlighted lines as `data-kyomi-*` on each
+ * Pass 6. Records code-block language, filename, and highlighted lines as `data-pages-*` on each
  * `<pre>` before the class filter removes the highlighter markup they come from. The language
  * is kept as written; canonical ids are resolved later.
  */
@@ -155,13 +155,13 @@ export const captureCodeHints: ArticlePass = (root) => {
     const filename = captureFilename(pre);
     const lines = captureHighlightedLines(pre);
     if (language) {
-      pre.setAttribute("data-kyomi-lang", language);
+      pre.setAttribute("data-pages-lang", language);
     }
     if (filename) {
-      pre.setAttribute("data-kyomi-filename", filename);
+      pre.setAttribute("data-pages-filename", filename);
     }
     if (lines) {
-      pre.setAttribute("data-kyomi-lines", lines);
+      pre.setAttribute("data-pages-lines", lines);
     }
   }
 };

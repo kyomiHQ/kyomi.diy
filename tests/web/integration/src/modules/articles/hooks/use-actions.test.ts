@@ -10,7 +10,7 @@ const { toastAdd, anchoredToastAdd } = vi.hoisted(() => ({
   anchoredToastAdd: vi.fn(),
 }));
 
-vi.mock("@kyomi/ui/components/toast", () => ({
+vi.mock("@pages/ui/components/toast", () => ({
   toastManager: { add: toastAdd },
   anchoredToastManager: { add: anchoredToastAdd },
 }));

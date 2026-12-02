@@ -1,5 +1,5 @@
 import { Context, type Effect } from "effect";
-import type { DocumentTarget } from "@kyomi/ingest";
+import type { DocumentTarget } from "@pages/ingest";
 import type { DatabaseError } from "@shared/effect/errors";
 
 export type StoredDocumentState = {
@@ -34,4 +34,4 @@ export type DocumentPatchStoreShape = {
 export class DocumentPatchStore extends Context.Service<
   DocumentPatchStore,
   DocumentPatchStoreShape
->()("kyomi/DocumentPatchStore") {}
+>()("pages/DocumentPatchStore") {}

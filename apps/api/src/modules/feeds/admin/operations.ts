@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { and, eq, ne } from "drizzle-orm";
-import { feeds } from "@kyomi/db";
+import { feeds } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { FeedSearch, type FeedSearchError } from "@adapters/search/service";

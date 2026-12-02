@@ -2,8 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { apiJson, buildForwardHeaders } from "@lib/api";
 import { parseUuid } from "@lib/ids";
-import type { ArticleDetailDto, ExtractFullTextResponseDto } from "@kyomi/reader/schemas";
-import type { ReadingProgressDto, ReadingProgressUpdateBody } from "@kyomi/reader/schemas/article";
+import type { ArticleDetailDto, ExtractFullTextResponseDto } from "@pages/reader/schemas";
+import type { ReadingProgressDto, ReadingProgressUpdateBody } from "@pages/reader/schemas/article";
 import {
   buildArticlesUrl,
   buildCountsSearchParams,
@@ -18,7 +18,7 @@ export type { InboxFilter, InboxSort } from "./urls";
 let inboxSchemaModulePromise:
   | Promise<
       Pick<
-        typeof import("@kyomi/reader/schemas"),
+        typeof import("@pages/reader/schemas"),
         | "fetchValidatedJson"
         | "articleCountsSchema"
         | "articleDetailSchema"
@@ -30,7 +30,7 @@ let inboxSchemaModulePromise:
   | undefined;
 
 function getInboxSchemaModule() {
-  inboxSchemaModulePromise ??= import("@kyomi/reader/schemas").then((module) => ({
+  inboxSchemaModulePromise ??= import("@pages/reader/schemas").then((module) => ({
     fetchValidatedJson: module.fetchValidatedJson,
     articleCountsSchema: module.articleCountsSchema,
     articleDetailSchema: module.articleDetailSchema,
@@ -235,12 +235,12 @@ export const getInboxItemDetail = createServerFn({ method: "GET" })
   .validator(parseItemInput)
   .handler(async ({ data }): Promise<InboxDetailResponse> => {
     const [{ fetchValidatedJson, articleDetailSchema }, { READER_DOCUMENT_VERSION }] =
-      await Promise.all([getInboxSchemaModule(), import("@kyomi/reader/document")]);
+      await Promise.all([getInboxSchemaModule(), import("@pages/reader/document")]);
     // Advertise the newest document version this client renders; the API serves older or no
     // document otherwise, and the HTML body is always populated alongside.
     const headers = {
       ...Object.fromEntries(buildForwardHeaders(getRequestHeaders())),
-      "x-kyomi-document-version": String(READER_DOCUMENT_VERSION),
+      "x-pages-document-version": String(READER_DOCUMENT_VERSION),
     };
     const item = await fetchValidatedJson(articleDetailSchema, () =>
       apiJson<ArticleDetailDto>(articlePath(data.itemId), { headers }),
@@ -363,7 +363,7 @@ export const saveReadingProgress = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<{ readingProgress: ReadingProgressDto }> => {
     const [{ fetchValidatedJson }, { readingProgressDtoSchema }] = await Promise.all([
       getInboxSchemaModule(),
-      import("@kyomi/reader/schemas/article"),
+      import("@pages/reader/schemas/article"),
     ]);
     const forwarded = buildForwardHeaders(getRequestHeaders());
     forwarded.set("content-type", "application/json");

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { cn } from "@kyomi/ui/lib/utils";
+import { cn } from "@pages/ui/lib/utils";
 import type {
   ArticleDetailDto,
   InboxDensityDto,
   InboxTimestampDisplayDto,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 import type { ReaderContentWidth } from "./preferences";
 
 export type ArticleStepDirection = 1 | -1;

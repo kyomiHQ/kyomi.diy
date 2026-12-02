@@ -8,12 +8,12 @@ import {
   m,
   useReducedMotion,
   springTransition,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 import { useEffect, useRef, useState } from "react";
-import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "@kyomi/ui/components/popover";
-import { cn } from "@kyomi/ui/lib/utils";
+import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "@pages/ui/components/popover";
+import { cn } from "@pages/ui/lib/utils";
 import type { InboxFilter, InboxSort } from "@modules/articles/lib/api";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 import {
   BackToInboxButton,
   DEFAULT_SORT,

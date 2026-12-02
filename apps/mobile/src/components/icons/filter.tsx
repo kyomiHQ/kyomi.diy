@@ -1,4 +1,4 @@
-import { FilterAscFilledNativeIcon, FilterAscNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { FilterAscFilledNativeIcon, FilterAscNativeIcon } from "@pages/ui/icons/blode-native";
 import { BlodeIcon, type BlodeIconProps } from "./blode";
 
 export type FilterIconProps = Omit<BlodeIconProps, "icon"> & {

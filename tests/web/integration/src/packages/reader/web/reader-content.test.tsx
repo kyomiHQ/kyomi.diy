@@ -2,8 +2,8 @@
 
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { ReaderContent } from "@kyomi/reader/web";
-import type { ReaderContent as ReaderContentModel } from "@kyomi/reader/core";
+import { ReaderContent } from "@pages/reader/web";
+import type { ReaderContent as ReaderContentModel } from "@pages/reader/core";
 
 function baseReader(overrides: Partial<ReaderContentModel> = {}): ReaderContentModel {
   return {

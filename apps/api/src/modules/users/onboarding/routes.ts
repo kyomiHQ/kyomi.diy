@@ -1,10 +1,10 @@
 import type { Elysia } from "elysia";
 import type { ManagedRuntime } from "effect";
-import { CANONICAL_CATEGORY_LABELS } from "@kyomi/db";
+import { CANONICAL_CATEGORY_LABELS } from "@pages/db";
 import type { Db } from "@adapters/db/service";
 import { runEffect } from "@shared/http/effect/bridge";
 import { v1EffectContext } from "@shared/http/v1/context";
-import { starterBundles as bundles } from "@kyomi/ingest/ingestion/starter-bundles";
+import { starterBundles as bundles } from "@pages/ingest/ingestion/starter-bundles";
 import { availability, getState, getStatus, save } from "./operations";
 import { TakenUsernames } from "./usernames";
 

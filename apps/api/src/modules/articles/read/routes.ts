@@ -151,7 +151,7 @@ export function registerArticleReadRoutes(app: Elysia, runtime: ArticleReadRunti
           { articleId: string }
         >(context);
         // The body varies by the declared version, so any cache in front must key on it.
-        context.set.headers.vary = "X-Kyomi-Document-Version";
+        context.set.headers.vary = "X-Pages-Document-Version";
         return run(
           readArticleDetail(
             userId,

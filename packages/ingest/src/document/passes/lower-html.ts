@@ -5,8 +5,8 @@ import type {
   ReaderListItem,
   ReaderPlacement,
   ReaderTableCell,
-} from "@kyomi/reader/document";
-import { parseSrcset } from "@kyomi/reader/sanitization";
+} from "@pages/reader/document";
+import { parseSrcset } from "@pages/reader/sanitization";
 import type { BlockHint, DraftFootnote } from "../document-draft";
 
 const MAX_DEPTH = 48;
@@ -93,7 +93,7 @@ function attr(element: Element, name: string): string | null {
 }
 
 function role(element: Element): string | null {
-  return attr(element, "data-kyomi-role");
+  return attr(element, "data-pages-role");
 }
 
 export function httpUrl(value: string | null | undefined): string | null {
@@ -128,7 +128,7 @@ function pickAnchor(own: Element | null, collected: string[]): { anchor?: string
 }
 
 function placementOf(element: Element): ReaderPlacement {
-  const hinted = element.closest("[data-kyomi-placement]")?.getAttribute("data-kyomi-placement");
+  const hinted = element.closest("[data-pages-placement]")?.getAttribute("data-pages-placement");
   return hinted === "wide" || hinted === "full" || hinted === "start" || hinted === "end"
     ? hinted
     : "content";
@@ -216,7 +216,7 @@ function katexOf(span: Element): { tex?: string; mathml?: string } {
 function sidenote(element: Element, state: InlineState): ReaderInline[] {
   const { ctx } = state;
   ctx.sidenotes += 1;
-  const anchor = `kyomi-sidenote-${ctx.sidenotes}`;
+  const anchor = `pages-sidenote-${ctx.sidenotes}`;
   const body = lowerInlines(Array.from(element.childNodes), { ctx, anchors: [] });
   if (body.length > 0) {
     ctx.defs.push({
@@ -500,7 +500,7 @@ function captionOf(
     return {};
   }
   let creditNode: Element | null =
-    Array.from(figcaption.querySelectorAll("[data-kyomi-role]")).find(
+    Array.from(figcaption.querySelectorAll("[data-pages-role]")).find(
       (candidate) => role(candidate) === "credit",
     ) ?? null;
   if (!creditNode) {
@@ -606,7 +606,7 @@ function lowerList(element: Element, ctx: LowerContext, depth: number): ReaderBl
     if (tagOf(child) !== "li") {
       continue;
     }
-    const checked = attr(child, "data-kyomi-checked");
+    const checked = attr(child, "data-pages-checked");
     const children = lowerChildren(Array.from(child.childNodes), ctx, depth);
     const anchor = anchorOf(child);
     const first = children[0];
@@ -839,8 +839,8 @@ function lowerCode(pre: Element, ctx: LowerContext): ReaderBlock[] {
   if (!value.trim()) {
     return [];
   }
-  const filename = attr(pre, "data-kyomi-filename");
-  const lines = highlightLines(attr(pre, "data-kyomi-lines"));
+  const filename = attr(pre, "data-pages-filename");
+  const lines = highlightLines(attr(pre, "data-pages-lines"));
   const block: ReaderBlock = {
     type: "code",
     ...pickAnchor(pre, []),
@@ -851,7 +851,7 @@ function lowerCode(pre: Element, ctx: LowerContext): ReaderBlock[] {
     ...(filename ? { filename: limited(filename, 256) } : {}),
     ...(lines ? { highlightLines: lines } : {}),
   };
-  const language = attr(pre, "data-kyomi-lang");
+  const language = attr(pre, "data-pages-lang");
   if (language) {
     withHint(block, ctx, { codeLanguage: language });
   }
@@ -907,8 +907,8 @@ function lowerAudio(element: Element, caption?: ReaderInline[]): ReaderBlock[] {
 /* ---- figures, embeds, galleries, media-text ---- */
 
 function lowerEmbed(figure: Element, ctx: LowerContext): ReaderBlock[] {
-  const provider = attr(figure, "data-kyomi-embed");
-  const url = httpUrl(attr(figure, "data-kyomi-url"));
+  const provider = attr(figure, "data-pages-embed");
+  const url = httpUrl(attr(figure, "data-pages-url"));
   if (!provider || !url) {
     return [];
   }
@@ -951,7 +951,7 @@ function galleryImages(container: Element, ctx: LowerContext): ReaderBlock[] {
 }
 
 function lowerGallery(container: Element, ctx: LowerContext): ReaderBlock[] {
-  const layout = attr(container, "data-kyomi-gallery") === "carousel" ? "carousel" : "grid";
+  const layout = attr(container, "data-pages-gallery") === "carousel" ? "carousel" : "grid";
   const own = tagOf(container) === "figure" ? directFigcaption(container) : null;
   const caption = own ? captionOf(own, ctx).caption : undefined;
   const figures = galleryImages(container, ctx);
@@ -971,7 +971,7 @@ function lowerGallery(container: Element, ctx: LowerContext): ReaderBlock[] {
 }
 
 function lowerMediaText(container: Element, ctx: LowerContext, depth: number): ReaderBlock[] {
-  const position = attr(container, "data-kyomi-media-text") === "end" ? "end" : "start";
+  const position = attr(container, "data-pages-media-text") === "end" ? "end" : "start";
   const children = Array.from(container.children);
   const mediaElement = children.find(
     (child) => child.querySelector("img") || tagOf(child) === "img",
@@ -990,7 +990,7 @@ function lowerMediaText(container: Element, ctx: LowerContext, depth: number): R
 }
 
 function lowerFigure(figure: Element, ctx: LowerContext, depth: number): ReaderBlock[] {
-  if (attr(figure, "data-kyomi-embed")) {
+  if (attr(figure, "data-pages-embed")) {
     return lowerEmbed(figure, ctx);
   }
   if (role(figure) === "pullquote") {
@@ -1000,11 +1000,11 @@ function lowerFigure(figure: Element, ctx: LowerContext, depth: number): ReaderB
   const figcaption = directFigcaption(figure);
   const images = figure.querySelectorAll("img");
 
-  if (attr(figure, "data-kyomi-gallery")) {
+  if (attr(figure, "data-pages-gallery")) {
     return lowerGallery(figure, ctx);
   }
   if (images.length > 1) {
-    figure.setAttribute("data-kyomi-gallery", "grid");
+    figure.setAttribute("data-pages-gallery", "grid");
     return lowerGallery(figure, ctx);
   }
   if (images.length === 1 && !figure.querySelector("pre, table, video, audio, blockquote")) {
@@ -1136,14 +1136,14 @@ function lowerBlockElement(element: Element, ctx: LowerContext, depth: number): 
     const block = pullQuote(element, ctx);
     return block ? [block] : [];
   }
-  const callout = attr(element, "data-kyomi-callout");
+  const callout = attr(element, "data-pages-callout");
   if (callout) {
     return lowerCallout(element, callout, ctx, depth);
   }
-  if (attr(element, "data-kyomi-media-text")) {
+  if (attr(element, "data-pages-media-text")) {
     return lowerMediaText(element, ctx, depth);
   }
-  if (attr(element, "data-kyomi-gallery") && tag !== "figure") {
+  if (attr(element, "data-pages-gallery") && tag !== "figure") {
     return lowerGallery(element, ctx);
   }
 
@@ -1250,14 +1250,14 @@ function lowerCallout(
   ctx: LowerContext,
   depth: number,
 ): ReaderBlock[] {
-  const titleElement = Array.from(element.querySelectorAll("[data-kyomi-role]")).find(
+  const titleElement = Array.from(element.querySelectorAll("[data-pages-role]")).find(
     (candidate) => role(candidate) === "callout-title",
   );
   const title = titleElement
     ? lowerInlines(Array.from(titleElement.childNodes), { ctx, anchors: [] })
     : [];
   titleElement?.remove();
-  element.removeAttribute("data-kyomi-callout");
+  element.removeAttribute("data-pages-callout");
   const children = lowerChildren(Array.from(element.childNodes), ctx, depth);
   return [
     {

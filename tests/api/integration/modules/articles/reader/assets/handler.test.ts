@@ -9,7 +9,7 @@ const SAFE_IMAGE_URL = "https://93.184.216.34/article-image.jpg";
 const SANDBOX_CSP = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox";
 
 function readerImageUrl(rawUrl: string | null) {
-  const url = new URL("https://kyomi.test/api/reader-image");
+  const url = new URL("https://pages.test/api/reader-image");
   if (rawUrl !== null) {
     url.searchParams.set("url", rawUrl);
   }

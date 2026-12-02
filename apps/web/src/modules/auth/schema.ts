@@ -1,6 +1,6 @@
-import { isValidEmail } from "@kyomi/reader/schemas/auth";
+import { isValidEmail } from "@pages/reader/schemas/auth";
 
-export * from "@kyomi/reader/schemas/auth";
+export * from "@pages/reader/schemas/auth";
 
 type EmailOTPFormValues = { email: string };
 type OtpFormValues = { otp: string };

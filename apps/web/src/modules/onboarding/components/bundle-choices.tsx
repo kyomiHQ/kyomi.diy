@@ -1,6 +1,6 @@
-import { recommendStarterBundles } from "@kyomi/ingest/ingestion/starter-bundles";
-import { Item } from "@kyomi/ui/components/item";
-import { usePretext, usePretextLayout } from "@kyomi/ui/hooks/use-pretext";
+import { recommendStarterBundles } from "@pages/ingest/ingestion/starter-bundles";
+import { Item } from "@pages/ui/components/item";
+import { usePretext, usePretextLayout } from "@pages/ui/hooks/use-pretext";
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import { FeedFavicon } from "@modules/feeds/components/favicon";
 import "./bundle-choices.css";

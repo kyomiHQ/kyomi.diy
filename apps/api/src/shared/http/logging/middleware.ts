@@ -67,7 +67,7 @@ export const loggingMiddleware = (env: LoggingConfig) =>
               paths: ["authorization", "cookie", "password", "set-cookie", "token"],
             },
           },
-          service: "kyomi-api",
+          service: "pages-api",
           showContextTree: true,
           showStartupMessage: false,
           slowThreshold: 500,

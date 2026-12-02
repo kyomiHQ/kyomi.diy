@@ -1,4 +1,4 @@
-import { BLODE_STROKE_WIDTH, type BlodeNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { BLODE_STROKE_WIDTH, type BlodeNativeIcon } from "@pages/ui/icons/blode-native";
 import Svg, { Path, type SvgProps } from "react-native-svg";
 
 export type BlodeIconProps = Omit<SvgProps, "color" | "height" | "viewBox" | "width"> & {

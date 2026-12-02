@@ -1,4 +1,4 @@
-import type { ArticleOpenBehaviorDto } from "@kyomi/reader/schemas";
+import type { ArticleOpenBehaviorDto } from "@pages/reader/schemas";
 import { readCookie } from "@lib/cookies";
 
 export const INBOX_ARTICLE_OPEN_BEHAVIOR_COOKIE_NAME = "cronos_inbox_article_open_behavior";

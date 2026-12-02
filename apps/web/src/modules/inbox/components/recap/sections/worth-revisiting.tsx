@@ -2,7 +2,7 @@
 
 import { usePreferredLocale } from "@lib/locale";
 import { Link } from "@tanstack/react-router";
-import { BookmarkFilledIcon, ExternalLinkIcon } from "@kyomi/ui/icons/blode";
+import { BookmarkFilledIcon, ExternalLinkIcon } from "@pages/ui/icons/blode";
 import {
   Item,
   ItemActions,
@@ -10,9 +10,9 @@ import {
   ItemDescription,
   ItemTarget,
   ItemTitle,
-} from "@kyomi/ui/components/item";
-import { Button } from "@kyomi/ui/components/button";
-import { normalizeSafeHttpUrl } from "@kyomi/reader/core";
+} from "@pages/ui/components/item";
+import { Button } from "@pages/ui/components/button";
+import { normalizeSafeHttpUrl } from "@pages/reader/core";
 import type { InboxSearch } from "@modules/inbox/lib/search";
 import { buildInboxItemSlug } from "@modules/articles/lib/slug";
 import type { RecapSavedItem } from "../../../lib/recap/types";

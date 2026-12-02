@@ -4,7 +4,7 @@ import {
   tryFetchImageIfHostSafe,
   type FaviconHostStore,
   type PersistedFaviconHostResult,
-} from "@kyomi/ingest/favicon";
+} from "@pages/ingest/favicon";
 import { DatabaseError } from "@shared/effect/errors";
 
 export type FaviconResolverShape = {
@@ -26,12 +26,12 @@ export type FaviconResolverShape = {
 };
 
 /**
- * The favicon resolver from `@kyomi/ingest`, which does its own DNS, redirect and size policing
+ * The favicon resolver from `@pages/ingest`, which does its own DNS, redirect and size policing
  * with the global `fetch`. The live layer wraps it once; tests swap the layer instead of patching
  * `fetch`.
  */
 export class FaviconResolver extends Context.Service<FaviconResolver, FaviconResolverShape>()(
-  "kyomi/FaviconResolver",
+  "pages/FaviconResolver",
 ) {
   static readonly layer = Layer.succeed(
     FaviconResolver,

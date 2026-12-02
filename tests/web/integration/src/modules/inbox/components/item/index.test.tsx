@@ -6,9 +6,9 @@ import {
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { Item } from "@modules/inbox/components/item";
 import type { InboxItem } from "@modules/articles/lib/api";
-import type { ReadingProgressDto } from "@kyomi/reader/schemas/article";
+import type { ReadingProgressDto } from "@pages/reader/schemas/article";
 
-vi.mock("@kyomi/ui/hooks/use-pretext", () => ({
+vi.mock("@pages/ui/hooks/use-pretext", () => ({
   usePretextLayout: () => ({
     ref: { current: null },
     fittedWidth: undefined,

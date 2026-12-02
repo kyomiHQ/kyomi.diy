@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "@kyomi/ui/components/skeleton";
+import { Skeleton } from "@pages/ui/components/skeleton";
 
 export function LoadingState() {
   return (

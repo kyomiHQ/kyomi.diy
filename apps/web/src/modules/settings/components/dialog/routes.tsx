@@ -10,7 +10,7 @@ import {
   createRouter,
   useRouterState,
 } from "@tanstack/react-router";
-import { ScrollArea } from "@kyomi/ui/components/scroll-area";
+import { ScrollArea } from "@pages/ui/components/scroll-area";
 import {
   Sidebar,
   SidebarContent,
@@ -18,7 +18,7 @@ import {
   SidebarGroupContent,
   SidebarMenu,
   SidebarProvider,
-} from "@kyomi/ui/components/sidebar";
+} from "@pages/ui/components/sidebar";
 import { AccountPageNav, AccountPagePanel } from "../account";
 import { AdvancedPageNav, AdvancedPagePanel } from "../advanced";
 import { AppearancePageNav, AppearancePagePanel } from "../appearance";

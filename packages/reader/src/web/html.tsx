@@ -44,7 +44,7 @@ function isReaderPerfEnabled(): boolean {
   }
 
   try {
-    return window.localStorage.getItem("kyomi:reader-perf") === "1";
+    return window.localStorage.getItem("pages:reader-perf") === "1";
   } catch {
     return false;
   }
@@ -55,12 +55,12 @@ function measureReaderWork<T>(name: string, work: () => T): T {
     return work();
   }
 
-  const startMark = `kyomi:reader:${name}:start`;
+  const startMark = `pages:reader:${name}:start`;
   performance.mark(startMark);
   try {
     return work();
   } finally {
-    performance.measure(`kyomi:reader:${name}`, startMark);
+    performance.measure(`pages:reader:${name}`, startMark);
     performance.clearMarks(startMark);
   }
 }

@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { use } from "react";
-import { toastManager } from "@kyomi/ui/components/toast";
-import { useMediaQuery } from "@kyomi/ui/hooks/use-media-query";
+import { toastManager } from "@pages/ui/components/toast";
+import { useMediaQuery } from "@pages/ui/hooks/use-media-query";
 import { useAuth } from "@integrations/better-auth/provider";
 import { queryKeys } from "@lib/query/keys";
 import { getTimezoneOffsetMinutes } from "@lib/query/policies";
@@ -48,7 +48,7 @@ export function useInboxArrival(destination: string) {
       queryKeys.folders.all,
       queryKeys.sidebar.inboxSummary,
     ];
-    const target = new URL(destination, "https://kyomi.invalid");
+    const target = new URL(destination, "https://pages.invalid");
     const search = validateInboxSearch(Object.fromEntries(target.searchParams));
     const [routes, params, destinationRoute] = router.getMatchedRoutes(target.pathname);
     if (!destinationRoute) throw new Error("The inbox route could not be loaded.");

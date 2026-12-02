@@ -8,7 +8,7 @@ type RawEnv = Record<string, string | undefined>;
  * The validated process environment as a service. Building the layer validates, so a bad
  * environment fails when the runtime is built at boot instead of on first use.
  */
-export class AppConfig extends Context.Service<AppConfig, Env>()("kyomi/AppConfig") {
+export class AppConfig extends Context.Service<AppConfig, Env>()("pages/AppConfig") {
   /** Validate `source` (default `process.env`) and fail with `ConfigError` when it is invalid. */
   static layerFrom = (source: RawEnv = process.env) =>
     Layer.effect(

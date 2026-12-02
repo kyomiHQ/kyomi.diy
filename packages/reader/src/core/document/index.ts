@@ -9,7 +9,7 @@ import {
 } from "./shared";
 
 /**
- * Kyomi Document Model: the compiled, renderer-neutral article body.
+ * Pages Document Model: the compiled, renderer-neutral article body.
  *
  * The worker compiler lowers every source format (feed HTML, extracted HTML, Markdown, text) into
  * this tree once, at ingest. Web, WebView, and native renderers map node types to components and

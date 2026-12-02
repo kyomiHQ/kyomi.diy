@@ -1,4 +1,4 @@
-import { BookmarkFilledNativeIcon, BookmarkNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { BookmarkFilledNativeIcon, BookmarkNativeIcon } from "@pages/ui/icons/blode-native";
 import { BlodeIcon, type BlodeIconProps } from "./blode";
 
 export type BookmarkIconProps = Omit<BlodeIconProps, "icon"> & {

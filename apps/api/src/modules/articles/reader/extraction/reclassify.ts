@@ -1,7 +1,7 @@
 import { DateTime, Effect } from "effect";
 import { Db, type Database } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
-import { categories, feedItemCategoryAssignments } from "@kyomi/db";
+import { categories, feedItemCategoryAssignments } from "@pages/db";
 import { and, eq, ne } from "drizzle-orm";
 import type { ArticleDetailDto } from "@modules/articles/types";
 import {
@@ -17,7 +17,7 @@ import {
   type ClassifierModelInfo,
   type EmbeddingClassifierConfig,
   type InferredCategoryLabel,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { UpstreamError } from "@shared/effect/errors";
 import { serializeError } from "@shared/errors/serialize";
 

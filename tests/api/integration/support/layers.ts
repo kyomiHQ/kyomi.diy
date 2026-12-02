@@ -15,7 +15,7 @@ import { AppConfig } from "@config/env/service";
 
 const BASE_ENV: Record<string, string> = {
   NODE_ENV: "test",
-  DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/kyomi_test",
+  DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/pages_test",
   REDIS_URL: "redis://127.0.0.1:6379",
   WEB_ORIGIN: "http://localhost:3000",
   BETTER_AUTH_SECRET: "test-secret",

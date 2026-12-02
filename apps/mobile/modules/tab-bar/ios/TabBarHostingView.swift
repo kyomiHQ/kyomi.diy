@@ -44,7 +44,7 @@ final class TabBarHostingView: UIView {
   }
 
 #if DEBUG
-  // Numerical probe for the capsule/sheet morph. Launch with KYOMI_TABBAR_PROBE=1 and read the
+  // Numerical probe for the capsule/sheet morph. Launch with PAGES_TABBAR_PROBE=1 and read the
   // `[tabbar-probe]` lines from the console. SwiftUI's own geometry reports the target of an
   // animation at once, so this samples what is on screen: the tab selector's presentation layer
   // (the segmented control sits in the same row as the icons), in window coordinates, and the
@@ -55,7 +55,7 @@ final class TabBarHostingView: UIView {
   private weak var probeSelector: UISegmentedControl?
 
   private func startProbeIfRequested() {
-    guard probeLink == nil, ProcessInfo.processInfo.environment["KYOMI_TABBAR_PROBE"] == "1" else { return }
+    guard probeLink == nil, ProcessInfo.processInfo.environment["PAGES_TABBAR_PROBE"] == "1" else { return }
     let link = CADisplayLink(target: self, selector: #selector(probeTick(_:)))
     link.add(to: .main, forMode: .common)
     probeLink = link

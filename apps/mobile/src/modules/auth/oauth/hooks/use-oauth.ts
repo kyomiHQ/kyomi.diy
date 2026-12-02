@@ -3,7 +3,7 @@ import { randomUUID } from "expo-crypto";
 import * as WebBrowser from "expo-web-browser";
 import { useEffect, useState } from "react";
 import { Alert, Platform } from "react-native";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { logClientError } from "@pages/reader/lib/errors";
 import { authClient, resolveAuthOrigin } from "@/lib/auth";
 import { useAuthCapabilities } from "@modules/auth/hooks/use-auth-capabilities";
 import { OAUTH_CLIENT_ID, OAUTH_REDIRECT_URI } from "../constants";

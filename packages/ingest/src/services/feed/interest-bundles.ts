@@ -1,4 +1,4 @@
-import type { CANONICAL_CATEGORY_LABELS } from "@kyomi/db";
+import type { CANONICAL_CATEGORY_LABELS } from "@pages/db";
 
 export type InterestLabel = (typeof CANONICAL_CATEGORY_LABELS)[number];
 

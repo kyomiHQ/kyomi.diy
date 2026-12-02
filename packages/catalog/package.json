@@ -1,11 +1,11 @@
 {
-  "name": "@kyomi/catalog",
+  "name": "@pages/catalog",
   "private": true,
   "scripts": {
     "setup": "UV_SYSTEM_CERTS=true uv sync --locked --dev",
     "typecheck": "UV_SYSTEM_CERTS=true uv run ty check",
-    "export:catalog": "UV_SYSTEM_CERTS=true uv run python processing/export_catalog_for_kyomi.py --output processing/exports/catalog-feeds.jsonl",
-    "export:catalog:sample": "UV_SYSTEM_CERTS=true uv run python processing/export_catalog_for_kyomi.py --output processing/exports/catalog-feeds.sample.jsonl --limit 1000",
+    "export:catalog": "UV_SYSTEM_CERTS=true uv run python processing/export_catalog_for_pages.py --output processing/exports/catalog-feeds.jsonl",
+    "export:catalog:sample": "UV_SYSTEM_CERTS=true uv run python processing/export_catalog_for_pages.py --output processing/exports/catalog-feeds.sample.jsonl --limit 1000",
     "sync": "bun ../../scripts/catalog/sync.ts"
   }
 }

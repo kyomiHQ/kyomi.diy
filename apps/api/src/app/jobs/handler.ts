@@ -7,7 +7,7 @@ import {
   type ArticleExtractionJob,
   type FeedRefreshJob,
   type JobMessage,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { cloudflareTranslationConfig } from "@config/translations";
 import { runFeedItemTranslationJob } from "@modules/articles/reader/translations/worker";
 import { Db } from "@adapters/db/service";

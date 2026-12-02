@@ -1,7 +1,7 @@
 import { Effect } from "effect";
-import { articleClips, feedItems } from "@kyomi/db";
-import type { DocumentTarget } from "@kyomi/ingest";
-import { readerDocumentSchema, type ReaderDocument } from "@kyomi/reader/document";
+import { articleClips, feedItems } from "@pages/db";
+import type { DocumentTarget } from "@pages/ingest";
+import { readerDocumentSchema, type ReaderDocument } from "@pages/reader/document";
 import { eq } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 

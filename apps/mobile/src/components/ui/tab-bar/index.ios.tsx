@@ -1,4 +1,4 @@
-import { kyomiNativeBrand } from "@kyomi/ui/native/theme";
+import { pagesNativeBrand } from "@pages/ui/native/theme";
 import type { NativeSyntheticEvent } from "react-native";
 import Animated, { useAnimatedProps } from "react-native-reanimated";
 import {
@@ -19,7 +19,7 @@ import {
   SortArrowUpDownNativeIcon,
   TrashCanNativeIcon,
   type BlodeNativeIcon,
-} from "@kyomi/ui/icons/blode-native";
+} from "@pages/ui/icons/blode-native";
 import { useOptionalTabBarMinimize } from "./hooks/use-minimize";
 import { toTabBarIcon } from "./lib/icon";
 import { useReaderBar } from "./lib/reader-bar";
@@ -106,7 +106,7 @@ export function TabBar({
     <AnimatedTabBarView
       activeTintColor={mobileColors.matcha}
       addIcon={ADD_ICON}
-      addIconColor={kyomiNativeBrand.matcha.onColor}
+      addIconColor={pagesNativeBrand.matcha.onColor}
       animatedProps={animatedProps}
       composerAddIcon={COMPOSER_ADD_ICON}
       composerAddedIcon={COMPOSER_ADDED_ICON}

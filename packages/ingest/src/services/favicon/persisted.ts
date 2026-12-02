@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { drizzle } from "drizzle-orm/node-postgres";
-import { faviconHosts } from "@kyomi/db";
-import type * as schema from "@kyomi/db";
+import { faviconHosts } from "@pages/db";
+import type * as schema from "@pages/db";
 import { FAVICON_PROXY_VERSION } from "./proxy-url";
 import { ALLOWED_SCHEMES } from "../../lib/outbound";
 import { resolveFeedFaviconUrl, type FaviconResolutionSource } from "./resolve";

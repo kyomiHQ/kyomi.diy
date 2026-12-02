@@ -11,7 +11,7 @@ export type FeedBackgroundShape = {
 
 /** Best-effort work that must not block a response (favicon probing after a subscribe). */
 export class FeedBackground extends Context.Service<FeedBackground, FeedBackgroundShape>()(
-  "kyomi/FeedBackground",
+  "pages/FeedBackground",
 ) {
   static readonly layer = Layer.effect(
     FeedBackground,

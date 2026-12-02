@@ -4,7 +4,7 @@ import {
   READING_SCROLL_END_MS,
   progressFromScroll,
   scrollTopForProgress,
-} from "@kyomi/reader/core";
+} from "@pages/reader/core";
 
 /** Images and fonts keep resizing the body after first layout; a restore follows them this long. */
 const RESTORE_SETTLE_MS = 4_000;

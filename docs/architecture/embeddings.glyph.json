@@ -1,7 +1,7 @@
 {
   "title": "Local embeddings",
   "subtitle": "Architecture, measured quality, tuning decisions, and the completed local migration.",
-  "author": "Kyomi / Architecture",
+  "author": "Pages / Architecture",
   "date": "25 November 2026",
   "theme": "paper",
   "summary": [
@@ -24,7 +24,7 @@
           "kind": "flow",
           "title": "Existing runtime seam",
           "intent": "Read left to right from text preparation to persisted categories. The figure arrives once in that order.",
-          "source": "Kyomi docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
+          "source": "Pages docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
           "data": ["Prepared text", "Static WASM", "Category head", "Stored labels"]
         }
       ]
@@ -35,7 +35,7 @@
       "text": [
         "Install Rust 1.99.1 and `rustup target add wasm32-unknown-unknown`, then run:",
         "`bun run --cwd packages/ingest embeddings:build`",
-        "Cargo.lock and the explicit model feature pin the source model revision and dependencies. The first build downloads source weights; subsequent builds use `encoders/target/ese-cache`. `encoders/dist/kyomi_encoders.wasm` is generated, ignored, included in the ingest Turbo build outputs, and copied from a dedicated Rust stage into the API image. Rust is absent from runtime images. `docker:up` builds the host artifact before starting the bind-mounted development stack. Direct host commands need the same build first. CI builds the artifact before API tests and builds."
+        "Cargo.lock and the explicit model feature pin the source model revision and dependencies. The first build downloads source weights; subsequent builds use `encoders/target/ese-cache`. `encoders/dist/pages_encoders.wasm` is generated, ignored, included in the ingest Turbo build outputs, and copied from a dedicated Rust stage into the API image. Rust is absent from runtime images. `docker:up` builds the host artifact before starting the bind-mounted development stack. Direct host commands need the same build first. CI builds the artifact before API tests and builds."
       ],
       "figures": []
     },
@@ -67,7 +67,7 @@
           "kind": "compare",
           "title": "Accepted stored-set tradeoff",
           "intent": "Both rows use the same 0–100% scale. BGE appears first, followed by the selected static model. Higher is better.",
-          "source": "Kyomi docs/architecture/embeddings.md; stored evaluation, 2026-11-25.",
+          "source": "Pages docs/architecture/embeddings.md; stored evaluation, 2026-11-25.",
           "data": [
             {
               "label": "Top1",
@@ -97,7 +97,7 @@
           "kind": "table",
           "title": "Matched and stored evaluation",
           "intent": "Compare measured results on the same examples. Rows arrive in reading order; the final still preserves every value.",
-          "source": "Kyomi docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
+          "source": "Pages docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
           "data": [
             ["Model", "CV top1", "CV F1", "Stored top1", "Stored F1"],
             ["BGE-M3", "77.47%", "70.03%", "75.32%", "68.70%"],
@@ -119,7 +119,7 @@
           "kind": "table",
           "title": "Backfill outcomes",
           "intent": "Coverage describes category availability, not accuracy. Values arrive in reading order.",
-          "source": "Kyomi docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
+          "source": "Pages docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
           "data": [
             ["Measure", "Result"],
             ["Feeds processed", "167,470"],
@@ -142,7 +142,7 @@
         "The optimizer, normalization, and scorer were reused. Unbalanced and square-root weighting improved micro F1 but reduced minority-class accuracy; 600 epochs reproduced the 300-epoch predictions. Retain inverse-frequency weighting, 300 epochs, learning rate .05, and L2 .0003.",
         "Five-fold validation of the weighted-title finalist gained only five correct predictions: 43 corrections and 38 regressions. Top1 moved from 74.81% to 75.12%, macro top1 from 74.27% to 74.36%, and best micro F1 from 67.35% to 68.12%. Science & Research lost three of forty correct predictions. A deterministic paired feed-cluster bootstrap (4,000 resamples, seed 20261125) gave a top1 delta interval of -0.819 to +1.406 percentage points and macro delta of -1.176 to +1.379 points. These are sensitivity diagnostics after candidate selection, not independent confidence claims. The F1-optimal weighted rule also abstained on 19.63% of CV examples.",
         "Retain the existing text builder and head. The uncertain aggregate gain and minority-topic loss do not justify a second encoding, pooling logic, and another representation migration. No accuracy recovery is claimed. Deterministic three/twelve-month scenarios also found that the shorter inputs reduce character workload to 13–38% while compounding classification errors; weighted inputs double encoder calls. Scenario volumes and growth were assumptions, not traffic forecasts. Future representation changes must retrain the head and change the classifier identity together; generic `encodeTexts` remains independent of article preparation.",
-        "Local experiment artifacts are in `/tmp/kyomi-embedding-tuning` and `/tmp/kyomi-representation` (reports, exact configurations, predictions, and deterministic bootstrap/regret scripts). They are scratch artifacts, not durable repository fixtures.",
+        "Local experiment artifacts are in `/tmp/pages-embedding-tuning` and `/tmp/pages-representation` (reports, exact configurations, predictions, and deterministic bootstrap/regret scripts). They are scratch artifacts, not durable repository fixtures.",
         "Two small interest-ranking smoke checks use explicit cosine similarity, including Chinese and French queries. They show basic feasibility, not independently judged recommendation quality. Onboarding bundle generation and feed profiles remain separate product work."
       ],
       "figures": [
@@ -150,7 +150,7 @@
           "kind": "table",
           "title": "Training settings: two-fold screening",
           "intent": "Compare measured results on the same examples. Rows arrive in reading order; the final still preserves every value.",
-          "source": "Kyomi docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
+          "source": "Pages docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
           "data": [
             ["Training candidate", "Top1", "Macro top1"],
             ["Balanced / 300 epochs", "73.15%", "71.82%"],
@@ -165,7 +165,7 @@
           "kind": "table",
           "title": "Input preparation: two-fold screening",
           "intent": "Compare measured results on the same examples. Rows arrive in reading order; the final still preserves every value.",
-          "source": "Kyomi docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
+          "source": "Pages docs/architecture/embeddings.md; evaluation and local migration, 2026-11-25.",
           "data": [
             ["Article input", "Top1", "Macro top1"],
             ["Full text / 4000 chars", "73.15%", "71.82%"],
@@ -194,7 +194,7 @@
         "Runtime proof: encoders 3.1.0 source and pinned model catalog, generated model constants, Effect 4.1.4 `Layer.effectDiscard` declarations; actual Bun 1.3.14 Linux encoding with networking disabled, plus successful `AppLive` initialization and disposal.",
         "Official references, accessed 2026-11-25: [encoders](https://docs.rs/encoders/3.1.0/encoders/), [model catalog](https://github.com/flowercomputers/encoders), [Rust WASM target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html).",
         "Applied contract: fixed static model, build-time downloads only, explicit identity, WASM target without host filesystem/thread imports. No rayon feature is enabled.",
-        "Kyomi divergence: bounded input, cooperative yielding, and server-side WASM wrapper around the upstream Rust API. Existing classifier text caps are preserved.",
+        "Pages divergence: bounded input, cooperative yielding, and server-side WASM wrapper around the upstream Rust API. Existing classifier text caps are preserved.",
         "Verification: focused encoder/classifier/config/gateway/training/backfill tests, app and ingest typechecks, boundary/environment checks, Compose validation, and web production build. The API Docker image builds and exports successfully. Its Bun 1.3.14 runtime encodes English, Chinese, and empty inputs with networking disabled; all vectors are finite and 512-dimensional, and the empty vector is zero. The four accepted-quality evaluation tests pass."
       ],
       "figures": []

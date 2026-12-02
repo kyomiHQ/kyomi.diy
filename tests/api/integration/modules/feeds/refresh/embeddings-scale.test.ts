@@ -4,7 +4,7 @@ import {
   classifyItemEmbeddings,
   embedTexts,
   type EmbeddingClassifierConfig,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { FAKE_CATEGORY_MODEL } from "./fake-category-model";
 
 const FAKE_CONFIG: EmbeddingClassifierConfig = {

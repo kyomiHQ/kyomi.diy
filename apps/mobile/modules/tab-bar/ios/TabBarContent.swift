@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Kyomi's floating tab bar, laid out like the iOS 26 system bar: a search button at the leading
+/// Pages's floating tab bar, laid out like the iOS 26 system bar: a search button at the leading
 /// edge, a Liquid Glass capsule of tabs and the narrower switcher centred between the buttons, and
 /// a matcha add button at the trailing edge. Searching widens the search button's own glass into the
 /// field while the add button turns into the close button; the capsule dematerializes meanwhile and
@@ -22,7 +22,7 @@ struct TabBarContent: View {
   @Namespace private var glassNamespace
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  private nonisolated static let coordinateSpace = "KyomiTabBar"
+  private nonisolated static let coordinateSpace = "PagesTabBar"
   private static let inactiveIconColor = Color.primary.opacity(0.72)
   private static let actionIconColor = Color.primary.opacity(0.82)
   private static let searchFieldIconColor = Color(
@@ -192,7 +192,7 @@ struct TabBarContent: View {
         // The tabs are drawn over the glass, not inside it. Inside, they rode its bottom edge, and while
         // the sheet contracts that edge detours: it dropped 118pt below its resting place and came back,
         // so the icons shot down, rose 46pt above the bar while fully opaque, and settled (measured with
-        // KYOMI_TABBAR_PROBE). Here they stay at the bar's resting place whatever the glass does.
+        // PAGES_TABBAR_PROBE). Here they stay at the bar's resting place whatever the glass does.
         if layout.showsMain || model.switcherPresented {
           tabsLayer(layout)
             .opacity(model.composerActive ? 0 : 1)

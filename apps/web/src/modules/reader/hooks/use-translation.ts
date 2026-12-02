@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@integrations/better-auth/provider";
-import { toastManager } from "@kyomi/ui/components/toast";
-import type { TranslationResult } from "@kyomi/reader/schemas/translation";
+import { toastManager } from "@pages/ui/components/toast";
+import type { TranslationResult } from "@pages/reader/schemas/translation";
 import { requestTranslation, getTranslation } from "../lib/api";
 import type { ReaderMode } from "../lib/mode";
 

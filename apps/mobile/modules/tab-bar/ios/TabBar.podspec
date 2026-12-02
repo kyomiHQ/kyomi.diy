@@ -1,8 +1,8 @@
 Pod::Spec.new do |s|
   s.name           = 'TabBar'
   s.version        = '1.0.0'
-  s.summary        = 'Kyomi floating tab bar'
-  s.description    = 'SwiftUI Liquid Glass tab bar for the Kyomi iOS app'
+  s.summary        = 'Pages floating tab bar'
+  s.description    = 'SwiftUI Liquid Glass tab bar for the Pages iOS app'
   s.author         = ''
   s.homepage       = 'https://docs.expo.dev/modules/'
   s.platforms      = {

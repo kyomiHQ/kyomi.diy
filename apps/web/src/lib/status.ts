@@ -2,7 +2,7 @@
  * Carries the HTTP status of a failed document request into the router. Only the server entry sets
  * it, on the request it re-renders through the error page; incoming requests have it stripped.
  */
-export const STATUS_ERROR_HEADER = "x-kyomi-error-status";
+export const STATUS_ERROR_HEADER = "x-pages-error-status";
 
 /** An error that knows its HTTP status. Serialization keeps `status`, so it survives server functions. */
 export class HttpStatusError extends Error {

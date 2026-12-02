@@ -1,5 +1,5 @@
 import { Circle, G, Path, Rect } from "react-native-svg";
-import { RssNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { RssNativeIcon } from "@pages/ui/icons/blode-native";
 import {
   BackPaper,
   Bar,

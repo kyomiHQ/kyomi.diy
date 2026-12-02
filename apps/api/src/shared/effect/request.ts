@@ -4,9 +4,9 @@ import { Context } from "effect";
 export class RequestContext extends Context.Service<
   RequestContext,
   { readonly requestId: string; readonly method: string; readonly path: string }
->()("kyomi/RequestContext") {}
+>()("pages/RequestContext") {}
 
 /** The authenticated user, provided only when the bridge is given a `userId`. */
 export class CurrentUser extends Context.Service<CurrentUser, { readonly userId: string }>()(
-  "kyomi/CurrentUser",
+  "pages/CurrentUser",
 ) {}

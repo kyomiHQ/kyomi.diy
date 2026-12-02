@@ -7,8 +7,8 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toastManager } from "@kyomi/ui/components/toast";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { toastManager } from "@pages/ui/components/toast";
+import { logClientError } from "@pages/reader/lib/errors";
 import { useAuth } from "@integrations/better-auth/provider";
 import { listFollowedFeeds, type FollowedFeed, updateFeedSubscription } from "../lib/api";
 import {
@@ -21,9 +21,9 @@ import { queryKeys } from "@lib/query/keys";
 
 export { applyPinnedState };
 
-const PINNED_FEED_IDS_STORAGE_KEY = "kyomi:pinned-feed-ids";
-const PINNED_FEED_IDS_MIGRATION_KEY_PREFIX = "kyomi:pinned-feed-ids:migrated:v1";
-const PINNED_FEED_IDS_MIGRATION_STARTED_KEY_PREFIX = "kyomi:pinned-feed-ids:migration-started:v1";
+const PINNED_FEED_IDS_STORAGE_KEY = "pages:pinned-feed-ids";
+const PINNED_FEED_IDS_MIGRATION_KEY_PREFIX = "pages:pinned-feed-ids:migrated:v1";
+const PINNED_FEED_IDS_MIGRATION_STARTED_KEY_PREFIX = "pages:pinned-feed-ids:migration-started:v1";
 
 function readLegacyPinnedFeedIds() {
   if (typeof window === "undefined") {

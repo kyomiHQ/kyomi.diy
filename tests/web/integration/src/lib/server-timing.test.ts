@@ -2,7 +2,7 @@
 import { describe, expect, test } from "vitest";
 import { withServerTiming } from "@lib/server-timing";
 
-const request = new Request("https://kyomi.test/inbox");
+const request = new Request("https://pages.test/inbox");
 
 describe("withServerTiming", () => {
   test("adds an ssr duration to an HTML response and keeps its status, headers and body", async () => {

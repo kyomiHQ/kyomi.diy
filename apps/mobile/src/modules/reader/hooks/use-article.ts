@@ -1,5 +1,5 @@
-import { articleDetailSchema } from "@kyomi/reader/schemas/article";
-import { fetchValidatedJson } from "@kyomi/reader/schemas/json";
+import { articleDetailSchema } from "@pages/reader/schemas/article";
+import { fetchValidatedJson } from "@pages/reader/schemas/json";
 import { useQuery } from "@tanstack/react-query";
 import { fetchMobileApiJson } from "@/lib/api";
 import { readerDocumentHeaders } from "@/lib/reader-document";

@@ -8,7 +8,7 @@ import type { SkeletonProps } from "./types";
 const SHIMMER_DURATION_MS = 2_000;
 
 /**
- * Moti's animated skeleton, coloured from Kyomi's surface palette. Reduced motion keeps the flat
+ * Moti's animated skeleton, coloured from Pages's surface palette. Reduced motion keeps the flat
  * placeholder: the gradient collapses to one colour and no longer loops.
  */
 export function Skeleton({

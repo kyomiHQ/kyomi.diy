@@ -6,8 +6,8 @@ import {
   MAX_READER_FONT_SIZE_PX,
   MIN_READER_FONT_SIZE_PX,
   clampReaderFontSize,
-} from "@kyomi/reader/core";
-import type { UserPreferencesDto } from "@kyomi/reader/schemas";
+} from "@pages/reader/core";
+import type { UserPreferencesDto } from "@pages/reader/schemas";
 import { mobileReaderLayout } from "../lib/layout";
 
 type ReaderPreferences = Pick<UserPreferencesDto, "fontSizePx" | "rememberPosition">;

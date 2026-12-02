@@ -1,6 +1,6 @@
 import { Effect } from "effect";
-import type { ReaderDocument } from "@kyomi/reader/document";
-import type { StoredDocument, StoredDocumentCompiler } from "@kyomi/ingest/lib/stored-document";
+import type { ReaderDocument } from "@pages/reader/document";
+import type { StoredDocument, StoredDocumentCompiler } from "@pages/ingest/lib/stored-document";
 import type { Db } from "@adapters/db/service";
 import { fakeDb } from "@api-tests/support/layers";
 

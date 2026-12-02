@@ -6,7 +6,7 @@
 
 **Architecture:** Reuse the existing `categories`, `feed_category_assignments`, `feed_item_category_assignments`, API `feedCategoryLabelsSql`, and web chip rendering path. Add one deterministic classifier in `packages/worker` that writes `provenance = "classifier"` feed-level fallbacks for every feed and item-level labels for mixed/aggregator feeds, then add a backfill script so existing rows are populated immediately. Keep RSS/catalog categories as higher-priority explicit signals and make the API ranking provenance-aware.
 
-**Tech Stack:** Bun, TypeScript, Drizzle/Postgres, `@kyomi/db`, `@kyomi/worker`, existing API integration tests, existing web Vitest tests, GitButler for checkpoint commits.
+**Tech Stack:** Bun, TypeScript, Drizzle/Postgres, `@pages/db`, `@pages/worker`, existing API integration tests, existing web Vitest tests, GitButler for checkpoint commits.
 
 ## Global Constraints
 
@@ -202,7 +202,7 @@ Create `tests/api/integration/modules/feeds/refresh/category-classifier.test.ts`
 
 ```ts
 import { describe, expect, test } from "bun:test";
-import { classifyFeedCategories, classifyFeedItemCategories, isMixedFeedHost } from "@kyomi/worker";
+import { classifyFeedCategories, classifyFeedItemCategories, isMixedFeedHost } from "@pages/worker";
 
 describe("feed category classifier", () => {
   test("classifies technology feeds without RSS category tags", () => {
@@ -283,7 +283,7 @@ cd apps/api && bunx --no-install dotenvx run -f ../../docker/.env -f .env -- bun
 
 Expected:
 
-- FAIL because `@kyomi/worker` does not export `classifyFeedCategories`, `classifyFeedItemCategories`, or `isMixedFeedHost`.
+- FAIL because `@pages/worker` does not export `classifyFeedCategories`, `classifyFeedItemCategories`, or `isMixedFeedHost`.
 
 - [ ] **Step 3: Add the taxonomy**
 
@@ -811,7 +811,7 @@ feat(feeds): add deterministic category classifier
 Append these tests to `tests/api/integration/modules/feeds/refresh/categories.test.ts`:
 
 ```ts
-import { syncInferredFeedCategories } from "@kyomi/worker";
+import { syncInferredFeedCategories } from "@pages/worker";
 
 test("persists classifier feed and item categories without touching explicit feed provenance", async () => {
   const fake = createFeedRefreshDb();
@@ -919,7 +919,7 @@ import {
   feedCategoryAssignments,
   feedItemCategoryAssignments,
   toCategorySlug,
-} from "@kyomi/db";
+} from "@pages/db";
 import { CATEGORY_CLASSIFIER_PROVENANCE } from "./category-taxonomy";
 import type { InferredCategoryLabel } from "./category-classifier";
 import type { FeedIngestDatabase, ParsedFeedItem } from "./types";
@@ -1946,7 +1946,7 @@ Expected:
 Run:
 
 ```bash
-PATH="/Users/Enkang.Yuan1/Desktop/Projects/kyomi/apps/web/node_modules/.bin:$PATH" bun run --cwd tests fmt:check
+PATH="/Users/Enkang.Yuan1/Desktop/Projects/pages/apps/web/node_modules/.bin:$PATH" bun run --cwd tests fmt:check
 ```
 
 Expected:

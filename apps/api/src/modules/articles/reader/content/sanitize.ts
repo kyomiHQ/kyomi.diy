@@ -4,15 +4,15 @@ import {
   normalizeSanitizedArticleRoot,
   sanitizeArticleHtmlFragment,
   stripReservedArticleMarkup,
-} from "@kyomi/reader/sanitization";
-import { compileArticleHtml, type CompileDiagnostics } from "@kyomi/ingest/document";
-import { stripTagMarkup } from "@kyomi/ingest/lib/text-scan";
+} from "@pages/reader/sanitization";
+import { compileArticleHtml, type CompileDiagnostics } from "@pages/ingest/document";
+import { stripTagMarkup } from "@pages/ingest/lib/text-scan";
 import { JSDOM } from "jsdom";
 
 export { ARTICLE_HTML_SANITIZER_VERSION };
 
 /**
- * Article HTML sanitizer (see `@kyomi/reader/sanitization`).
+ * Article HTML sanitizer (see `@pages/reader/sanitization`).
  *
  * Configured to:
  * - Allow article-safe structural tags including `div` for publisher layout
@@ -382,7 +382,7 @@ export type ArticleHtmlProcessingOptions = {
   excerpt?: string | null;
   sanitizerVersion?: string | null;
   /**
-   * Keep `data-kyomi-*` hints on the full path. Set only for HTML known to be compiler output
+   * Keep `data-pages-*` hints on the full path. Set only for HTML known to be compiler output
    * (a row whose stored sanitizer version is current); anything else may carry forged hints.
    */
   trustCompilerHints?: boolean;

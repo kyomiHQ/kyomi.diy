@@ -1,8 +1,8 @@
 import CoreGraphics
 
-/// Geometry of Kyomi's floating tab bar.
+/// Geometry of Pages's floating tab bar.
 ///
-/// The bar keeps the proportions of Kyomi's original 48pt design and scales
+/// The bar keeps the proportions of Pages's original 48pt design and scales
 /// every dimension so its capsule matches the iOS 26 system tab bar. On the
 /// iOS 26.3 and 27.0 simulators (iPhone 16e, 17, Air, 17 Pro), `UITabBar`
 /// draws a 62pt capsule and a 62pt search button, insets its selection lens

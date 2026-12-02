@@ -1,5 +1,5 @@
 {
-  "name": "@kyomi/ingest",
+  "name": "@pages/ingest",
   "private": true,
   "type": "module",
   "exports": {
@@ -30,8 +30,8 @@
     "build": "bun run embeddings:build"
   },
   "dependencies": {
-    "@kyomi/db": "workspace:*",
-    "@kyomi/reader": "workspace:*",
+    "@pages/db": "workspace:*",
+    "@pages/reader": "workspace:*",
     "@tanstack/markdown": "0.0.12",
     "@vscode/vscode-languagedetection": "^1.0.23",
     "drizzle-orm": "^0.45.2",

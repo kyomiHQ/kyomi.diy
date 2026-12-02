@@ -1,4 +1,4 @@
-import type { ReaderInline } from "@kyomi/reader/document";
+import type { ReaderInline } from "@pages/reader/document";
 import type { DocumentPass, DraftFootnote } from "../document-draft";
 import { mapAllInlines, mapInlineTree } from "../kdm-tree";
 

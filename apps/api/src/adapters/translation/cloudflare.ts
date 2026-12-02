@@ -29,7 +29,7 @@ function translatedText(payload: unknown): string | undefined {
     : undefined;
 }
 
-/** Calls Kyomi's private Worker endpoint; callers own article authorization and persistence. */
+/** Calls Pages's private Worker endpoint; callers own article authorization and persistence. */
 export async function translateTextWithCloudflare(
   input: TranslateTextInput,
   config: CloudflareTranslationConfig,

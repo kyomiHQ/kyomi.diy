@@ -1,5 +1,5 @@
 import type React from "react";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 import type { AnchoredToolbarAction, ToolbarSide } from "@modules/articles/lib/types";
 import type { ReaderMode } from "./mode";
 import type { ReaderContentWidth } from "./preferences";

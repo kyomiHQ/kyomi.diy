@@ -1,5 +1,5 @@
-import { starterBundles } from "@kyomi/ingest/ingestion/starter-bundles";
-import { translationLanguages } from "@kyomi/reader/schemas/translation";
+import { starterBundles } from "@pages/ingest/ingestion/starter-bundles";
+import { translationLanguages } from "@pages/reader/schemas/translation";
 import { z } from "zod";
 
 export const onboardingSteps = ["username", "categories", "language", "bundleIds"] as const;

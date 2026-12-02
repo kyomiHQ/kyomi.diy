@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 import {
   BACKFILL_SCOPES,
   parseBackfillSanitizerVersionArgs,
@@ -113,7 +113,7 @@ describe("processSanitizerVersionRow", () => {
 describe("sanitizer backfill base URLs", () => {
   test("processSanitizerVersionRow resolves relative URLs and drops forged hints", () => {
     const result = processSanitizerVersionRow({
-      html: '<p data-kyomi-url="https://evil.example/">See <a href="../about">about</a> <img src="img/a.png" alt=""></p>',
+      html: '<p data-pages-url="https://evil.example/">See <a href="../about">about</a> <img src="img/a.png" alt=""></p>',
       sanitizerVersion: null,
       baseUrl: "https://example.com/posts/entry",
     });
@@ -122,7 +122,7 @@ describe("sanitizer backfill base URLs", () => {
     const html = "html" in result ? result.html : "";
     expect(html).toContain('href="https://example.com/about"');
     expect(html).toContain('src="https://example.com/posts/img/a.png"');
-    expect(html).not.toContain("data-kyomi");
+    expect(html).not.toContain("data-pages");
   });
 
   test("each scope passes the row's article URL to the reprocessing step", async () => {

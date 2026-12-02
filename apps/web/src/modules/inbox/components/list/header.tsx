@@ -1,7 +1,7 @@
 "use client";
 
-import { ButtonGroup, ButtonLabel } from "@kyomi/ui/components/button";
-import { Tabs, TabsList, TabsTab } from "@kyomi/ui/components/tabs";
+import { ButtonGroup, ButtonLabel } from "@pages/ui/components/button";
+import { Tabs, TabsList, TabsTab } from "@pages/ui/components/tabs";
 import {
   Menu,
   MenuItem,
@@ -10,7 +10,7 @@ import {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
-} from "@kyomi/ui/components/menu";
+} from "@pages/ui/components/menu";
 import {
   ArrowLeftIcon,
   AsteriskIcon,
@@ -21,10 +21,10 @@ import {
   FilterDescIcon,
   FolderIcon,
   type IconProps,
-} from "@kyomi/ui/icons/blode";
+} from "@pages/ui/icons/blode";
 import { useRef, type ComponentType, type RefObject } from "react";
 import type { InboxFilter, InboxSort } from "@modules/articles/lib/api";
-import { cn } from "@kyomi/ui/lib/utils";
+import { cn } from "@pages/ui/lib/utils";
 import { SplitSegment } from "./split";
 
 const ALL_FILTER_GROUP: InboxFilter[] = ["all", "saved", "recent"];

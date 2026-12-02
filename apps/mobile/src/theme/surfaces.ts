@@ -5,7 +5,7 @@ const FALLBACK_COLOR_SCHEME = "light";
 /**
  * Native-safe sRGB equivalents of the shared web surface roles.
  *
- * Keep platform-native sheet materials native; these values are for Kyomi-owned
+ * Keep platform-native sheet materials native; these values are for Pages-owned
  * canvases, cards, and input fills only.
  */
 export const mobileSurfaceThemes = {

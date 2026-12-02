@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { articleClips, articleReadingState, feedItems, userPreferences } from "@kyomi/db";
+import { articleClips, articleReadingState, feedItems, userPreferences } from "@pages/db";
 import { and, eq, or } from "drizzle-orm";
 import { Db, type Database } from "@adapters/db/service";
 import { Conflict } from "@shared/effect/errors";

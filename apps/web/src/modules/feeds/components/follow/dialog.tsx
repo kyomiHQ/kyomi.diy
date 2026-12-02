@@ -2,13 +2,13 @@
 
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { logClientError } from "@pages/reader/lib/errors";
 import {
   CommandDialog,
   CommandDialogPortal,
   CommandDialogPrimitive,
-} from "@kyomi/ui/components/command";
-import { anchoredToastManager, toastManager } from "@kyomi/ui/components/toast";
+} from "@pages/ui/components/command";
+import { anchoredToastManager, toastManager } from "@pages/ui/components/toast";
 import { isPlatformModifierShortcut, type PlatformState } from "@hooks/use-platform";
 import {
   DISCOVER_SEARCH_RESULT_LIMIT,
@@ -378,8 +378,8 @@ export function FollowSourcesDialog({
   return (
     <CommandDialog open={dialogOpen} onOpenChange={setDialogOpen}>
       <CommandDialogPortal>
-        <CommandDialogPrimitive.Backdrop className="kyomi-command-overlay" />
-        <CommandDialogPrimitive.Popup className="kyomi-command-dialog">
+        <CommandDialogPrimitive.Backdrop className="pages-command-overlay" />
+        <CommandDialogPrimitive.Popup className="pages-command-dialog">
           <CommandDialogPrimitive.Title className="sr-only">Add feed</CommandDialogPrimitive.Title>
           <CommandDialogPrimitive.Description className="sr-only">
             Search feeds, paste a feed URL to follow it, or paste an OPML URL to import feeds.

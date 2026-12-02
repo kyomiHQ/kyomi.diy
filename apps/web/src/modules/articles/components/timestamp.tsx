@@ -1,6 +1,6 @@
 "use client";
 
-import type { InboxTimestampDisplayDto, InboxTimestampHourCycleDto } from "@kyomi/reader/schemas";
+import type { InboxTimestampDisplayDto, InboxTimestampHourCycleDto } from "@pages/reader/schemas";
 import { useHydrated } from "@hooks/use-hydrated";
 import { usePreferredLocale } from "@lib/locale";
 import {

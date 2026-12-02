@@ -106,7 +106,7 @@ for (const { path, absolute, text } of sources) {
   }
 }
 
-const intro = `# Component usage in @kyomi/ui
+const intro = `# Component usage in @pages/ui
 
 This inventory covers ${count} JSX component instances across ${sections.length} source files.
 Each entry gives the containing function and JSX ancestry, variant and state props at the call

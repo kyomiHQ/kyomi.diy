@@ -1,4 +1,4 @@
-import { feedItemUserState, feedItems, feedSubscriptions } from "@kyomi/db";
+import { feedItemUserState, feedItems, feedSubscriptions } from "@pages/db";
 import { and, eq, ilike, or, sql, type AnyColumn, type SQL } from "drizzle-orm";
 
 /** SQL expression: whether the item is read for the joined subscription + optional user state row. */

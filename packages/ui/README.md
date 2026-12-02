@@ -1,6 +1,6 @@
-# @kyomi/ui
+# @pages/ui
 
-Kyomi's design system owns semantic tokens, Base UI primitives, icons, and motion. React uses
+Pages's design system owns semantic tokens, Base UI primitives, icons, and motion. React uses
 Tailwind v4 over the shared CSS tokens. The SvelteKit landing page loads the CSS
 directly. Mobile loads the Uniwind theme from this package. Native code can use the platform-safe
 theme and motion entrypoints.
@@ -8,25 +8,25 @@ theme and motion entrypoints.
 ```text
 components.json            shadcn CLI config: installs land in src/components
 src/
-  components/<name>.tsx    One primitive per file          @kyomi/ui/components/<name>
-  components/<name>/       Multi-file primitive (index.tsx) @kyomi/ui/components/sidebar | slider | toast
-  hooks/use-*.ts           Presentation hooks              @kyomi/ui/hooks/<name>
-  icons/                   Kyomi artwork + Blode           @kyomi/ui/icons, @kyomi/ui/icons/<name>
-  lib/                     Utilities and engines           @kyomi/ui/lib/utils | motion | squircle | scrubber
-  native/                  Native-safe contracts           @kyomi/ui/native/theme | motion
-  styles/                  globals.css + token modules     @kyomi/ui/globals.css, @kyomi/ui/styles/<file>.css
+  components/<name>.tsx    One primitive per file          @pages/ui/components/<name>
+  components/<name>/       Multi-file primitive (index.tsx) @pages/ui/components/sidebar | slider | toast
+  hooks/use-*.ts           Presentation hooks              @pages/ui/hooks/<name>
+  icons/                   Pages artwork + Blode           @pages/ui/icons, @pages/ui/icons/<name>
+  lib/                     Utilities and engines           @pages/ui/lib/utils | motion | squircle | scrubber
+  native/                  Native-safe contracts           @pages/ui/native/theme | motion
+  styles/                  globals.css + token modules     @pages/ui/globals.css, @pages/ui/styles/<file>.css
 ```
 
-Import concrete subpaths; there is no root barrel. Web resolves `@kyomi/ui` through the export map
+Import concrete subpaths; there is no root barrel. Web resolves `@pages/ui` through the export map
 in `package.json`, so a file that is not exported is private.
 
 ## Tokens
 
-Import `@kyomi/ui/styles/tokens.css` for plain CSS custom properties and
-`@kyomi/ui/styles/base.css` for the page canvas and default text. The tokens include the light/dark
+Import `@pages/ui/styles/tokens.css` for plain CSS custom properties and
+`@pages/ui/styles/base.css` for the page canvas and default text. The tokens include the light/dark
 palette, spacing, corners, control heights, stroke, focus, opacity, touch target, and motion roles.
-Tailwind apps import `@kyomi/ui/globals.css` for the Tailwind theme bridge and existing UI CSS.
-`@kyomi/ui/styles/native.css` supplies the native palette and
+Tailwind apps import `@pages/ui/globals.css` for the Tailwind theme bridge and existing UI CSS.
+`@pages/ui/styles/native.css` supplies the native palette and
 typography through Uniwind's light and dark variants. [Uniwind theming](https://docs.uniwind.dev/theming/basics)
 
 The [primitive catalog](primitives.md) records each family's variants, styling, tokens and context.
@@ -69,12 +69,12 @@ Greys and blacks (sumi) are untouched. Use the semantic token (`bg-destructive`,
 when the colour carries meaning, and a ramp step when it only decorates (charts, tags, folders).
 
 Motion in JavaScript uses `springTransition(kind, prefersReducedMotion)` from
-`@kyomi/ui/lib/motion`: bounce-free springs (`quick` 0.24s, `standard` 0.28s, `emphasized` 0.3s)
+`@pages/ui/lib/motion`: bounce-free springs (`quick` 0.24s, `standard` 0.28s, `emphasized` 0.3s)
 that become instant under reduced motion. `EASE_OUT_QUINT` mirrors the CSS curve for WAAPI.
 
 ## TextMorph
 
-`TextMorph` (`@kyomi/ui/components/text-morph`) wraps [Torph](https://torph.lochie.me): when its text
+`TextMorph` (`@pages/ui/components/text-morph`) wraps [Torph](https://torph.lochie.me): when its text
 changes, shared letters glide to their new place, the rest fade, and numbers roll by place value. It
 runs 240ms on the `--ease-out-quint` curve, skips the first render, and swaps instantly under reduced
 motion. `ButtonLabel`, toast titles, the reader's font-size readout, and the feed selection count
@@ -84,7 +84,7 @@ change while dragging.
 
 ## Toast
 
-`@kyomi/ui/components/toast` renders every toast as one line of frosted glass: a status icon, a
+`@pages/ui/components/toast` renders every toast as one line of frosted glass: a status icon, a
 title, and an end slot. There is no description, and the managers are typed to refuse one
 (`ToastLine`), so say the one thing in the title and log the detail.
 

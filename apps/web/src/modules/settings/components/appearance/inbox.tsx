@@ -1,8 +1,8 @@
 "use client";
 
 import { usePreferredLocale } from "@lib/locale";
-import { PreviewRadioGroup, type PreviewRadioItem } from "@kyomi/ui/components/preview-radio-group";
-import { SliderComfortable } from "@kyomi/ui/components/slider";
+import { PreviewRadioGroup, type PreviewRadioItem } from "@pages/ui/components/preview-radio-group";
+import { SliderComfortable } from "@pages/ui/components/slider";
 import {
   AnimatePresence,
   LazyMotion,
@@ -10,11 +10,11 @@ import {
   domAnimation,
   m,
   useReducedMotion,
-} from "@kyomi/ui/lib/motion";
-import { Tabs, TabsList, TabsTab } from "@kyomi/ui/components/tabs";
+} from "@pages/ui/lib/motion";
+import { Tabs, TabsList, TabsTab } from "@pages/ui/components/tabs";
 import { formatInboxTimestamp } from "@modules/articles/lib/format-timestamp";
 import { useMemo, useState } from "react";
-import { Switch } from "@kyomi/ui/components/switch";
+import { Switch } from "@pages/ui/components/switch";
 import type { InboxPreferences } from "@modules/inbox/hooks/use-preferences";
 import { SettingHeading, SettingSubHeading } from "./headings";
 

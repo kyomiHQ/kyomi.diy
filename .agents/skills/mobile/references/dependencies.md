@@ -5,13 +5,13 @@ are authoritative; this reference records intended ownership so agents reuse the
 
 ## Product and platform capabilities
 
-| Dependency                                          | Use in Kyomi                                                                                                                                                                                                              |
+| Dependency                                          | Use in Pages                                                                                                                                                                                                              |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `expo-router`                                       | Own file-based routes, navigation layouts, links, deep-link routing, native headers, tabs, sheets, and web fallback routing. Do not import `@react-navigation/*` directly.                                                |
 | `@expo/ui`                                          | Build universal native controls first, then selective SwiftUI or Jetpack Compose seams. Wrap trees in `Host` and confirm installed component and modifier types.                                                          |
 | `uniwind` + `tailwindcss`                           | Style React Native and web-fallback surfaces through `className`, semantic utilities from `src/global.css`, platform selectors, and supported state variants. Keep `metro.config.js` and generated Uniwind types aligned. |
-| `@kyomi/ui`                                         | Consume only public native-safe theme, motion, and Blode geometry exports; never deep-import package source or DOM components.                                                                                            |
-| `@kyomi/auth`                                       | Reuse runtime-neutral auth schemas, capabilities, redirect rules, and form contracts instead of duplicating web behavior.                                                                                                 |
+| `@pages/ui`                                         | Consume only public native-safe theme, motion, and Blode geometry exports; never deep-import package source or DOM components.                                                                                            |
+| `@pages/auth`                                       | Reuse runtime-neutral auth schemas, capabilities, redirect rules, and form contracts instead of duplicating web behavior.                                                                                                 |
 | `better-auth` + `@better-auth/expo`                 | Use the existing native auth client/provider. Keep the server authoritative and preserve its SecureStore cookie/session and browser callback flow.                                                                        |
 | `expo-secure-store`                                 | Store the Better Auth session or other explicitly approved secrets. Never persist passwords, reset tokens, or ordinary preferences here.                                                                                  |
 | `expo-linking` + `expo-web-browser`                 | Use through the existing auth and navigation boundaries for external browser flows and callbacks. Keep schemes, trusted origins, and production app links security-reviewed.                                              |
@@ -21,7 +21,7 @@ are authoritative; this reference records intended ownership so agents reuse the
 | `expo-splash-screen`                                | Hold and release startup presentation around required initialization. Prefer its config plugin for static splash configuration.                                                                                           |
 | `expo-system-ui`                                    | Configure supported system chrome behavior when the feature requires it; avoid manual native project edits.                                                                                                               |
 | `react-native-safe-area-context`                    | Own safe-area containers and insets around React Native content. Native navigation and `@expo/ui` hosts keep their own inset contracts.                                                                                   |
-| `react-native-reanimated` + `react-native-worklets` | Run gesture, layout, and UI-thread motion. Keep animated runtime objects in `style`; translate shared Kyomi motion intents instead of sharing framework objects.                                                          |
+| `react-native-reanimated` + `react-native-worklets` | Run gesture, layout, and UI-thread motion. Keep animated runtime objects in `style`; translate shared Pages motion intents instead of sharing framework objects.                                                          |
 | `react-native-svg`                                  | Render the project-owned native Blode and logo geometry, including islands embedded with `RNHostView`.                                                                                                                    |
 
 ## Framework-owned dependencies
@@ -38,7 +38,7 @@ are authoritative; this reference records intended ownership so agents reuse the
 
 ## Dependency decision order
 
-1. Reuse a public `@kyomi/*` contract when the responsibility is already shared.
+1. Reuse a public `@pages/*` contract when the responsibility is already shared.
 2. Reuse an installed Expo or React Native capability when it owns the platform concern.
 3. Extend the owning app domain with a narrow adapter.
 4. Add a dependency only after documenting the missing capability, platforms, native-build impact,
@@ -75,5 +75,5 @@ Before editing framework, native, or platform-design code:
    For Android presentation, consult [Compose design systems](https://developer.android.com/develop/ui/compose/designsystems),
    [Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3), and the
    relevant adaptive-layout guidance.
-7. Record the installed version/type evidence, official URLs, applied native rule, any Kyomi
+7. Record the installed version/type evidence, official URLs, applied native rule, any Pages
    divergence, and focused checks in the completion report. Do not commit third-party docs.

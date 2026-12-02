@@ -2,7 +2,7 @@
 
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
-import { XIcon } from "@kyomi/ui/icons/blode";
+import { XIcon } from "@pages/ui/icons/blode";
 import {
   Item,
   ItemActions,
@@ -10,10 +10,10 @@ import {
   ItemDescription,
   ItemTarget,
   ItemTitle,
-} from "@kyomi/ui/components/item";
-import { Button } from "@kyomi/ui/components/button";
-import { formatRemainingMinutes } from "@kyomi/reader/core";
-import { logClientError } from "@kyomi/reader/lib/errors";
+} from "@pages/ui/components/item";
+import { Button } from "@pages/ui/components/button";
+import { formatRemainingMinutes } from "@pages/reader/core";
+import { logClientError } from "@pages/reader/lib/errors";
 import { buildInboxItemSlug } from "@modules/articles/lib/slug";
 import { reportContinueReadingImpressions, type InboxItem } from "@modules/articles/lib/api";
 import { useImpressions } from "@modules/inbox/hooks/use-impressions";

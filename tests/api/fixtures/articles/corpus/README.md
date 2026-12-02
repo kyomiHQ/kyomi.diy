@@ -34,13 +34,13 @@ check in a baseline report is expected and records a known loss.
 
 Contract details the checks rely on:
 
-- Ids become `kyomi-` plus a slug: lowercase, every run of other characters replaced by `-`,
-  leading and trailing `-` trimmed (`fn:1` → `kyomi-fn-1`, `S1.E1` → `kyomi-s1-e1`). In-page
+- Ids become `pages-` plus a slug: lowercase, every run of other characters replaced by `-`,
+  leading and trailing `-` trimmed (`fn:1` → `pages-fn-1`, `S1.E1` → `pages-s1-e1`). In-page
   `#` links are rewritten to match.
 - Embeds use canonical public URLs: `youtube.com/watch?v=`, `vimeo.com/<id>`,
   `open.spotify.com/<type>/<id>`, `x.com/<user>/status/<id>`, `codepen.io/<user>/pen/<id>`,
   `codesandbox.io/s/<id>`, and tracking query strings removed.
-- `data-kyomi-lang` keeps the hint as the source wrote it (`Bash`, `ts`); canonical language ids
+- `data-pages-lang` keeps the hint as the source wrote it (`Bash`, `ts`); canonical language ids
   are resolved later, in compiler pass 13.
 
 ## Document baseline
@@ -63,7 +63,7 @@ document/<ARTICLE_COMPILER_VERSION>/
 
 Authored counts are the semantic truth (what the publisher put in the article), not the compiler's
 current output. Record a new baseline when `ARTICLE_COMPILER_VERSION` changes, with the same
-`KYOMI_UPDATE_READER_CORPUS=1` command, and review the report diff.
+`PAGES_UPDATE_READER_CORPUS=1` command, and review the report diff.
 
 ## Updating
 
@@ -72,7 +72,7 @@ changes, record a new baseline and review the report diff against the previous v
 
 ```sh
 cd apps/api
-KYOMI_UPDATE_READER_CORPUS=1 bun run dotenvx run -f ../../docker/.env -f .env -- \
+PAGES_UPDATE_READER_CORPUS=1 bun run dotenvx run -f ../../docker/.env -f .env -- \
   bun test ../../tests/api/integration/modules/articles/reader/content/corpus.test.ts
 ```
 

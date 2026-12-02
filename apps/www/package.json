@@ -1,5 +1,5 @@
 {
-  "name": "@kyomi/www",
+  "name": "@pages/www",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +13,7 @@
     "fmt:check": "oxfmt --check src vite.config.ts"
   },
   "dependencies": {
-    "@kyomi/ui": "workspace:*"
+    "@pages/ui": "workspace:*"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",

@@ -16,7 +16,7 @@ import { runEffect } from "./bridge";
  * time a plugin is mounted, and walking a built runtime (pools, clients) never finishes.
  */
 export function effectPlugin<R>(runtime: ManagedRuntime.ManagedRuntime<R, unknown>) {
-  return new Elysia({ name: "kyomi.http.effect" }).derive({ as: "scoped" }, ({ request, set }) => {
+  return new Elysia({ name: "pages.http.effect" }).derive({ as: "scoped" }, ({ request, set }) => {
     const existing = set.headers["x-request-id"];
     const requestId =
       typeof existing === "string" && existing.length > 0

@@ -37,7 +37,7 @@ bun run --cwd packages/ingest embeddings:build
 
 Cargo.lock and the explicit model feature pin the source model revision and dependencies. The
 first build downloads source weights; subsequent builds use `encoders/target/ese-cache`.
-`encoders/dist/kyomi_encoders.wasm` is generated, ignored, included in the ingest Turbo build
+`encoders/dist/pages_encoders.wasm` is generated, ignored, included in the ingest Turbo build
 outputs, and copied from a dedicated Rust stage into the API image. Rust is absent from runtime
 images. `docker:up` builds the host artifact before starting the bind-mounted development stack.
 Direct host commands need the same build first. CI builds the artifact before API tests and builds.
@@ -160,7 +160,7 @@ weighted inputs double encoder calls. Scenario volumes and growth were assumptio
 forecasts. Future representation changes must retrain the head and change the classifier identity
 together; generic `encodeTexts` remains independent of article preparation.
 
-Local experiment artifacts are in `/tmp/kyomi-embedding-tuning` and `/tmp/kyomi-representation`
+Local experiment artifacts are in `/tmp/pages-embedding-tuning` and `/tmp/pages-representation`
 (reports, exact configurations, predictions, and deterministic bootstrap/regret scripts). They
 are scratch artifacts, not durable repository fixtures.
 
@@ -196,7 +196,7 @@ separate process before task quality is established.
   [Rust WASM target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html).
 - Applied contract: fixed static model, build-time downloads only, explicit identity, WASM target
   without host filesystem/thread imports. No rayon feature is enabled.
-- Kyomi divergence: bounded input, cooperative yielding, and server-side WASM wrapper around the
+- Pages divergence: bounded input, cooperative yielding, and server-side WASM wrapper around the
   upstream Rust API. Existing classifier text caps are preserved.
 - Verification: focused encoder/classifier/config/gateway/training/backfill tests, app and ingest
   typechecks, boundary/environment checks, Compose validation, and web production build. The API

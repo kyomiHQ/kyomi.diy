@@ -10,7 +10,7 @@ Track how far a user has read each article, restore their position on any device
 unfinished articles on a schedule that borrows spaced-repetition backoff: an article that keeps
 being ignored is shown less and less, then retired.
 
-Phase 0 and 1 run on the current HTML reader path. The Kyomi Document Model (KDM) work, including
+Phase 0 and 1 run on the current HTML reader path. The Pages Document Model (KDM) work, including
 storage, compiler pass 17 (`wordCount`), and the web and mobile KDM renderers, is owned by other
 sessions. This feature reserves a block anchor in the wire shape for KDM and does not implement KDM
 behavior.
@@ -347,7 +347,7 @@ use it for their Continue reading badge.
   style's label) carries `formatRemainingMinutes`.
 - Tracking and restore live in the reader screen and a hook, not in the renderer. The current
   WebView body (`article-body.dom.tsx`) gains only `initialProgress` and `onReadingProgress` props,
-  reporting at most every 2 s. The native KDM body (`@kyomi/reader/native`) takes the same two props and
+  reporting at most every 2 s. The native KDM body (`@pages/reader/native`) takes the same two props and
   measures them the same way: the article body below its header, the reading line a quarter down the
   viewport, and the end of the body as completed. It leaves `anchor` null; block anchors stay reserved.
 - Flush every `READING_FLUSH_INTERVAL_MS`, on `AppState` background, and on unmount. Writes that

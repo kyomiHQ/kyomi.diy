@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   useMediaQuery: vi.fn(),
 }));
 
-vi.mock("@kyomi/ui/hooks/use-media-query", () => ({
+vi.mock("@pages/ui/hooks/use-media-query", () => ({
   useMediaQuery: mocks.useMediaQuery,
 }));
 

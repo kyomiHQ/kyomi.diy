@@ -15,7 +15,7 @@
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
-    "ui": "@kyomi/ui/components",
+    "ui": "@pages/ui/components",
     "lib": "@/lib",
     "hooks": "@/hooks"
   }

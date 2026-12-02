@@ -1,5 +1,5 @@
 import { Clock, Effect } from "effect";
-import type { DocumentEmbedSnapshotJob, DocumentImageMeasureJob } from "@kyomi/ingest";
+import type { DocumentEmbedSnapshotJob, DocumentImageMeasureJob } from "@pages/ingest";
 import { AppLogger } from "@adapters/logger/service";
 import { runEmbedSnapshotJob } from "./embed-snapshot";
 import { runImageMeasureJob } from "./image-measure";

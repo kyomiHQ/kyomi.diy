@@ -16,7 +16,7 @@ const fixtures: string[] = [];
 
 /** A git repository whose index holds `files`, committed or not: what a checkout looks like. */
 async function repository(files: Record<string, string>) {
-  const root = await mkdtemp(join("/tmp", "kyomi-check-env-"));
+  const root = await mkdtemp(join("/tmp", "pages-check-env-"));
   fixtures.push(root);
 
   for (const [path, contents] of Object.entries(files)) {
@@ -244,7 +244,7 @@ describe("check-env", () => {
     const root = await repository({
       "docker/.env": `DOTENV_PUBLIC_KEY="02abc"\nPOSTGRES_PASSWORD=${ENCRYPTED}\n`,
       "apps/api/.env": `DATABASE_URL=${ENCRYPTED}\n`,
-      "apps/api/.env.example": `DATABASE_URL=postgres://postgres:admin@localhost/kyomi\n`,
+      "apps/api/.env.example": `DATABASE_URL=postgres://postgres:admin@localhost/pages\n`,
       "docker/.env.example": "POSTGRES_PASSWORD=admin\n",
     });
 
@@ -365,7 +365,7 @@ describe("check-env", () => {
 
   test("does not follow a tracked symlink out of the repository", async () => {
     const root = await repository({ "README.md": "x\n" });
-    const outside = await mkdtemp(join("/tmp", "kyomi-check-env-outside-"));
+    const outside = await mkdtemp(join("/tmp", "pages-check-env-outside-"));
     fixtures.push(outside);
     await writeFile(join(outside, "secret"), `K=${PLAINTEXT_SECRET}\n`);
     await symlink(join(outside, "secret"), join(root, ".env"));

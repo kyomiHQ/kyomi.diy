@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { onlineManager, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
-import { toastManager } from "@kyomi/ui/components/toast";
+import { toastManager } from "@pages/ui/components/toast";
 import { useAuth } from "@integrations/better-auth/provider";
 import { clearHotQueryCache } from "@lib/query/cache";
 import { prefetchInboxFlow } from "@modules/inbox/lib/navigation";

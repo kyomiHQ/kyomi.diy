@@ -8,7 +8,7 @@ import {
   m,
   useReducedMotion,
   springTransition,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 
 const ARTICLE_REEL_OFFSET = 56;
 

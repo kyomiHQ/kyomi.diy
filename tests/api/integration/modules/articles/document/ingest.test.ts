@@ -2,10 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, test } from "bun:test";
 import { Effect } from "effect";
-import { articleClips, articleExtractionCache, feedItems } from "@kyomi/db";
-import { parseFeedDocument } from "@kyomi/ingest";
-import { setStoredDocumentCompiler } from "@kyomi/ingest/lib/stored-document";
-import { attachItemDocuments } from "@kyomi/ingest/ingestion";
+import { articleClips, articleExtractionCache, feedItems } from "@pages/db";
+import { parseFeedDocument } from "@pages/ingest";
+import { setStoredDocumentCompiler } from "@pages/ingest/lib/stored-document";
+import { attachItemDocuments } from "@pages/ingest/ingestion";
 import { compileBodyDocumentColumns } from "@modules/articles/document/stored";
 import { fakeCompiler, TEST_COMPILER_VERSION } from "./helpers";
 

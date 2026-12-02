@@ -1,4 +1,4 @@
-import type { DocumentTarget } from "@kyomi/ingest";
+import type { DocumentTarget } from "@pages/ingest";
 
 // Literal public IPs keep the SSRF check off the network (no DNS lookup).
 export const IMG = "https://93.184.216.34/a.png";

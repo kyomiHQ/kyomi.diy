@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { logClientError } from "@pages/reader/lib/errors";
 import { useAuth } from "@integrations/better-auth/provider";
-import { Spinner } from "@kyomi/ui/components/spinner";
-import { toastManager } from "@kyomi/ui/components/toast";
+import { Spinner } from "@pages/ui/components/spinner";
+import { toastManager } from "@pages/ui/components/toast";
 import { resolveAuthReturnTo } from "@modules/auth/redirect";
 import { EmailStep } from "./email-step";
 import { useEmailForm } from "./hooks";

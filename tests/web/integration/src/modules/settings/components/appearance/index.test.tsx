@@ -59,7 +59,7 @@ vi.mock("@modules/reader/hooks/use-preferences", () => ({
   }),
 }));
 
-vi.mock("@kyomi/ui/components/button", () => ({
+vi.mock("@pages/ui/components/button", () => ({
   Button: ({ children, onClick }: { children: ReactNode; onClick?: () => void }) => (
     <button onClick={onClick} type="button">
       {children}
@@ -67,14 +67,14 @@ vi.mock("@kyomi/ui/components/button", () => ({
   ),
 }));
 
-vi.mock("@kyomi/ui/components/sidebar", () => ({
+vi.mock("@pages/ui/components/sidebar", () => ({
   SidebarMenuButton: ({ children }: { children: ReactNode }) => (
     <button type="button">{children}</button>
   ),
   SidebarMenuItem: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
-vi.mock("@kyomi/ui/components/select", () => ({
+vi.mock("@pages/ui/components/select", () => ({
   Select: ({
     children,
     items,
@@ -99,7 +99,7 @@ vi.mock("@kyomi/ui/components/select", () => ({
   SelectValue: () => null,
 }));
 
-vi.mock("@kyomi/ui/components/switch", () => ({
+vi.mock("@pages/ui/components/switch", () => ({
   Switch: ({
     checked,
     id,
@@ -115,7 +115,7 @@ vi.mock("@kyomi/ui/components/switch", () => ({
   ),
 }));
 
-vi.mock("@kyomi/ui/components/slider", () => ({
+vi.mock("@pages/ui/components/slider", () => ({
   SliderComfortable: ({ onChange }: { onChange?: (value: number) => void }) => (
     <button onClick={() => onChange?.(3)} type="button">
       text-size-slider
@@ -123,7 +123,7 @@ vi.mock("@kyomi/ui/components/slider", () => ({
   ),
 }));
 
-vi.mock("@kyomi/ui/components/group", () => ({
+vi.mock("@pages/ui/components/group", () => ({
   Group: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   GroupSeparator: () => <div />,
 }));

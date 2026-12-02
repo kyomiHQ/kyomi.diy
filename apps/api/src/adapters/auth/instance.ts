@@ -5,7 +5,7 @@ import {
   resolveBetterAuthBaseUrl,
   resolveBetterAuthTrustedOrigins,
   shouldUseSecureCookies,
-} from "@kyomi/db";
+} from "@pages/db";
 import type { Database } from "@adapters/db/service";
 import type { Env } from "@config/env/runtime";
 import { resolveGoogleSocialProvider } from "./capabilities";
@@ -72,8 +72,8 @@ export function createAuth({ config, db, sendOtp }: AuthOptions) {
     plugins: [
       emailOtpPlugin(sendOtp),
       oauth({
-        clientId: "kyomi-mobile",
-        redirectURIs: ["kyomi://oauth/callback"],
+        clientId: "pages-mobile",
+        redirectURIs: ["pages://oauth/callback"],
       }),
     ],
     socialProviders: resolveGoogleSocialProvider({

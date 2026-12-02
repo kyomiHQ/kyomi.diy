@@ -1,6 +1,6 @@
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
-import { normalizeSafeHttpUrl } from "@kyomi/reader/core";
+import { normalizeSafeHttpUrl } from "@pages/reader/core";
 
 /**
  * Where a link tapped inside an article may go: a web page opens in the in-app browser, and an

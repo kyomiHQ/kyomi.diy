@@ -1,11 +1,11 @@
 import type { ArticlePass, CompileContext } from "../context";
 import { LAYOUT_ADAPTERS } from "./layout-adapters";
 
-export const PLACEMENT_ATTR = "data-kyomi-placement";
-export const GALLERY_ATTR = "data-kyomi-gallery";
-export const MEDIA_TEXT_ATTR = "data-kyomi-media-text";
-export const CALLOUT_ATTR = "data-kyomi-callout";
-export const ROLE_ATTR = "data-kyomi-role";
+export const PLACEMENT_ATTR = "data-pages-placement";
+export const GALLERY_ATTR = "data-pages-gallery";
+export const MEDIA_TEXT_ATTR = "data-pages-media-text";
+export const CALLOUT_ATTR = "data-pages-callout";
+export const ROLE_ATTR = "data-pages-role";
 
 const WIDE = /^(?:alignwide|kg-width-wide|is-style-wide|wide|width-wide|media-wide|image-wide)$/i;
 const FULL =
@@ -196,7 +196,7 @@ function captureRoles(root: HTMLElement): void {
   setRole(root, FOOTNOTES_SELECTOR, "footnotes");
   // A single definition (Substack `div.footnote`) is not itself a container of definitions.
   for (const element of Array.from(root.querySelectorAll(FOOTNOTE_SELECTOR))) {
-    if (!containers.includes(element) && !element.closest("[data-kyomi-role='footnotes']")) {
+    if (!containers.includes(element) && !element.closest("[data-pages-role='footnotes']")) {
       setOnce(element, ROLE_ATTR, "footnote");
     }
   }
@@ -205,7 +205,7 @@ function captureRoles(root: HTMLElement): void {
 /**
  * Pass 7. Reads publisher classes and markup that the sanitizer is about to remove (WordPress
  * `alignwide` and `wp-block-gallery`, Ghost `kg-width-*`, MkDocs admonitions, Tufte sidenotes,
- * footnote containers) into compiler-owned `data-kyomi-*` hints, then runs the publisher adapters
+ * footnote containers) into compiler-owned `data-pages-*` hints, then runs the publisher adapters
  * for markup that needs rewriting rather than labelling.
  */
 export const captureLayout: ArticlePass = (root, context: CompileContext) => {

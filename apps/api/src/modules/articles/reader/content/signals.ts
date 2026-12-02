@@ -4,7 +4,7 @@ import {
   looksLikeMarkdown as looksLikeMarkdownText,
   removeScriptsAndStyles,
   stripTagMarkup,
-} from "@kyomi/ingest/lib/text-scan";
+} from "@pages/ingest/lib/text-scan";
 
 /** Text heuristics shared by the reader body builders: what a string looks like, not what it is. */
 

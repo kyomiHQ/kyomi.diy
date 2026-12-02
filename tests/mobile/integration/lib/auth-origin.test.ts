@@ -62,8 +62,8 @@ describe("parseAuthOrigin in development", () => {
 
   test("keeps accepting a LAN or tunnel origin over http", () => {
     expect(parseAuthOrigin("http://192.168.1.20:8000/", DEV)).toBe("http://192.168.1.20:8000");
-    expect(parseAuthOrigin("https://kyomi.ngrok-free.app", DEV)).toBe(
-      "https://kyomi.ngrok-free.app",
+    expect(parseAuthOrigin("https://pages.ngrok-free.app", DEV)).toBe(
+      "https://pages.ngrok-free.app",
     );
   });
 });

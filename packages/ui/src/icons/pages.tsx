@@ -1,15 +1,15 @@
 import * as React from "react";
 
-export interface KyomiLogoProps extends Omit<React.SVGProps<SVGSVGElement>, "width" | "height"> {
+export interface PagesLogoProps extends Omit<React.SVGProps<SVGSVGElement>, "width" | "height"> {
   size?: number;
 }
 
-export function KyomiLogo({
+export function PagesLogo({
   size = 24,
   className,
   fill = "oklch(0.819 0.121 131.147)",
   ...props
-}: KyomiLogoProps): React.ReactElement {
+}: PagesLogoProps): React.ReactElement {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

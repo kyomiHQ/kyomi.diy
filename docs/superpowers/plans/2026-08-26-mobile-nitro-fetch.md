@@ -1,8 +1,8 @@
-# Kyomi mobile Nitro Fetch plan
+# Pages mobile Nitro Fetch plan
 
 ## Goal
 
-Use `react-native-nitro-fetch` for Kyomi-owned authenticated API requests without replacing global fetch or changing Better Auth. Warm the initial inbox after the protected route mounts and warm reader detail data on article-row touch-down.
+Use `react-native-nitro-fetch` for Pages-owned authenticated API requests without replacing global fetch or changing Better Auth. Warm the initial inbox after the protected route mounts and warm reader detail data on article-row touch-down.
 
 ## Decisions
 

@@ -1,8 +1,8 @@
 import { Clock, Effect } from "effect";
-import { articleClips, articleExtractionCache, feedItems } from "@kyomi/db";
-import { compileStoredDocument, type StoredDocumentInput } from "@kyomi/ingest/lib/stored-document";
+import { articleClips, articleExtractionCache, feedItems } from "@pages/db";
+import { compileStoredDocument, type StoredDocumentInput } from "@pages/ingest/lib/stored-document";
 import { and, asc, eq, gt, isNotNull, isNull, ne, or, sql, type SQL } from "drizzle-orm";
-import type { DocumentTarget } from "@kyomi/ingest";
+import type { DocumentTarget } from "@pages/ingest";
 import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";

@@ -71,7 +71,7 @@ describe("article body links", () => {
       "data:text/html,<script>alert(1)</script>",
       "itms-services://?action=download-manifest",
       "tel:+15555550100",
-      "kyomi://settings",
+      "pages://settings",
     ]) {
       anchor.setAttribute("href", href);
       expect(page!.click(anchor).defaultPrevented).toBe(true);
@@ -82,7 +82,7 @@ describe("article body links", () => {
   });
 
   test("lets a footnote link scroll inside the article", async () => {
-    const root = await mountArticle('<p><a href="#kyomi-fn1">1</a></p><p id="kyomi-fn1">Note</p>');
+    const root = await mountArticle('<p><a href="#pages-fn1">1</a></p><p id="pages-fn1">Note</p>');
 
     const event = page!.click(root.querySelector(".article-body a")!);
 

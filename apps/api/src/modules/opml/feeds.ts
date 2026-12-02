@@ -36,4 +36,4 @@ export type OpmlFeedsShape = {
   ) => Effect.Effect<{ id: string }, ApiError>;
 };
 
-export class OpmlFeeds extends Context.Service<OpmlFeeds, OpmlFeedsShape>()("kyomi/OpmlFeeds") {}
+export class OpmlFeeds extends Context.Service<OpmlFeeds, OpmlFeedsShape>()("pages/OpmlFeeds") {}

@@ -23,7 +23,7 @@ type EncoderExports = {
 let runtime: Promise<EncoderExports> | undefined;
 
 function loadEncoder(): Promise<EncoderExports> {
-  runtime ??= readFile(new URL("../../encoders/dist/kyomi_encoders.wasm", import.meta.url))
+  runtime ??= readFile(new URL("../../encoders/dist/pages_encoders.wasm", import.meta.url))
     .then((bytes) => WebAssembly.instantiate(bytes))
     .then(({ instance }) => {
       const exports = instance.exports as unknown as EncoderExports;

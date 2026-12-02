@@ -1,11 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import {
+  toCategorySlug,
   CANONICAL_CATEGORY_LABELS,
   MISCELLANEOUS_CATEGORY_LABEL,
   canonicalizeCategoryLabels,
   isCanonicalCategoryLabel,
   mapCategoryLabelToCanonical,
-} from "@kyomi/db";
+} from "@pages/db";
 
 describe("category taxonomy", () => {
   test("exposes exactly the documented canonical labels", () => {
@@ -70,5 +71,17 @@ describe("category taxonomy", () => {
     expect(isCanonicalCategoryLabel("Technology")).toBe(true);
     expect(isCanonicalCategoryLabel("technology")).toBe(false);
     expect(isCanonicalCategoryLabel("Not A Category")).toBe(false);
+  });
+});
+
+describe("category slugs", () => {
+  test.each([
+    ["diacritics", "---Résumé---", "resume"],
+    ["separators", "a---b", "a-b"],
+    ["long edges", "-".repeat(200_000) + "Read" + "-".repeat(200_000), "read"],
+    ["punctuation only", "-".repeat(200_000), ""],
+    ["non-Latin fallback", "你好", "u-4f60-597d"],
+  ])("preserves normalized identifiers: %s", (_name, label, expected) => {
+    expect(toCategorySlug(label)).toBe(expected);
   });
 });

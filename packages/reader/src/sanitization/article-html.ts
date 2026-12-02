@@ -16,7 +16,7 @@ import {
  * - Allow conservative `class` tokens for layout/semantics; keep code `language-*`
  * - Strip interactive/page chrome, scripts, and dangerous URLs
  * - Drop inline `style` everywhere; rely on tags and the allowed classes
- * - Accept only compiler-shaped `kyomi-` ids and `data-kyomi-*` hints
+ * - Accept only compiler-shaped `pages-` ids and `data-pages-*` hints
  */
 
 export {

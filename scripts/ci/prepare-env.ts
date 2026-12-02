@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { fail, section } from "./log";
 
 const ROOT_DIR = join(import.meta.dir, "../..");
-const isForced = process.env.CI === "true" || process.env.KYOMI_FORCE_PREPARE_ENV === "1";
+const isForced = process.env.CI === "true" || process.env.PAGES_FORCE_PREPARE_ENV === "1";
 
 function rel(path: string) {
   return relative(ROOT_DIR, path);
@@ -35,7 +35,7 @@ function ensureEnvValue(targetPath: string, key: string, value: string, existedB
   if (!isForced && existedBefore) {
     if (!hasKey(readFileSync(targetPath, "utf8"))) {
       console.log(
-        `Missing ${key} in existing ${rel(targetPath)}; leaving local env untouched. Set KYOMI_FORCE_PREPARE_ENV=1 to write defaults.`,
+        `Missing ${key} in existing ${rel(targetPath)}; leaving local env untouched. Set PAGES_FORCE_PREPARE_ENV=1 to write defaults.`,
       );
     }
     return;

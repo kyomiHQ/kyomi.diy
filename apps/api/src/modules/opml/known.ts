@@ -1,6 +1,6 @@
 import { Array as Arr, DateTime, Effect } from "effect";
 import { and, eq, inArray, or, sql } from "drizzle-orm";
-import { feedItems, feeds, feedSubscriptions, opmlImportItems, opmlImports } from "@kyomi/db";
+import { feedItems, feeds, feedSubscriptions, opmlImportItems, opmlImports } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { serializeError } from "@shared/errors/serialize";

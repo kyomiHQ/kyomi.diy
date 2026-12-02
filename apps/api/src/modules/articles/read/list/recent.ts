@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { articleClips, feedItemUserState, feedItems, feeds } from "@kyomi/db";
+import { articleClips, feedItemUserState, feedItems, feeds } from "@pages/db";
 import { and, eq, isNotNull, sql } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 import { AppConfig } from "@config/env/service";

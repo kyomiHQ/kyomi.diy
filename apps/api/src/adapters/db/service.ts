@@ -1,7 +1,7 @@
 import { Context, Effect, Layer } from "effect";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool, type PoolConfig } from "pg";
-import * as schema from "@kyomi/db";
+import * as schema from "@pages/db";
 import type { Env } from "@config/env/runtime";
 import { AppConfig } from "@config/env/service";
 import { AppLogger } from "@adapters/logger/service";
@@ -85,7 +85,7 @@ export function makeDb(pool: Pool): DbShape {
 }
 
 /** Postgres through Drizzle. The pool is owned by the layer's scope and ended on release. */
-export class Db extends Context.Service<Db, DbShape>()("kyomi/Db") {
+export class Db extends Context.Service<Db, DbShape>()("pages/Db") {
   static readonly layer = Layer.effect(
     Db,
     Effect.gen(function* () {

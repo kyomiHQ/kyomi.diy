@@ -1,4 +1,4 @@
-import { formatErrorForLog } from "@kyomi/reader/lib/errors";
+import { formatErrorForLog } from "@pages/reader/lib/errors";
 import { resolveApiUrl } from "@lib/api";
 
 const FAVICON_MAX_BYTES = 64 * 1024;

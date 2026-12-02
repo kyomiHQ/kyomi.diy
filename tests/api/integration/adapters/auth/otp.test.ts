@@ -14,7 +14,7 @@ const PRODUCTION_SENDER = {
   ...PRODUCTION_BASE,
   NODE_ENV: "production",
   RESEND_API_KEY: "re_test",
-  AUTH_EMAIL_FROM: "Kyomi <auth@example.com>",
+  AUTH_EMAIL_FROM: "Pages <auth@example.com>",
 };
 
 /** Services for a delivery: config, a recording logger and a scripted Resend. */
@@ -41,7 +41,7 @@ describe("email OTP delivery", () => {
   test("formats the sign-in code in text and HTML body", () => {
     const body = createEmailOTPBody({ to: "reader@example.com", otp: "123456" });
 
-    expect(body.subject).toBe("Your Kyomi sign-in code");
+    expect(body.subject).toBe("Your Pages sign-in code");
     expect(body.text).toContain("123456");
     expect(body.html).toContain("123456");
   });
@@ -60,9 +60,9 @@ describe("email OTP delivery", () => {
     expect(request?.method).toBe("POST");
     expect(request?.headers.authorization).toBe("Bearer re_test");
     expect(JSON.parse(request?.body ?? "")).toMatchObject({
-      from: "Kyomi <auth@example.com>",
+      from: "Pages <auth@example.com>",
       to: ["reader@example.com"],
-      subject: "Your Kyomi sign-in code",
+      subject: "Your Pages sign-in code",
     });
   });
 

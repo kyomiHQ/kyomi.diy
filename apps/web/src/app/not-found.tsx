@@ -5,8 +5,8 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from "@kyomi/ui/components/empty";
-import { KyomiLogo } from "@kyomi/ui/icons";
+} from "@pages/ui/components/empty";
+import { PagesLogo } from "@pages/ui/icons";
 import type { RouteRecoveryAction } from "@lib/recovery";
 import { RecoveryButton, RecoverySurface, useRecoveryContext } from "./recovery";
 
@@ -14,7 +14,7 @@ export function NotFoundPage({ recoveryAction }: { recoveryAction: RouteRecovery
   return (
     <RecoverySurface>
       <EmptyHeader>
-        <KyomiLogo size={28} className="mb-5 size-7 text-matcha" />
+        <PagesLogo size={28} className="mb-5 size-7 text-matcha" />
         <EmptyTitle>Page not found</EmptyTitle>
         <EmptyDescription className="max-w-sm text-pretty">
           This link wandered off the reading list.

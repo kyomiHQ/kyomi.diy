@@ -1,12 +1,12 @@
-# Kyomi Agent Quality and Documentation Framework Implementation Plan
+# Pages Agent Quality and Documentation Framework Implementation Plan
 
 ## Outcome
 
-Give every Kyomi implementation task one lightweight, repeatable workflow:
+Give every Pages implementation task one lightweight, repeatable workflow:
 
 1. establish the real owner and local context;
 2. retrieve version-matched, first-party framework and platform guidance;
-3. implement through an existing Kyomi seam before creating one;
+3. implement through an existing Pages seam before creating one;
 4. validate with deterministic, affected-scope checks; and
 5. use a small Pi guard to prevent obvious repository bloat and unsafe direct writes.
 
@@ -15,10 +15,10 @@ The framework improves agent decisions. It does not claim that a prompt hook can
 ## Goals
 
 - Make relevant repository context and official documentation routine prerequisites for non-trivial work.
-- Keep generated code aligned with the installed API surface, vendor-recommended idioms, platform conventions, and Kyomi ownership rules.
+- Keep generated code aligned with the installed API surface, vendor-recommended idioms, platform conventions, and Pages ownership rules.
 - Keep new files shallow, intentionally owned, consistently named, and free of speculative abstractions.
 - Reuse the existing quality commands, CI jobs, skills, and boundary checker instead of creating another quality subsystem.
-- Version the project-local Pi guidance and guard at `.pi/extensions/kyomi.ts`.
+- Version the project-local Pi guidance and guard at `.pi/extensions/pages.ts`.
 
 ## Non-goals
 
@@ -34,7 +34,7 @@ The framework improves agent decisions. It does not claim that a prompt hook can
 - `AGENTS.md` already routes substantial work to a narrow project-local owner skill.
 - `.agents/skills` is the canonical implementation guidance. Its architecture reference already defines ownership, naming, exports, generated artifacts, and test placement.
 - Root scripts already provide `fmt:check`, `lint`, `check:boundaries`, `typecheck:app`, `test`, `build`, and `ci:static`; GitHub Actions runs static quality, web/API integration tests, builds, and Docker builds.
-- `scripts/check-boundaries.ts` checks selected source roots, package-to-app imports, and deep `@kyomi/*/src/*` imports. It currently omits `packages/db/src` and `packages/reader/src`.
+- `scripts/check-boundaries.ts` checks selected source roots, package-to-app imports, and deep `@pages/*/src/*` imports. It currently omits `packages/db/src` and `packages/reader/src`.
 - Oxlint already warns for filename case, line count, complexity, and depth. Raising those warnings to errors would block existing code unrelated to this framework.
 - `.gitignore` currently ignores `.pi/` twice, so a project extension would not be committed without a narrow exception.
 - Pi 0.84.4 supports project-local extensions, `before_agent_start` context injection, and `tool_call` blocking for direct `edit` and `write` calls. Loading a project extension is a trust decision, so it must not be executed in CI from untrusted pull-request content.
@@ -50,16 +50,16 @@ Before editing, collect:
 - the owner skill, workspace README, manifest, relevant source and callers, package exports, and closest tests;
 - the resolved package version and installed declarations/source for the API that will be called;
 - the exact official documentation pages for the API, lifecycle, platform behavior, or design decision involved; and
-- existing Kyomi patterns that intentionally diverge from vendor examples.
+- existing Pages patterns that intentionally diverge from vendor examples.
 
 ### Source-of-truth order
 
 | Concern                                                                          | Authority                                                         | Reason                                                         |
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------- |
 | Callable API, prop, modifier, runtime availability                               | Installed package version and `.d.ts`/source                      | The lockfile determines what will execute.                     |
-| Recommended framework usage                                                      | Official documentation matching the installed major/minor version | Examples and patterns evolve independently of Kyomi.           |
+| Recommended framework usage                                                      | Official documentation matching the installed major/minor version | Examples and patterns evolve independently of Pages.           |
 | Native behavior, accessibility, navigation, interaction                          | Apple HIG/SwiftUI and Android Compose/Material 3 guidance         | Platform conventions are product requirements, not decoration. |
-| Ownership, exports, naming, app/package boundaries, existing product conventions | Kyomi `AGENTS.md`, owner skills, and established nearby code      | Vendor examples do not know Kyomi’s architecture.              |
+| Ownership, exports, naming, app/package boundaries, existing product conventions | Pages `AGENTS.md`, owner skills, and established nearby code      | Vendor examples do not know Pages’s architecture.              |
 
 When sources disagree, resolve the installed version first. If a documented approach does not exist in that version, use the matching version’s documentation or changelog. Do not hide the mismatch behind an undocumented workaround.
 
@@ -68,9 +68,9 @@ When sources disagree, resolve the installed version first. If a documented appr
 | Scope                       | Required first-party references when applicable                      | Notes                                                                                                                                                                  |
 | --------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/web`                  | TanStack Start, Router, and Query official docs                      | Read the exact installed `@tanstack/*` versions first. Router search validation, loader/server boundaries, and Query cache updates need their own page-level evidence. |
-| `apps/web` / `packages/ui`  | Coss UI and Base UI docs only if explicitly evaluating or using them | Coss is not a current Kyomi dependency and is early-development, copy-and-own software. It must not appear in a feature incidentally.                                  |
+| `apps/web` / `packages/ui`  | Coss UI and Base UI docs only if explicitly evaluating or using them | Coss is not a current Pages dependency and is early-development, copy-and-own software. It must not appear in a feature incidentally.                                  |
 | `apps/mobile`               | Expo SDK 57 docs, Expo UI, Expo Router, Expo Modules, Uniwind        | Start universal with `@expo/ui`; inspect installed types for every native component/modifier. Isolate SwiftUI and Compose imports in platform files.                   |
-| iOS mobile presentation     | Apple HIG and SwiftUI documentation                                  | Apply platform behavior, accessibility, Dynamic Type, and control conventions without erasing Kyomi’s content hierarchy and tokens.                                    |
+| iOS mobile presentation     | Apple HIG and SwiftUI documentation                                  | Apply platform behavior, accessibility, Dynamic Type, and control conventions without erasing Pages’s content hierarchy and tokens.                                    |
 | Android mobile presentation | Android Compose and Material 3 documentation                         | Apply adaptive layout, state, semantic color, component, and feedback conventions without copying an unrelated app design.                                             |
 
 Prefer official Markdown endpoints and `llms.txt` indexes where supplied. Expo exposes a Markdown index and page-level Markdown; Uniwind exposes `llms.txt`. Fetch a relevant page from the index rather than ingesting a whole site. Record URLs and access date in the implementation report, not as checked-in snapshots.
@@ -85,7 +85,7 @@ Documentation evidence
 - Runtime proof: <package and resolved version; declaration/source inspected>
 - Official references: <2–4 URLs, accessed YYYY-MM-DD>
 - Applied contract: <API/platform rule used>
-- Kyomi divergence: <none or explicit reason>
+- Pages divergence: <none or explicit reason>
 - Verification: <focused commands and observable result>
 ```
 
@@ -136,15 +136,15 @@ The evidence makes review possible without creating a permanent, stale documenta
 1. Add a small web reference linked from the web skill.
    - Require reading `apps/web/package.json` and installed declarations before using TanStack Start, Router, or Query APIs.
    - Map common concerns to the correct official docs: Start for server/SSR behavior, Router for route/search/loader behavior, Query for cache, mutation, and invalidation behavior.
-   - List Coss UI as an **evaluation-only** source. Its use requires an explicit adoption decision; it cannot bypass `@kyomi/ui` ownership or introduce direct dependency drift.
+   - List Coss UI as an **evaluation-only** source. Its use requires an explicit adoption decision; it cannot bypass `@pages/ui` ownership or introduce direct dependency drift.
 2. Extend the existing mobile dependency reference rather than creating another mobile framework guide.
    - Keep Expo SDK 57 as the versioned documentation baseline until the manifest changes.
    - Require Expo UI type inspection and universal-first selection before SwiftUI/Compose seams.
    - Add source links and retrieval rules for Expo Modules, Uniwind, Apple HIG/SwiftUI, and Android Compose/Material 3.
 3. Update the mobile skill’s establish-context step to require the relevant official page when touching a native API, modifier, platform file, module, or design behavior.
-4. Preserve the distinction between vendor guidance and Kyomi product rules:
+4. Preserve the distinction between vendor guidance and Pages product rules:
    - platform docs own native semantics;
-   - Kyomi owns routes, domain structure, public package boundaries, tokens, and shared presentation ownership.
+   - Pages owns routes, domain structure, public package boundaries, tokens, and shared presentation ownership.
 
 **Acceptance:** a web or mobile agent can identify the right official documentation source from its owner skill without a project-wide documentation registry.
 
@@ -153,12 +153,12 @@ The evidence makes review possible without creating a permanent, stale documenta
 **Files:**
 
 - `.gitignore`
-- `.pi/extensions/kyomi.ts` (new)
+- `.pi/extensions/pages.ts` (new)
 
-1. Replace the duplicate broad `.pi/` ignore rules with narrow ignore rules that keep runtime task output ignored while allowing `.pi/extensions/kyomi.ts` to be tracked.
+1. Replace the duplicate broad `.pi/` ignore rules with narrow ignore rules that keep runtime task output ignored while allowing `.pi/extensions/pages.ts` to be tracked.
 2. Implement a dependency-free extension using Pi’s public `ExtensionAPI`.
 3. Register `before_agent_start` guidance that concisely restates the framework:
-   - load relevant Kyomi skills and inspect local context;
+   - load relevant Pages skills and inspect local context;
    - fetch version-matched first-party docs for framework/native work;
    - reuse an existing owner/seam before creating a file, directory, export, package, or abstraction;
    - preserve kebab-case authored names and framework-mandated names; and
@@ -185,7 +185,7 @@ The evidence makes review possible without creating a permanent, stale documenta
 1. Add `packages/db/src` and `packages/reader/src` to `SOURCE_ROOTS`.
 2. Preserve the checker’s current documented invariants:
    - packages do not import app internals;
-   - package consumers do not deep-import `@kyomi/*/src/*`;
+   - package consumers do not deep-import `@pages/*/src/*`;
    - worker code does not import API/HTTP module internals.
 3. Add a new rule only when it maps to an existing documented invariant and has a deterministic failure case.
 4. Do not duplicate Oxlint’s naming, depth, complexity, or maximum-line checks here.
@@ -199,7 +199,7 @@ The evidence makes review possible without creating a permanent, stale documenta
 
 1. Create a temporary fixture project in the test, execute the existing boundary checker with the fixture as its working directory, and assert:
    - a package importing app internals fails;
-   - an `@kyomi/*/src/*` deep import fails;
+   - an `@pages/*/src/*` deep import fails;
    - a valid public-package import passes.
 2. Include `packages/db/src` and `packages/reader/src` in fixture coverage so the new roots cannot be removed silently.
 3. Do not create a mobile test runner or test generated documentation content.
@@ -216,7 +216,7 @@ The evidence makes review possible without creating a permanent, stale documenta
    - installed version/type evidence;
    - official source URLs;
    - the precise applied rule; and
-   - an explicit divergence when Kyomi intentionally differs from an example.
+   - an explicit divergence when Pages intentionally differs from an example.
 5. Confirm no source-document snapshot, vendor code dump, arbitrary adapter, or unrequested dependency was added.
 
 **Acceptance:** the process is usable in the real agent environment, not only described in a prompt.
@@ -250,8 +250,8 @@ Do not make that model review a required GitHub Actions job.
 
 - A substantial implementation task has one explicit feature-start context workflow.
 - Web and mobile owner skills identify their official, version-aware documentation sources.
-- The framework distinguishes installed APIs, official guidance, platform conventions, and Kyomi architecture instead of treating any one as universal.
-- `.pi/extensions/kyomi.ts` is tracked, has no dependency, and blocks only direct unsafe writes.
+- The framework distinguishes installed APIs, official guidance, platform conventions, and Pages architecture instead of treating any one as universal.
+- `.pi/extensions/pages.ts` is tracked, has no dependency, and blocks only direct unsafe writes.
 - The existing boundary checker covers all relevant shared TypeScript package roots.
 - Existing quality commands and CI remain the deterministic merge gates.
 - At least one real web and mobile documentation-evidence exercise validates that the process produces actionable context rather than generic citations.

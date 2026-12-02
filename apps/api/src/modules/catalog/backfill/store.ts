@@ -6,12 +6,12 @@ import {
   feedCategoryBackfillStatus,
   feedItemCategoryAssignments,
   toCategorySlug,
-} from "@kyomi/db";
+} from "@pages/db";
 import {
   canonicalWinsOnConflictSql,
   CATEGORY_CLASSIFIER_PROVENANCE,
   type InferredCategoryLabel,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { Db } from "@adapters/db/service";
 import {
   BACKFILL_STATUS_FAILED,

@@ -1,5 +1,5 @@
 import { Effect, Result } from "effect";
-import { syncInferredFeedCategories } from "@kyomi/ingest";
+import { syncInferredFeedCategories } from "@pages/ingest";
 import { Db } from "@adapters/db/service";
 import { failureMessage } from "../errors";
 import { inferClassifierFeed, inferClassifierItems, syncsItemLabels } from "./infer";

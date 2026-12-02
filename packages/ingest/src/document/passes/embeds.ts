@@ -1,4 +1,4 @@
-import type { ReaderBlock } from "@kyomi/reader/document";
+import type { ReaderBlock } from "@pages/reader/document";
 import type { DocumentPass } from "../document-draft";
 import { embedFrame, providerIsFramed } from "../embed-frames";
 import { recognizeEmbedUrl, recognizeMastodonUrl } from "../embed-providers";

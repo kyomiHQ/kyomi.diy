@@ -1,4 +1,4 @@
-# @kyomi/api
+# @pages/api
 
 the backend. built with Bun and Elysia.
 
@@ -46,12 +46,12 @@ operator scripts live in `src/app/boot` because they write through api adapters.
 - database schema lives in `packages/db`; migrations run through the root `db:*` scripts.
 - the api runs on Effect v4: services and Layers composed once in `src/app/runtime.ts`, typed errors rendered to one wire envelope, and every process entrypoint run through `runMain` so Layer scopes own shutdown. Elysia stays the HTTP adapter. see [`docs/architecture/api-effect.md`](../../docs/architecture/api-effect.md).
 - tests swap Layers (`tests/api/integration/support/layers.ts`) instead of `mock.module` or patching `fetch`; tests that need no services run with `SKIP_ENV_VALIDATION=true bunx --no-install dotenvx run -f ../../docker/.env.example -f .env.example -- bun test ../../tests/api/integration/<path>` from `apps/api`.
-- shared ingestion, queue contracts, and sanitization live in `@kyomi/ingest`. this app owns the executable processes that drive them.
+- shared ingestion, queue contracts, and sanitization live in `@pages/ingest`. this app owns the executable processes that drive them.
 
 ### Local embedding classification
 
 Feed refresh, extraction, training, and category backfill use the same local encoder through
-`@kyomi/ingest`; no Cloudflare embedding URL or token is required. The read path selects rows for
+`@pages/ingest`; no Cloudflare embedding URL or token is required. The read path selects rows for
 the active encoder, trained category head, and selection thresholds, with keyword labels as the
 fallback. `CATEGORY_CLASSIFIER_READ_MODE=keyword` remains available for the keyword-only read path.
 

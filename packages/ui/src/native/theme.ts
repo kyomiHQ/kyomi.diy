@@ -1,4 +1,4 @@
-export const kyomiNativeBrand = {
+export const pagesNativeBrand = {
   matcha: {
     color: "#a8d480",
     onColor: "#17240c",

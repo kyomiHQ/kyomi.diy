@@ -2,11 +2,11 @@
 
 import { useMemo, type CSSProperties } from "react";
 import type { DOMProps } from "expo/dom";
-import { sanitizeArticleHtmlFragment } from "@kyomi/reader/sanitization";
+import { sanitizeArticleHtmlFragment } from "@pages/reader/sanitization";
 // KaTeX with its fonts inlined: the exported WebView bundle does not ship `fonts/KaTeX_*.woff2`.
-import "@kyomi/reader/web/katex-offline.css";
-import "@kyomi/reader/web/styles.css";
-import "@kyomi/ui/styles/reader.css";
+import "@pages/reader/web/katex-offline.css";
+import "@pages/reader/web/styles.css";
+import "@pages/ui/styles/reader.css";
 import { EMBED_FRAME_SANDBOX, handleLinkClick, httpsFrameUrl } from "../lib/web-policy";
 
 const DEFAULT_EMBED_ASPECT_RATIO = 16 / 9;

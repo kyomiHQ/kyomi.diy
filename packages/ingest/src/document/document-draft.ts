@@ -1,4 +1,4 @@
-import type { ReaderBlock, ReaderDocument, ReaderInline } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderDocument, ReaderInline } from "@pages/reader/document";
 
 /** Several consecutive figures the source presented as one gallery. */
 export type GalleryGroup = {

@@ -3,7 +3,7 @@ export const OPML_JOBS_STREAM_KEY = "jobs:opml";
 export const ARTICLE_EXTRACTION_JOBS_STREAM_KEY = "jobs:article-extraction";
 export const DOCUMENT_ENRICHMENT_JOBS_STREAM_KEY = "jobs:document-enrichment";
 export const JOBS_STREAM_KEY = FEED_REFRESH_JOBS_STREAM_KEY;
-export const JOBS_CONSUMER_GROUP = "kyomi-workers";
+export const JOBS_CONSUMER_GROUP = "pages-workers";
 export const JOBS_DEAD_LETTER_STREAM_KEY = "jobs:dead-letter";
 export const ARTICLE_TRANSLATION_JOBS_STREAM_KEY = "jobs:article-translation"; // translation contract
 

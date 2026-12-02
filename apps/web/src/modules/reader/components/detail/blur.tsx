@@ -12,7 +12,7 @@ const SCROLL_STYLE = {
   "--scroll-area-overflow-y-end": "inherit",
 } as CSSProperties;
 
-// Values from `@kyomi/ui/styles/scroll-mask.css`, so a bar fades like a `scroll-mask-*` scroller:
+// Values from `@pages/ui/styles/scroll-mask.css`, so a bar fades like a `scroll-mask-*` scroller:
 // the mask is `black, black <FADE_FROM>, transparent`, and it animates over the first
 // `SCROLL_RANGE` of the scroll timeline (scroll-mask's `0%` to `10%` keyframes).
 const FADE_FROM = 0.8; // `--scroll-mask-fade-from-*` default (80%)

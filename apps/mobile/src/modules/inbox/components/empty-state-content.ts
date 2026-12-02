@@ -18,7 +18,7 @@ export const EMPTY_STATES = {
   },
   "all-feeds": {
     header: "Nothing to explore yet",
-    description: "Stories from across Kyomi will\nappear here as feeds publish.",
+    description: "Stories from across Pages will\nappear here as feeds publish.",
   },
   "unread-caught-up": {
     header: "You're all caught up",

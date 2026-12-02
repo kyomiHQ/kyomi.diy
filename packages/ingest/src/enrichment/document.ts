@@ -1,5 +1,5 @@
 /**
- * The worker does not depend on `@kyomi/reader`, so these walkers are structural: they treat a
+ * The worker does not depend on `@pages/reader`, so these walkers are structural: they treat a
  * stored KDM document as JSON and match nodes by shape. The API validates the patched result
  * against `readerDocumentSchema` before saving.
  */

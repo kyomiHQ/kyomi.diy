@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "Kyomi.app"
-               BlueprintName = "Kyomi"
-               ReferencedContainer = "container:Kyomi.xcodeproj">
+               BuildableName = "Pages.app"
+               BlueprintName = "Pages"
+               ReferencedContainer = "container:Pages.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "KyomiTests.xctest"
-               BlueprintName = "KyomiTests"
-               ReferencedContainer = "container:Kyomi.xcodeproj">
+               BuildableName = "PagesTests.xctest"
+               BlueprintName = "PagesTests"
+               ReferencedContainer = "container:Pages.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "Kyomi.app"
-            BlueprintName = "Kyomi"
-            ReferencedContainer = "container:Kyomi.xcodeproj">
+            BuildableName = "Pages.app"
+            BlueprintName = "Pages"
+            ReferencedContainer = "container:Pages.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "Kyomi.app"
-            BlueprintName = "Kyomi"
-            ReferencedContainer = "container:Kyomi.xcodeproj">
+            BuildableName = "Pages.app"
+            BlueprintName = "Pages"
+            ReferencedContainer = "container:Pages.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -1,4 +1,4 @@
-import { NativeSelect } from "@kyomi/ui/components/native-select";
+import { NativeSelect } from "@pages/ui/components/native-select";
 import { BundleChoices } from "./bundle-choices";
 import {
   requiredInterests,

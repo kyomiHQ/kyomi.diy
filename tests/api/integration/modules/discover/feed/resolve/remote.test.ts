@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Effect, Fiber } from "effect";
 import { TestClock } from "effect/testing";
-import { discoverFeedUrlFromHtml } from "@kyomi/ingest/ingestion";
+import { discoverFeedUrlFromHtml } from "@pages/ingest/ingestion";
 import { resolveRemoteFeed } from "@modules/discover/feed/resolve/remote";
 import { recordingLogger } from "@api-tests/support/layers";
 import { scriptedHttpClient, tlsError } from "@api-tests/support/http";

@@ -1,4 +1,4 @@
-# Kyomi native interface contract
+# Pages native interface contract
 
 Use one product model and semantic design language without forcing iOS and Android into identical
 view trees.
@@ -8,13 +8,13 @@ view trees.
 Inspect the closest web surface, `packages/ui/src/styles/theme.css`, native-safe package exports,
 and any active mobile design plan before choosing presentation. Preserve intent, not CSS.
 
-| Kyomi signal      | Share across clients                                       | iOS expression                                                       | Android expression                                                      |
+| Pages signal      | Share across clients                                       | iOS expression                                                       | Android expression                                                      |
 | ----------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Content hierarchy | Information order, labels, actions, states                 | SwiftUI navigation, sections, lists, forms, and sheets               | Compose navigation surfaces, lists, cards, toolbars, and sheets         |
-| Color             | Proven brand accents and semantic roles                    | System semantic surfaces and labels; apply Kyomi accents selectively | Material dynamic or seeded color roles; apply Kyomi accents selectively |
+| Color             | Proven brand accents and semantic roles                    | System semantic surfaces and labels; apply Pages accents selectively | Material dynamic or seeded color roles; apply Pages accents selectively |
 | Typography        | Reading hierarchy and emphasis                             | Dynamic Type text styles                                             | Material 3 type roles and font scaling                                  |
 | Shape and density | Relative emphasis and grouping                             | Native SwiftUI containers and continuous platform geometry           | Material 3 Expressive shape scale, spacing, and adaptive layout         |
-| Icons             | Kyomi's semantic icon and persisted-state rules            | Use the project-selected native-safe Blode renderer when required    | Use the same project-selected Blode geometry when required              |
+| Icons             | Pages's semantic icon and persisted-state rules            | Use the project-selected native-safe Blode renderer when required    | Use the same project-selected Blode geometry when required              |
 | Motion            | Named intent, effect category, and reduced-motion fallback | Translate through SwiftUI animation                                  | Translate through Compose motion                                        |
 
 Do not copy web hex tables, Tailwind classes, fixed desktop dimensions, hover behavior, or radius
@@ -30,7 +30,7 @@ values into native code. Do not invent shared tokens before reuse is demonstrate
   semantic colors, Dynamic Type, VoiceOver semantics, and system interaction feedback.
 - Use SwiftUI modifiers for a SwiftUI subtree. Use `RNHostView` only for a required React Native
   island such as a project-owned icon renderer.
-- Let iOS feel like iOS. Reflect Kyomi through information hierarchy, restrained accents, icon
+- Let iOS feel like iOS. Reflect Pages through information hierarchy, restrained accents, icon
   meaning, reading comfort, and motion intent rather than a pixel copy of the web or Android UI.
 
 Write actual Swift only when a required Apple API, native view, modifier, or lifecycle capability
@@ -55,7 +55,7 @@ is unavailable through Expo and the installed `@expo/ui` surface:
 - Use Material components, semantic color roles, typography, tonal elevation, shape, ripple,
   overscroll, and motion together to communicate hierarchy. Expressive does not mean adding motion
   or oversized shapes everywhere.
-- Prefer device dynamic color where it preserves legibility and product meaning. Use a Kyomi seed
+- Prefer device dynamic color where it preserves legibility and product meaning. Use a Pages seed
   or accent selectively instead of replacing every Material role with web colors.
 - Keep touch targets, TalkBack semantics, font scaling, predictive system navigation, window
   insets, large screens, and reduced motion first-class.
@@ -71,7 +71,7 @@ and [Android's Material 3 Compose guidance](https://developer.android.com/develo
   intent names.
 - Keep SwiftUI and Compose component trees independent but give paired renderers identical public
   props, state transitions, analytics meaning, and error behavior.
-- Follow Kyomi's icon rule: line icons for ordinary actions and filled icons only for persisted
+- Follow Pages's icon rule: line icons for ordinary actions and filled icons only for persisted
   state. A generic Expo skill's symbol preference does not override the project-selected Blode
   contract.
 - Keep native list performance as a measured boundary. Profile representative inbox sizes on

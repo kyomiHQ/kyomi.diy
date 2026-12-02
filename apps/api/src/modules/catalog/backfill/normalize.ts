@@ -6,8 +6,8 @@ import {
   feedItemCategoryAssignments,
   mapCategoryLabelToCanonical,
   toCategorySlug,
-} from "@kyomi/db";
-import { canonicalWinsOnConflictSql } from "@kyomi/ingest";
+} from "@pages/db";
+import { canonicalWinsOnConflictSql } from "@pages/ingest";
 import { Db, type DbShape } from "@adapters/db/service";
 import type { DatabaseError } from "@shared/effect/errors";
 

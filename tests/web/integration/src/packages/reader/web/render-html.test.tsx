@@ -3,7 +3,7 @@
 
 import { act, render, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import { RenderHtml } from "@kyomi/reader/web";
+import { RenderHtml } from "@pages/reader/web";
 
 describe("RenderHtml", () => {
   test("keeps div structure and filtered classes aligned with server sanitizer", () => {
@@ -489,7 +489,7 @@ describe("RenderHtml – media/image hardening", () => {
   test("routes resolved article image URLs through a caller-owned image transport", () => {
     const transformImageUrl = vi.fn(
       (sourceUrl: string) =>
-        `https://mobile.kyomi.test/api/reader-image?url=${encodeURIComponent(sourceUrl)}`,
+        `https://mobile.pages.test/api/reader-image?url=${encodeURIComponent(sourceUrl)}`,
     );
     const { container } = render(
       <RenderHtml
@@ -501,7 +501,7 @@ describe("RenderHtml – media/image hardening", () => {
 
     expect(transformImageUrl).toHaveBeenCalledWith("https://publisher.example/images/hero.jpg");
     expect(container.querySelector("img")?.getAttribute("src")).toBe(
-      "https://mobile.kyomi.test/api/reader-image?url=https%3A%2F%2Fpublisher.example%2Fimages%2Fhero.jpg",
+      "https://mobile.pages.test/api/reader-image?url=https%3A%2F%2Fpublisher.example%2Fimages%2Fhero.jpg",
     );
   });
 
@@ -800,7 +800,7 @@ describe("RenderHtml – code block normalization", () => {
 
   test("treats explicit fence language as authoritative", async () => {
     const html = `
-      <pre><code class="language-foo">{"name":"kyomi","enabled":true}</code></pre>
+      <pre><code class="language-foo">{"name":"pages","enabled":true}</code></pre>
     `;
     const { container } = render(<RenderHtml html={html} baseUrl="https://example.com/p" />);
     const root = container.querySelector(".article-body");

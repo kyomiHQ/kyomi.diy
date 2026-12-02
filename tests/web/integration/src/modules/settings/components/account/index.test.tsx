@@ -36,7 +36,7 @@ vi.mock("@tanstack/react-router", () => ({
   useRouter: () => mocks.router,
 }));
 
-vi.mock("@kyomi/ui/components/toast", () => ({
+vi.mock("@pages/ui/components/toast", () => ({
   toastManager: { add: mocks.toastAdd },
 }));
 

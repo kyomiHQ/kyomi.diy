@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { G, Path, Rect } from "react-native-svg";
-import { BLODE_STROKE_WIDTH, type BlodeNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { BLODE_STROKE_WIDTH, type BlodeNativeIcon } from "@pages/ui/icons/blode-native";
 
 /**
  * The building blocks every empty-state scene is drawn from, taken from the original stacked-paper

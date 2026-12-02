@@ -1,4 +1,4 @@
-import { articleClips } from "@kyomi/db";
+import { articleClips } from "@pages/db";
 import { getTableColumns } from "drizzle-orm";
 
 const {

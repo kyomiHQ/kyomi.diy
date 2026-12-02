@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { translationResultSchema } from "@kyomi/reader/schemas/translation";
+import { translationResultSchema } from "@pages/reader/schemas/translation";
 import { apiJson, buildForwardHeaders } from "@lib/api";
 import { parseUuid } from "@lib/ids";
 

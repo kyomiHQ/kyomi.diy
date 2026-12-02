@@ -1,19 +1,19 @@
 "use client";
 
 import { memo, type KeyboardEvent } from "react";
-import { cn } from "@kyomi/ui/lib/utils";
-import { useSquircle } from "@kyomi/ui/lib/squircle";
+import { cn } from "@pages/ui/lib/utils";
+import { useSquircle } from "@pages/ui/lib/squircle";
 import { Categories } from "@modules/articles/components/categories";
 import { Source } from "@modules/articles/components/source";
 import { ItemInlineToolbar } from "./toolbar/inline";
-import { Badge } from "@kyomi/ui/components/badge";
-import { formatRemainingMinutes, isContinuingReading } from "@kyomi/reader/core";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@kyomi/ui/components/card";
+import { Badge } from "@pages/ui/components/badge";
+import { formatRemainingMinutes, isContinuingReading } from "@pages/reader/core";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@pages/ui/components/card";
 import { Timestamp } from "@modules/articles/components/timestamp";
-import { useTimestamp } from "@kyomi/ui/hooks/use-timestamp";
-import { usePretextLayout } from "@kyomi/ui/hooks/use-pretext";
+import { useTimestamp } from "@pages/ui/hooks/use-timestamp";
+import { usePretextLayout } from "@pages/ui/hooks/use-pretext";
 import { getSectionClassNames, getTypography } from "@modules/articles/lib/typography";
-import type { InboxDensityDto, InboxTimestampDisplayDto } from "@kyomi/reader/schemas";
+import type { InboxDensityDto, InboxTimestampDisplayDto } from "@pages/reader/schemas";
 import type { InboxFilter, InboxItem } from "@modules/articles/lib/api";
 
 const ITEM_INSET_CLASS = "mx-10.5";

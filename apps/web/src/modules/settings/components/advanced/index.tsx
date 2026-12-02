@@ -1,7 +1,7 @@
 "use client";
 
-import { ToggleIcon } from "@kyomi/ui/icons/blode";
-import { SidebarMenuButton, SidebarMenuItem } from "@kyomi/ui/components/sidebar";
+import { ToggleIcon } from "@pages/ui/icons/blode";
+import { SidebarMenuButton, SidebarMenuItem } from "@pages/ui/components/sidebar";
 
 const advancedSection = {
   description: "Update advanced preferences and account-level controls.",

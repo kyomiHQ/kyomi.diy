@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { apiJson, buildForwardHeaders } from "@lib/api";
-import { fetchValidatedJson } from "@kyomi/reader/schemas";
+import { fetchValidatedJson } from "@pages/reader/schemas";
 import { inboxRecapSchema, type InboxRecapDto } from "./schema";
 
 export const getInboxRecap = createServerFn({ method: "GET" })

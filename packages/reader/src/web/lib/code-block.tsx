@@ -45,12 +45,12 @@ function classListFenceLanguage(classList: DOMTokenList): string | undefined {
 }
 
 /**
- * The compiler records the source's language hint on `pre[data-kyomi-lang]` before the class
+ * The compiler records the source's language hint on `pre[data-pages-lang]` before the class
  * filter drops highlighter markup, so it wins over whatever `language-*` class survived.
  */
 function extractFenceLanguage(pre: HTMLPreElement, code: HTMLElement): string | undefined {
   return (
-    pre.getAttribute("data-kyomi-lang")?.trim() ||
+    pre.getAttribute("data-pages-lang")?.trim() ||
     classListFenceLanguage(code.classList) ||
     classListFenceLanguage(pre.classList)
   );
@@ -234,7 +234,7 @@ function enhancePreCodeBlock(pre: HTMLPreElement): void {
   }
   parent.insertBefore(wrapper, pre);
 
-  const filename = pre.getAttribute("data-kyomi-filename")?.trim() || undefined;
+  const filename = pre.getAttribute("data-pages-filename")?.trim() || undefined;
   const { chrome, host } = createCodeBlockChrome(detection.label, filename);
   wrapper.appendChild(chrome);
   wrapper.appendChild(pre);

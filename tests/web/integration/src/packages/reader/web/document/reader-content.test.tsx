@@ -6,7 +6,7 @@ import {
   parseReaderDocument,
   ReaderContent,
   type ReaderDocumentContent,
-} from "@kyomi/reader/web";
+} from "@pages/reader/web";
 import { documentOf, text } from "./fixtures";
 
 const document_ = documentOf([{ type: "paragraph", children: [text("From the document")] }]);

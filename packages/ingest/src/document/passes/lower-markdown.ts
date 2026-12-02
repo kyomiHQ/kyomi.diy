@@ -6,7 +6,7 @@ import type {
   TableNode,
 } from "@tanstack/markdown";
 import { parseMarkdown } from "@tanstack/markdown";
-import type { ReaderBlock, ReaderInline, ReaderTableCell } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderInline, ReaderTableCell } from "@pages/reader/document";
 import { httpUrl, lowerHtml, lowerInlines, type LowerContext } from "./lower-html";
 
 /** Bare `\(` and `\[` are consumed as escapes by the parser; keep them for the math pass. */
@@ -46,7 +46,7 @@ function slug(value: string): string {
 }
 
 function footnoteAnchor(id: string): string {
-  return `kyomi-fn-${slug(id) || "note"}`;
+  return `pages-fn-${slug(id) || "note"}`;
 }
 
 function escapeHtml(value: string): string {
@@ -155,7 +155,7 @@ function lowerInline(node: InlineNode, state: State): ReaderInline[] {
     case "strike":
       return [{ type: "format", format: "strike", children: inner(node.children) }];
     case "link": {
-      const href = node.href.startsWith("#") ? `#kyomi-${slug(node.href.slice(1))}` : node.href;
+      const href = node.href.startsWith("#") ? `#pages-${slug(node.href.slice(1))}` : node.href;
       return link(href, node.title, inner(node.children), state.baseUrl);
     }
     case "image": {
@@ -226,7 +226,7 @@ function lowerBlock(node: BlockNode, state: State): ReaderBlock[] {
   switch (node.type) {
     case "heading": {
       const children = lowerInlineList(node.children, state);
-      const anchor = node.id ? `kyomi-${slug(node.id)}` : undefined;
+      const anchor = node.id ? `pages-${slug(node.id)}` : undefined;
       if (anchor) {
         state.headingIds.add(anchor);
       }

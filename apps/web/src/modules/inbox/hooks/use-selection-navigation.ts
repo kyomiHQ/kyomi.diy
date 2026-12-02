@@ -3,7 +3,7 @@
 import { useCallback, useMemo } from "react";
 import type { useRouter } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
-import type { ArticleDetailDto, InboxMarkReadBehaviorDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto, InboxMarkReadBehaviorDto } from "@pages/reader/schemas";
 import type { ArticleStepDirection } from "@modules/reader/lib/detail";
 import type { InboxItem } from "@modules/articles/lib/api";
 import type { InboxRouteSearch, useInboxRouteState } from "@modules/inbox/hooks/use-layout";

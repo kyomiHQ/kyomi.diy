@@ -54,21 +54,21 @@ Roll back application code only; do not drop the additive tables. Legacy consume
 | Import duration by size and known-feed ratio                                                                                        | `opml_imports.started_at`/`completed_at`, `total_items`                                   | Whether real-world imports match benchmark expectations.                                                             |
 | Source XML bytes retained                                                                                                           | `opml_imports.source_xml IS NOT NULL` count                                               | Should shrink to ~0 outside brief in-flight windows — `sourceXml` is cleared on finalize.                            |
 | Counter reconciliation mismatches                                                                                                   | Compare `opml_import_items` terminal-status counts against parent `opml_imports` counters | Any mismatch is a bug; do not proceed to the drain gate if found.                                                    |
-| Legacy `jobs:opml` lag, pending count, reclaim count, dead letters                                                                  | `redis-cli XINFO GROUPS jobs:opml`, `XPENDING jobs:opml kyomi-workers`                    | Directly feeds the drain gate below.                                                                                 |
+| Legacy `jobs:opml` lag, pending count, reclaim count, dead letters                                                                  | `redis-cli XINFO GROUPS jobs:opml`, `XPENDING jobs:opml pages-workers`                    | Directly feeds the drain gate below.                                                                                 |
 
 ## Verify the legacy drain gate
 
 The cleanup deployment (Step 7, deleting legacy code) is allowed **only when all of the following are true**:
 
 1. At least 24 hours have passed since the last deploy of a legacy producer (anything still calling the old `opml.import`/`opml.import.feed` enqueue path).
-2. `redis-cli XINFO GROUPS jobs:opml` reports lag `0` for the `kyomi-workers` consumer group.
-3. `redis-cli XPENDING jobs:opml kyomi-workers` reports `0` pending entries.
+2. `redis-cli XINFO GROUPS jobs:opml` reports lag `0` for the `pages-workers` consumer group.
+3. `redis-cli XPENDING jobs:opml pages-workers` reports `0` pending entries.
 4. No dead-letter entry from the observation window has type `opml.import` or `opml.import.feed`.
 5. Postgres has no active import whose source of truth is still Redis (i.e. no legacy task-store state is the only record of an in-progress import).
 
 ```bash
 redis-cli XINFO GROUPS jobs:opml
-redis-cli XPENDING jobs:opml kyomi-workers
+redis-cli XPENDING jobs:opml pages-workers
 ```
 
 If any condition is false, **do not delete legacy code**. Keep the compatibility path deployed and repeat the gate after the next observation window — this is not a one-shot check, it's a repeatable gate you re-run until it passes.

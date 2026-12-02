@@ -1,4 +1,4 @@
-# kyomi
+# Pages
 
 a personal reading inbox for RSS.
 
@@ -23,11 +23,15 @@ product code lives inside its owning app or package. runtime code shared across 
 
 ## releases
 
+The repository and product rename is documented in [docs/pages-rename.md](docs/pages-rename.md).
+
 Release versions and publication steps are documented in [docs/releasing.md](docs/releasing.md).
 
 ## setup
 
 ```sh
+git clone https://github.com/mthdOS/pages.git
+cd pages
 bun install
 bun run bootstrap
 ```
@@ -55,9 +59,11 @@ run from the repository root unless noted.
 | `bun run test`         | run web and api integration tests.                         |
 | `bun run catalog:sync` | export, import, and smoke-test the feed catalog.           |
 
-## notes
+## contributions
 
-- shared UI primitives live in `packages/ui`; app-specific UI stays in the owning app.
-- shared ingestion and queue code lives in `packages/ingest`; the executable api and worker processes live in `apps/api`.
-- database schema lives in `packages/db`.
-- generated files (route trees, migrations) change through their owning scripts, not by hand.
+contributions are welcome: bug reports, documentation improvements, and pull requests.
+for larger changes, open an issue first to discuss the approach.
+
+follow the setup above, keep changes focused, and run `bun run fmt:check`,
+`bun run lint`, `bun run typecheck:app`, and the relevant tests before opening a pull
+request. include a short description of the change and how you verified it.

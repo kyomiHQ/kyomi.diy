@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
-import { RenderDocument } from "@kyomi/reader/web";
-import type { ReaderBlock } from "@kyomi/reader/document";
+import { RenderDocument } from "@pages/reader/web";
+import type { ReaderBlock } from "@pages/reader/document";
 import { documentOf } from "./fixtures";
 
 export function renderBlocks(

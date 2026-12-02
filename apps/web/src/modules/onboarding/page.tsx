@@ -6,13 +6,13 @@ import {
   type FormEvent,
   type PropsWithChildren,
 } from "react";
-import { Button } from "@kyomi/ui/components/button";
-import { Progress, ProgressIndicator, ProgressTrack } from "@kyomi/ui/components/progress";
-import { TextMorph } from "@kyomi/ui/components/text-morph";
-import { useMediaQuery } from "@kyomi/ui/hooks/use-media-query";
-import { cn } from "@kyomi/ui/lib/utils";
-import { recommendStarterBundles } from "@kyomi/ingest/ingestion/starter-bundles";
-import { modelLanguage } from "@kyomi/reader/schemas/translation";
+import { Button } from "@pages/ui/components/button";
+import { Progress, ProgressIndicator, ProgressTrack } from "@pages/ui/components/progress";
+import { TextMorph } from "@pages/ui/components/text-morph";
+import { useMediaQuery } from "@pages/ui/hooks/use-media-query";
+import { cn } from "@pages/ui/lib/utils";
+import { recommendStarterBundles } from "@pages/ingest/ingestion/starter-bundles";
+import { modelLanguage } from "@pages/reader/schemas/translation";
 import { getErrorStatus } from "@lib/status";
 import { AccountHeader } from "@modules/auth/components/account-header";
 import { BundleChoices } from "./components/bundle-choices";

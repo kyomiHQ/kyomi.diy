@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from "vitest";
-import { detectCodeLanguage } from "@kyomi/reader/core";
+import { detectCodeLanguage } from "@pages/reader/core";
 import { prepareArticleHtml } from "../../../../../../packages/reader/src/web/html/string-prep";
 import {
   hasLikelyDelimitedTex,
   hasLikelyMarkdownMath,
 } from "../../../../../../packages/reader/src/shared/math";
-import { stripDangerousMarkupForWebViewFragment } from "@kyomi/reader/webview";
+import { stripDangerousMarkupForWebViewFragment } from "@pages/reader/webview";
 import { readerMarkdownToHtmlWithKatex } from "../../../../../../packages/reader/src/shared/markdown-katex";
 
 /**
@@ -151,26 +151,19 @@ describe("article preparation", () => {
 });
 
 describe("WebView fragment hardening", () => {
-  const reference = (html: string) =>
-    html
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-      .replace(/<script\b[^>]*\/>/gi, "")
-      .replace(/\son[a-zA-Z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
-
   test.each([
     ["script element", "<p>a</p><script>evil()</script><p>b</p>", "<p>a</p><p>b</p>"],
     ["upper case, with attributes", '<SCRIPT src="x" >1</Script><b>k</b>', "<b>k</b>"],
-    ["self-closed script", '<p>a</p><script src="x"/><p>b</p>', "<p>a</p><p>b</p>"],
+    ["HTML scripts are not self-closing", '<p>a</p><script src="x"/><p>b</p>', "<p>a</p>"],
     ["two scripts", "<script>1</script>mid<script>2</script>", "mid"],
     ["event handlers", '<img src="x" onerror="evil()" ONLOAD=go>', '<img src="x">'],
-    ["unclosed script is left for the sanitizer", "<p>a</p><script>1", "<p>a</p><script>1"],
-    ["not a script tag", "<scripted>x</scripted>", "<scripted>x</scripted>"],
+    ["unclosed script is removed", "<p>a</p><script>1", "<p>a</p>"],
+    ["unknown tag is unwrapped", "<scripted>x</scripted>", "x"],
   ])("%s", (_name, html, expected) => {
     expect(stripDangerousMarkupForWebViewFragment(html)).toBe(expected);
-    expect(reference(html)).toBe(expected);
   });
 
-  test("agrees with the regexes it replaces on 5000 random fragments", () => {
+  test("leaves no executable elements or handlers in 5000 fixed-seed fragments", () => {
     const next = random(11);
     const tokens = [
       "<script",
@@ -194,9 +187,12 @@ describe("WebView fragment hardening", () => {
     ];
     for (let index = 0; index < 5_000; index += 1) {
       const html = randomText(next, tokens, 10);
-      expect(stripDangerousMarkupForWebViewFragment(html), JSON.stringify(html)).toBe(
-        reference(html),
-      );
+      const parsed = document.createElement("template");
+      parsed.innerHTML = stripDangerousMarkupForWebViewFragment(html);
+      expect(parsed.content.querySelector("script,iframe,object,embed")).toBeNull();
+      for (const element of parsed.content.querySelectorAll("*")) {
+        expect([...element.attributes].some((attr) => attr.name.startsWith("on"))).toBe(false);
+      }
     }
   });
 

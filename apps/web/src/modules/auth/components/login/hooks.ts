@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { authClient } from "@lib/auth/client";
-import { logClientError } from "@kyomi/reader/lib/errors";
-import { toastManager } from "@kyomi/ui/components/toast";
+import { logClientError } from "@pages/reader/lib/errors";
+import { toastManager } from "@pages/ui/components/toast";
 import {
   emailOtpDefaultValues,
   emailOtpFormValidator,

@@ -226,12 +226,12 @@ mobile client (`apps/mobile/src/lib/auth.ts`) which already imports
 Files: `apps/web/src/modules/auth/schema.ts` (extend the re-export)
 
 Add OTP-specific form types and validators alongside the existing
-re-exports from `@kyomi/reader/schemas/auth`. Define them **locally** in
+re-exports from `@pages/reader/schemas/auth`. Define them **locally** in
 `apps/web/src/modules/auth/schema.ts` (not in `packages/reader`, to keep
 scope within `apps/web`):
 
 ```ts
-import { isValidEmail } from "@kyomi/reader/schemas/auth";
+import { isValidEmail } from "@pages/reader/schemas/auth";
 
 export type EmailOTPFormValues = { email: string };
 export type OtpFormValues = { otp: string };
@@ -266,7 +266,7 @@ export const otpDefaultValues: OtpFormValues = { otp: "" };
 
 **Reasoning:** The new form types are web-specific (mobile uses a native
 `EmailSheet` with `useNativeState`, not TanStack forms). The email validator
-reuses `isValidEmail` (already exported from `@kyomi/reader/schemas/auth`)
+reuses `isValidEmail` (already exported from `@pages/reader/schemas/auth`)
 and `normalizeEmail` (re-declared locally — a trivial one-liner). The OTP
 validator enforces a strict 6-digit numeric code matching the server-side
 `otpLength` default. Keeping these in the web module avoids touching

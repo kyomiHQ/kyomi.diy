@@ -27,7 +27,7 @@ export function getRouter() {
   const ogHydrate = router.options.hydrate;
   setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient });
 
-  // Preserve Kyomi's hydration timing and support snapshots from either side of a rollout.
+  // Preserve Pages's hydration timing and support snapshots from either side of a rollout.
   router.options.hydrate = createSafeHydrate(
     ogHydrate as ((d: unknown) => Promise<void> | void) | undefined,
     context.queryClient,

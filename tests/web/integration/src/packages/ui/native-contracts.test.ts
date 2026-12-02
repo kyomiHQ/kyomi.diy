@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { BookmarkFilledIcon, SearchIcon } from "@kyomi/ui/icons/blode";
+import { BookmarkFilledIcon, SearchIcon } from "@pages/ui/icons/blode";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
@@ -8,9 +8,9 @@ import {
   BLODE_STROKE_WIDTH,
   BookmarkFilledNativeIcon,
   SearchNativeIcon,
-} from "@kyomi/ui/icons/blode-native";
-import { resolveNativeMotionEffect } from "@kyomi/ui/native/motion";
-import { kyomiNativeBrand } from "@kyomi/ui/native/theme";
+} from "@pages/ui/icons/blode-native";
+import { resolveNativeMotionEffect } from "@pages/ui/native/motion";
+import { pagesNativeBrand } from "@pages/ui/native/theme";
 
 const uiPackage = JSON.parse(
   readFileSync(resolve(import.meta.dirname, "../../../../../../packages/ui/package.json"), "utf8"),
@@ -28,7 +28,7 @@ describe("native UI contracts", () => {
   });
 
   test("exposes only the proven native brand accent", () => {
-    expect(kyomiNativeBrand).toEqual({
+    expect(pagesNativeBrand).toEqual({
       matcha: {
         color: "#a8d480",
         onColor: "#17240c",

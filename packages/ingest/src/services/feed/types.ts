@@ -1,5 +1,5 @@
 import type { drizzle } from "drizzle-orm/node-postgres";
-import type * as schema from "@kyomi/db";
+import type * as schema from "@pages/db";
 import type { InferredCategoryLabel } from "./classifier";
 
 export type FeedRefreshCategoryStats = {

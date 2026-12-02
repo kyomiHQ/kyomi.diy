@@ -8,10 +8,10 @@ describe("marks", () => {
     vi.restoreAllMocks();
   });
 
-  test("records a mark under the kyomi: namespace and reads it back by its short name", () => {
+  test("records a mark under the pages: namespace and reads it back by its short name", () => {
     mark("hydrate-start");
 
-    expect(performance.getEntriesByName("kyomi:hydrate-start")).toHaveLength(1);
+    expect(performance.getEntriesByName("pages:hydrate-start")).toHaveLength(1);
     expect(readMarks()).toHaveProperty("hydrate-start");
   });
 

@@ -1,4 +1,4 @@
-# @kyomi/reader
+# @pages/reader
 
 article rendering shared by the web and native clients.
 
@@ -18,14 +18,14 @@ src/
 
 | import                         | purpose                                        |
 | ------------------------------ | ---------------------------------------------- |
-| `@kyomi/reader`                | reader types and helpers.                      |
-| `@kyomi/reader/core`           | explicit core entry point.                     |
-| `@kyomi/reader/document`       | Kyomi Document Model Zod schema and types.     |
-| `@kyomi/reader/sanitization`   | article HTML policy and sanitizer.             |
-| `@kyomi/reader/web`            | React web reader and HTML rendering.           |
-| `@kyomi/reader/web/styles.css` | web reader styles.                             |
-| `@kyomi/reader/webview`        | WebView HTML generation.                       |
-| `@kyomi/reader/native`         | WebView wrapper and React Native KDM renderer. |
+| `@pages/reader`                | reader types and helpers.                      |
+| `@pages/reader/core`           | explicit core entry point.                     |
+| `@pages/reader/document`       | Pages Document Model Zod schema and types.     |
+| `@pages/reader/sanitization`   | article HTML policy and sanitizer.             |
+| `@pages/reader/web`            | React web reader and HTML rendering.           |
+| `@pages/reader/web/styles.css` | web reader styles.                             |
+| `@pages/reader/webview`        | WebView HTML generation.                       |
+| `@pages/reader/native`         | WebView wrapper and React Native KDM renderer. |
 
 ## commands
 
@@ -38,24 +38,26 @@ src/
 ## notes
 
 - `core` and `webview` must not import React.
+- `webview` parses fragments with the existing article allowlist and bounded KaTeX styles before
+  embedding them. It drops scripts, handlers, unsafe URLs and non-math styles without regex deletion.
 - `web` expects React as a peer dependency.
-- `sanitization` must stay browser-safe — no JSDOM or Node-only modules. It owns the article HTML policy shared by web, API, and the worker compiler; `packages/reader` must never import `@kyomi/ingest`.
-- article HTML is compiled once at ingest by `@kyomi/ingest/document`. the web renderer re-applies
-  the policy only and reads the compiler's hints instead of re-deriving them: `pre[data-kyomi-lang]`
-  and `[data-kyomi-filename]` label code blocks, `figure[data-kyomi-embed][data-kyomi-url]` marks
-  an embed, `li[data-kyomi-checked]` carries task-list state, and `#kyomi-*` links are in-page.
+- `sanitization` must stay browser-safe — no JSDOM or Node-only modules. It owns the article HTML policy shared by web, API, and the worker compiler; `packages/reader` must never import `@pages/ingest`.
+- article HTML is compiled once at ingest by `@pages/ingest/document`. the web renderer re-applies
+  the policy only and reads the compiler's hints instead of re-deriving them: `pre[data-pages-lang]`
+  and `[data-pages-filename]` label code blocks, `figure[data-pages-embed][data-pages-url]` marks
+  an embed, `li[data-pages-checked]` carries task-list state, and `#pages-*` links are in-page.
 - `transformImageUrl` receives every image request (`src`, each `srcset` candidate, `video[poster]`).
   returning `null` keeps the original URL; a non-http result drops it. media files are not
   transformed.
-- `web/document` renders a compiled Kyomi Document (`@kyomi/reader/document`) as React blocks on
-  `@kyomi/ui`. `ReaderContent` picks it for `bodyKind: "document"` when the version is supported and
+- `web/document` renders a compiled Pages Document (`@pages/reader/document`) as React blocks on
+  `@pages/ui`. `ReaderContent` picks it for `bodyKind: "document"` when the version is supported and
   the document validates, and otherwise falls back to the HTML body. it ships no highlighter: code
   tokens and KaTeX html come from the document, and KaTeX css loads only when `features.math`.
-  `web` depends on `@kyomi/ui`.
+  `web` depends on `@pages/ui`.
 
 ## native KDM renderer
 
-`@kyomi/reader/native` renders a `ReaderDocument` with React Native `Text`/`View`. one renderer serves
+`@pages/reader/native` renders a `ReaderDocument` with React Native `Text`/`View`. one renderer serves
 iOS and Android. native text carries prose, headings, lists, quotes, callouts, tables, code (stored
 tokens, no highlighter), figures, galleries, media-text, embed snapshot cards and link cards. the app
 supplies a `ReaderNativeHost` for what the package cannot own: opening links, the image component

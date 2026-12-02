@@ -6,9 +6,9 @@ import {
   FileArrowRightOutIcon,
   FolderIcon,
   PlusIcon,
-} from "@kyomi/ui/icons/blode";
-import { Button } from "@kyomi/ui/components/button";
-import { cn } from "@kyomi/ui/lib/utils";
+} from "@pages/ui/icons/blode";
+import { Button } from "@pages/ui/components/button";
+import { cn } from "@pages/ui/lib/utils";
 import {
   Item,
   ItemContent,
@@ -16,7 +16,7 @@ import {
   ItemMedia,
   ItemTarget,
   ItemTitle,
-} from "@kyomi/ui/components/item";
+} from "@pages/ui/components/item";
 import type { RecapFolder } from "@modules/inbox/lib/recap/types";
 import { RailTooltip, RecapSection, SectionEmpty } from "@modules/inbox/components/recap/sections";
 import { formatFeedCount } from "@modules/inbox/lib/recap/index";

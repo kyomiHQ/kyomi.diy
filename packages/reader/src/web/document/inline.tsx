@@ -4,7 +4,7 @@ import {
   PreviewCard,
   PreviewCardPopup,
   PreviewCardTrigger,
-} from "@kyomi/ui/components/preview-card";
+} from "@pages/ui/components/preview-card";
 import { Fragment, type ReactNode } from "react";
 import type { ReaderInline, ReaderInlineFormat } from "../../core/document";
 import { keyedByContent } from "../../core/keys";

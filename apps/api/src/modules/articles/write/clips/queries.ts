@@ -1,4 +1,4 @@
-import { articleClips } from "@kyomi/db";
+import { articleClips } from "@pages/db";
 import { and, asc, desc, eq, gt, gte, ilike, lt, or, type SQL } from "drizzle-orm";
 import type { Database } from "@adapters/db/service";
 import type { ArticleSort } from "@modules/articles/params";

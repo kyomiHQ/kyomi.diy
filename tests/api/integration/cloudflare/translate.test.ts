@@ -45,10 +45,10 @@ afterEach(() => {
 
 describe("translation Worker route", () => {
   test("uses the distinct translation token and sends the Workers AI contract", async () => {
-    const ai = fakeAi({ translated_text: "Kyomi organiza tus feeds." });
+    const ai = fakeAi({ translated_text: "Pages organiza tus feeds." });
     const response = await worker.fetch(
       translateRequest({
-        text: "Kyomi organizes your feeds.",
+        text: "Pages organizes your feeds.",
         source_language: "en",
         target_language: "es",
       }),
@@ -57,7 +57,7 @@ describe("translation Worker route", () => {
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      translated_text: "Kyomi organiza tus feeds.",
+      translated_text: "Pages organiza tus feeds.",
       source_language: "en",
       target_language: "es",
     });
@@ -65,7 +65,7 @@ describe("translation Worker route", () => {
       {
         model: MODEL,
         input: {
-          text: "Kyomi organizes your feeds.",
+          text: "Pages organizes your feeds.",
           source_lang: "en",
           target_lang: "es",
         },

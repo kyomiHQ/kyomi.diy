@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { createReaderDocument } from "@kyomi/reader/webview";
+import { createReaderDocument } from "@pages/reader/webview";
 
 describe("createReaderDocument", () => {
   test("renders html reader content into a full document", () => {
@@ -55,7 +55,7 @@ describe("createReaderDocument", () => {
 
     expect(document).not.toContain("document.write");
     expect(document).toContain("<p>Hi</p>");
-    expect(document).toContain("__KYOMI_READER_READY__");
+    expect(document).toContain("__PAGES_READER_READY__");
   });
 
   test("hides images when preferences disable them", () => {

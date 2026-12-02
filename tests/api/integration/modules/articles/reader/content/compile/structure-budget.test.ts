@@ -3,7 +3,7 @@ import {
   compileArticleDocument,
   compileArticleHtml,
   parseArticleFragment,
-} from "@kyomi/ingest/document";
+} from "@pages/ingest/document";
 import {
   isTreeWithinStructureBudget,
   isWithinStructureBudget,

@@ -45,17 +45,17 @@
         {
           "id": "code-lang",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='Bash']"
+          "selector": "pre[data-pages-lang='Bash']"
         },
         {
           "id": "footnote-ref",
           "assert": "present",
-          "selector": "a[href='#kyomi-f1a2']"
+          "selector": "a[href='#pages-f1a2']"
         },
         {
           "id": "footnote-target",
           "assert": "present",
-          "selector": "[id='kyomi-f1a2']"
+          "selector": "[id='pages-f1a2']"
         },
         {
           "id": "media-text",
@@ -83,22 +83,22 @@
         {
           "id": "youtube",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='youtube'][data-kyomi-url='https://www.youtube.com/watch?v=dQw4w9WgXcQ']"
+          "selector": "figure[data-pages-embed='youtube'][data-pages-url='https://www.youtube.com/watch?v=dQw4w9WgXcQ']"
         },
         {
           "id": "x",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='x'][data-kyomi-url='https://x.com/exampledev/status/1840000000000000000']"
+          "selector": "figure[data-pages-embed='x'][data-pages-url='https://x.com/exampledev/status/1840000000000000000']"
         },
         {
           "id": "vimeo",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='vimeo'][data-kyomi-url='https://vimeo.com/76979871']"
+          "selector": "figure[data-pages-embed='vimeo'][data-pages-url='https://vimeo.com/76979871']"
         },
         {
           "id": "spotify",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='spotify'][data-kyomi-url='https://open.spotify.com/episode/7makk4oTQel546B0PZlDM5']"
+          "selector": "figure[data-pages-embed='spotify'][data-pages-url='https://open.spotify.com/episode/7makk4oTQel546B0PZlDM5']"
         },
         {
           "id": "no-iframe",
@@ -216,12 +216,12 @@
         {
           "id": "footnote-ref",
           "assert": "present",
-          "selector": "a[href='#kyomi-footnote-1']"
+          "selector": "a[href='#pages-footnote-1']"
         },
         {
           "id": "footnote-target",
           "assert": "present",
-          "selector": "[id='kyomi-footnote-1']"
+          "selector": "[id='pages-footnote-1']"
         },
         {
           "id": "caption",
@@ -318,27 +318,27 @@
         {
           "id": "rust",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='rust']"
+          "selector": "pre[data-pages-lang='rust']"
         },
         {
           "id": "go",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='go']"
+          "selector": "pre[data-pages-lang='go']"
         },
         {
           "id": "highlighted-line",
           "assert": "present",
-          "selector": "pre[data-kyomi-lines='2']"
+          "selector": "pre[data-pages-lines='2']"
         },
         {
           "id": "footnote-ref",
           "assert": "present",
-          "selector": "a[href='#kyomi-fn-1']"
+          "selector": "a[href='#pages-fn-1']"
         },
         {
           "id": "footnote-target",
           "assert": "present",
-          "selector": "[id='kyomi-fn-1']"
+          "selector": "[id='pages-fn-1']"
         }
       ],
       "document": {
@@ -358,12 +358,12 @@
         {
           "id": "ruby",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='ruby']"
+          "selector": "pre[data-pages-lang='ruby']"
         },
         {
           "id": "python",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='python']"
+          "selector": "pre[data-pages-lang='python']"
         },
         {
           "id": "dl",
@@ -393,12 +393,12 @@
         {
           "id": "footnote-ref",
           "assert": "present",
-          "selector": "a[href='#kyomi-fn-ci']"
+          "selector": "a[href='#pages-fn-ci']"
         },
         {
           "id": "footnote-target",
           "assert": "present",
-          "selector": "[id='kyomi-fn-ci']"
+          "selector": "[id='pages-fn-ci']"
         }
       ],
       "document": {
@@ -429,7 +429,7 @@
         {
           "id": "filename",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='bash'][data-kyomi-filename='install.sh']"
+          "selector": "pre[data-pages-lang='bash'][data-pages-filename='install.sh']"
         },
         {
           "id": "no-input",
@@ -466,7 +466,7 @@
         {
           "id": "code-lang",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='ts'][data-kyomi-filename='docusaurus.config.ts']"
+          "selector": "pre[data-pages-lang='ts'][data-pages-filename='docusaurus.config.ts']"
         },
         {
           "id": "no-button",
@@ -481,12 +481,12 @@
         {
           "id": "heading-anchor",
           "assert": "present",
-          "selector": "h2[id='kyomi-config']"
+          "selector": "h2[id='pages-config']"
         },
         {
           "id": "in-page-link",
           "assert": "present",
-          "selector": "a[href='#kyomi-config']"
+          "selector": "a[href='#pages-config']"
         },
         {
           "id": "admonition",
@@ -532,17 +532,17 @@
         {
           "id": "citation-link",
           "assert": "present",
-          "selector": "a[href='#kyomi-bib-bib3']"
+          "selector": "a[href='#pages-bib-bib3']"
         },
         {
           "id": "bib-target",
           "assert": "present",
-          "selector": "[id='kyomi-bib-bib3']"
+          "selector": "[id='pages-bib-bib3']"
         },
         {
           "id": "equation-link",
           "assert": "present",
-          "selector": "a[href='#kyomi-s1-e1']"
+          "selector": "a[href='#pages-s1-e1']"
         },
         {
           "id": "cite",
@@ -613,32 +613,32 @@
         {
           "id": "youtube",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='youtube'][data-kyomi-url='https://www.youtube.com/watch?v=M7lc1UVf-VE']"
+          "selector": "figure[data-pages-embed='youtube'][data-pages-url='https://www.youtube.com/watch?v=M7lc1UVf-VE']"
         },
         {
           "id": "x",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='x'][data-kyomi-url='https://x.com/exampleco/status/1847000000000000001']"
+          "selector": "figure[data-pages-embed='x'][data-pages-url='https://x.com/exampleco/status/1847000000000000001']"
         },
         {
           "id": "instagram",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='instagram'][data-kyomi-url='https://www.instagram.com/p/C0abc123XYZ/']"
+          "selector": "figure[data-pages-embed='instagram'][data-pages-url='https://www.instagram.com/p/C0abc123XYZ/']"
         },
         {
           "id": "tiktok",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='tiktok'][data-kyomi-url='https://www.tiktok.com/@examplecreator/video/7300000000000000000']"
+          "selector": "figure[data-pages-embed='tiktok'][data-pages-url='https://www.tiktok.com/@examplecreator/video/7300000000000000000']"
         },
         {
           "id": "bluesky",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='bluesky'][data-kyomi-url='https://bsky.app/profile/did:plc:abc123example/post/3kxyzexample']"
+          "selector": "figure[data-pages-embed='bluesky'][data-pages-url='https://bsky.app/profile/did:plc:abc123example/post/3kxyzexample']"
         },
         {
           "id": "mastodon",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='mastodon'][data-kyomi-url='https://mastodon.social/@example/111111111111111111']"
+          "selector": "figure[data-pages-embed='mastodon'][data-pages-url='https://mastodon.social/@example/111111111111111111']"
         },
         {
           "id": "video",
@@ -689,7 +689,7 @@
         {
           "id": "code-lang",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='js']"
+          "selector": "pre[data-pages-lang='js']"
         },
         {
           "id": "details",
@@ -704,12 +704,12 @@
         {
           "id": "task-checked",
           "assert": "present",
-          "selector": "li[data-kyomi-checked='true']"
+          "selector": "li[data-pages-checked='true']"
         },
         {
           "id": "task-open",
           "assert": "present",
-          "selector": "li[data-kyomi-checked='false']"
+          "selector": "li[data-pages-checked='false']"
         },
         {
           "id": "no-input",
@@ -782,12 +782,12 @@
         {
           "id": "footnote-ref",
           "assert": "present",
-          "selector": "a[href='#kyomi-fn1']"
+          "selector": "a[href='#pages-fn1']"
         },
         {
           "id": "footnote-target",
           "assert": "present",
-          "selector": "[id='kyomi-fn1']"
+          "selector": "[id='pages-fn1']"
         }
       ],
       "document": {
@@ -842,7 +842,7 @@
         {
           "id": "no-toc",
           "assert": "absent",
-          "selector": "a[href='#kyomi-queues']"
+          "selector": "a[href='#pages-queues']"
         }
       ],
       "document": {
@@ -1005,47 +1005,47 @@
         {
           "id": "lang-class",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='go']"
+          "selector": "pre[data-pages-lang='go']"
         },
         {
           "id": "brush",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='php']"
+          "selector": "pre[data-pages-lang='php']"
         },
         {
           "id": "hljs-class",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='elixir']"
+          "selector": "pre[data-pages-lang='elixir']"
         },
         {
           "id": "prism-lines",
           "assert": "present",
-          "selector": "pre[data-kyomi-lines='2-3']"
+          "selector": "pre[data-pages-lines='2-3']"
         },
         {
           "id": "data-language",
           "assert": "present",
-          "selector": "pre[data-kyomi-lang='haskell']"
+          "selector": "pre[data-pages-lang='haskell']"
         },
         {
           "id": "caption-filename",
           "assert": "present",
-          "selector": "pre[data-kyomi-filename='server.ts']"
+          "selector": "pre[data-pages-filename='server.ts']"
         },
         {
           "id": "codepen",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='codepen'][data-kyomi-url='https://codepen.io/example/pen/abcXYZ']"
+          "selector": "figure[data-pages-embed='codepen'][data-pages-url='https://codepen.io/example/pen/abcXYZ']"
         },
         {
           "id": "gist",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='github-gist'][data-kyomi-url='https://gist.github.com/example/0123456789abcdef0123456789abcdef']"
+          "selector": "figure[data-pages-embed='github-gist'][data-pages-url='https://gist.github.com/example/0123456789abcdef0123456789abcdef']"
         },
         {
           "id": "codesandbox",
           "assert": "present",
-          "selector": "figure[data-kyomi-embed='codesandbox'][data-kyomi-url='https://codesandbox.io/s/xyz123']"
+          "selector": "figure[data-pages-embed='codesandbox'][data-pages-url='https://codesandbox.io/s/xyz123']"
         },
         {
           "id": "no-iframe",
@@ -1075,22 +1075,22 @@
         {
           "id": "no-forged-hint",
           "assert": "absent",
-          "selector": "[data-kyomi-url^='javascript']"
+          "selector": "[data-pages-url^='javascript']"
         },
         {
           "id": "no-forged-embed-attr",
           "assert": "absent",
-          "selector": "p[data-kyomi-embed]"
+          "selector": "p[data-pages-embed]"
         },
         {
           "id": "no-forged-element",
           "assert": "absent",
-          "selector": "kyomi-embed"
+          "selector": "pages-embed"
         },
         {
           "id": "no-forged-lang",
           "assert": "absent",
-          "selector": "[data-kyomi-lang]"
+          "selector": "[data-pages-lang]"
         },
         {
           "id": "no-raw-clobber-id",
@@ -1100,7 +1100,7 @@
         {
           "id": "prefixed-id",
           "assert": "present",
-          "selector": "[id='kyomi-location']"
+          "selector": "[id='pages-location']"
         },
         {
           "id": "no-name",
@@ -1135,7 +1135,7 @@
         {
           "id": "fragment-link",
           "assert": "present",
-          "selector": "a[href='#kyomi-location']"
+          "selector": "a[href='#pages-location']"
         },
         {
           "id": "no-annotation-xml",

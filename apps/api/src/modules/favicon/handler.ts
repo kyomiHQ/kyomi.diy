@@ -5,7 +5,7 @@ import {
   createDrizzleFaviconHostStore,
   parseFaviconOrigin,
   type FaviconHostStore,
-} from "@kyomi/ingest/favicon";
+} from "@pages/ingest/favicon";
 import { Db } from "@adapters/db/service";
 import { DatabaseError, unexpected } from "@shared/effect/errors";
 import { makeLoadShedder } from "@shared/http/shed";

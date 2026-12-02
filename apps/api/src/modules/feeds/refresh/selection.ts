@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { feeds, feedSubscriptions } from "@kyomi/db";
+import { feeds, feedSubscriptions } from "@pages/db";
 import { and, eq } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 

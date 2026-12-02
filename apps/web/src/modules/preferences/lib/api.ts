@@ -1,16 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { apiJson, buildForwardHeaders } from "@lib/api";
-import type { UserPreferencesDto } from "@kyomi/reader/schemas";
+import type { UserPreferencesDto } from "@pages/reader/schemas";
 
 let preferencesSchemaModulePromise:
   | Promise<
-      Pick<typeof import("@kyomi/reader/schemas"), "fetchValidatedJson" | "userPreferencesSchema">
+      Pick<typeof import("@pages/reader/schemas"), "fetchValidatedJson" | "userPreferencesSchema">
     >
   | undefined;
 
 function getPreferencesSchemaModule() {
-  preferencesSchemaModulePromise ??= import("@kyomi/reader/schemas").then((module) => ({
+  preferencesSchemaModulePromise ??= import("@pages/reader/schemas").then((module) => ({
     fetchValidatedJson: module.fetchValidatedJson,
     userPreferencesSchema: module.userPreferencesSchema,
   }));

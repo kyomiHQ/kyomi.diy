@@ -1,4 +1,4 @@
-export const INBOX_PREVIOUS_FEED_ID_STATE_KEY = "kyomiInboxPreviousFeedId";
+export const INBOX_PREVIOUS_FEED_ID_STATE_KEY = "pagesInboxPreviousFeedId";
 
 export function getPreviousInboxFeedId(state: unknown) {
   if (!state || typeof state !== "object") {

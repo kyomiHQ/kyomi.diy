@@ -1,4 +1,4 @@
-import type { InboxTimestampDisplayDto, InboxTimestampHourCycleDto } from "@kyomi/reader/schemas";
+import type { InboxTimestampDisplayDto, InboxTimestampHourCycleDto } from "@pages/reader/schemas";
 
 function createFormatters(locale: string) {
   const locales = [locale, "en"];

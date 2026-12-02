@@ -1,4 +1,4 @@
-import { ArrowShareRightNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { ArrowShareRightNativeIcon } from "@pages/ui/icons/blode-native";
 import { BlodeIcon, type BlodeIconProps } from "./blode";
 
 export type ShareIconProps = Omit<BlodeIconProps, "icon">;

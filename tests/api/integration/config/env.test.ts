@@ -9,7 +9,7 @@ import {
 describe("env https URL validation", () => {
   test("accepts https URLs and http URLs on localhost", () => {
     for (const value of [
-      "https://kyomi-gateway.example.workers.dev/translate",
+      "https://pages-gateway.example.workers.dev/translate",
       "http://localhost:8787/translate",
       "http://127.0.0.1:8787/translate",
     ]) {
@@ -24,7 +24,7 @@ describe("env https URL validation", () => {
       "javascript:alert(1)",
       "ftp://example.com/translate",
       "file:///etc/passwd",
-      "http://kyomi-gateway.example.workers.dev/translate",
+      "http://pages-gateway.example.workers.dev/translate",
     ]) {
       expect(httpsUrlFromEnv.safeParse(value).success).toBe(false);
     }
@@ -88,7 +88,7 @@ describe("env feature-flag credential validation", () => {
 describe("timeout settings", () => {
   const env = {
     NODE_ENV: "test",
-    DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/kyomi_test",
+    DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/pages_test",
     REDIS_URL: "redis://127.0.0.1:6379",
     WEB_ORIGIN: "http://localhost:3000",
     BETTER_AUTH_SECRET: "test-secret",
@@ -132,10 +132,10 @@ describe("timeout settings", () => {
 describe("production settings", () => {
   const production = {
     NODE_ENV: "production",
-    DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/kyomi",
+    DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/pages",
     REDIS_URL: "redis://127.0.0.1:6379",
-    WEB_ORIGIN: "https://app.kyomi.example",
-    BETTER_AUTH_URL: "https://api.kyomi.example",
+    WEB_ORIGIN: "https://app.pages.example",
+    BETTER_AUTH_URL: "https://api.pages.example",
     BETTER_AUTH_SECRET: "k9Zq!x7Lm2#Vb8Rt4Yw6Uc1Nd3Hf5Jg0Pa8Se",
   };
 
@@ -182,7 +182,7 @@ describe("production settings", () => {
       );
     }
     for (const BETTER_AUTH_URL of [
-      "http://api.kyomi.example",
+      "http://api.pages.example",
       "https://localhost:8000",
       "https://redis",
       "not a url",

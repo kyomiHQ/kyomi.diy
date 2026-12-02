@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { toFeedArticleDetailDto } from "@modules/articles/read/detail";
 import { parseSupportedDocumentVersion } from "@modules/articles/document/negotiate";
-import { articleDetailSchema } from "@kyomi/reader/schemas/article";
+import { articleDetailSchema } from "@pages/reader/schemas/article";
 import { applyStoredDocuments, withNegotiatedDocuments } from "@modules/articles/document/serve";
 import { fakeDocument, runWithDb, TEST_COMPILER_VERSION } from "./helpers";
 
@@ -51,8 +51,8 @@ afterEach(() => undefined);
 
 describe("parseSupportedDocumentVersion", () => {
   test("reads the header and treats junk or absence as no support", () => {
-    expect(parseSupportedDocumentVersion(new Headers({ "x-kyomi-document-version": "2" }))).toBe(2);
-    expect(parseSupportedDocumentVersion(new Headers({ "x-kyomi-document-version": "abc" }))).toBe(
+    expect(parseSupportedDocumentVersion(new Headers({ "x-pages-document-version": "2" }))).toBe(2);
+    expect(parseSupportedDocumentVersion(new Headers({ "x-pages-document-version": "abc" }))).toBe(
       0,
     );
     expect(parseSupportedDocumentVersion(new Headers())).toBe(0);

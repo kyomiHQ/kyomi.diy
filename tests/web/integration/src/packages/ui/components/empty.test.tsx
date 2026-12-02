@@ -9,7 +9,7 @@ import {
   EmptyMedia,
   EmptyTitle,
   emptyVariants,
-} from "@kyomi/ui/components/empty";
+} from "@pages/ui/components/empty";
 
 describe("Empty", () => {
   test.each([

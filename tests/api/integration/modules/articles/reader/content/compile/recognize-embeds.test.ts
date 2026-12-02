@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { recognizeEmbedUrl } from "@kyomi/ingest/document";
+import { recognizeEmbedUrl } from "@pages/ingest/document";
 import { runPass } from "./run-pass";
 
 function embedOf(html: string): { provider: string | null; url: string | null } {
   return {
-    provider: html.match(/data-kyomi-embed="([^"]+)"/)?.[1] ?? null,
-    url: html.match(/data-kyomi-url="([^"]+)"/)?.[1] ?? null,
+    provider: html.match(/data-pages-embed="([^"]+)"/)?.[1] ?? null,
+    url: html.match(/data-pages-url="([^"]+)"/)?.[1] ?? null,
   };
 }
 
@@ -67,7 +67,7 @@ describe("compiler pass: recognize-embeds", () => {
     );
 
     expect(html).toBe(
-      '<figure class="wp-block-embed" data-kyomi-embed="youtube" data-kyomi-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><div><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">https://www.youtube.com/watch?v=dQw4w9WgXcQ</a></div><figcaption>Demo</figcaption></figure>',
+      '<figure class="wp-block-embed" data-pages-embed="youtube" data-pages-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><div><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">https://www.youtube.com/watch?v=dQw4w9WgXcQ</a></div><figcaption>Demo</figcaption></figure>',
     );
   });
 
@@ -81,11 +81,11 @@ describe("compiler pass: recognize-embeds", () => {
     );
 
     expect(html).toContain(
-      '<figure data-kyomi-embed="x" data-kyomi-url="https://x.com/exampleco/status/184"><blockquote class="twitter-tweet"><p>It is live.</p>',
+      '<figure data-pages-embed="x" data-pages-url="https://x.com/exampleco/status/184"><blockquote class="twitter-tweet"><p>It is live.</p>',
     );
-    expect(html).toContain('data-kyomi-url="https://www.instagram.com/p/C0abc/"');
-    expect(html).toContain('data-kyomi-url="https://www.tiktok.com/@creator/video/730"');
-    expect(html).toContain('data-kyomi-url="https://bsky.app/profile/did:plc:abc/post/3kx"');
+    expect(html).toContain('data-pages-url="https://www.instagram.com/p/C0abc/"');
+    expect(html).toContain('data-pages-url="https://www.tiktok.com/@creator/video/730"');
+    expect(html).toContain('data-pages-url="https://bsky.app/profile/did:plc:abc/post/3kx"');
   });
 
   test("recognizes Gist scripts and bare-link paragraphs", () => {
@@ -97,8 +97,8 @@ describe("compiler pass: recognize-embeds", () => {
        <p><a href="https://youtu.be/dQw4w9WgXcQ">our video</a></p>`,
     );
 
-    expect(html).toContain('data-kyomi-url="https://gist.github.com/example/0123abcd"');
-    expect(html.match(/data-kyomi-embed="youtube"/g)).toHaveLength(1);
+    expect(html).toContain('data-pages-url="https://gist.github.com/example/0123abcd"');
+    expect(html.match(/data-pages-embed="youtube"/g)).toHaveLength(1);
     expect(html).toContain("<p>See <a");
     expect(html).toContain('<p><a href="https://youtu.be/dQw4w9WgXcQ">our video</a></p>');
   });
@@ -109,7 +109,7 @@ describe("compiler pass: recognize-embeds", () => {
       `<iframe src="https://ads.example/slot"></iframe><iframe src="https://youtube.com.evil.example/embed/dQw4w9WgXcQ"></iframe><iframe src="https://www.youtube.com/embed/x"></iframe>`,
     );
 
-    expect(html).not.toContain("data-kyomi-embed");
+    expect(html).not.toContain("data-pages-embed");
     expect(html.match(/<iframe/g)).toHaveLength(3);
   });
 

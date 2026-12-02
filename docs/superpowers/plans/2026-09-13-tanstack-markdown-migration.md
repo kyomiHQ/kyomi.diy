@@ -2,7 +2,7 @@
 
 ## Goal
 
-Migrate Kyomi's Markdown parsing and rendering pipeline in `packages/reader` from `marked` and `marked-katex-extension` to `@tanstack/markdown` while preserving feature and security parity across Web, WebView, and Mobile surfaces:
+Migrate Pages's Markdown parsing and rendering pipeline in `packages/reader` from `marked` and `marked-katex-extension` to `@tanstack/markdown` while preserving feature and security parity across Web, WebView, and Mobile surfaces:
 
 - **Ecosystem alignment**: Integrate `@tanstack/markdown` alongside TanStack Start, TanStack Router, TanStack Query, TanStack Form, and TanStack Virtual.
 - **Remove unmaintained dependency surface**: Drop `marked-katex-extension` and its ambient type shim in `packages/reader/src/css.d.ts`. Bundle change is small: current `marked@18.0.12` costs 42.6 KB minified / 12.7 KB gzip plus `marked-katex-extension` at 1.1 KB minified / 0.6 KB gzip (bundlephobia, accessed 2026-09-13); `@tanstack/markdown` v0.0.12 costs 4.9 KB gzip parser + 6.7 KB gzip HTML renderer (TanStack docs, accessed 2026-09-13), plus the new math extension. Net reader-bundle delta is roughly 1 to 2 KB gzip before the math extension. Bundle size is not the headline win; the AST, ecosystem alignment, and dependency hygiene are.
@@ -15,7 +15,7 @@ Migrate Kyomi's Markdown parsing and rendering pipeline in `packages/reader` fro
   - Inline redundant tag unwrapping parity (backtick-wrapped literal `<code>...</code>`), re-verified against the new engine's output shape.
   - Full compatibility with existing Web DOM enhancements (`RenderHtml`: code copy buttons, photo preview sliders, link preview cards) and React Native WebView document generation (`createReaderDocument`).
 
-> **Adoption status (decided 2026-09-13, D1-A)**: `@tanstack/markdown` is v0.0.12, announced as first alpha on 2026-07-24. Approximately 20k weekly npm downloads, 1 dependent. Its syntax profile targets repository-authored docs content and explicitly lists "complete CommonMark or GFM conformance" as a non-goal. Kyomi renders arbitrary third-party feed markdown. The user chose to adopt now behind the golden-corpus harness. Binding conditions: exact version pin until stable, corpus report green with no unclassified diffs before merge, and every version upgrade re-runs the corpus harness.
+> **Adoption status (decided 2026-09-13, D1-A)**: `@tanstack/markdown` is v0.0.12, announced as first alpha on 2026-07-24. Approximately 20k weekly npm downloads, 1 dependent. Its syntax profile targets repository-authored docs content and explicitly lists "complete CommonMark or GFM conformance" as a non-goal. Pages renders arbitrary third-party feed markdown. The user chose to adopt now behind the golden-corpus harness. Binding conditions: exact version pin until stable, corpus report green with no unclassified diffs before merge, and every version upgrade re-runs the corpus harness.
 
 ---
 
@@ -78,7 +78,7 @@ Verified against the working tree (2026-09-13):
 ### Identified Issues with Current Setup
 
 - **Type-system friction**: `marked-katex-extension` types are shimmed by hand in `src/css.d.ts`.
-- **Ecosystem divergence**: Kyomi standardizes on TanStack libraries but parses markdown with `marked`.
+- **Ecosystem divergence**: Pages standardizes on TanStack libraries but parses markdown with `marked`.
 - **Maintenance risk**: `marked-katex-extension` tracks `marked` internals; breaking changes arrive with every marked major.
 
 ---
@@ -93,8 +93,8 @@ Verified against TanStack docs and npm (accessed 2026-09-13):
 - **Parser (`@tanstack/markdown`)**: 4.9 KB gzip, zero runtime dependencies, serializable `MarkdownDocument` AST.
 - **HTML renderer (`@tanstack/markdown/html`)**: 6.7 KB gzip, `renderHtml(source | document, options?)`, deterministic output.
 - **React adapter (`@tanstack/markdown/react`)**: 6.7 KB gzip. Not used by this migration; `RenderHtml` remains the enhancement hub.
-- **Security defaults**: raw block and inline HTML are escaped unless `allowHtml: true`; `javascript:`, `vbscript:`, `file:`, and dangerous `data:` URLs are removed by a built-in policy during parsing; renderer escapes text, attributes, code, link titles, and image alt text. `allowHtml: true` is documented as an explicit trusted-content boundary: "not sanitization". Kyomi keeps its independent sanitizers downstream on both paths.
-- **URL handling in v0.0.12**: the installed `ParseOptions` declarations do not expose the previously planned `urlTransform` hook. Kyomi uses a typed `transformDocument` extension to traverse declared link and image nodes, call `normalizeSafeHttpUrl`, and drop unsafe destinations. Raw HTML is not screened by this extension and remains the responsibility of downstream sanitizers.
+- **Security defaults**: raw block and inline HTML are escaped unless `allowHtml: true`; `javascript:`, `vbscript:`, `file:`, and dangerous `data:` URLs are removed by a built-in policy during parsing; renderer escapes text, attributes, code, link titles, and image alt text. `allowHtml: true` is documented as an explicit trusted-content boundary: "not sanitization". Pages keeps its independent sanitizers downstream on both paths.
+- **URL handling in v0.0.12**: the installed `ParseOptions` declarations do not expose the previously planned `urlTransform` hook. Pages uses a typed `transformDocument` extension to traverse declared link and image nodes, call `normalizeSafeHttpUrl`, and drop unsafe destinations. Raw HTML is not screened by this extension and remains the responsibility of downstream sanitizers.
 - **Extension hooks**: `parseBlock`, `transformInline`, `transformDocument`, and a `renderHtml` hook for custom trusted HTML emission. No built-in math extension exists; KaTeX integration is custom work (Step 5).
 - **Syntax profile (documented subset)**: ATX headings, fenced code (backtick and tilde, language + metadata), tables (delimiter row, alignment, escaped pipes), task lists, ordered/unordered lists, blockquotes, footnotes, thematic breaks, GFM `~~strikethrough~~`, inline code, inline/reference links and images, hard breaks. **Not supported**: indented code blocks, setext headings, autolink literals, full entity decoding ("partial"), and complete CommonMark/GFM conformance as a matter of project goals.
 - **Other output deltas vs marked**: headings receive stable duplicate-safe IDs by default (`headingAnchors` links stay opt-in); code fences accept a `highlighter` callback for trusted inner token markup (TanStack Highlight adapter exists; deferred here).
@@ -152,14 +152,14 @@ Rendered HTML String
   - `hasLikelyDelimitedTex` already triggers KaTeX loading for `\(`, `\[`, `\begin{}`; the extension must handle all of them or those articles render literal TeX.
 - **Conclusion**: One shared math extension in `packages/reader/src/shared`, consumed by both web and WebView paths. `marked-katex-extension` and its `css.d.ts` shim are removed.
 
-#### Decision 3: Preserve the public API of `@kyomi/reader`
+#### Decision 3: Preserve the public API of `@pages/reader`
 
 - **Context**: `packages/reader/src/web/index.ts` exports `ReaderContent`, `RenderHtml`, `sanitizeReaderArticleHtml`, `RenderMarkdown`, `RenderText`, `ReaderFallback`, `useHighlight`.
 - **Conclusion**: Keep all export signatures identical; `apps/web` and `apps/mobile` need no changes.
 
 #### Decision 4 (DECIDED, D1-A): Adopt now behind the golden-corpus harness
 
-- **Context**: The engine works for Kyomi's required feature set (tables, fences, math hooks, typed extensions, allowHtml) but is an alpha whose stated scope is authored docs content, with indented code blocks, setext headings, and autolink literals unsupported, and full CommonMark/GFM conformance a non-goal. Feed markdown is third-party and messier than docs content.
+- **Context**: The engine works for Pages's required feature set (tables, fences, math hooks, typed extensions, allowHtml) but is an alpha whose stated scope is authored docs content, with indented code blocks, setext headings, and autolink literals unsupported, and full CommonMark/GFM conformance a non-goal. Feed markdown is third-party and messier than docs content.
 - **Resolution (user, 2026-09-13)**: Adopt now. The corpus harness from Step 0 must run green with no unclassified diffs before merge; the exact version pin holds until a stable release; every upgrade re-runs the corpus harness.
 
 #### Decision 5 (DECIDED, D2-B): Pre-transform indented code; accept remaining deltas
@@ -190,8 +190,8 @@ Root `bun.lock` changes with the dependency swap. That is expected and untracked
 
 | Location                                                         | Status                  | Description                                                                                                                                                     |
 | ---------------------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web/src/modules/reader/components/article/index.tsx`       | **NO CHANGE**           | Consumes `ReaderContent` via `@kyomi/reader/web`.                                                                                                               |
-| `apps/mobile/src/modules/reader/components/article-body.dom.tsx` | **NO CHANGE**           | Consumes `ReaderContent` via `@kyomi/reader/web`.                                                                                                               |
+| `apps/web/src/modules/reader/components/article/index.tsx`       | **NO CHANGE**           | Consumes `ReaderContent` via `@pages/reader/web`.                                                                                                               |
+| `apps/mobile/src/modules/reader/components/article-body.dom.tsx` | **NO CHANGE**           | Consumes `ReaderContent` via `@pages/reader/web`.                                                                                                               |
 | `packages/reader/src/webview/create-document.ts`                 | **NO CHANGE**           | Calls `readerMarkdownToHtmlWithKatex`; interface unchanged. Sanitization contract (line 58) unchanged.                                                          |
 | `packages/reader/src/native/reader-body.tsx`                     | **NO CHANGE**           | Unaffected wrapper.                                                                                                                                             |
 | `apps/api`                                                       | **MODIFY (D2-B, O1-2)** | `reader/content/markdown.ts` converts indented code; feed and clip detail mappers normalize top-level `contentMarkdown` to match nested reader content.         |

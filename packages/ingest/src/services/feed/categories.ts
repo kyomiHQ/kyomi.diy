@@ -6,7 +6,7 @@ import {
   feedCategoryAssignments,
   feedItemCategoryAssignments,
   toCategorySlug,
-} from "@kyomi/db";
+} from "@pages/db";
 import { CATEGORY_CLASSIFIER_PROVENANCE } from "./taxonomy";
 import type { InferredCategoryLabel } from "./classifier";
 import type { FeedIngestDatabase, ParsedFeedItem } from "./types";

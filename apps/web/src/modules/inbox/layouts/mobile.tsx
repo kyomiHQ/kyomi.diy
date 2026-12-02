@@ -7,7 +7,7 @@ import {
   m,
   useReducedMotion,
   springTransition,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 import type { CSSProperties, ReactNode } from "react";
 import { INBOX_PANEL_SPACING_PX } from "../lib/layout/index";
 

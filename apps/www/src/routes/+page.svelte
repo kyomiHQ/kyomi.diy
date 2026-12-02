@@ -1,4 +1,4 @@
 <script lang="ts">
-  import "@kyomi/ui/styles/tokens.css";
-  import "@kyomi/ui/styles/base.css";
+  import "@pages/ui/styles/tokens.css";
+  import "@pages/ui/styles/base.css";
 </script>

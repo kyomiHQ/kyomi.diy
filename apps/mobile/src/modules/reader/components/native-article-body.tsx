@@ -10,9 +10,9 @@ import {
   type NativeReadingSample,
   type ReaderFootnote,
   type ReaderNativeHost,
-} from "@kyomi/reader/native";
-import type { ReaderDocument } from "@kyomi/reader/document";
-import { normalizeSafeHttpUrl } from "@kyomi/reader/core";
+} from "@pages/reader/native";
+import type { ReaderDocument } from "@pages/reader/document";
+import { normalizeSafeHttpUrl } from "@pages/reader/core";
 import { openExternalLink } from "@/lib/external-link";
 import { FONT_FAMILIES } from "@/theme/fonts";
 import { mobileReaderLayout } from "../lib/layout";

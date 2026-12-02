@@ -4,8 +4,8 @@ import { normalizeSanitizedArticleRoot, sanitizeArticleHtmlFragment } from "../.
 export function sanitizeReaderArticleHtml(dirty: string): string {
   if (typeof document === "undefined") {
     throw new Error(
-      "@kyomi/reader: sanitizeReaderArticleHtml requires a browser DOM. " +
-        "Use `@kyomi/reader/web` from client components (or a Vitest jsdom environment).",
+      "@pages/reader: sanitizeReaderArticleHtml requires a browser DOM. " +
+        "Use `@pages/reader/web` from client components (or a Vitest jsdom environment).",
     );
   }
   const tpl = document.createElement("template");

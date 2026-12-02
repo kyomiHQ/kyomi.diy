@@ -1,11 +1,11 @@
 import { Readability } from "@mozilla/readability";
 import { Effect } from "effect";
 import { parseHTML } from "linkedom";
-import type { HostRateLimiter } from "@kyomi/ingest";
+import type { HostRateLimiter } from "@pages/ingest";
 import {
   isTreeWithinStructureBudget,
   isWithinStructureBudget,
-} from "@kyomi/ingest/document/structure-budget";
+} from "@pages/ingest/document/structure-budget";
 import { processIngestedArticleHtml } from "../content";
 import type { ArticleExtractionCandidate } from "../content";
 import { blockedUrl, ExtractionFailed } from "./errors";

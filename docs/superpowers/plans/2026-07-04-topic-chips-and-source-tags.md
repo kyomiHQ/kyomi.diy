@@ -4,9 +4,9 @@
 
 **Goal:** Keep visible article chips as clean canonical topics while preserving raw publisher tags separately for search and diagnostics.
 
-**Architecture:** Reuse Kyomi's existing canonical category assignment path for user-facing topics and the existing `feed_item_tag_assignments` table for raw source tags. Refresh writes both: canonical categories power list/reader chips, and raw feed item labels are stored as `provenance = "feed"` tags without entering the category dictionary or chip UI.
+**Architecture:** Reuse Pages's existing canonical category assignment path for user-facing topics and the existing `feed_item_tag_assignments` table for raw source tags. Refresh writes both: canonical categories power list/reader chips, and raw feed item labels are stored as `provenance = "feed"` tags without entering the category dictionary or chip UI.
 
-**Tech Stack:** Bun, TypeScript, Drizzle/Postgres, `@kyomi/db`, `@kyomi/worker`, Elysia API DTOs, TanStack React Start web modules, Vitest/Bun integration tests, GitButler for checkpoint commits.
+**Tech Stack:** Bun, TypeScript, Drizzle/Postgres, `@pages/db`, `@pages/worker`, Elysia API DTOs, TanStack React Start web modules, Vitest/Bun integration tests, GitButler for checkpoint commits.
 
 ## Global Constraints
 
@@ -178,7 +178,7 @@ Create `packages/worker/src/services/feed/tags.ts`:
 
 ```ts
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { feedItemTagAssignments, toCategorySlug } from "@kyomi/db";
+import { feedItemTagAssignments, toCategorySlug } from "@pages/db";
 import type { FeedIngestDatabase, ParsedFeedItem } from "./types";
 
 const SOURCE_TAG_PROVENANCE = "feed";
@@ -433,7 +433,7 @@ import {
   feedCategoryAssignments,
   feedItemCategoryAssignments,
   feedItems,
-} from "@kyomi/db";
+} from "@pages/db";
 
 /**
  * Correlated subquery yielding up to two canonical category labels per feed item.
@@ -663,7 +663,7 @@ Commit only the Task 2 files.
 
 Create `tests/web/integration/src/modules/reader/components/article/category-chips.test.tsx`.
 
-The test should render `Article` with `categories: ["Software Engineering", "AI & ML"]`, mock `@kyomi/reader/web` to avoid rendering real article HTML, and assert both chips are visible.
+The test should render `Article` with `categories: ["Software Engineering", "AI & ML"]`, mock `@pages/reader/web` to avoid rendering real article HTML, and assert both chips are visible.
 
 Use this assertion body:
 

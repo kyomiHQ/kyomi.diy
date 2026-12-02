@@ -5,7 +5,7 @@ import path from "node:path";
 import { Effect } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { HostResolver } from "@shared/net/outbound";
-import { pinnedFetch } from "@kyomi/ingest/lib/outbound";
+import { pinnedFetch } from "@pages/ingest/lib/outbound";
 import { safeFetch } from "@shared/net/safe-fetch";
 
 const servers: Array<{ stop: (force?: boolean) => void }> = [];
