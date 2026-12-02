@@ -63,7 +63,7 @@ describe("resolveInitialInboxPreferences", () => {
     } as { getQueryData: <T>() => T | undefined };
 
     window.localStorage.setItem(
-      "kyomi:inbox-preferences:v4:user_1",
+      "pages:inbox-preferences:v4:user_1",
       JSON.stringify(SPLIT_PREFERENCES),
     );
 
@@ -83,7 +83,7 @@ describe("resolveInitialInboxPreferences", () => {
     } as { getQueryData: <T>() => T | undefined };
 
     window.localStorage.setItem(
-      "kyomi:inbox-preferences:v4:user_1",
+      "pages:inbox-preferences:v4:user_1",
       JSON.stringify(READER_PREFERENCES),
     );
 
@@ -103,7 +103,7 @@ describe("resolveInitialInboxPreferences", () => {
     } as { getQueryData: <T>() => T | undefined };
 
     window.localStorage.setItem(
-      "kyomi:inbox-preferences:v4:user_1",
+      "pages:inbox-preferences:v4:user_1",
       JSON.stringify(READER_PREFERENCES),
     );
 
@@ -155,7 +155,7 @@ describe("resolveInitialInboxPreferences", () => {
     } as { getQueryData: <T>() => T | undefined };
 
     window.localStorage.setItem(
-      "kyomi:inbox-preferences:v4:user_1",
+      "pages:inbox-preferences:v4:user_1",
       JSON.stringify(ABSOLUTE_TIMESTAMP_PREFERENCES),
     );
 
@@ -175,7 +175,7 @@ describe("resolveInitialInboxPreferences", () => {
     } as { getQueryData: <T>() => T | undefined };
 
     window.localStorage.setItem(
-      "kyomi:inbox-preferences:v3:user_1",
+      "pages:inbox-preferences:v3:user_1",
       JSON.stringify({
         ...READER_PREFERENCES,
         inboxTimestampDisplay: "absolute",

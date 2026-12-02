@@ -35,7 +35,7 @@ executors:
       - image: cimg/node:24
       - image: postgres:18-alpine
         environment:
-          POSTGRES_DB: kyomi
+          POSTGRES_DB: pages
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: admin
       - image: redis:8-alpine
@@ -305,8 +305,8 @@ jobs:
                 no_output_timeout: 15m
                 command: |
                   bun_version="$(cat .bun-version)"
-                  docker build --build-arg BUN_VERSION="$bun_version" -f apps/api/Dockerfile -t kyomi-api:ci .
-                  docker build --build-arg BUN_VERSION="$bun_version" -f apps/web/Dockerfile -t kyomi-web:ci .
+                  docker build --build-arg BUN_VERSION="$bun_version" -f apps/api/Dockerfile -t pages-api:ci .
+                  docker build --build-arg BUN_VERSION="$bun_version" -f apps/web/Dockerfile -t pages-web:ci .
       - unless:
           condition:
             or:

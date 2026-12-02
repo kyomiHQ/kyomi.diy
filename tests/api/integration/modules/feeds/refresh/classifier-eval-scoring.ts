@@ -1,4 +1,4 @@
-import { CANONICAL_CATEGORY_LABELS } from "@kyomi/db";
+import { CANONICAL_CATEGORY_LABELS } from "@pages/db";
 import type { ClassifierEvalCase } from "./classifier-eval-fixture";
 
 /**

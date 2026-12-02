@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { EMBEDDING_CLASSIFIER_MODEL_ID, embeddingModelInfo } from "@kyomi/ingest";
+import { EMBEDDING_CLASSIFIER_MODEL_ID, embeddingModelInfo } from "@pages/ingest";
 import { activeEmbeddingModelId, embeddingClassifierConfig } from "@config/embeddings";
 
 describe("local embedding configuration", () => {

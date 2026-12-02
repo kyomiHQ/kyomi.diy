@@ -3,9 +3,9 @@ import { readCookie } from "@lib/cookies";
 
 describe("readCookie", () => {
   test("reads a cookie among others, decoding it", () => {
-    const header = "sidebar_state=true; theme=a%20b; kyomi_timezone_offset=-120; other=1";
+    const header = "sidebar_state=true; theme=a%20b; pages_timezone_offset=-120; other=1";
 
-    expect(readCookie(header, "kyomi_timezone_offset")).toBe("-120");
+    expect(readCookie(header, "pages_timezone_offset")).toBe("-120");
     expect(readCookie(header, "theme")).toBe("a b");
   });
 
@@ -25,14 +25,14 @@ describe("readCookie", () => {
   });
 
   test("ignores another cookie's malformed percent-encoding", () => {
-    const header = "x=%E0%A4%A; kyomi_timezone_offset=60; y=%";
+    const header = "x=%E0%A4%A; pages_timezone_offset=60; y=%";
 
-    expect(() => readCookie(header, "kyomi_timezone_offset")).not.toThrow();
-    expect(readCookie(header, "kyomi_timezone_offset")).toBe("60");
+    expect(() => readCookie(header, "pages_timezone_offset")).not.toThrow();
+    expect(readCookie(header, "pages_timezone_offset")).toBe("60");
   });
 
   test("treats the wanted cookie's own malformed value as absent", () => {
-    expect(readCookie("kyomi_timezone_offset=%E0%A4%A", "kyomi_timezone_offset")).toBeUndefined();
+    expect(readCookie("pages_timezone_offset=%E0%A4%A", "pages_timezone_offset")).toBeUndefined();
   });
 
   test("lets the last well-formed value of a repeated cookie win", () => {

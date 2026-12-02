@@ -1,4 +1,4 @@
-import { articleClips, articleReadingState } from "@kyomi/db";
+import { articleClips, articleReadingState } from "@pages/db";
 import { clipReadColumns, type ClipReadRow } from "./columns";
 import { and, eq } from "drizzle-orm";
 import {

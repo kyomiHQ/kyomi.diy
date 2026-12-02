@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Keyboard } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { runOnJS } from "react-native-worklets";
-import { isValidEmail } from "@kyomi/reader/schemas/auth";
+import { isValidEmail } from "@pages/reader/schemas/auth";
 import { authClient } from "@/lib/auth";
 import { OTP_LENGTH } from "../constants";
 

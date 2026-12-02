@@ -1,4 +1,4 @@
-import type { ReaderEmbedProvider } from "@kyomi/reader/document";
+import type { ReaderEmbedProvider } from "@pages/reader/document";
 
 export type EmbedFrame = {
   providerId: string;
@@ -80,7 +80,7 @@ const FRAME_TEMPLATES: Partial<Record<ReaderEmbedProvider, Template>> = {
   },
   figma: (url) => ({
     providerId: url.pathname.replace(/^\//, ""),
-    frameUrl: `https://www.figma.com/embed?embed_host=kyomi&url=${encodeURIComponent(url.href)}`,
+    frameUrl: `https://www.figma.com/embed?embed_host=pages&url=${encodeURIComponent(url.href)}`,
     aspectRatio: VIDEO_RATIO,
   }),
 };

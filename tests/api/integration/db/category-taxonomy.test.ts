@@ -5,7 +5,7 @@ import {
   canonicalizeCategoryLabels,
   isCanonicalCategoryLabel,
   mapCategoryLabelToCanonical,
-} from "@kyomi/db";
+} from "@pages/db";
 
 describe("category taxonomy", () => {
   test("exposes exactly the documented canonical labels", () => {

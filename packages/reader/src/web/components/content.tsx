@@ -34,7 +34,7 @@ function ContractViolationFallback({
 }
 
 /**
- * Wire shape of an article body the API compiled into a Kyomi Document. `document` stays
+ * Wire shape of an article body the API compiled into a Pages Document. `document` stays
  * `unknown` until validated here, so a document from a newer schema falls back to the HTML body.
  */
 export type ReaderDocumentContent = Omit<ReaderContentModel, "bodyKind" | "contentHtml"> & {

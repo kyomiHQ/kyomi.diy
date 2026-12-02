@@ -1,7 +1,7 @@
 import { Button, Column, Host, Spacer, Text } from "@expo/ui";
 import { useState } from "react";
 import { useColorScheme, View } from "react-native";
-import { AppleIcon, GoogleIcon, KyomiIcon } from "@/components/icons";
+import { AppleIcon, GoogleIcon, PagesIcon } from "@/components/icons";
 import { FONT_STYLES } from "@/theme/fonts";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
 import { EmailSheet } from "@modules/auth/email/screen";
@@ -26,7 +26,7 @@ export function InitScreen() {
       <Column alignment="center" style={{ width: "100%", height: "100%" }}>
         <Spacer flexible />
 
-        <KyomiIcon size={64} />
+        <PagesIcon size={64} />
 
         <Text textStyle={{ ...FONT_STYLES.hero, color: theme.foreground, textAlign: "center" }}>
           {"Your reading inbox.\nAll your feeds, one place."}

@@ -1,8 +1,8 @@
 "use client";
 
 import type { InfiniteData, QueryClient, QueryKey } from "@tanstack/react-query";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
-import type { ReadingPositionDto, ReadingProgressDto } from "@kyomi/reader/schemas/article";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
+import type { ReadingPositionDto, ReadingProgressDto } from "@pages/reader/schemas/article";
 import type { InboxItem, InboxListPage } from "../lib/api";
 import { queryKeys } from "@lib/query/keys";
 

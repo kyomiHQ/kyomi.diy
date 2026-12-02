@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { EMBEDDING_CLASSIFIER_MODEL_ID, embedTexts } from "@kyomi/ingest";
+import { EMBEDDING_CLASSIFIER_MODEL_ID, embedTexts } from "@pages/ingest";
 
 /** Offline, model-scoped vectors for repeatable local classifier sweeps. */
 const REPO_ROOT = resolve(import.meta.dir, "../../../../../..");

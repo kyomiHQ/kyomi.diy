@@ -36,8 +36,8 @@
 
 ### Import Existing Data
 
-- [ ] Inspect kyomi feed/article/export schema.
-- [ ] Map kyomi fields to kyomi catalog fields.
+- [ ] Inspect pages feed/article/export schema.
+- [ ] Map pages fields to pages catalog fields.
 - [ ] Identify new fields worth adding:
   - source quality score
   - feed category

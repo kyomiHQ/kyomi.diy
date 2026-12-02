@@ -1,6 +1,6 @@
-import { selectClientFaviconOrigin } from "@kyomi/ingest/favicon/browser";
+import { selectClientFaviconOrigin } from "@pages/ingest/favicon/browser";
 
-const FAVICON_CACHE_DB_NAME = "kyomi.favicon-cache";
+const FAVICON_CACHE_DB_NAME = "pages.favicon-cache";
 const FAVICON_CACHE_STORE_NAME = "hosts";
 const FAVICON_CACHE_DB_VERSION = 1;
 const FAVICON_HIT_TTL_MS = 30 * 24 * 60 * 60_000;

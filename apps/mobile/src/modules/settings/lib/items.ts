@@ -7,7 +7,7 @@ import {
   ReceiptBillNativeIcon,
   ToggleNativeIcon,
   type BlodeNativeIcon,
-} from "@kyomi/ui/icons/blode-native";
+} from "@pages/ui/icons/blode-native";
 
 type SettingsItem = {
   readonly id: string;

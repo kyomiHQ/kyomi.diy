@@ -14,7 +14,7 @@ export type FaviconRuntime = ManagedRuntime.ManagedRuntime<
 
 export function faviconPlugin(runtime: FaviconRuntime) {
   return new Elysia({
-    name: "kyomi.favicon",
+    name: "pages.favicon",
   })
     .use(requestObservationPlugin(runtime))
     .use(effectPlugin(runtime))

@@ -4,8 +4,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render, waitFor } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { readerDocumentSchema, type ReaderDocument } from "@kyomi/reader/document";
-import { RenderDocument, RenderHtml } from "@kyomi/reader/web";
+import { readerDocumentSchema, type ReaderDocument } from "@pages/reader/document";
+import { RenderDocument, RenderHtml } from "@pages/reader/web";
 import { dataTablesKdm, wordpressGutenbergKdm } from "./corpus-kdm";
 
 const corpusDir = join(

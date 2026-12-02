@@ -2,9 +2,9 @@
 
 import { usePreferredLocale } from "@lib/locale";
 import { Link } from "@tanstack/react-router";
-import { PlusIcon, RssIcon } from "@kyomi/ui/icons/blode";
+import { PlusIcon, RssIcon } from "@pages/ui/icons/blode";
 import { useMemo } from "react";
-import { Button } from "@kyomi/ui/components/button";
+import { Button } from "@pages/ui/components/button";
 import type { InboxSearch } from "@modules/inbox/lib/search";
 import {
   FolderPickerButton,
@@ -20,7 +20,7 @@ import {
   ItemMedia,
   ItemTarget,
   ItemTitle,
-} from "@kyomi/ui/components/item";
+} from "@pages/ui/components/item";
 import { formatRelativeTime, formatViewedCount } from "@modules/inbox/lib/recap/index";
 import { RecapSection, SectionEmpty } from ".";
 

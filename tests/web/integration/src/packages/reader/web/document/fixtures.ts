@@ -1,4 +1,4 @@
-import type { ReaderBlock, ReaderDocument, ReaderInline } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderDocument, ReaderInline } from "@pages/reader/document";
 
 /** Hand-written KDM, shaped as the compiler is specified to emit it. */
 export const text = (value: string): ReaderInline => ({ type: "text", value });

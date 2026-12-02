@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { createAppStorage } from "@lib/storage";
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 import { parseRecentArticles, recordRecentArticle, type RecentArticle } from "./history";
 
 const RECENT_ARTICLES_KEY = "recent-articles";

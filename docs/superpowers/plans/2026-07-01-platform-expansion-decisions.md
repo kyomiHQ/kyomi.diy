@@ -1,4 +1,4 @@
-# Kyomi Platform Expansion Decisions and Implementation Plan
+# Pages Platform Expansion Decisions and Implementation Plan
 
 > Unified source of truth for the platform-expansion decisions, implementation sequence,
 > dependencies, validation gates, and acceptance criteria.
@@ -23,7 +23,7 @@ search-over-feeds, auth email/password) is not flagged.
 | `FEATURE_AI_ARTICLE_INTELLIGENCE` | false   | Article summaries/tags/knowledge banks               | `AI_PROVIDER`, `AI_API_KEY`                  |
 | `FEATURE_SOCIAL_MODE`             | false   | Opt-in social mode (zen stays default)               | none                                         |
 | `FEATURE_LINK_PREVIEWS`           | false   | Server-enriched reader link previews                 | none                                         |
-| `FEATURE_SHARE_PREVIEWS`          | false   | Kyomi-owned share target preview pages               | none                                         |
+| `FEATURE_SHARE_PREVIEWS`          | false   | Pages-owned share target preview pages               | none                                         |
 | `FEATURE_PUBLIC_API`              | false   | `/api/public/v1` developer API                       | none (per-key credentials issued at runtime) |
 | `FEATURE_SELF_HOSTING_SETUP`      | false   | Local appliance / setup wizard                       | none                                         |
 
@@ -35,7 +35,7 @@ zero-credential local/self-hosted core setup working (roadmap self-hosting invar
 
 | Setting                                    | Default     | Meaning                                                                 |
 | ------------------------------------------ | ----------- | ----------------------------------------------------------------------- |
-| `PUBLIC_API_KEY_PREFIX`                    | `kyomi_pk_` | Non-secret identifying prefix for issued keys (logs use prefix/id only) |
+| `PUBLIC_API_KEY_PREFIX`                    | `pages_pk_` | Non-secret identifying prefix for issued keys (logs use prefix/id only) |
 | `PUBLIC_API_DEFAULT_RATE_LIMIT_PER_MINUTE` | 60          | Default per-key per-minute quota                                        |
 | `PUBLIC_API_DEFAULT_RATE_LIMIT_PER_DAY`    | 10000       | Default per-key per-day quota                                           |
 
@@ -45,7 +45,7 @@ fallback, global emergency limit). Query-string API keys are not accepted; keys 
 
 ## AI provider
 
-**Decision: `ai_provider_adapter`.** Kyomi will implement its AI service against a local
+**Decision: `ai_provider_adapter`.** Pages will implement its AI service against a local
 provider adapter interface rather than adopting a third-party SDK, until a stable official
 SDK is verified for the Bun/TypeScript stack.
 
@@ -89,7 +89,7 @@ app-credential only.
   browsers never fetch arbitrary third-party preview URLs.
 - Previews are cached and size-limited. A `Comments` anchor is related context, not article
   body — it may enrich a preview card but never replaces reader content.
-- Share URLs are Kyomi-owned, re-check visibility on every request, and never include private
+- Share URLs are Pages-owned, re-check visibility on every request, and never include private
   user state in HTML, Open Graph metadata, or JSON hydration.
 
 ## Feed-follow SLOs
@@ -109,8 +109,8 @@ app-credential only.
 
 ## Self-hosting image / distribution policy
 
-- Canonical images: `ghcr.io/kyomi/{web,api,worker,catalog,local}`. Docker Hub may mirror
-  `kyomi/{web,api,worker,catalog,local}`; GHCR remains canonical provenance.
+- Canonical images: `ghcr.io/pages/{web,api,worker,catalog,local}`. Docker Hub may mirror
+  `pages/{web,api,worker,catalog,local}`; GHCR remains canonical provenance.
 - Core reading, RSS, search, saved/read state, and OPML work with no third-party
   credentials. Optional integrations advertise disabled status with enablement steps.
 
@@ -160,11 +160,11 @@ app-credential only.
 - Metadata should be durable and inspectable. Categories, tags, source type, language, AI annotations, and connector provenance should be stored with source/confidence fields.
 - External platform support must respect credentials, quota, rate limits, API terms, and user privacy. Prefer official APIs and first-party export surfaces; use RSS endpoints where they are stable and allowed.
 - Normal app runtime and onboarding must not require the optional Python catalog pipeline.
-- Sharing should use Kyomi-owned share targets when possible so feed items and feeds get reliable previews, while the original publisher URL remains visible and reachable.
+- Sharing should use Pages-owned share targets when possible so feed items and feeds get reliable previews, while the original publisher URL remains visible and reachable.
 - Developer API access is a product surface, not a shortcut into internal routes. Public API responses must use explicit DTO allowlists, scoped credentials, rate limits, audit logs, and documentation that can be trusted by third-party builders.
-- Self-hosted/local Kyomi should feel like an appliance, not a source checkout. Core reading, RSS, search, saved/read state, and OPML should work with no third-party credentials.
+- Self-hosted/local Pages should feel like an appliance, not a source checkout. Core reading, RSS, search, saved/read state, and OPML should work with no third-party credentials.
 - User-initiated feed follows are a separate fast path from scheduled refresh. Known feeds should populate from cached normalized items immediately; unknown feeds should acknowledge the follow quickly and stream/poll first items as soon as the high-priority fetch completes.
-- Kyomi accepts human-facing source URLs, but workers refresh canonical machine-readable source URLs. HTML returned during refresh triggers autodiscovery or a feed-owner failure classification; it is not treated as a new feed format unless Microformats support is explicitly planned.
+- Pages accepts human-facing source URLs, but workers refresh canonical machine-readable source URLs. HTML returned during refresh triggers autodiscovery or a feed-owner failure classification; it is not treated as a new feed format unless Microformats support is explicitly planned.
 
 ## Current Architecture From Audit
 
@@ -181,7 +181,7 @@ What already exists:
 - Feed item cards already have an unused lower-left footer slot when an item is not saved. That is the correct place to render category/tag chips.
 - `packages/reader/src/web/components/link-preview-card.tsx` currently wraps article links client-side and shows only a source label plus URL. It does not receive server-enriched preview content.
 - `apps/api/src/modules/articles/reader/normalize-content.ts` already treats stored content that is only `Comments` or `Comments on ...` as a signal to extract the actual article body instead of trusting the placeholder text.
-- Reader and feed item share actions currently call `navigator.share` or copy `item.link`, so Kyomi does not control the Open Graph/Twitter preview shown by chat apps, social apps, or search crawlers.
+- Reader and feed item share actions currently call `navigator.share` or copy `item.link`, so Pages does not control the Open Graph/Twitter preview shown by chat apps, social apps, or search crawlers.
 - `apps/api/src/adapters/rate-limit/plugin.ts` already provides Redis-backed route rate limiting with an in-memory fallback, but it does not yet model developer principals, scopes, quotas, usage dashboards, or public API audit logs.
 - `apps/api/src/app/http/api-v1-router.ts` owns the authenticated product API under `/api/v1`, and `apps/api/src/adapters/openapi/plugin.ts` documents that product API under `/api/v1/openapi`. There is no separate external developer contract.
 - `docs/superpowers/plans/2026-07-01-feed-refresh-scale-architecture.md` already covers scaling feed refresh from the current local worker shape to horizontally scaled workers and large feed catalogs.
@@ -193,7 +193,7 @@ Primary gaps:
 - Search is limited to feed discovery. It does not index article content, category, tags, source type, language, author, or user state.
 - There is no normalized source model for RSS, YouTube, Reddit, X, catalog imports, or future connectors.
 - Tags/categories are not part of API DTOs, Meili documents, or feed item card props.
-- AI functionality has no verified dependency boundary. The requested TanStack AI SDK must be confirmed before installation; if no stable official SDK is available, Kyomi needs a local adapter that can be backed by an approved provider.
+- AI functionality has no verified dependency boundary. The requested TanStack AI SDK must be confirmed before installation; if no stable official SDK is available, Pages needs a local adapter that can be backed by an approved provider.
 - Social mode has promising data primitives but no privacy model, profile schema, relationship model, or UI boundary.
 - Comment/discussion links inside feed items are not modeled as related content. A link whose visible text is `Comments` can only show a bare URL preview today.
 - Feed item and feed sharing lacks server-owned public preview routes, crawler metadata, revocation/visibility rules, and tests that prove private user state is not exposed.
@@ -284,7 +284,7 @@ The scale invariant: scheduled refresh throughput and interactive feed-follow la
 
 The durability invariant: Postgres records the durable truth for subscriptions, source identity, feed URLs, feed items, ingestion attempts, backfill progress, share targets, public API audit events, and user state. Redis queues, Meilisearch indexes, object storage derivatives, and AI/indexing outputs must be replayable or rebuildable from durable state.
 
-The self-hosting invariant: a local user can run core Kyomi without Google, YouTube, Reddit, X, AI, or public API credentials. Optional integrations advertise disabled status with clear enablement steps instead of failing at startup.
+The self-hosting invariant: a local user can run core Pages without Google, YouTube, Reddit, X, AI, or public API credentials. Optional integrations advertise disabled status with clear enablement steps instead of failing at startup.
 
 ## Feed Follow Cold Start Flow
 
@@ -343,7 +343,7 @@ Canonicalization requirements:
 
 ```mermaid
 flowchart TD
-  Download["download compose or launcher"] --> Start["kyomi up / docker compose up"]
+  Download["download compose or launcher"] --> Start["pages up / docker compose up"]
   Start --> Installer["browser setup wizard"]
   Installer --> Health["service health checks"]
   Health --> Secrets["generate local secrets"]
@@ -355,10 +355,10 @@ flowchart TD
 
 Self-hosting requirements:
 
-- Publish prebuilt images with canonical GHCR names: `ghcr.io/kyomi/web`, `ghcr.io/kyomi/api`, `ghcr.io/kyomi/worker`, `ghcr.io/kyomi/catalog`, and `ghcr.io/kyomi/local` for a future all-in-one appliance image.
-- Docker Hub mirrors may use `kyomi/web`, `kyomi/api`, `kyomi/worker`, `kyomi/catalog`, and `kyomi/local`, but GHCR remains the canonical provenance source.
+- Publish prebuilt images with canonical GHCR names: `ghcr.io/pages/web`, `ghcr.io/pages/api`, `ghcr.io/pages/worker`, `ghcr.io/pages/catalog`, and `ghcr.io/pages/local` for a future all-in-one appliance image.
+- Docker Hub mirrors may use `pages/web`, `pages/api`, `pages/worker`, `pages/catalog`, and `pages/local`, but GHCR remains the canonical provenance source.
 - Provide Docker Compose profiles for `core`, `ai`, `connectors`, `catalog`, and `devtools`.
-- Provide `kyomi up`, `kyomi doctor`, `kyomi backup`, `kyomi restore`, and `kyomi reset` as wrapper commands or equivalent container commands.
+- Provide `pages up`, `pages doctor`, `pages backup`, `pages restore`, and `pages reset` as wrapper commands or equivalent container commands.
 - The browser installer handles admin account creation, generated local secrets, base URL, service health, migrations, Meili index setup, optional OPML import, and optional integration credentials.
 - Backup/restore covers Postgres and uploaded/object-storage assets. Meilisearch can be restored from snapshot or rebuilt from Postgres, but the chosen strategy must be documented and tested.
 - Local AI can use Ollama or an OpenAI-compatible endpoint, but AI remains optional and disabled by default.
@@ -451,7 +451,7 @@ flowchart TD
   ShareAction["share article or feed"] --> ShareService["share target service"]
   ShareService --> ShareRoute["/share/items/:slug or /share/feeds/:slug"]
   ShareRoute --> OgMeta["server-rendered Open Graph/Twitter metadata"]
-  ShareRoute --> AppView["Kyomi preview page"]
+  ShareRoute --> AppView["Pages preview page"]
 ```
 
 Preview contracts:
@@ -495,8 +495,8 @@ Discussion preview invariants:
 
 Share preview invariants:
 
-- Sharing a public feed item or public feed should produce a Kyomi URL that renders crawler-friendly `og:title`, `og:description`, `og:image`, canonical URL, and Twitter card tags.
-- The shared preview page must show the publisher/source and link out to the original URL. Kyomi should not obscure source ownership.
+- Sharing a public feed item or public feed should produce a Pages URL that renders crawler-friendly `og:title`, `og:description`, `og:image`, canonical URL, and Twitter card tags.
+- The shared preview page must show the publisher/source and link out to the original URL. Pages should not obscure source ownership.
 - Zen mode and social mode both use share targets. Social mode may add profile context only when the user's social visibility rules allow it.
 - Shared feed item and feed pages must not expose read state, saved state, folders, private notes, private AI annotations, private knowledge banks, or non-public activity.
 - Private clips and future private/user-scoped source items are not publicly shareable in this roadmap unless a separate private-share access-token design is reviewed.
@@ -522,7 +522,7 @@ Public API principles:
 - Public API keys are owner-authorized credentials for developer integrations. They are not a substitute for user-scoped Reddit/X tokens or other external platform credentials.
 - Keys are shown once, stored only as hashes or through a verified Better Auth API-key storage path, and identified in logs by key id/prefix only.
 - API keys must be scoped. The initial scope set is `feeds:read`, `items:read`, `search:read`, `tags:read`, `shares:write`, and `usage:read`.
-- Public API v1 is read-mostly. Write access is limited to creating and revoking Kyomi share targets for objects the API principal can already access.
+- Public API v1 is read-mostly. Write access is limited to creating and revoking Pages share targets for objects the API principal can already access.
 - Query-string API keys are not allowed. Use `Authorization: Bearer <key>` or a single documented header that does not conflict with browser session auth.
 - Every response uses cursor pagination, maximum page sizes, response-size caps, and stable error envelopes.
 - Every endpoint is covered by object-level authorization tests and property-level privacy tests before the public API feature flag can be enabled.
@@ -574,7 +574,7 @@ Privacy invariants:
 - Public developer API design should follow the current OWASP API Security risk model, especially object-level authorization, property-level authorization, resource consumption, API inventory, SSRF, and unsafe third-party API consumption: [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/).
 - Public API documentation should use a separate OpenAPI contract with explicit security schemes for API keys or bearer credentials: [OpenAPI Specification](https://spec.openapis.org/oas/latest.html).
 - Better Auth's API Key plugin can create, manage, verify, permission-check, and rate-limit API keys, but Task 1 must verify package compatibility and schema fit before adopting it: [Better Auth API Key plugin](https://better-auth.com/docs/plugins/api-key).
-- The requested TanStack AI SDK requires verification before installation. If no official stable SDK can be confirmed, implement Kyomi's AI service against a local provider adapter and record the decision in the dependency audit.
+- The requested TanStack AI SDK requires verification before installation. If no official stable SDK can be confirmed, implement Pages's AI service against a local provider adapter and record the decision in the dependency audit.
 
 ## Global Constraints
 
@@ -589,7 +589,7 @@ Privacy invariants:
 - Reuse existing Meilisearch infrastructure. Do not add a second search engine before proving Meili cannot handle the required ranking, filtering, or indexing behavior.
 - Treat Meilisearch indexes as rebuildable derivatives. Every index backfill or rebuild must have versioned index names, progress state, swap criteria, and rollback.
 - Use Better Auth for Google OAuth rather than a separate auth library.
-- Use Tailwind utilities and `@kyomi/ui` primitives for frontend settings, onboarding, and search UI.
+- Use Tailwind utilities and `@pages/ui` primitives for frontend settings, onboarding, and search UI.
 - Use `LazyMotion` plus `m` from `motion/react` for Framer Motion work.
 - Use `bunx`, not `npx`, for one-off CLI tooling.
 - Do not add social sharing defaults that expose reading history.
@@ -622,8 +622,8 @@ Privacy invariants:
 - Replacing the existing feed refresh architecture.
 - Guaranteeing that brand-new unknown feeds populate articles in sub-millisecond time. The roadmap targets instant acknowledgement and cached known-feed population, while network fetches remain bounded by publisher latency.
 - Microformats `h-feed` / `h-entry` parsing or arbitrary HTML-as-feed ingestion. HTML autodiscovery is in scope; treating generic pages as feeds needs a separate reviewed plan.
-- Making the all-in-one `ghcr.io/kyomi/local` image the first self-hosting deliverable. It is a future appliance target after split images and compose are stable.
-- Delegated third-party OAuth consent for developers to access other users' Kyomi accounts. Public API v1 uses owner-authorized API keys; OAuth app consent needs a separate reviewed child plan.
+- Making the all-in-one `ghcr.io/pages/local` image the first self-hosting deliverable. It is a future appliance target after split images and compose are stable.
+- Delegated third-party OAuth consent for developers to access other users' Pages accounts. Public API v1 uses owner-authorized API keys; OAuth app consent needs a separate reviewed child plan.
 - Public API write access for following/unfollowing sources, mutating connector credentials, marking read/saved state, managing folders, editing clips/notes, creating knowledge banks, or changing social visibility.
 - Exposing private read activity, saved state, folder names, private clips, private notes, private AI annotations, knowledge banks, source credentials, raw request logs, or internal queue/admin diagnostics through the public API.
 
@@ -636,7 +636,7 @@ Privacy invariants:
 | Reach well over 1M feeds                                                  | Feed Refresh Scale Architecture plus Tasks 15, 16, and 18           |
 | Make first feed follow feel instant                                       | Task 15                                                             |
 | Add durability, replay, and upgrade safety                                | Task 16                                                             |
-| Run Kyomi locally with extreme ease                                       | Task 17                                                             |
+| Run Pages locally with extreme ease                                       | Task 17                                                             |
 | Self-host with prebuilt Docker images and guided setup                    | Task 17                                                             |
 | Handle stored feed URLs that return HTML pages                            | Tasks 2 and 15                                                      |
 | i18n and translations                                                     | Task 11                                                             |
@@ -676,7 +676,7 @@ Child plan gate matrix:
 | `2026-07-01-source-connectors.md`                   | Tasks 8, 9                 | YouTube, Reddit, or X source implementation                                                                                   | Connector interface, source identity, public/app-credential platform access, quota/backoff, mocked official API fixtures                       |
 | `2026-07-01-article-intelligence-knowledge-i18n.md` | Tasks 10, 11               | AI, knowledge bank, translation, or app locale implementation                                                                 | AI provider adapter, validated outputs, knowledge banks, translation cache, app i18n                                                           |
 | `2026-07-01-social-mode.md`                         | Task 12                    | Any profile, follow, or read-activity sharing implementation                                                                  | Profiles, follows, visibility rules, blocks, social UI, privacy tests                                                                          |
-| `2026-07-01-sharing-discussion-previews.md`         | Task 13                    | Any Kyomi-owned share URL, feed share preview, feed item share preview, or enriched comments/discussion link preview          | Preview classification, server-side preview cache, public discussion excerpts, share target routes, Open Graph metadata, privacy tests         |
+| `2026-07-01-sharing-discussion-previews.md`         | Task 13                    | Any Pages-owned share URL, feed share preview, feed item share preview, or enriched comments/discussion link preview          | Preview classification, server-side preview cache, public discussion excerpts, share target routes, Open Graph metadata, privacy tests         |
 | `2026-07-01-public-api-platform.md`                 | Task 14                    | Any public developer API endpoint, API key management surface, public API docs, or external client contract                   | Separate `/api/public/v1` router, scoped API keys, public DTO allowlists, rate limits, usage/audit logs, OpenAPI docs, privacy tests           |
 | `2026-07-01-feed-follow-cold-start-performance.md`  | Task 15                    | Any new follow-source path, million-feed performance gate, or feed URL canonicalization change                                | Known-feed cache path, unknown-feed priority fetch, SLOs, HTML autodiscovery, canonical URL updates, priority queues, load tests               |
 | `2026-07-01-durability-upgrades-recovery.md`        | Task 16                    | Any durable ingestion ledger, queue payload versioning, backfill/reindex framework, backup/restore, or rolling worker upgrade | Postgres ingestion ledger, replay, DLQs, versioned payloads, Meili index swaps, migration safety, restore drills                               |
@@ -775,7 +775,7 @@ rg -n "feature flag|rollback|failure mode|Validation|SLO|backup|restore|versione
 - [x] Record the platform decisions in the decision sections at the start of this document.
 - [ ] Verify whether an official stable TanStack AI SDK exists and whether it is compatible with the current Bun/TypeScript stack. Record package name, version, docs URL, and install decision.
 - [ ] If the TanStack AI SDK is not verified, record `ai_provider_adapter` as the chosen initial implementation path and do not add the package.
-- [ ] Verify whether `@better-auth/api-key` is compatible with the current Better Auth, Drizzle, Bun, and Postgres setup. Record package name, version, docs URL, schema changes, rate-limit behavior, permission model, and whether Kyomi will use the plugin or a local hashed-key implementation.
+- [ ] Verify whether `@better-auth/api-key` is compatible with the current Better Auth, Drizzle, Bun, and Postgres setup. Record package name, version, docs URL, schema changes, rate-limit behavior, permission model, and whether Pages will use the plugin or a local hashed-key implementation.
 - [ ] Add env declarations for feature flags and credentials:
   - `FEATURE_GOOGLE_OAUTH`
   - `FEATURE_ONBOARDING`
@@ -877,7 +877,7 @@ The schema test must assert that the migration contains source tables, category 
 
 - Modify `apps/api/src/scripts/import-catalog-feeds.ts`
 - Modify `apps/api/src/adapters/search/meili.ts`
-- Modify `packages/catalog/processing/export_catalog_for_kyomi.py`
+- Modify `packages/catalog/processing/export_catalog_for_pages.py`
 - Modify `packages/catalog/feed/favicon.py`
 - Modify `packages/catalog/feed/scoring.py`
 - Modify `packages/catalog/feed/parsing.py`
@@ -960,7 +960,7 @@ bun run typecheck
 
 ## Task 5: Search Service On Existing Meilisearch Infrastructure
 
-**Why:** Kyomi already has Meilisearch. The search bar should use that existing full-text engine through a first-class service that indexes articles, feeds, categories, tags, and source metadata instead of adding ad hoc search calls in UI components.
+**Why:** Pages already has Meilisearch. The search bar should use that existing full-text engine through a first-class service that indexes articles, feeds, categories, tags, and source metadata instead of adding ad hoc search calls in UI components.
 
 ### Files
 
@@ -1103,7 +1103,7 @@ bun run typecheck
 - [ ] Add missing preference fields only after checking `packages/db/src/schema/preferences.ts`.
 - [ ] Add a small feedback table and API route.
 - [ ] Keep validation per-field and only when relevant.
-- [ ] Use `@kyomi/ui` fields, switches, dialogs, tabs, and buttons.
+- [ ] Use `@pages/ui` fields, switches, dialogs, tabs, and buttons.
 - [ ] Add tooltips for icon-only actions.
 - [ ] Do not add billing checkout behavior.
 
@@ -1296,7 +1296,7 @@ bun run typecheck
 
 ## Task 11: App i18n And Article Translation
 
-**Why:** i18n includes two separate problems: translating Kyomi's app UI and handling multilingual article content. They should share language preferences but not the same storage path.
+**Why:** i18n includes two separate problems: translating Pages's app UI and handling multilingual article content. They should share language preferences but not the same storage path.
 
 ### Files
 
@@ -1339,7 +1339,7 @@ bun run typecheck
 
 ## Task 12: Opt-In Social Mode
 
-**Why:** Social mode can make Kyomi feel alive, but it is also the biggest privacy risk. It must be a distinct mode layered on existing reading data, not a default behavior.
+**Why:** Social mode can make Pages feel alive, but it is also the biggest privacy risk. It must be a distinct mode layered on existing reading data, not a default behavior.
 
 ### Files
 
@@ -1386,7 +1386,7 @@ bun run typecheck
 
 ## Task 13: Sharing And Discussion Previews
 
-**Why:** Sharing should create a high-quality Kyomi preview for feed items and feeds, and `Comments` links inside articles should show useful discussion context when that context can be fetched safely. This is enabled for both zen mode and social mode, but it must not expose reading activity or private user state.
+**Why:** Sharing should create a high-quality Pages preview for feed items and feeds, and `Comments` links inside articles should show useful discussion context when that context can be fetched safely. This is enabled for both zen mode and social mode, but it must not expose reading activity or private user state.
 
 ### Files
 
@@ -1427,7 +1427,7 @@ bun run typecheck
 - [ ] Add `classifyLinkPreviewTarget(anchorText, href, sourceKind)` with explicit detection for `Comments`, `comments on ...`, Reddit permalink/comment URLs, X status URLs, source home links, media links, and unknown links.
 - [ ] Keep `normalize-content` behavior that treats body text of only `Comments` as extractable placeholder content; add tests proving discussion context does not become the article body.
 - [ ] Add a server-side preview service using the existing safe outbound fetch policy, HTTP timeouts, response size caps, content-type checks, and host-level backoff.
-- [ ] Gate generic link previews with `FEATURE_LINK_PREVIEWS` and Kyomi-owned share routes with `FEATURE_SHARE_PREVIEWS`.
+- [ ] Gate generic link previews with `FEATURE_LINK_PREVIEWS` and Pages-owned share routes with `FEATURE_SHARE_PREVIEWS`.
 - [ ] Cache generic link preview metadata from Open Graph/Twitter/meta tags without making the reader wait on slow network fetches.
 - [ ] Add discussion preview adapters for supported public platforms:
   - Reddit public post/comment context through official/publicly allowed surfaces when app credentials or public endpoints permit it.
@@ -1439,9 +1439,9 @@ bun run typecheck
 - [ ] Use explicit `data-reader-link-preview-relation` and `data-reader-link-preview-status` markers rather than broad DOM selectors.
 - [ ] Keep current bare URL/source-label preview as the fallback when enrichment is pending, failed, unsupported, or stale.
 - [ ] Add `createOrResolveShareTarget` for public feed items and public feeds.
-- [ ] Add share target routes that return stable Kyomi URLs for feed item and feed sharing.
+- [ ] Add share target routes that return stable Pages URLs for feed item and feed sharing.
 - [ ] Add server-rendered route `head` metadata for share pages: title, description, canonical URL, original source URL, image, favicon fallback, `og:type`, and Twitter card metadata.
-- [ ] Update reader and feed item share actions to prefer Kyomi share URLs and fall back to the original item URL if share target creation is unavailable.
+- [ ] Update reader and feed item share actions to prefer Pages share URLs and fall back to the original item URL if share target creation is unavailable.
 - [ ] Add feed-level share entry points in the feed detail/manage surfaces without adding social activity by default.
 - [ ] Ensure social mode can add allowed profile context later, but zen-mode sharing remains useful without profile creation.
 - [ ] Add tests proving private user state is absent from share HTML, meta tags, API payloads, and unauthenticated route responses.
@@ -1460,7 +1460,7 @@ bun run typecheck
 
 ## Task 14: Public Developer API Platform
 
-**Why:** Developers should be able to build products on top of Kyomi's source, search, tag, and sharing primitives, but only through an external contract that is safer and narrower than the product API. The public API must be scoped, rate-limited, documented, observable, and private-state-proof before it is exposed.
+**Why:** Developers should be able to build products on top of Pages's source, search, tag, and sharing primitives, but only through an external contract that is safer and narrower than the product API. The public API must be scoped, rate-limited, documented, observable, and private-state-proof before it is exposed.
 
 ### Files
 
@@ -1488,7 +1488,7 @@ bun run typecheck
 
 ### Logical Data Model
 
-If Task 1 selects the Better Auth API Key plugin, use its verified key storage and permission primitives where they fit. Still keep Kyomi-owned developer application, usage, audit, and exposure policy tables if the plugin does not provide them. If Task 1 rejects the plugin, implement the local hashed-key model below.
+If Task 1 selects the Better Auth API Key plugin, use its verified key storage and permission primitives where they fit. Still keep Pages-owned developer application, usage, audit, and exposure policy tables if the plugin does not provide them. If Task 1 rejects the plugin, implement the local hashed-key model below.
 
 - `developerApplications`: owner user id, name, description, homepage URL, contact email, status, createdAt, updatedAt.
 - `developerApiKeys`: application id nullable for personal keys, owner user id, name, key prefix, key hash, scopes, status, expiresAt, lastUsedAt, createdAt, revokedAt.
@@ -1502,7 +1502,7 @@ Credential invariants:
 - Persisted key material is a cryptographic hash plus non-secret prefix, never plaintext.
 - Request logs, audit logs, errors, OpenAPI examples, and tests must not contain full API keys.
 - Revoked, expired, disabled, or scope-mismatched keys fail closed with stable 401/403 envelopes.
-- Public API key management requires an authenticated Kyomi session; public API usage requires an API key.
+- Public API key management requires an authenticated Pages session; public API usage requires an API key.
 
 ### Public API v1 Endpoints
 
@@ -1572,7 +1572,7 @@ bun run typecheck
 
 ## Task 15: Feed Follow Cold Start And Million-Feed Performance
 
-**Why:** Background refresh scale and first-follow latency are different product problems. Kyomi can support well over 1M feeds only if scheduled work is adaptive and user-initiated follows have their own fast, observable, priority path.
+**Why:** Background refresh scale and first-follow latency are different product problems. Pages can support well over 1M feeds only if scheduled work is adaptive and user-initiated follows have their own fast, observable, priority path.
 
 ### Files
 
@@ -1684,7 +1684,7 @@ bun run typecheck
 
 ## Task 17: Self-Hosting And Local Appliance
 
-**Why:** Local Kyomi should not require users to become monorepo operators. The long-term self-hosting path should feel like a small appliance: start it, finish setup in a browser, back it up, upgrade it, and keep optional integrations visibly disabled until configured.
+**Why:** Local Pages should not require users to become monorepo operators. The long-term self-hosting path should feel like a small appliance: start it, finish setup in a browser, back it up, upgrade it, and keep optional integrations visibly disabled until configured.
 
 ### Files
 
@@ -1693,7 +1693,7 @@ bun run typecheck
 - Create or modify `docker/docker-compose.selfhost.yml`
 - Create or modify `docker/Dockerfile`
 - Create image build/publish workflow under `.github/workflows/` if CI/CD is selected.
-- Create `scripts/kyomi` or equivalent local wrapper entry point.
+- Create `scripts/pages` or equivalent local wrapper entry point.
 - Create `apps/web/src/modules/setup/` or equivalent first-run setup surface.
 - Create `apps/api/src/modules/setup/` or equivalent local setup API.
 - Create backup/restore scripts under `scripts/` or container commands.
@@ -1708,27 +1708,27 @@ bun run typecheck
 
 Canonical GHCR images:
 
-- `ghcr.io/kyomi/web`
-- `ghcr.io/kyomi/api`
-- `ghcr.io/kyomi/worker`
-- `ghcr.io/kyomi/catalog`
-- `ghcr.io/kyomi/local` for a future all-in-one appliance image
+- `ghcr.io/pages/web`
+- `ghcr.io/pages/api`
+- `ghcr.io/pages/worker`
+- `ghcr.io/pages/catalog`
+- `ghcr.io/pages/local` for a future all-in-one appliance image
 
 Optional Docker Hub mirrors:
 
-- `kyomi/web`
-- `kyomi/api`
-- `kyomi/worker`
-- `kyomi/catalog`
-- `kyomi/local`
+- `pages/web`
+- `pages/api`
+- `pages/worker`
+- `pages/catalog`
+- `pages/local`
 
 ### Requirements
 
 - [ ] Create and review the self-hosting/local appliance child plan before implementation.
 - [ ] Define the supported self-hosting personas: developer local, NAS/home server, VPS, and future desktop launcher.
-- [ ] Add one-command technical startup through `kyomi up` or documented `docker compose up -d`.
-- [ ] Add `kyomi doctor` or equivalent diagnostics for Docker, ports, env, Postgres, Redis, Meili, object storage, migrations, API, worker, scheduler, and setup state.
-- [ ] Add `kyomi backup`, `kyomi restore`, and `kyomi reset` or equivalent container commands with clear data-loss warnings for reset.
+- [ ] Add one-command technical startup through `pages up` or documented `docker compose up -d`.
+- [ ] Add `pages doctor` or equivalent diagnostics for Docker, ports, env, Postgres, Redis, Meili, object storage, migrations, API, worker, scheduler, and setup state.
+- [ ] Add `pages backup`, `pages restore`, and `pages reset` or equivalent container commands with clear data-loss warnings for reset.
 - [ ] Add a browser setup wizard for admin account creation, generated local secrets, base URL, service health, migrations, Meili index setup, optional OPML import, and optional integrations.
 - [ ] Keep all optional integrations disabled and non-blocking by default: Google OAuth, YouTube, Reddit, X, AI, social mode, public API, and catalog sync.
 - [ ] Add Docker Compose profiles for `core`, `ai`, `connectors`, `catalog`, and `devtools`.
@@ -1895,7 +1895,7 @@ Recommended execution:
 - AI article intelligence is opt-in, validated, and stores summaries/tags/knowledge bank entries with provenance.
 - App UI locale can be changed, article language metadata is stored, and translations are cached with fallback.
 - Social mode is off by default and privacy tests prove read activity is not exposed without explicit consent.
-- `Comments` links can show server-enriched public discussion context when available, and sharing feed items/feeds creates Kyomi-owned preview URLs without exposing private state.
+- `Comments` links can show server-enriched public discussion context when available, and sharing feed items/feeds creates Pages-owned preview URLs without exposing private state.
 - Developers can use scoped API keys against `/api/public/v1` for allowed feed, item, search, tag, share-target, and usage operations, with rate limits, OpenAPI docs, usage visibility, and private-state leak tests.
 - Known-feed follows acknowledge quickly and show cached normalized items without waiting for a network fetch.
 - Unknown-feed follows expose progress, priority fetch results, or actionable feed-owner failures within the feed-follow SLO contract.
@@ -1931,7 +1931,7 @@ Recommended execution:
 - Added million-feed product gates for adaptive refresh, priority lanes, cold-follow SLOs, durable ingestion state, versioned worker payloads, and Meili rebuild/swap safety.
 - Added feed-follow cold start flow with realistic targets for known feeds, unknown feeds, homepage autodiscovery, stale HTML endpoints, and duplicate concurrent follows.
 - Added feed URL canonicalization flow: feed-first `Accept` headers, scheduled-refresh HTML autodiscovery, canonical machine-readable URL updates, and named feed-owner HTML failure classes.
-- Added self-hosting flow with GHCR image names `ghcr.io/kyomi/web`, `api`, `worker`, `catalog`, and future `local`, plus optional Docker Hub mirrors.
+- Added self-hosting flow with GHCR image names `ghcr.io/pages/web`, `api`, `worker`, `catalog`, and future `local`, plus optional Docker Hub mirrors.
 - Added Task 15 for feed-follow cold start and million-feed performance.
 - Added Task 16 for durability, recovery, rolling upgrades, ingestion ledger, replay, DLQs, backfills, and Meili index swaps.
 - Added Task 17 for self-hosting/local appliance setup, doctor, backup, restore, reset, images, profiles, and upgrade docs.

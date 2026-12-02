@@ -6,7 +6,7 @@ import {
   feedItemCategoryAssignments,
   feedItems,
   MISCELLANEOUS_CATEGORY_LABEL,
-} from "@kyomi/db";
+} from "@pages/db";
 import { sql, type AnyColumn, type SQL } from "drizzle-orm";
 
 export type CategoryClassifierReadMode = "keyword" | "embedding";

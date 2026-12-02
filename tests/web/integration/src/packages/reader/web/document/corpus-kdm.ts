@@ -1,4 +1,4 @@
-import type { ReaderBlock, ReaderDocument } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderDocument } from "@pages/reader/document";
 import { documentOf, text } from "./fixtures";
 
 const p = (...children: Extract<ReaderBlock, { type: "paragraph" }>["children"]): ReaderBlock => ({

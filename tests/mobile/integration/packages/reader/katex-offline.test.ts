@@ -29,7 +29,7 @@ describe("KaTeX stylesheet for the math island", () => {
 
   test("the island loads it instead of the stock stylesheet and keeps display margins out of the measured body", () => {
     const island = read("apps/mobile/src/modules/reader/components/html-island.dom.tsx");
-    expect(island).toContain('import "@kyomi/reader/web/katex-offline.css";');
+    expect(island).toContain('import "@pages/reader/web/katex-offline.css";');
     expect(island).not.toContain("katex/dist/katex.min.css");
     expect(island).toContain('display: "flow-root"');
     expect(island).toContain(".katex-display{margin:0}");

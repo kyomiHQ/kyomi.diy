@@ -1175,11 +1175,11 @@
 }
 
 /* Task lists: the checkbox input is dropped at ingest, so its state is drawn from the item. */
-.reader-content .article-body li[data-kyomi-checked] {
+.reader-content .article-body li[data-pages-checked] {
   list-style: none;
 }
 
-.reader-content .article-body li[data-kyomi-checked]::before {
+.reader-content .article-body li[data-pages-checked]::before {
   content: "";
   content: "" / "Not done, ";
   display: inline-block;
@@ -1191,7 +1191,7 @@
   vertical-align: -0.1em;
 }
 
-.reader-content .article-body li[data-kyomi-checked="true"]::before {
+.reader-content .article-body li[data-pages-checked="true"]::before {
   content: "" / "Done, ";
   border-color: var(--foreground);
   background-color: var(--foreground);
@@ -1199,7 +1199,7 @@
   background-size: 100% 100%;
 }
 
-.dark .reader-content .article-body li[data-kyomi-checked="true"]::before {
+.dark .reader-content .article-body li[data-pages-checked="true"]::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
@@ -1226,7 +1226,7 @@
 }
 
 /* Embeds are plain links until click-to-load players land; long post URLs must wrap. */
-.reader-content .article-body figure[data-kyomi-embed] a {
+.reader-content .article-body figure[data-pages-embed] a {
   overflow-wrap: anywhere;
 }
 

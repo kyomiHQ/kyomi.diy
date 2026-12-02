@@ -10,7 +10,7 @@ import {
   MenuRadioItem,
   MenuTrigger,
   menuPopupVariants,
-} from "@kyomi/ui/components/menu";
+} from "@pages/ui/components/menu";
 
 describe("MenuPopup geometry", () => {
   test("derives a concentric radius from the item height for pill menus", () => {

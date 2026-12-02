@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { Array as Arr, DateTime, Effect } from "effect";
 import { and, count, eq, inArray, lt, notInArray, sql } from "drizzle-orm";
-import { opmlImportItems, opmlImports } from "@kyomi/db";
+import { opmlImportItems, opmlImports } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { rowsFromExecute } from "@shared/db/rows";
 import { OPML_ITEM_MAX_ATTEMPTS, OPML_MATERIALIZE_CHUNK_SIZE } from "../constants";

@@ -1,7 +1,7 @@
 "use client";
 
-import { BrainIcon } from "@kyomi/ui/icons/blode";
-import { SidebarMenuButton, SidebarMenuItem } from "@kyomi/ui/components/sidebar";
+import { BrainIcon } from "@pages/ui/icons/blode";
+import { SidebarMenuButton, SidebarMenuItem } from "@pages/ui/components/sidebar";
 
 const personalizationSection = {
   name: "Personalization",

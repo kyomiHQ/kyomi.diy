@@ -1,5 +1,5 @@
 import { Clock, Effect } from "effect";
-import { feedItems, feeds } from "@kyomi/db";
+import { feedItems, feeds } from "@pages/db";
 import { asc, eq, gt } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";

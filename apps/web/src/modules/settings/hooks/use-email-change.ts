@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { authClient } from "@lib/auth/client";
-import { getUserSafeErrorMessage, logClientError } from "@kyomi/reader/lib/errors";
+import { getUserSafeErrorMessage, logClientError } from "@pages/reader/lib/errors";
 import { isValidEmail, otpFormValidator } from "@modules/auth/schema";
-import { toastManager } from "@kyomi/ui/components/toast";
+import { toastManager } from "@pages/ui/components/toast";
 import { authSessionsQueryKey } from "../lib/session/api";
 
 /**

@@ -1,6 +1,6 @@
-import { Button } from "@kyomi/ui/components/button";
-import { KyomiLogo } from "@kyomi/ui/icons";
-import { ArrowUndoUpIcon } from "@kyomi/ui/icons/blode";
+import { Button } from "@pages/ui/components/button";
+import { PagesLogo } from "@pages/ui/icons";
+import { ArrowUndoUpIcon } from "@pages/ui/icons/blode";
 
 export function AccountHeader({ onBack }: { onBack?: () => void }) {
   return (
@@ -11,12 +11,12 @@ export function AccountHeader({ onBack }: { onBack?: () => void }) {
           Back
         </Button>
       )}
-      <KyomiLogo
+      <PagesLogo
         size={28}
         className="ms-auto size-7 shrink-0 text-matcha"
         fill="currentColor"
         role="img"
-        aria-label="Kyomi"
+        aria-label="Pages"
         aria-hidden={false}
       />
     </header>

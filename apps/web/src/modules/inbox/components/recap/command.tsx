@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { SearchIcon } from "@kyomi/ui/icons/blode";
+import { SearchIcon } from "@pages/ui/icons/blode";
 import { useCallback, useRef, useState } from "react";
 import {
   AnimatePresence,
@@ -10,7 +10,7 @@ import {
   domAnimation,
   m,
   useReducedMotion,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 import {
   Command,
   CommandDialog,
@@ -19,9 +19,9 @@ import {
   CommandEmpty,
   CommandInput,
   CommandList,
-} from "@kyomi/ui/components/command";
-import { Kbd } from "@kyomi/ui/components/kbd";
-import { useSquircle } from "@kyomi/ui/lib/squircle";
+} from "@pages/ui/components/command";
+import { Kbd } from "@pages/ui/components/kbd";
+import { useSquircle } from "@pages/ui/lib/squircle";
 import type { FollowedFeed } from "@modules/feeds/lib/api";
 import { followedFeedsQueryOptions } from "@modules/feeds/queries/options";
 import { parseRecapPaletteQuery } from "../../lib/recap/command-query";
@@ -82,10 +82,10 @@ export function RecapCommand({
       <RecapSearch value={activeSearch} onOpen={openMenu} />
       <CommandDialog open={menu.open} onOpenChange={(open) => onMenuChange({ open, page: "root" })}>
         <CommandDialogPortal>
-          <CommandDialogPrimitive.Backdrop className="kyomi-command-overlay" />
+          <CommandDialogPrimitive.Backdrop className="pages-command-overlay" />
           <CommandDialogPrimitive.Popup
             aria-describedby="recap-command-description"
-            className="kyomi-command-dialog"
+            className="pages-command-dialog"
           >
             <CommandDialogPrimitive.Title className="sr-only">Search</CommandDialogPrimitive.Title>
             <CommandDialogPrimitive.Description className="sr-only" id="recap-command-description">
@@ -176,12 +176,12 @@ function RecapCommandPanel({
 
   return (
     <Command
-      className="kyomi-command kyomi-command-compact"
+      className="pages-command pages-command-compact"
       label={PAGE_TITLES[page]}
       shouldFilter={false}
     >
-      <div ref={squircle.ref} className="kyomi-command-search" style={squircle.style}>
-        <SearchIcon className="kyomi-command-search-icon" />
+      <div ref={squircle.ref} className="pages-command-search" style={squircle.style}>
+        <SearchIcon className="pages-command-search-icon" />
         <CommandInput
           ref={inputRef}
           placeholder={onSubPage ? `Search ${PAGE_TITLES[page].toLowerCase()}` : "Search"}
@@ -260,11 +260,11 @@ function CommandFooter({
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="kyomi-command-footer">
+    <div className="pages-command-footer">
       <span className="inline-flex items-center gap-4">
         {onSubPage ? (
           <button
-            className="kyomi-command-footer-action"
+            className="pages-command-footer-action"
             type="button"
             // Keep focus in the field: a button taking it on press leaves the dialog frame focused
             // after the page changes.
@@ -285,7 +285,7 @@ function CommandFooter({
             {activeMode ? (
               <m.button
                 key={activeMode.label}
-                className="kyomi-command-footer-action"
+                className="pages-command-footer-action"
                 type="button"
                 {...controlSwapMotion(reducedMotion)}
                 transition={{ bounce: 0, duration: 0.2, type: "spring" }}

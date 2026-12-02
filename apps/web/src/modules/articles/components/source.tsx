@@ -5,9 +5,9 @@ import {
   PreviewCard,
   PreviewCardPopup,
   PreviewCardTrigger,
-} from "@kyomi/ui/components/preview-card";
+} from "@pages/ui/components/preview-card";
 import { getFeedSourceLabel } from "@modules/articles/lib/source-label";
-import { cn } from "@kyomi/ui/lib/utils";
+import { cn } from "@pages/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 

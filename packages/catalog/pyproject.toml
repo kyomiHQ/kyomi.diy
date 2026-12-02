@@ -44,4 +44,4 @@ python-version = "3.13"
 root = ["."]
 
 [tool.ty.src]
-include = ["processing/export_catalog_for_kyomi.py"]
+include = ["processing/export_catalog_for_pages.py"]

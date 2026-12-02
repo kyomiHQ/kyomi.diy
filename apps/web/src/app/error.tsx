@@ -6,9 +6,9 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from "@kyomi/ui/components/empty";
-import { KyomiLogo } from "@kyomi/ui/icons";
-import { getUserSafeErrorMessage } from "@kyomi/reader/lib/errors";
+} from "@pages/ui/components/empty";
+import { PagesLogo } from "@pages/ui/icons";
+import { getUserSafeErrorMessage } from "@pages/reader/lib/errors";
 import type { RouteRecoveryAction } from "@lib/recovery";
 import { getErrorStatus } from "@lib/status";
 import { NotFoundPage } from "./not-found";
@@ -19,7 +19,7 @@ const FALLBACK_MESSAGE = "The page lost its place for a moment.";
 
 const UNREACHABLE_COPY = {
   title: FALLBACK_TITLE,
-  description: "Kyomi couldn't reach its server. Give it a moment.",
+  description: "Pages couldn't reach its server. Give it a moment.",
 };
 
 /** Fixed copy per HTTP status: a status error never shows the server's own words. */
@@ -60,7 +60,7 @@ export function RouteErrorPage({
   return (
     <RecoverySurface>
       <EmptyHeader>
-        <KyomiLogo size={28} className="mb-5 size-7 text-matcha" />
+        <PagesLogo size={28} className="mb-5 size-7 text-matcha" />
         <EmptyTitle>{statusCopy?.title ?? FALLBACK_TITLE}</EmptyTitle>
         <EmptyDescription className="max-w-sm text-balance">
           {statusCopy?.description ?? message}

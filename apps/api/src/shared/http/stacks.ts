@@ -6,7 +6,7 @@ import { requestIdMiddleware } from "@shared/http/request-id/middleware";
 
 function buildRequestObservationPlugin(runtime: ManagedRuntime.ManagedRuntime<AppConfig, unknown>) {
   const config = runtime.runSync(AppConfig.useSync((value) => value));
-  return new Elysia({ name: "kyomi.http.observation" })
+  return new Elysia({ name: "pages.http.observation" })
     .use(requestIdMiddleware)
     .use(loggingMiddleware(config));
 }

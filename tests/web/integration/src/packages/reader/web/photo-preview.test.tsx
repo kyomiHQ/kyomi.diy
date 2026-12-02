@@ -2,7 +2,7 @@
 
 import { fireEvent, render, waitFor } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { RenderHtml } from "@kyomi/reader/web";
+import { RenderHtml } from "@pages/reader/web";
 
 describe("reader photo preview", () => {
   test("opens block reader images in a photo preview", async () => {

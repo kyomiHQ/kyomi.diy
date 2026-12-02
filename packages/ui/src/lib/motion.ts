@@ -13,7 +13,7 @@ export {
 export type { MotionValue } from "motion/react";
 
 /**
- * Spring durations (seconds) shared by Kyomi's Motion surfaces. Bounce is always 0: UI springs
+ * Spring durations (seconds) shared by Pages's Motion surfaces. Bounce is always 0: UI springs
  * settle without overshoot.
  * - `quick`: small value changes such as tickers.
  * - `standard`: control swaps, panels, and list scope changes.

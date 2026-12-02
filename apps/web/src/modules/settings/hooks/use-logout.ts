@@ -3,9 +3,9 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { authClient } from "@lib/auth/client";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { logClientError } from "@pages/reader/lib/errors";
 import { clearHotQueryCache } from "@lib/query/cache";
-import { toastManager } from "@kyomi/ui/components/toast";
+import { toastManager } from "@pages/ui/components/toast";
 
 type UseSettingsLogoutArgs = {
   onOpenChange?: (open: boolean) => void;

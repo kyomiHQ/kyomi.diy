@@ -1,8 +1,8 @@
-const RESERVED_ATTRIBUTE_PREFIX = "data-kyomi-";
-const RESERVED_TAG_PREFIX = "KYOMI-";
+const RESERVED_ATTRIBUTE_PREFIX = "data-pages-";
+const RESERVED_TAG_PREFIX = "PAGES-";
 
 /**
- * Removes `data-kyomi-*` attributes and unwraps `kyomi-*` elements. Only the compiler may write
+ * Removes `data-pages-*` attributes and unwraps `pages-*` elements. Only the compiler may write
  * them, so this runs on any HTML that is not known compiler output: at the start of a compile, and
  * on read paths for rows whose stored sanitizer version is not current.
  */

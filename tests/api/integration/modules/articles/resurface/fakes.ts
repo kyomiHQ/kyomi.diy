@@ -1,6 +1,6 @@
 import { Effect, Layer } from "effect";
 import { TestClock } from "effect/testing";
-import { articleClips, feedUserStats } from "@kyomi/db";
+import { articleClips, feedUserStats } from "@pages/db";
 import { PgDialect } from "drizzle-orm/pg-core";
 import type { SQL } from "drizzle-orm";
 import type { Db } from "@adapters/db/service";

@@ -7,9 +7,9 @@ import { getReaderTabBarOcclusionHeight } from "@/components/ui/tab-bar/lib/styl
 import { Skeleton } from "@ui/skeleton";
 import { fetchMobileApiJson, resolveMobileApiUrl } from "@/lib/api";
 import { openExternalLink } from "@/lib/external-link";
-import { buildFaviconUrlCandidates } from "@kyomi/ingest/favicon/browser";
+import { buildFaviconUrlCandidates } from "@pages/ingest/favicon/browser";
 import { articleListQueryKeys } from "@modules/articles/queries/keys";
-import type { CursorListResponseDto } from "@kyomi/reader/schemas/article";
+import type { CursorListResponseDto } from "@pages/reader/schemas/article";
 import { saveRecentArticle } from "@modules/recents/lib/store";
 import {
   NATIVE_READER_ENABLED,

@@ -1,7 +1,7 @@
 import { Effect } from "effect";
 import { and, eq } from "drizzle-orm";
-import { feedSubscriptions, feeds } from "@kyomi/db";
-import { faviconSourceRank } from "@kyomi/ingest/favicon";
+import { feedSubscriptions, feeds } from "@pages/db";
+import { faviconSourceRank } from "@pages/ingest/favicon";
 import { Db, type Database } from "@adapters/db/service";
 import type { ResolvedRemoteFeed } from "@modules/discover/feed/resolve/remote";
 import { DEFAULT_FOLDER_NAME, getOrCreateFolderByName } from "@modules/folders/operations";

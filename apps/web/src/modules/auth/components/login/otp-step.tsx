@@ -1,9 +1,9 @@
-import { Button } from "@kyomi/ui/components/button";
+import { Button } from "@pages/ui/components/button";
 import { useStore } from "@tanstack/react-form";
 import { AccountHeading } from "./layout";
-import { Form } from "@kyomi/ui/components/form";
-import { Field, FieldError, FieldLabel } from "@kyomi/ui/components/field";
-import { OTPField, OTPFieldPrimitive, OTPFieldSeparator } from "@kyomi/ui/components/otp-field";
+import { Form } from "@pages/ui/components/form";
+import { Field, FieldError, FieldLabel } from "@pages/ui/components/field";
+import { OTPField, OTPFieldPrimitive, OTPFieldSeparator } from "@pages/ui/components/otp-field";
 import { getFieldErrorMessage } from "@modules/auth/schema";
 import { useResendCode, useOtpForm } from "./hooks";
 

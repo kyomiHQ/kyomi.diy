@@ -2,7 +2,7 @@
 
 ## Summary
 
-Build a clean GitHub Actions CI/CD spine for Kyomi's Bun/Turborepo monorepo.
+Build a clean GitHub Actions CI/CD spine for Pages's Bun/Turborepo monorepo.
 
 CI will cover app/static quality, service-backed API tests, web tests, Docker build smoke, and catalog checks in a separate path-filtered workflow. CD will publish GHCR Docker images for API and Web after CI-grade verification, but will not deploy to production until a hosting target is chosen.
 
@@ -70,8 +70,8 @@ Use:
 - Run a fast verification gate before publishing.
 - Log in to GHCR with `GITHUB_TOKEN`.
 - Publish:
-  - `ghcr.io/enkyuan/kyomi-api`
-  - `ghcr.io/enkyuan/kyomi-web`
+  - `ghcr.io/enkyuan/pages-api`
+  - `ghcr.io/enkyuan/pages-web`
 - Use `permissions: contents: read, packages: write, attestations: write, id-token: write`.
 - Use a protected `delivery` environment.
 - Do not run production deployment commands yet.
@@ -138,7 +138,7 @@ GitHub verification:
 ## Assumptions
 
 - CD target defaults to GHCR image publishing because no production host config exists in the repo.
-- Primary DX persona is a Kyomi contributor opening a PR.
+- Primary DX persona is a Pages contributor opening a PR.
 - Production deploy to Fly/Render/Vercel/ECS/Kubernetes is not in scope for this plan.
 - Secrets are not available to PRs from forks.
 - Catalog remains optional for normal app setup and app CI.

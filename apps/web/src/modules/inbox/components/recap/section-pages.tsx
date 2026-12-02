@@ -1,8 +1,8 @@
 "use client";
 
 import { usePreferredLocale } from "@lib/locale";
-import { BookmarkFilledIcon } from "@kyomi/ui/icons/blode";
-import { CommandItem } from "@kyomi/ui/components/command";
+import { BookmarkFilledIcon } from "@pages/ui/icons/blode";
+import { CommandItem } from "@pages/ui/components/command";
 import { FeedFavicon } from "@modules/feeds/components/favicon";
 import type { InboxItem } from "@modules/articles/lib/api";
 import { formatRelativeTime, formatViewedCount } from "../../lib/recap/index";
@@ -98,7 +98,7 @@ export function WorthRevisitingPage({
   const locale = usePreferredLocale();
   return (
     <ArticlesPage
-      icon={<BookmarkFilledIcon className="kyomi-command-item-icon" />}
+      icon={<BookmarkFilledIcon className="pages-command-item-icon" />}
       label="Worth revisiting"
       rows={items.map((item) => ({
         id: item.id,

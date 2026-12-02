@@ -30,7 +30,7 @@ export async function fetchFeedDocument(
     const headers: Record<string, string> = {
       accept: options?.accept === "html" ? HTML_FETCH_ACCEPT : FEED_FETCH_ACCEPT,
       "user-agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36 (KyomiFeedFetcher/1.0)",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36 (PagesFeedFetcher/1.0)",
     };
     if (etag) headers["if-none-match"] = etag;
     if (lastModified) headers["if-modified-since"] = lastModified;

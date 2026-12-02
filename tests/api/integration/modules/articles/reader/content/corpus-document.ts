@@ -1,5 +1,5 @@
 import { JSDOM } from "jsdom";
-import type { ReaderBlock, ReaderDocument, ReaderInline } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderDocument, ReaderInline } from "@pages/reader/document";
 import { CORPUS_DIR } from "./corpus";
 
 /**
@@ -258,7 +258,7 @@ export function htmlWords(html: string, title: string): string[] {
   for (const element of Array.from(document.body.querySelectorAll("math, .katex, script, style"))) {
     element.remove();
   }
-  for (const embed of Array.from(document.body.querySelectorAll("figure[data-kyomi-embed]"))) {
+  for (const embed of Array.from(document.body.querySelectorAll("figure[data-pages-embed]"))) {
     for (const child of Array.from(embed.children)) {
       if (child.tagName !== "FIGCAPTION") {
         child.remove();

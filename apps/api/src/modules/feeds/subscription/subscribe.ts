@@ -1,6 +1,6 @@
 import { Cause, Effect } from "effect";
 import { eq } from "drizzle-orm";
-import { feeds } from "@kyomi/db";
+import { feeds } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { assertHttpOrHttpsUrl, normalizeFeedUrl } from "@modules/discover/feed/normalize";

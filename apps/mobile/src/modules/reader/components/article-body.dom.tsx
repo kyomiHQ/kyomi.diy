@@ -9,12 +9,12 @@ import {
   type RefObject,
 } from "react";
 import type { DOMProps } from "expo/dom";
-import type { ReaderContent as ReaderContentModel } from "@kyomi/reader";
-import { ReaderContent } from "@kyomi/reader/web";
-import { RssIcon } from "@kyomi/ui/icons/blode";
-import { createSquircleStyle } from "@kyomi/ui/lib/squircle";
-import "@kyomi/reader/web/styles.css";
-import "@kyomi/ui/styles/reader.css";
+import type { ReaderContent as ReaderContentModel } from "@pages/reader";
+import { ReaderContent } from "@pages/reader/web";
+import { RssIcon } from "@pages/ui/icons/blode";
+import { createSquircleStyle } from "@pages/ui/lib/squircle";
+import "@pages/reader/web/styles.css";
+import "@pages/ui/styles/reader.css";
 import { mobileColors } from "@/theme/colors";
 import { FONT_FAMILIES, FONT_WEIGHTS } from "@/theme/fonts";
 import { mobileReaderLayout } from "../lib/layout";

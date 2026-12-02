@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { articleClips, feedItems } from "@kyomi/db";
+import { articleClips, feedItems } from "@pages/db";
 import { eq } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 import type { ArticleReaderContentDto } from "@modules/articles/reader/content";

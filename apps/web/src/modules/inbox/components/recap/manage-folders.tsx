@@ -13,7 +13,7 @@ import {
   PinFilledIcon,
   PinIcon,
   PlusCircleFilledIcon,
-} from "@kyomi/ui/icons/blode";
+} from "@pages/ui/icons/blode";
 import { useRef, useState, type ReactNode } from "react";
 import {
   AlertDialog,
@@ -23,15 +23,15 @@ import {
   AlertDialogHeader,
   AlertDialogPopup,
   AlertDialogTitle,
-} from "@kyomi/ui/components/alert-dialog";
-import { Button } from "@kyomi/ui/components/button";
-import { CommandItem } from "@kyomi/ui/components/command";
+} from "@pages/ui/components/alert-dialog";
+import { Button } from "@pages/ui/components/button";
+import { CommandItem } from "@pages/ui/components/command";
 import {
   ContextMenu,
   ContextMenuPopup,
   ContextMenuTrigger,
-} from "@kyomi/ui/components/context-menu";
-import { MenuItem } from "@kyomi/ui/components/menu";
+} from "@pages/ui/components/context-menu";
+import { MenuItem } from "@pages/ui/components/menu";
 import type { FollowedFeed } from "@modules/feeds/lib/api";
 import { formatFeedCount } from "../../lib/recap/index";
 import { matchesRecapTerm } from "../../lib/recap/command-query";
@@ -185,7 +185,7 @@ export function ManageFolders({
                 key={folder.id}
                 className="flex h-10 items-center gap-2.5 px-2.5 font-medium text-sm"
               >
-                <FolderFilledIcon className="kyomi-command-item-icon" />
+                <FolderFilledIcon className="pages-command-item-icon" />
                 <InlineRename
                   label={`Rename ${folder.name}`}
                   name={folder.name}
@@ -309,7 +309,7 @@ export function ManageFolders({
         <Group label="Actions">
           {actions.map(({ disabled, icon: Icon, label, onSelect, value }) => (
             <CommandItem key={value} disabled={disabled} value={value} onSelect={onSelect}>
-              <Icon className="kyomi-command-item-icon" />
+              <Icon className="pages-command-item-icon" />
               {label}
             </CommandItem>
           ))}
@@ -349,7 +349,7 @@ export function ManageFolders({
 export function Group({ children, label }: { children: ReactNode; label: string }) {
   return (
     <div className="pb-1">
-      <div className="kyomi-command-group-label">{label}</div>
+      <div className="pages-command-group-label">{label}</div>
       {children}
     </div>
   );

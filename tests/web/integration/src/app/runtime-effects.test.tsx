@@ -1,6 +1,6 @@
 import { act, render } from "@testing-library/react";
 import { onlineManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { toastManager } from "@kyomi/ui/components/toast";
+import { toastManager } from "@pages/ui/components/toast";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { AppRuntimeEffects } from "@/app/runtime-effects";
 

@@ -43,7 +43,7 @@ struct SwitcherFeed: Identifiable, Equatable {
 /// A feed the add composer offers to follow, or the one it previews to import.
 struct ComposerFeed: Identifiable, Equatable {
   let id: String
-  /// Set for a feed Kyomi already knows; it is followed by id rather than by address.
+  /// Set for a feed Pages already knows; it is followed by id rather than by address.
   let feedID: String?
   let url: String
   let title: String

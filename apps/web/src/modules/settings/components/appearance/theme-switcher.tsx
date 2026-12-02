@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Field } from "@kyomi/ui/components/field";
-import { Fieldset, FieldsetLegend } from "@kyomi/ui/components/fieldset";
-import { PreviewRadioGroup } from "@kyomi/ui/components/preview-radio-group";
+import { Field } from "@pages/ui/components/field";
+import { Fieldset, FieldsetLegend } from "@pages/ui/components/fieldset";
+import { PreviewRadioGroup } from "@pages/ui/components/preview-radio-group";
 import { THEME_STORAGE_KEY } from "@lib/shell/keys";
 
 const items = [
@@ -84,7 +84,7 @@ export function ThemeSwitcher() {
     >
       <div className="space-y-1">
         <FieldsetLegend className="font-semibold text-lg leading-7">Theme</FieldsetLegend>
-        <p className="text-muted-foreground text-sm">Choose how Kyomi appears across the app.</p>
+        <p className="text-muted-foreground text-sm">Choose how Pages appears across the app.</p>
       </div>
       <PreviewRadioGroup
         aria-label="Theme"

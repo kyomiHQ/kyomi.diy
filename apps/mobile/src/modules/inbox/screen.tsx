@@ -12,7 +12,7 @@ import {
   BookmarkNativeIcon,
   CircleDashedNativeIcon,
   LayoutAlignBottomNativeIcon,
-} from "@kyomi/ui/icons/blode-native";
+} from "@pages/ui/icons/blode-native";
 import { MenuView } from "@expo/ui/community/menu";
 import { FilterIcon } from "@/components/icons/filter";
 import { CollapsingHeader, HeaderActionButton, COMPACT_NAV_HEIGHT } from "@ui/header";

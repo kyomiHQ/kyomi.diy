@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { and, eq } from "drizzle-orm";
-import { feedSubscriptions, feeds, folders } from "@kyomi/db";
+import { feedSubscriptions, feeds, folders } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { decodeNullableText, decodeText } from "@shared/text/entities";

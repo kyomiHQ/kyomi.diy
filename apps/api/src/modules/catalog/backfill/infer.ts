@@ -11,7 +11,7 @@ import {
   type ClassifierModelInfo,
   type EmbeddingClassifierConfig,
   type InferredCategoryLabel,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { AppLogger } from "@adapters/logger/service";
 import { embeddingClassifierConfig } from "@config/embeddings";
 import { failureMessage, EmbeddingsIncomplete } from "../errors";

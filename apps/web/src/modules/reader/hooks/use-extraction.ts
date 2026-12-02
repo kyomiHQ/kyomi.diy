@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toastManager } from "@kyomi/ui/components/toast";
-import { logClientError } from "@kyomi/reader/lib/errors";
-import type { ArticleDetailDto, ExtractFullTextResponseDto } from "@kyomi/reader/schemas";
+import { toastManager } from "@pages/ui/components/toast";
+import { logClientError } from "@pages/reader/lib/errors";
+import type { ArticleDetailDto, ExtractFullTextResponseDto } from "@pages/reader/schemas";
 import { extractInboxItemFullText } from "@modules/articles/lib/api";
 import { queryKeys } from "@lib/query/keys";
 

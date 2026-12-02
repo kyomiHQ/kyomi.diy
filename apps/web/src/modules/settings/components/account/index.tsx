@@ -1,11 +1,11 @@
 "use client";
 
-import { EditIcon, UserIcon } from "@kyomi/ui/icons/blode";
+import { EditIcon, UserIcon } from "@pages/ui/icons/blode";
 import { useAuth } from "@integrations/better-auth/provider";
-import { Badge } from "@kyomi/ui/components/badge";
-import { Button } from "@kyomi/ui/components/button";
-import { Frame } from "@kyomi/ui/components/frame";
-import { SidebarMenuButton, SidebarMenuItem } from "@kyomi/ui/components/sidebar";
+import { Badge } from "@pages/ui/components/badge";
+import { Button } from "@pages/ui/components/button";
+import { Frame } from "@pages/ui/components/frame";
+import { SidebarMenuButton, SidebarMenuItem } from "@pages/ui/components/sidebar";
 import {
   Table,
   TableBody,
@@ -14,7 +14,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@kyomi/ui/components/table";
+} from "@pages/ui/components/table";
 import { useAccountPanel } from "@modules/settings/hooks/use-account-panel";
 import { SettingHeading } from "../appearance/headings";
 import { EmailDialog } from "./email-dialog";

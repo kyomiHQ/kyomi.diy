@@ -6,7 +6,7 @@ import {
   feedItemCategoryAssignments,
   feeds,
   feedItems,
-} from "@kyomi/db";
+} from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { activeEmbeddingModelId } from "@config/embeddings";
 import { CatalogFileError, InvalidArguments } from "@modules/catalog/errors";

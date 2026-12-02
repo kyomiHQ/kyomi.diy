@@ -1,9 +1,9 @@
 import { DateTime, Effect } from "effect";
 import { Db } from "@adapters/db/service";
-import { articleClips, feedItems } from "@kyomi/db";
+import { articleClips, feedItems } from "@pages/db";
 import { enqueueEnrichmentForStoredDocument } from "@modules/articles/document/enrich";
 import type { ArticleDetailDto } from "@modules/articles/types";
-import { toStoredDocumentColumns, type StoredDocument } from "@kyomi/ingest/lib/stored-document";
+import { toStoredDocumentColumns, type StoredDocument } from "@pages/ingest/lib/stored-document";
 import { and, eq, isNull, ne, or } from "drizzle-orm";
 
 export type ExtractedPersistencePayload =

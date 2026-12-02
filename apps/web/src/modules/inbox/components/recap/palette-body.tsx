@@ -8,8 +8,8 @@ import {
   PlusCircleFilledIcon,
   SearchIcon,
   FileArrowLeftInFilledIcon,
-} from "@kyomi/ui/icons/blode";
-import { CommandItem } from "@kyomi/ui/components/command";
+} from "@pages/ui/icons/blode";
+import { CommandItem } from "@pages/ui/components/command";
 import { FeedFavicon } from "@modules/feeds/components/favicon";
 import type { FollowedFeed } from "@modules/feeds/lib/api";
 import { matchesRecapTerm, type RecapPaletteQuery } from "../../lib/recap/command-query";
@@ -130,7 +130,7 @@ function feedRowItems(
 function folderRowItems(folders: RecapFolder[], goTo: (page: PaletteBodyPage) => void) {
   return folders.map((folder) => (
     <CommandItem key={folder.id} value={`folder-${folder.id}`} onSelect={() => goTo("folders")}>
-      <FolderFilledIcon className="kyomi-command-item-icon" />
+      <FolderFilledIcon className="pages-command-item-icon" />
       <span className="min-w-0 truncate">{folder.name}</span>
     </CommandItem>
   ));
@@ -173,7 +173,7 @@ function ArticleItem({
 }) {
   return (
     <CommandItem value="search-articles" onSelect={run(() => onSearchArticles(term))}>
-      <SearchIcon className="kyomi-command-item-icon" />
+      <SearchIcon className="pages-command-item-icon" />
       <span className="min-w-0 truncate">Search articles for “{term}”</span>
     </CommandItem>
   );
@@ -230,36 +230,36 @@ function QuickLinks({
     <>
       <Group label="Go to">
         <CommandItem value="go-folders" onSelect={() => goTo("folders")}>
-          <FolderFilledIcon className="kyomi-command-item-icon" />
+          <FolderFilledIcon className="pages-command-item-icon" />
           Folders
         </CommandItem>
         <CommandItem value="go-sources" onSelect={() => goTo("sources")}>
-          <FilterDescFilledIcon className="kyomi-command-item-icon" />
+          <FilterDescFilledIcon className="pages-command-item-icon" />
           Top sources
         </CommandItem>
         <CommandItem value="go-saved" onSelect={() => goTo("saved")}>
-          <BookmarkFilledIcon className="kyomi-command-item-icon" />
+          <BookmarkFilledIcon className="pages-command-item-icon" />
           Worth revisiting
         </CommandItem>
         {hasContinueReading ? (
           <CommandItem value="go-continue" onSelect={() => goTo("continue")}>
-            <ClockFilledIcon className="kyomi-command-item-icon" />
+            <ClockFilledIcon className="pages-command-item-icon" />
             Continue reading
           </CommandItem>
         ) : null}
       </Group>
       <Group label="Actions">
         <CommandItem value="create-folder" onSelect={run(onCreateFolder)}>
-          <PlusCircleFilledIcon className="kyomi-command-item-icon" />
+          <PlusCircleFilledIcon className="pages-command-item-icon" />
           Create folder
         </CommandItem>
         <CommandItem value="import-opml" onSelect={run(onImportOpml)}>
-          <FileArrowLeftInFilledIcon className="kyomi-command-item-icon" />
+          <FileArrowLeftInFilledIcon className="pages-command-item-icon" />
           Import OPML
         </CommandItem>
         {activeSearch ? (
           <CommandItem value="clear-search" onSelect={run(() => onSearchArticles(undefined))}>
-            <ClockFilledIcon className="kyomi-command-item-icon" />
+            <ClockFilledIcon className="pages-command-item-icon" />
             Clear search “{activeSearch}”
           </CommandItem>
         ) : null}

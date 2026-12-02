@@ -12,12 +12,12 @@ import {
   progressFromScroll,
   scrollTopForProgress,
   type ReaderContent,
-} from "@kyomi/reader/core";
+} from "@pages/reader/core";
 import {
   readingProgressUpdateBodySchema,
   type ReadingProgressDto,
   type ReadingState,
-} from "@kyomi/reader/schemas/article";
+} from "@pages/reader/schemas/article";
 
 const layout = { viewportHeight: 800, contentTop: 300, contentHeight: 4_000 };
 const SESSION_ID = "6f1c1f0e-4f55-4c1a-8f0e-2d4e9b7a1c11";

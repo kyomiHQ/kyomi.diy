@@ -67,7 +67,7 @@ describe("toHtmlReaderContent", () => {
 describe("readerDocumentHeaders", () => {
   test("sends the supported version only when the flag is on", () => {
     expect(readerDocumentHeaders(false)).toEqual({});
-    expect(readerDocumentHeaders(true)).toEqual({ "X-Kyomi-Document-Version": "1" });
+    expect(readerDocumentHeaders(true)).toEqual({ "X-Pages-Document-Version": "1" });
   });
 });
 

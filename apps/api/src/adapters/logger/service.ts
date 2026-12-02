@@ -59,7 +59,7 @@ export function effectLogger(sink: LogSink) {
   });
 }
 
-export class AppLogger extends Context.Service<AppLogger, AppLoggerShape>()("kyomi/AppLogger") {
+export class AppLogger extends Context.Service<AppLogger, AppLoggerShape>()("pages/AppLogger") {
   static readonly layer = Layer.unwrap(
     Effect.gen(function* () {
       const config = yield* AppConfig;

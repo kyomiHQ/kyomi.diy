@@ -8,8 +8,8 @@ import {
   computeThumbhash,
   readImageDimensions,
   type ImageMeasurement,
-} from "@kyomi/ingest/enrichment";
-import type { DocumentTarget } from "@kyomi/ingest";
+} from "@pages/ingest/enrichment";
+import type { DocumentTarget } from "@pages/ingest";
 import type { DatabaseError } from "@shared/effect/errors";
 import { fetchBounded } from "./fetch";
 import { EnrichmentGates, retryTransient, type RetryOptions } from "./limits";

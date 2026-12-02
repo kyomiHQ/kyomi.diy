@@ -1,4 +1,4 @@
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 import {
   parseArticleFragment,
   type ArticlePass,

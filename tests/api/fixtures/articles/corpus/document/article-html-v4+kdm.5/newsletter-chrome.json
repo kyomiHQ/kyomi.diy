@@ -38,7 +38,7 @@
       ]
     },
     {
-      "anchor": "kyomi-queues",
+      "anchor": "pages-queues",
       "type": "heading",
       "level": 2,
       "children": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "anchor": "kyomi-timeouts",
+      "anchor": "pages-timeouts",
       "type": "heading",
       "level": 2,
       "children": [

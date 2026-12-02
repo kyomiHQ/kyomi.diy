@@ -1,4 +1,4 @@
-# @kyomi/ingest
+# @pages/ingest
 
 queue contracts, feed ingestion, favicon resolution, and the ingest-time article compiler. consumed by background jobs and both apps.
 
@@ -19,17 +19,17 @@ src/
 
 | import                                    | purpose                                                                                          |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `@kyomi/ingest`                           | queue, feed, favicon, and helpers.                                                               |
-| `@kyomi/ingest/queue`                     | job stream types and consumers.                                                                  |
-| `@kyomi/ingest/ingestion`                 | feed refresh and parsing.                                                                        |
-| `@kyomi/ingest/ingestion/starter-bundles` | Browser-safe catalog of onboarding feed bundles with publisher origins for favicons.             |
-| `@kyomi/ingest/document`                  | `compileArticleDocument` (HTML plus KDM), `compileArticleHtml`, and the ordered compiler passes. |
-| `@kyomi/ingest/enrichment`                | KDM image-measure and embed-snapshot helpers (Node).                                             |
-| `@kyomi/ingest/favicon`                   | server-side favicon fetch and resolution.                                                        |
-| `@kyomi/ingest/favicon/browser`           | client favicon proxy URL builder.                                                                |
-| `@kyomi/ingest/lib/article-identity`      | article URL identity helpers.                                                                    |
-| `@kyomi/ingest/lib/html-entities`         | HTML entity decoding.                                                                            |
-| `@kyomi/ingest/lib/feed-text`             | the parser's text and URL helpers (`absoluteHttpUrl`), for scripts that must match the parser.   |
+| `@pages/ingest`                           | queue, feed, favicon, and helpers.                                                               |
+| `@pages/ingest/queue`                     | job stream types and consumers.                                                                  |
+| `@pages/ingest/ingestion`                 | feed refresh and parsing.                                                                        |
+| `@pages/ingest/ingestion/starter-bundles` | Browser-safe catalog of onboarding feed bundles with publisher origins for favicons.             |
+| `@pages/ingest/document`                  | `compileArticleDocument` (HTML plus KDM), `compileArticleHtml`, and the ordered compiler passes. |
+| `@pages/ingest/enrichment`                | KDM image-measure and embed-snapshot helpers (Node).                                             |
+| `@pages/ingest/favicon`                   | server-side favicon fetch and resolution.                                                        |
+| `@pages/ingest/favicon/browser`           | client favicon proxy URL builder.                                                                |
+| `@pages/ingest/lib/article-identity`      | article URL identity helpers.                                                                    |
+| `@pages/ingest/lib/html-entities`         | HTML entity decoding.                                                                            |
+| `@pages/ingest/lib/feed-text`             | the parser's text and URL helpers (`absoluteHttpUrl`), for scripts that must match the parser.   |
 
 ## commands
 
@@ -43,10 +43,10 @@ src/
 
 - `apps/api` owns the executable `worker` and `scheduler` processes.
 - refresh and OPML jobs use separate streams so imports don't starve scheduled refreshes.
-- Article HTML policy and sanitizer live in `@kyomi/reader/sanitization` (browser-safe); `document` imports
-  it plus the KDM schema from `@kyomi/reader/document`. Reader never imports ingest.
-- `document` runs once at ingest. Read paths re-apply only the `@kyomi/reader/sanitization` policy, because the
-  compiler's first pass strips `data-kyomi-*` hints it did not write itself.
+- Article HTML policy and sanitizer live in `@pages/reader/sanitization` (browser-safe); `document` imports
+  it plus the KDM schema from `@pages/reader/document`. Reader never imports ingest.
+- `document` runs once at ingest. Read paths re-apply only the `@pages/reader/sanitization` policy, because the
+  compiler's first pass strips `data-pages-*` hints it did not write itself.
 
 ## local embeddings
 
@@ -66,7 +66,7 @@ bun run --cwd packages/ingest embeddings:build
 ```
 
 The first build downloads pinned source model weights into `encoders/target/ese-cache`; subsequent
-builds reuse them. `encoders/dist/kyomi_encoders.wasm` is generated and ignored, and must accompany the
+builds reuse them. `encoders/dist/pages_encoders.wasm` is generated and ignored, and must accompany the
 package in deployments. `encoders/Cargo.lock` pins build dependencies. No Cargo or model download runs
 inside application request handling.
 

@@ -1,4 +1,4 @@
-import { toCategorySlug } from "@kyomi/db";
+import { toCategorySlug } from "@pages/db";
 import { assertHttpOrHttpsUrl, normalizeFeedUrl } from "@modules/discover/feed/normalize";
 
 export { toCategorySlug };

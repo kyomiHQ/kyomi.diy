@@ -1,4 +1,4 @@
-import type { opmlImports } from "@kyomi/db";
+import type { opmlImports } from "@pages/db";
 import type { OpmlImportCounters, OpmlImportStatus } from "../types";
 
 type OpmlImportRow = typeof opmlImports.$inferSelect;

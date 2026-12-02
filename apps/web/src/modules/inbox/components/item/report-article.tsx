@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type SyntheticEvent } from "react";
-import { Button } from "@kyomi/ui/components/button";
+import { Button } from "@pages/ui/components/button";
 import {
   Dialog,
   DialogClose,
@@ -11,12 +11,12 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
-} from "@kyomi/ui/components/dialog";
-import { Checkbox } from "@kyomi/ui/components/checkbox";
-import { Field, FieldDescription, FieldLabel } from "@kyomi/ui/components/field";
-import { Form } from "@kyomi/ui/components/form";
-import { Input } from "@kyomi/ui/components/input";
-import { toastManager } from "@kyomi/ui/components/toast";
+} from "@pages/ui/components/dialog";
+import { Checkbox } from "@pages/ui/components/checkbox";
+import { Field, FieldDescription, FieldLabel } from "@pages/ui/components/field";
+import { Form } from "@pages/ui/components/form";
+import { Input } from "@pages/ui/components/input";
+import { toastManager } from "@pages/ui/components/toast";
 import {
   reportBrokenArticle,
   type InboxItem,

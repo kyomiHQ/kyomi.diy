@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { ARTICLE_COMPILE_PASSES, compileArticleHtml } from "@kyomi/ingest/document";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import { ARTICLE_COMPILE_PASSES, compileArticleHtml } from "@pages/ingest/document";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 import { canonicalHtml } from "./run-pass";
 
 describe("compileArticleHtml", () => {
@@ -19,7 +19,7 @@ describe("compileArticleHtml", () => {
 
   test("turns a raw feed body into stored, sanitized HTML with diagnostics", () => {
     const result = compileArticleHtml(
-      `<p data-kyomi-url="javascript:alert(1)">Intro<sup><a href="#fn1">1</a></sup></p>
+      `<p data-pages-url="javascript:alert(1)">Intro<sup><a href="#fn1">1</a></sup></p>
        <img src="data:image/gif;base64,R0" data-src="/a.jpg" alt="A" width="800" height="400">
        <figure><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Demo"></iframe></figure>
        <div class="language-py"><pre><code>print(1)</code></pre></div>
@@ -31,15 +31,15 @@ describe("compileArticleHtml", () => {
     const html = canonicalHtml(result.html);
 
     expect(result.sanitizerVersion).toBe(ARTICLE_HTML_SANITIZER_VERSION);
-    expect(html).toContain('<p>Intro<sup><a href="#kyomi-fn1">1</a></sup></p>');
+    expect(html).toContain('<p>Intro<sup><a href="#pages-fn1">1</a></sup></p>');
     expect(html).toContain('src="https://example.com/a.jpg"');
     expect(html).toContain('height="400"');
     expect(html).toContain('width="800"');
     expect(html).toContain(
-      '<figure data-kyomi-embed="youtube" data-kyomi-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Demo</a></figure>',
+      '<figure data-pages-embed="youtube" data-pages-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Demo</a></figure>',
     );
-    expect(html).toContain('<pre data-kyomi-lang="py"><code>print(1)</code></pre>');
-    expect(html).toContain('<li id="kyomi-fn1">Note</li>');
+    expect(html).toContain('<pre data-pages-lang="py"><code>print(1)</code></pre>');
+    expect(html).toContain('<li id="pages-fn1">Note</li>');
     expect(html).not.toMatch(/Subscribe|javascript:|<iframe|<form/);
     expect(result.diagnostics.droppedElements).toEqual({ form: 1 });
   });
@@ -50,6 +50,6 @@ describe("compileArticleHtml", () => {
     const second = compileArticleHtml(first.html, { baseUrl: "https://example.com/" });
 
     expect(canonicalHtml(second.html)).toBe(canonicalHtml(first.html));
-    expect(canonicalHtml(first.html)).toContain('<p id="kyomi-n">N</p>');
+    expect(canonicalHtml(first.html)).toContain('<p id="pages-n">N</p>');
   });
 });

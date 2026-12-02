@@ -1,5 +1,5 @@
 import type { InfiniteData, QueryClient } from "@tanstack/react-query";
-import type { CursorListResponseDto } from "@kyomi/reader/schemas/article";
+import type { CursorListResponseDto } from "@pages/reader/schemas/article";
 import { articleListQueryKeys, articleQueryKey } from "@modules/articles/queries/keys";
 import type { ProgressUpdate } from "./progress-buffer";
 import type { ReadingProgressResult } from "./progress-sync";

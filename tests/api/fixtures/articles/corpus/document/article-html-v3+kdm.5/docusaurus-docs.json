@@ -29,7 +29,7 @@
   },
   "blocks": [
     {
-      "anchor": "kyomi-config",
+      "anchor": "pages-config",
       "type": "heading",
       "level": 2,
       "children": [
@@ -95,7 +95,7 @@
         },
         {
           "type": "link",
-          "href": "#kyomi-config",
+          "href": "#pages-config",
           "children": [
             {
               "type": "text",

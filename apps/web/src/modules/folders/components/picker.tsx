@@ -1,9 +1,9 @@
 "use client";
 
-import { Checkmark1Icon, PlusIcon } from "@kyomi/ui/icons/blode";
+import { Checkmark1Icon, PlusIcon } from "@pages/ui/icons/blode";
 import { useMemo } from "react";
-import { Button } from "@kyomi/ui/components/button";
-import { cn } from "@kyomi/ui/lib/utils";
+import { Button } from "@pages/ui/components/button";
+import { cn } from "@pages/ui/lib/utils";
 import {
   Menu,
   MenuItem,
@@ -11,7 +11,7 @@ import {
   MenuRadioGroup,
   MenuRadioItem,
   MenuTrigger,
-} from "@kyomi/ui/components/menu";
+} from "@pages/ui/components/menu";
 
 const FOLDER_PICKER_SCROLL_THRESHOLD = 4;
 

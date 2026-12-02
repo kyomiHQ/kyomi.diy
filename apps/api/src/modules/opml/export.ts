@@ -1,6 +1,6 @@
 import { DateTime, Effect } from "effect";
 import { eq } from "drizzle-orm";
-import { feedSubscriptions, feeds, folders } from "@kyomi/db";
+import { feedSubscriptions, feeds, folders } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { decodeText } from "@shared/text/entities";
 
@@ -121,7 +121,7 @@ export function buildOpmlExportDocument(
     );
 
   const { generatedAt } = options;
-  const title = options.title?.trim() || "kyomi Subscriptions";
+  const title = options.title?.trim() || "pages Subscriptions";
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

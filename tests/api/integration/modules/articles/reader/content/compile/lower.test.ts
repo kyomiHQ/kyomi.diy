@@ -5,7 +5,7 @@ import {
   lowerMarkdown,
   lowerPlainText,
   compileArticleRoot,
-} from "@kyomi/ingest/document";
+} from "@pages/ingest/document";
 import { lowerToDraft } from "./document-helpers";
 
 const blocksOf = (html: string) => lowerToDraft(html).blocks;
@@ -59,8 +59,8 @@ describe("lower (pass 10): HTML", () => {
     const [heading, paragraph] = blocksOf(
       `<h3 id="intro">Intro</h3><p>See <span id="mark">here</span></p>`,
     );
-    expect(heading).toMatchObject({ type: "heading", level: 3, anchor: "kyomi-intro" });
-    expect(paragraph).toMatchObject({ type: "paragraph", anchor: "kyomi-mark" });
+    expect(heading).toMatchObject({ type: "heading", level: 3, anchor: "pages-intro" });
+    expect(paragraph).toMatchObject({ type: "paragraph", anchor: "pages-mark" });
   });
 
   test("lowers ordered, unordered, nested, and task lists", () => {
@@ -194,7 +194,7 @@ d
       `<table id="E1"><tbody><tr><td></td><td><math display="block"><semantics><mi>x</mi><annotation encoding="application/x-tex">x^2</annotation></semantics></math></td><td></td><td><span>(1)</span></td></tr></tbody></table>
        <table><tbody><tr><td>Word</td><td><math><mi>y</mi></math></td></tr></tbody></table>`,
     );
-    expect(equation).toEqual({ type: "math", anchor: "kyomi-e1", tex: "x^2" });
+    expect(equation).toEqual({ type: "math", anchor: "pages-e1", tex: "x^2" });
     expect(table?.type).toBe("table");
   });
 
@@ -252,7 +252,7 @@ describe("lower (pass 10): Markdown", () => {
       "quote",
       "divider",
     ]);
-    expect(blocks[0]).toMatchObject({ anchor: "kyomi-title", level: 1 });
+    expect(blocks[0]).toMatchObject({ anchor: "pages-title", level: 1 });
     expect(blocks[1]).toMatchObject({ items: [{ checked: true }, { checked: false }] });
     expect(blocks[2]).toMatchObject({
       value: "const a = 1;",
@@ -306,11 +306,11 @@ describe("lower (pass 10): Markdown", () => {
     const { blocks, ctx } = lower("Claim[^a].\n\n[^a]: The *note*.");
     expect(blocks).toHaveLength(1);
     expect(blocks[0]).toMatchObject({
-      children: [text("Claim"), { type: "link", href: "#kyomi-fn-a" }, text(".")],
+      children: [text("Claim"), { type: "link", href: "#pages-fn-a" }, text(".")],
     });
     expect(ctx.defs).toEqual([
       {
-        anchors: ["kyomi-fn-a"],
+        anchors: ["pages-fn-a"],
         presentation: "footnote",
         children: [
           {

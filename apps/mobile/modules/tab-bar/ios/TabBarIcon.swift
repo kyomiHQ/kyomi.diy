@@ -2,7 +2,7 @@ import CoreGraphics
 import SwiftUI
 import UIKit
 
-/// Vector icon geometry received from `@kyomi/ui`, parsed once when the prop
+/// Vector icon geometry received from `@pages/ui`, parsed once when the prop
 /// arrives so drawing never re-reads SVG path data.
 public struct TabBarIcon: Sendable {
   struct Layer {

@@ -10,7 +10,7 @@ import {
   ItemMedia,
   ItemTarget,
   ItemTitle,
-} from "@kyomi/ui/components/item";
+} from "@pages/ui/components/item";
 
 beforeEach(() => {
   vi.stubGlobal(

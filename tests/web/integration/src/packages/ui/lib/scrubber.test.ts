@@ -7,7 +7,7 @@ import {
   rubberBand,
   slotCount,
   type ScrubberLayout,
-} from "@kyomi/ui/lib/scrubber";
+} from "@pages/ui/lib/scrubber";
 
 describe("rubberBand", () => {
   test("resists harder the further it is pulled and never passes the limit", () => {

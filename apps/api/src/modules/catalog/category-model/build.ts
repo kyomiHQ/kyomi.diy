@@ -8,14 +8,14 @@ import {
   feedItems,
   feeds,
   MISCELLANEOUS_CATEGORY_LABEL,
-} from "@kyomi/db";
+} from "@pages/db";
 import {
   encodeCategoryModel,
   EMBEDDING_CLASSIFIER_MODEL_ID,
   NO_CATEGORY_CLASS,
   type CategoryModel,
   type EmbeddingClassifierConfig,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { Db } from "@adapters/db/service";
 import { CatalogFileError, TrainingDataIncomplete, TrainingFailed } from "../errors";
 import { Embeddings } from "../embeddings";
@@ -52,10 +52,10 @@ export type TrainingLabel = {
 };
 
 const TRAINING_LABELS_PATH = resolve(import.meta.dir, "training-labels.json");
-// The generated module lives in `@kyomi/ingest`; locating it from the package's resolved entry
+// The generated module lives in `@pages/ingest`; locating it from the package's resolved entry
 // point keeps the path independent of where this file sits in the tree.
 const WEIGHTS_MODULE_PATH = fileURLToPath(
-  new URL("services/feed/category-model-weights.ts", import.meta.resolve("@kyomi/ingest")),
+  new URL("services/feed/category-model-weights.ts", import.meta.resolve("@pages/ingest")),
 );
 const EMBED_BATCH = 256;
 const ARTICLE_QUERY_BATCH = 1000;

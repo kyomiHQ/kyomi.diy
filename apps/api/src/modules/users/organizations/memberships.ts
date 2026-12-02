@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { eq } from "drizzle-orm";
-import { memberships, organizations } from "@kyomi/db";
+import { memberships, organizations } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { CurrentUser } from "@shared/effect/request";
 

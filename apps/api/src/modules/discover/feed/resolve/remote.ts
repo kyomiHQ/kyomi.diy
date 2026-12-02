@@ -1,6 +1,6 @@
 import { Effect, Option, Result } from "effect";
 import type { HttpClient } from "effect/http";
-import { discoverFeedUrlFromHtml } from "@kyomi/ingest/ingestion";
+import { discoverFeedUrlFromHtml } from "@pages/ingest/ingestion";
 import { AppLogger } from "@adapters/logger/service";
 import { BadRequest, GatewayTimeout, InternalError, Unprocessable } from "@shared/effect/errors";
 import { fetchFeedDocument, type FeedFetchFailed, type FetchedFeedDocument } from "../fetch";

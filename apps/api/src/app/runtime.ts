@@ -1,6 +1,6 @@
 import { GarageAssets } from "@adapters/assets/garage";
 import { Effect, Layer, ManagedRuntime, type Scope } from "effect";
-import { encodeTexts } from "@kyomi/ingest";
+import { encodeTexts } from "@pages/ingest";
 import { Auth } from "@adapters/auth/service";
 import { Db } from "@adapters/db/service";
 import { HttpClientLive } from "@adapters/http/client";

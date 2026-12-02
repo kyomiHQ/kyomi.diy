@@ -13,10 +13,10 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@kyomi/ui/components",
-    "utils": "@kyomi/ui/lib/utils",
-    "ui": "@kyomi/ui/components",
-    "lib": "@kyomi/ui/lib",
-    "hooks": "@kyomi/ui/hooks"
+    "components": "@pages/ui/components",
+    "utils": "@pages/ui/lib/utils",
+    "ui": "@pages/ui/components",
+    "lib": "@pages/ui/lib",
+    "hooks": "@pages/ui/hooks"
   }
 }

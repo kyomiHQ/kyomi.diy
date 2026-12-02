@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { fetchFeedDocument } from "@kyomi/ingest/ingestion";
+import { fetchFeedDocument } from "@pages/ingest/ingestion";
 import { resolveHostsPublicly } from "@api-tests/support/dns";
 
 resolveHostsPublicly();

@@ -4,7 +4,7 @@ import { render } from "@testing-library/react";
 import type { ReactNode, Ref } from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { Detail } from "@modules/reader/components/detail";
-import type { ArticleDetailDto, ReaderContentDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto, ReaderContentDto } from "@pages/reader/schemas";
 
 vi.mock("@modules/reader/hooks/use-preferences", () => ({
   useReaderPreferences: () => ({
@@ -16,7 +16,7 @@ vi.mock("@modules/reader/hooks/use-reading-progress", () => ({
   useReadingProgress: vi.fn(),
 }));
 
-vi.mock("@kyomi/ui/components/scroll-area", () => ({
+vi.mock("@pages/ui/components/scroll-area", () => ({
   ScrollAreaPrimitive: {
     Root: ({ children, ...props }: { children: ReactNode }) => (
       <div data-slot="scroll-area-root" {...props}>

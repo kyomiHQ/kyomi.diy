@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { feedItems } from "@kyomi/db";
+import { feedItems } from "@pages/db";
 import { sql } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import {

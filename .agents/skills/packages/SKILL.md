@@ -1,6 +1,6 @@
 ---
 name: packages
-description: Build, refactor, review, or debug Kyomi shared packages. Use for Drizzle schema and migrations in packages/db; shared article contracts and web, WebView, or native rendering in packages/reader; reusable UI primitives, icons, motion, and styles in packages/ui; queue, feed ingestion, favicon, and sanitization contracts in packages/ingest; the optional Python catalog pipeline in packages/catalog; or compiler presets in packages/tsconfig. Use for package exports, cross-workspace reuse, runtime compatibility, dependency direction, package-specific tests, and deciding whether code should remain app-local. Pair with the owning app skill when a package contract changes a consumer.
+description: Build, refactor, review, or debug Pages shared packages. Use for Drizzle schema and migrations in packages/db; shared article contracts and web, WebView, or native rendering in packages/reader; reusable UI primitives, icons, motion, and styles in packages/ui; queue, feed ingestion, favicon, and sanitization contracts in packages/ingest; the optional Python catalog pipeline in packages/catalog; or compiler presets in packages/tsconfig. Use for package exports, cross-workspace reuse, runtime compatibility, dependency direction, package-specific tests, and deciding whether code should remain app-local. Pair with the owning app skill when a package contract changes a consumer.
 ---
 
 # Packages
@@ -28,7 +28,7 @@ direction, or adding a public entrypoint whose owner is unclear.
 - Give one package one coherent responsibility. Keep product composition and app-specific behavior
   in the owning app.
 - Never import application source from a package.
-- Import packages through declared `@kyomi/*` exports. Do not reach through `/src` or relative paths
+- Import packages through declared `@pages/*` exports. Do not reach through `/src` or relative paths
   across workspace boundaries.
 - Treat every subpath export as a compatibility surface. Export only what real consumers need.
 - Keep runtime-specific entrypoints separate. Do not make browser-safe, native, worker, or Node-only

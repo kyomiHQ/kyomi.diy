@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { discoverFeedUrlFromHtml } from "@kyomi/ingest/ingestion";
+import { discoverFeedUrlFromHtml } from "@pages/ingest/ingestion";
 import {
   elementInner,
   extractHeadHtml,
@@ -13,7 +13,7 @@ import {
   removeElements,
   removeScriptsAndStyles,
   stripTagMarkup,
-} from "@kyomi/ingest/lib/text-scan";
+} from "@pages/ingest/lib/text-scan";
 import {
   buildStoredFeedContent,
   extractImageUrl,

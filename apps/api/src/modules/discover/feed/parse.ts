@@ -1,12 +1,12 @@
 import { XMLParser } from "fast-xml-parser";
-import { decodeHtmlEntities } from "@kyomi/ingest";
+import { decodeHtmlEntities } from "@pages/ingest";
 import {
   extractHeadHtml,
   elementInner,
   metaContent,
   openTags,
   stripTagMarkup,
-} from "@kyomi/ingest/lib/text-scan";
+} from "@pages/ingest/lib/text-scan";
 
 export type ParsedFeedMetadata = {
   title: string;

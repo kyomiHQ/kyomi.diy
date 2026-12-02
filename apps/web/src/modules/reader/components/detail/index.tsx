@@ -1,8 +1,8 @@
 "use client";
 
-import { ScrollAreaPrimitive, ScrollBar } from "@kyomi/ui/components/scroll-area";
-import { cn } from "@kyomi/ui/lib/utils";
-import { buildContentKey } from "@kyomi/reader/core";
+import { ScrollAreaPrimitive, ScrollBar } from "@pages/ui/components/scroll-area";
+import { cn } from "@pages/ui/lib/utils";
+import { buildContentKey } from "@pages/reader/core";
 import { useReaderPreferences } from "@modules/reader/hooks/use-preferences";
 import { useReadingProgress } from "@modules/reader/hooks/use-reading-progress";
 import { readerContentForMode, resolveReaderMode } from "@modules/reader/lib/display";

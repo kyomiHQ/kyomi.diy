@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { findIconsFromHtml, resolvePersistedFaviconHost } from "@kyomi/ingest/favicon";
+import { findIconsFromHtml, resolvePersistedFaviconHost } from "@pages/ingest/favicon";
 import { resolveHostsPublicly } from "@api-tests/support/dns";
 import { MemoryFaviconHostStore, ORIGIN } from "./store";
 
 resolveHostsPublicly();
 
 /**
- * These exercise `@kyomi/ingest/favicon` itself, which stays a framework-free Promise package that
+ * These exercise `@pages/ingest/favicon` itself, which stays a framework-free Promise package that
  * fetches with the global `fetch`; that is why they still replace it. The API handler's own
  * behaviour is covered with Layers in `handler.test.ts`.
  */

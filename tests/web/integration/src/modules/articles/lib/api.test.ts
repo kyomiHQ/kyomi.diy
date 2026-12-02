@@ -118,7 +118,7 @@ describe.each(ITEM_FUNCTIONS)("$name", ({ call, input, method, suffix }) => {
     const [url, init] = fetchMock.mock.calls[0] as [URL, RequestInit | undefined];
     expect(url.href).toBe(`${API}/api/v1/articles/${UUID}${suffix}`);
     expect(init?.method ?? "GET").toBe(method);
-    expect(new Headers(init?.headers).get("cookie")).toBe("kyomi.session=victim");
+    expect(new Headers(init?.headers).get("cookie")).toBe("pages.session=victim");
   });
 });
 

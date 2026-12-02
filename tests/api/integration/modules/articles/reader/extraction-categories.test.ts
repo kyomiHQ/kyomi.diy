@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Effect, Layer } from "effect";
 import { getTableName } from "drizzle-orm";
-import { embeddingModelInfo, type EmbeddingClassifierConfig } from "@kyomi/ingest";
+import { embeddingModelInfo, type EmbeddingClassifierConfig } from "@pages/ingest";
 import { reclassifyExtractedFeedItem } from "@modules/articles/reader/extraction/reclassify";
 import type { ArticleDetailDto } from "@modules/articles/types";
 import { fakeDb, recordingLogger } from "@api-tests/support/layers";

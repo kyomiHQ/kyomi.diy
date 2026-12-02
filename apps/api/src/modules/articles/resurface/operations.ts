@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { articleReadingState } from "@kyomi/db";
+import { articleReadingState } from "@pages/db";
 import { eq } from "drizzle-orm";
 import { Db, type Database } from "@adapters/db/service";
 import { currentDate } from "@shared/effect/clock";

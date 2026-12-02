@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { STATUS_ERROR_HEADER } from "@lib/status";
 import { withStatusPage } from "@lib/status-page";
 
-const URL_ = "https://kyomi.test/inbox";
+const URL_ = "https://pages.test/inbox";
 const PAGE_HTML = "<html><body>error page</body></html>";
 
 function navigation(init: RequestInit = {}) {

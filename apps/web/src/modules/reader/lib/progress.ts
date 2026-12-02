@@ -1,4 +1,4 @@
-import type { ScrollMetrics } from "@kyomi/reader/core";
+import type { ScrollMetrics } from "@pages/reader/core";
 
 /** Marks the article body wrapper; the value is the article id so an exiting article never matches. */
 export const READER_BODY_ATTRIBUTE = "data-reader-body";

@@ -4,7 +4,7 @@ import { runPass } from "./run-pass";
 function hints(html: string): Record<string, string>[] {
   return Array.from(html.matchAll(/<pre([^>]*)>/g), (match) =>
     Object.fromEntries(
-      Array.from(match[1]!.matchAll(/data-kyomi-([a-z]+)="([^"]*)"/g), (attr) => [
+      Array.from(match[1]!.matchAll(/data-pages-([a-z]+)="([^"]*)"/g), (attr) => [
         attr[1]!,
         attr[2]!,
       ]),
@@ -75,7 +75,7 @@ describe("compiler pass: capture-code-hints", () => {
     );
 
     expect(html).toBe(
-      '<pre data-kyomi-lang="go"><code class="language-go"><span>package</span> main</code></pre>',
+      '<pre data-pages-lang="go"><code class="language-go"><span>package</span> main</code></pre>',
     );
   });
 
@@ -85,8 +85,8 @@ describe("compiler pass: capture-code-hints", () => {
       `<ul><li><input type="checkbox" checked disabled> Done</li><li><input type="checkbox" disabled> Open</li><li>Plain</li></ul>`,
     );
 
-    expect(html).toContain('<li data-kyomi-checked="true">');
-    expect(html).toContain('<li data-kyomi-checked="false">');
+    expect(html).toContain('<li data-pages-checked="true">');
+    expect(html).toContain('<li data-pages-checked="false">');
     expect(html).toContain("<li>Plain</li>");
   });
 });

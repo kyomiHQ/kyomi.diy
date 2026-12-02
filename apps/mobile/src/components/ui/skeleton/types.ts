@@ -13,7 +13,7 @@ export type SkeletonLinesProps = Pick<SkeletonProps, "delay" | "radius" | "surfa
 };
 
 /**
- * Moti's skeleton props, so docs for `moti/skeleton` apply as written. `surfaceColor` is Kyomi's
+ * Moti's skeleton props, so docs for `moti/skeleton` apply as written. `surfaceColor` is Pages's
  * only addition: the surface the placeholder sits on, which the shimmer layers are composited over.
  */
 export type SkeletonProps = {
@@ -27,7 +27,7 @@ export type SkeletonProps = {
   readonly radius?: number | "round" | "square";
   readonly show?: boolean;
   readonly surfaceColor?: HexColor;
-  /** Overrides the shimmer's `translateX` animation. Replaces Kyomi's default as a whole. */
+  /** Overrides the shimmer's `translateX` animation. Replaces Pages's default as a whole. */
   readonly transition?: Parameters<typeof MotiSkeleton>[0]["transition"];
   readonly width?: DimensionValue;
 };

@@ -1,6 +1,6 @@
 import { DateTime, Effect } from "effect";
 import { and, desc, eq, inArray, lt, or } from "drizzle-orm";
-import { opmlImports } from "@kyomi/db";
+import { opmlImports } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { BadRequest } from "@shared/effect/errors";
 import { decodeOpmlImportCursor, encodeOpmlImportCursor } from "../cursor/import";

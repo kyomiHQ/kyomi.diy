@@ -1,7 +1,7 @@
-# Kyomi repository organization
+# Pages repository organization
 
 Use these rules when adding, moving, renaming, or reviewing source and test files. Preserve current
-Kyomi paradigms before applying general preferences.
+Pages paradigms before applying general preferences.
 
 ## Contents
 
@@ -132,11 +132,11 @@ Create only the roles the domain needs. Keep `routes.ts` as the HTTP boundary an
 backend, where the directory carries the domain and the file name carries the role:
 `apps/api/v2/src/modules/<domain>/{controllers,services,inputs,outputs,guards}` with
 `<domain>.repository.ts`, and the tRPC `<procedure>.handler.ts` / `<procedure>.schema.ts` pairs
-under `packages/trpc/server/routers/viewer/<domain>/`. Kyomi has no DI container or classes, so the
+under `packages/trpc/server/routers/viewer/<domain>/`. Pages has no DI container or classes, so the
 role is the basename (flat module directories, no `.controller.ts` suffix) and tests stay under
 `tests/api`.
 
-| Kyomi role file                                                   | cal.com analogue                     | Holds                                                                 |
+| Pages role file                                                   | cal.com analogue                     | Holds                                                                 |
 | ----------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------- |
 | `routes.ts`                                                       | `*.controller.ts`, `_router.tsx`     | Elysia HTTP boundary; validates, authenticates, delegates             |
 | `schemas.ts`, `types.ts`                                          | `inputs/`, `outputs/`, `*.schema.ts` | TypeBox wire contracts; DTO types                                     |
@@ -191,17 +191,17 @@ framework-mandated names (`page`, `layout`, `loading`, `error`, `route`) beside 
 `actions.ts` and `skeleton.tsx`, page-level client components are `<name>-view.tsx`, and `lib/`
 files are named for what they do (`buildNonce`, `getThemeProviderProps`, `validateCsrfToken`,
 `core/http/error/http-error.ts`).
-cal.com spells components `PascalCase.tsx` and hooks `useCamelCase.ts`; Kyomi keeps kebab-case for
+cal.com spells components `PascalCase.tsx` and hooks `useCamelCase.ts`; Pages keeps kebab-case for
 every authored file (`use-*.ts` hooks, lowercase component files) and keeps tests under `tests/web`
 instead of beside source.
 
-| Kyomi file                                | cal.com analogue                                    | Holds                                                               |
+| Pages file                                | cal.com analogue                                    | Holds                                                               |
 | ----------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------- |
 | `page.tsx`, `layout.tsx`                  | `modules/<domain>/*-view.tsx`, `app/**/layout.tsx`  | A module's page entry and layout composition                        |
 | `index.tsx`                               | `components/<Area>/index.tsx`                       | An area's primary component once its directory names it             |
 | `use-<purpose>.ts`                        | `hooks/use<Purpose>.ts`                             | One hook; the file names the purpose, the symbol carries the module |
 | `api.ts`                                  | `app/**/actions.ts`                                 | `createServerFn` server functions and their client types            |
-| `options.ts`, `cache.ts`                  | none (Kyomi's TanStack Query layer)                 | Query options and cache mutations                                   |
+| `options.ts`, `cache.ts`                  | none (Pages's TanStack Query layer)                 | Query options and cache mutations                                   |
 | `types.ts`, `constants.ts`                | `types.ts`, `lib/constants.ts`                      | Shared types and constants for the directory                        |
 | `-loader.ts`, `-component.tsx`            | `lib/<route>/getServerSideProps.ts`                 | Route-adjacent files the router ignores (`-` prefix)                |
 | `hydration.ts`, `urls.ts`, a precise term | `lib/buildNonce.ts`, `lib/getThemeProviderProps.ts` | Named for the function the file performs                            |
@@ -215,7 +215,7 @@ Rules:
    (`app/shell.tsx`, `feeds/components/favicon.tsx`, `appearance/inbox.tsx`). Hook files are the
    exception: `use-<purpose>.ts` names the purpose even when the module name is part of the symbol
    (`preferences/hooks/use-preferences.ts`), and `sidebar/components/app-sidebar.tsx` keeps `app` to
-   stay distinct from the `@kyomi/ui` sidebar primitive.
+   stay distinct from the `@pages/ui` sidebar primitive.
 3. Keep basenames to about two semantic words (the `use-` prefix does not count); a third word is
    acceptable only to avoid a collision.
 4. Role words keep one meaning. `queries/` is TanStack Query options, so a file that builds API
@@ -239,7 +239,7 @@ Rules:
 
 ## Imports and public surfaces
 
-- Import shared code through `@kyomi/*` package exports, not `packages/*/src` paths.
+- Import shared code through `@pages/*` package exports, not `packages/*/src` paths.
 - Do not import application source from packages.
 - Use the aliases owned by each workspace; aliases do not change ownership.
 - Import concrete paths across web domains instead of module-root barrels, and

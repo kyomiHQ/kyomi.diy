@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@kyomi/ui/components/switch";
+import { Switch } from "@pages/ui/components/switch";
 import type { ReaderPreferences } from "@modules/reader/lib/preferences";
 import { SettingHeading } from "./headings";
 

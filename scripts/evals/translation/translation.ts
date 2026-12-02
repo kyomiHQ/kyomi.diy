@@ -131,7 +131,7 @@ export async function loadCases(): Promise<EvalCase[]> {
 }
 
 /**
- * Calls Workers AI through the `POST /chat` route on the Kyomi AI gateway
+ * Calls Workers AI through the `POST /chat` route on the Pages AI gateway
  * (apps/ai-gateway), using its independent chat URL and token.
  */
 export const workerChat: ChatCall = async (body) => {

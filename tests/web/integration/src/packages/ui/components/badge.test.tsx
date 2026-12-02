@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { badgeVariants } from "@kyomi/ui/components/badge";
+import { badgeVariants } from "@pages/ui/components/badge";
 
 describe("Badge", () => {
   test("tints the mizu variant like the other status badges", () => {

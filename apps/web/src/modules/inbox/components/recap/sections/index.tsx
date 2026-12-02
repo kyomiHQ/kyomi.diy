@@ -1,8 +1,8 @@
 "use client";
 
-import { TriangleAlertIcon } from "@kyomi/ui/icons/blode";
+import { TriangleAlertIcon } from "@pages/ui/icons/blode";
 import type { ReactElement, ReactNode } from "react";
-import { Button } from "@kyomi/ui/components/button";
+import { Button } from "@pages/ui/components/button";
 import {
   Empty,
   EmptyContent,
@@ -10,9 +10,9 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@kyomi/ui/components/empty";
-import { Skeleton } from "@kyomi/ui/components/skeleton";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@kyomi/ui/components/tooltip";
+} from "@pages/ui/components/empty";
+import { Skeleton } from "@pages/ui/components/skeleton";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@pages/ui/components/tooltip";
 
 /**
  * Spacing is one 8px step: a section card is inset 8px from the rail, sits 8px from the next card,

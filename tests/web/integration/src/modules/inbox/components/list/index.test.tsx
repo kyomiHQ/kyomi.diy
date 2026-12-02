@@ -4,7 +4,7 @@ import { render } from "@testing-library/react";
 import type { ReactNode, Ref } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { List } from "@modules/inbox/components/list";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 
 vi.mock("@modules/inbox/hooks/use-viewport", () => ({
   useViewport: () => ({
@@ -37,7 +37,7 @@ const { useReaderToolbar } = vi.hoisted(() => ({
 
 vi.mock("@modules/reader/hooks/use-toolbar", () => ({ useReaderToolbar }));
 
-vi.mock("@kyomi/ui/components/scroll-area", () => ({
+vi.mock("@pages/ui/components/scroll-area", () => ({
   ScrollAreaPrimitive: {
     Root: ({ children, ...props }: { children: ReactNode }) => (
       <div data-slot="scroll-area-root" {...props}>

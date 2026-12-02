@@ -150,13 +150,13 @@ function transformMathDocument(document: MarkdownDocument): MarkdownDocument {
 
 function mathExtension(): MarkdownExtension {
   return {
-    name: "kyomi-katex",
+    name: "pages-katex",
     transformInline: transformMathInlineNodes,
     transformDocument: transformMathDocument,
   };
 }
 
-/** Render Markdown with the shared Kyomi URL policy and KaTeX extension. */
+/** Render Markdown with the shared Pages URL policy and KaTeX extension. */
 export function readerMarkdownToHtmlWithKatex(
   markdown: string,
   options?: ReaderMarkdownRenderOptions,

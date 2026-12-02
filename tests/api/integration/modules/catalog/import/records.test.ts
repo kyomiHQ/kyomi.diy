@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mapCategoryLabelToCanonical } from "@kyomi/db";
+import { mapCategoryLabelToCanonical } from "@pages/db";
 import {
   domainFromUrl,
   normalizeImportRecord,

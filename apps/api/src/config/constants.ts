@@ -1,1 +1,1 @@
-export const SERVICE_NAME = "@kyomi/api";
+export const SERVICE_NAME = "@pages/api";

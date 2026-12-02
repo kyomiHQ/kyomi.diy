@@ -1,5 +1,5 @@
 {
-  "name": "@kyomi/tsconfig",
+  "name": "@pages/tsconfig",
   "version": "0.0.0",
   "private": true
 }

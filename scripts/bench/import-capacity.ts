@@ -1,5 +1,5 @@
 import { Console, Data, Effect } from "effect";
-import { feeds, opmlImportItems, opmlImports, users } from "@kyomi/db";
+import { feeds, opmlImportItems, opmlImports, users } from "@pages/db";
 import { count, eq, inArray } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 import { AppLive } from "@app/runtime";

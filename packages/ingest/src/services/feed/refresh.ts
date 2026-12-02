@@ -1,6 +1,6 @@
 import { attachItemDocuments } from "./documents";
 import { and, eq, or, sql } from "drizzle-orm";
-import { canonicalizeCategoryLabels, feedItems, feeds } from "@kyomi/db";
+import { canonicalizeCategoryLabels, feedItems, feeds } from "@pages/db";
 import {
   createDrizzleFaviconHostStore,
   faviconSourceRank,

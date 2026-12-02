@@ -1,6 +1,6 @@
 import { useId, useMemo } from "react";
-import { translationLanguages } from "@kyomi/reader/schemas/translation";
-import { NativeSelect } from "@kyomi/ui/components/native-select";
+import { translationLanguages } from "@pages/reader/schemas/translation";
+import { NativeSelect } from "@pages/ui/components/native-select";
 
 export function LanguageSettings({
   language,

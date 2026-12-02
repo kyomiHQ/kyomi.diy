@@ -1,4 +1,4 @@
-import { Separator } from "@kyomi/ui/components/separator";
+import { Separator } from "@pages/ui/components/separator";
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { scoreWithCategoryModel } from "@kyomi/ingest";
+import { scoreWithCategoryModel } from "@pages/ingest";
 import {
   crossValidateCategoryModel,
   trainCategoryModel,

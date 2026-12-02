@@ -1,4 +1,4 @@
-import { BLODE_STROKE_WIDTH, type BlodeNativeIcon } from "@kyomi/ui/icons/blode-native";
+import { BLODE_STROKE_WIDTH, type BlodeNativeIcon } from "@pages/ui/icons/blode-native";
 import type { TabBarIcon } from "../../../../../modules/tab-bar";
 
 /** Maps Blode geometry to the native bar: line glyphs carry their stroke width, filled ones none. */

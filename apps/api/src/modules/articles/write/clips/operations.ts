@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { articleClips } from "@kyomi/db";
+import { articleClips } from "@pages/db";
 import { and, eq } from "drizzle-orm";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";

@@ -1,4 +1,4 @@
-import type { ReaderBlock, ReaderInline } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderInline } from "@pages/reader/document";
 import { detectLanguage, familyOf, shapeLanguage } from "./code-detect";
 import { languageFromFilename, resolveLanguage, type CodeLanguage } from "./code-language";
 import { looksLikeOutput, nonEmptyLines } from "./code-shapes";

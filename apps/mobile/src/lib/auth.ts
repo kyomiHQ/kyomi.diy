@@ -41,7 +41,7 @@ export const authClient = createAuthClient({
   plugins: [
     emailOTPClient(),
     expoClient({
-      scheme: "kyomi",
+      scheme: "pages",
       storage: SecureStore,
       storagePrefix: AUTH_STORAGE_PREFIX,
     }) as BetterAuthClientPlugin,

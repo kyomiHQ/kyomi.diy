@@ -1,11 +1,11 @@
 {
-  "name": "@kyomi/ui",
+  "name": "@pages/ui",
   "version": "0.1.0",
   "private": true,
-  "description": "Kyomi design system: Base UI primitives, tokens, icons, and motion.",
+  "description": "Pages design system: Base UI primitives, tokens, icons, and motion.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kyomiHQ/kyomi.diy.git",
+    "url": "https://github.com/mthdOS/pages.git",
     "directory": "packages/ui"
   },
   "files": [

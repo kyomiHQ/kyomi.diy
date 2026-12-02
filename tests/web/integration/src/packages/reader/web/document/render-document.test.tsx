@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, render, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import { readerDocumentSchema, type ReaderBlock } from "@kyomi/reader/document";
-import { RenderDocument } from "@kyomi/reader/web";
+import { readerDocumentSchema, type ReaderBlock } from "@pages/reader/document";
+import { RenderDocument } from "@pages/reader/web";
 import { documentOf, everyBlock, everyBlockDocument, text } from "./fixtures";
 import { renderBlocks } from "./render";
 
@@ -126,14 +126,14 @@ describe("inlines", () => {
     const body = document.body;
 
     const jump = [...body.querySelectorAll("a")].find((a) => a.textContent === "jump")!;
-    expect(jump.getAttribute("href")).toBe("#kyomi-details");
+    expect(jump.getAttribute("href")).toBe("#pages-details");
     fireEvent.click(jump);
     expect(scrollIntoView).toHaveBeenCalled();
-    expect(body.querySelector("#kyomi-details")).toBeTruthy();
+    expect(body.querySelector("#pages-details")).toBeTruthy();
 
     const ref = body.querySelector<HTMLAnchorElement>("sup[data-reader-footnote-ref] a")!;
-    expect(ref.getAttribute("href")).toBe("#kyomi-note");
-    expect(body.querySelector("#kyomi-note")?.textContent).toContain("The footnote text.");
+    expect(ref.getAttribute("href")).toBe("#pages-note");
+    expect(body.querySelector("#pages-note")?.textContent).toContain("The footnote text.");
     const back = body.querySelector<HTMLAnchorElement>("[data-reader-footnote-backref]")!;
     expect(back.getAttribute("href")).toBe(`#${ref.id}`);
   });
@@ -151,9 +151,9 @@ describe("text blocks", () => {
   test("headings render at their level with prefixed anchors", () => {
     const { body } = renderBlocks([everyBlock[1]!, everyBlock[2]!]);
     const h2 = body.querySelector("h2")!;
-    expect(h2.id).toBe("kyomi-details");
+    expect(h2.id).toBe("pages-details");
     expect(h2.querySelector("a[data-reader-heading-anchor]")?.getAttribute("href")).toBe(
-      "#kyomi-details",
+      "#pages-details",
     );
     expect(body.querySelector("h3")?.id).toBe("");
     expect(body.querySelector("h3 a")).toBeNull();
@@ -162,9 +162,9 @@ describe("text blocks", () => {
   test("lists keep order, start, nesting and task state", () => {
     const { body } = renderBlocks(everyBlock.slice(3, 5));
     const items = body.querySelectorAll("ul > li");
-    expect(items[0]?.hasAttribute("data-kyomi-checked")).toBe(false);
-    expect(items[1]?.getAttribute("data-kyomi-checked")).toBe("true");
-    expect(items[2]?.getAttribute("data-kyomi-checked")).toBe("false");
+    expect(items[0]?.hasAttribute("data-pages-checked")).toBe(false);
+    expect(items[1]?.getAttribute("data-pages-checked")).toBe("true");
+    expect(items[2]?.getAttribute("data-pages-checked")).toBe("false");
     expect(body.querySelector("ol")?.getAttribute("start")).toBe("3");
     expect(body.querySelector("ol > li > ul > li")?.textContent).toBe("nested");
     // A lone paragraph is unwrapped so tight items keep inline rhythm.

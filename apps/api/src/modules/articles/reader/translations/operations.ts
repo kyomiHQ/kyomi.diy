@@ -1,7 +1,7 @@
 import { Effect } from "effect";
 import { and, eq } from "drizzle-orm";
-import { feedItemTranslations } from "@kyomi/db";
-import { modelLanguage } from "@kyomi/reader/schemas/translation";
+import { feedItemTranslations } from "@pages/db";
+import { modelLanguage } from "@pages/reader/schemas/translation";
 import { Db } from "@adapters/db/service";
 import { JobQueue } from "@adapters/queue/service";
 import { MAX_CLOUDFLARE_TRANSLATION_CHARS } from "@adapters/translation/cloudflare";

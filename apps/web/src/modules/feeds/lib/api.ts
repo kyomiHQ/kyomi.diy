@@ -8,7 +8,7 @@ import type {
   FollowedFeedDto,
   OpmlImportAcceptedDto,
   OpmlImportStatusDto,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 
 export type DiscoverFeedResult = DiscoverFeedResultDto;
 export type FollowFeedResult = FollowFeedResultDto;
@@ -19,7 +19,7 @@ export type OpmlImportStatus = OpmlImportStatusDto;
 let feedsSchemaModulePromise:
   | Promise<
       Pick<
-        typeof import("@kyomi/reader/schemas"),
+        typeof import("@pages/reader/schemas"),
         | "fetchValidatedJson"
         | "discoverFeedResultSchema"
         | "followFeedResultSchema"
@@ -32,7 +32,7 @@ let feedsSchemaModulePromise:
   | undefined;
 
 function getFeedsSchemaModule() {
-  feedsSchemaModulePromise ??= import("@kyomi/reader/schemas").then((module) => ({
+  feedsSchemaModulePromise ??= import("@pages/reader/schemas").then((module) => ({
     fetchValidatedJson: module.fetchValidatedJson,
     discoverFeedResultSchema: module.discoverFeedResultSchema,
     followFeedResultSchema: module.followFeedResultSchema,
@@ -275,7 +275,7 @@ export const exportOpml = createServerFn({ method: "GET" }).handler(
     return {
       filename:
         getFilenameFromContentDisposition(response.headers.get("content-disposition")) ??
-        "kyomi-subscriptions.opml",
+        "pages-subscriptions.opml",
       xml: await response.text(),
     };
   },

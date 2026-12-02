@@ -4,7 +4,7 @@ import { Pressable, View } from "react-native";
 import { CloseIcon } from "@/components/icons";
 import { mobileColors } from "@/theme/colors";
 import { FONT_STYLES } from "@/theme/fonts";
-import { isValidEmail } from "@kyomi/reader/schemas/auth";
+import { isValidEmail } from "@pages/reader/schemas/auth";
 import { authClient } from "@/lib/auth";
 
 type Theme = { background: string; foreground: string; input: string };

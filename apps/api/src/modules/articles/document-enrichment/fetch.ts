@@ -4,7 +4,7 @@ import { assertHttpOrHttpsUrl } from "@shared/net/http";
 import { safeFetch, type SafeFetchError } from "@shared/net/safe-fetch";
 
 export const ENRICHMENT_USER_AGENT =
-  "Mozilla/5.0 (compatible; KyomiEnrichment/1.0; +https://kyomi.app)";
+  "Mozilla/5.0 (compatible; PagesEnrichment/1.0; +https://github.com/mthdOS/pages)";
 
 /**
  * A fetch that did not produce a usable body. `retryable` failures (network, timeout, 429, 5xx)

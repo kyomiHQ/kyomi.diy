@@ -1,4 +1,4 @@
-import { CANONICAL_CATEGORY_LABELS, MISCELLANEOUS_CATEGORY_LABEL } from "@kyomi/db";
+import { CANONICAL_CATEGORY_LABELS, MISCELLANEOUS_CATEGORY_LABEL } from "@pages/db";
 import { encodeTexts } from "../embeddings";
 import { decodeCategoryModel, scoreWithCategoryModel, type CategoryModel } from "./category-model";
 import { CATEGORY_MODEL_WEIGHTS } from "./category-model-weights";
@@ -176,7 +176,7 @@ function categoryModelFor(config: EmbeddingClassifierConfig): CategoryModel {
   defaultCategoryModel ??= decodeCategoryModel(CATEGORY_MODEL_WEIGHTS);
   if (defaultCategoryModel.embeddingModelId !== EMBEDDING_CLASSIFIER_MODEL_ID) {
     throw new Error(
-      "Category head was trained with a different encoder; retrain before starting Kyomi",
+      "Category head was trained with a different encoder; retrain before starting Pages",
     );
   }
   return defaultCategoryModel;

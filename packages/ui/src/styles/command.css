@@ -1,4 +1,4 @@
-.kyomi-command-overlay {
+.pages-command-overlay {
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -7,7 +7,7 @@
   transition: opacity 200ms ease-in-out;
 }
 
-.kyomi-command-dialog {
+.pages-command-dialog {
   position: fixed;
   inset-inline: 1rem;
   top: max(1rem, 10vh);
@@ -22,35 +22,35 @@
   will-change: opacity, transform;
 }
 
-.kyomi-command-overlay[data-starting-style],
-.kyomi-command-overlay[data-ending-style],
-.kyomi-command-dialog[data-starting-style],
-.kyomi-command-dialog[data-ending-style] {
+.pages-command-overlay[data-starting-style],
+.pages-command-overlay[data-ending-style],
+.pages-command-dialog[data-starting-style],
+.pages-command-dialog[data-ending-style] {
   opacity: 0;
 }
 
-.kyomi-command-dialog[data-starting-style],
-.kyomi-command-dialog[data-ending-style] {
+.pages-command-dialog[data-starting-style],
+.pages-command-dialog[data-ending-style] {
   transform: scale(0.98);
 }
 
-.kyomi-command {
+.pages-command {
   position: relative;
   display: flex;
   max-height: min(34rem, calc(100vh - 8rem));
   min-height: 0;
   flex-direction: column;
   overflow: hidden;
-  --kyomi-command-radius: 1.5rem;
-  --kyomi-command-search-inset: 0.5rem;
+  --pages-command-radius: 1.5rem;
+  --pages-command-search-inset: 0.5rem;
 
   border: 1px solid var(--border);
-  border-radius: var(--kyomi-command-radius);
+  border-radius: var(--pages-command-radius);
   background: var(--popover);
   color: var(--popover-foreground);
 }
 
-.kyomi-command[data-has-results-panel="true"] {
+.pages-command[data-has-results-panel="true"] {
   height: min(34rem, calc(100vh - 8rem));
 }
 
@@ -59,30 +59,30 @@
  * (dialog radius - 1px border - inset) and is passed to `useSquircle` in `command.tsx`, which
  * clips the field, so the focus state is a fill change: an outside ring would be clipped.
  */
-.kyomi-command-search {
+.pages-command-search {
   display: flex;
   min-height: 3.5rem;
   flex-shrink: 0;
   align-items: center;
   gap: 0.5rem;
-  margin: var(--kyomi-command-search-inset);
+  margin: var(--pages-command-search-inset);
   background: color-mix(in srgb, var(--foreground) 6%, transparent);
   padding-inline: 1rem;
   transition: background-color 150ms var(--ease-out-quint);
 }
 
-.kyomi-command-search:focus-within {
+.pages-command-search:focus-within {
   background: color-mix(in srgb, var(--foreground) 9%, transparent);
 }
 
-.kyomi-command-search-icon {
+.pages-command-search-icon {
   width: 1.5rem;
   height: 1.5rem;
   flex-shrink: 0;
   color: color-mix(in srgb, var(--muted-foreground) 84%, transparent);
 }
 
-.kyomi-command [cmdk-input] {
+.pages-command [cmdk-input] {
   min-width: 0;
   flex: 1;
   border: 0;
@@ -94,11 +94,11 @@
   outline: none;
 }
 
-.kyomi-command [cmdk-input]::placeholder {
+.pages-command [cmdk-input]::placeholder {
   color: color-mix(in srgb, var(--muted-foreground) 72%, transparent);
 }
 
-.kyomi-command-import-button {
+.pages-command-import-button {
   display: inline-flex;
   min-height: 2rem;
   flex-shrink: 0;
@@ -117,46 +117,46 @@
   white-space: nowrap;
 }
 
-.kyomi-command-import-button:hover {
+.pages-command-import-button:hover {
   background: color-mix(in srgb, var(--primary) 90%, var(--foreground));
 }
 
-.kyomi-command-import-button:focus-visible {
+.pages-command-import-button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
-.kyomi-command-import-button:disabled {
+.pages-command-import-button:disabled {
   cursor: default;
   opacity: 0.64;
 }
 
-.kyomi-command-list-scroll {
+.pages-command-list-scroll {
   min-height: 0;
   flex: 1;
   overflow: hidden;
 }
 
-.kyomi-command-list-viewport {
+.pages-command-list-viewport {
   height: 100%;
   border-radius: inherit;
   outline: none;
   overscroll-behavior: contain;
 }
 
-.kyomi-command [cmdk-list] {
+.pages-command [cmdk-list] {
   min-height: 0;
 }
 
-.kyomi-command-list-inner {
+.pages-command-list-inner {
   padding: 0.5rem;
 }
 
-.kyomi-command [cmdk-group]:not(:first-child) {
+.pages-command [cmdk-group]:not(:first-child) {
   margin-top: 0.25rem;
 }
 
-.kyomi-command [cmdk-group-heading] {
+.pages-command [cmdk-group-heading] {
   padding: 0.5rem 0.625rem 0.375rem;
   color: color-mix(in srgb, var(--muted-foreground) 76%, transparent);
   font-size: 0.6875rem;
@@ -165,34 +165,34 @@
   text-transform: uppercase;
 }
 
-.kyomi-command [cmdk-item] {
-  --kyomi-command-item-padding: 0.5rem;
-  --kyomi-command-item-radius: 0.875rem;
-  --kyomi-command-favicon-size: 2.25rem;
+.pages-command [cmdk-item] {
+  --pages-command-item-padding: 0.5rem;
+  --pages-command-item-radius: 0.875rem;
+  --pages-command-favicon-size: 2.25rem;
 
   display: flex;
-  min-height: calc(var(--kyomi-command-favicon-size) + var(--kyomi-command-item-padding) * 2);
+  min-height: calc(var(--pages-command-favicon-size) + var(--pages-command-item-padding) * 2);
   cursor: pointer;
   scroll-margin-block: 0.5rem;
   align-items: center;
   gap: 0.75rem;
-  border-radius: var(--kyomi-command-item-radius);
-  padding: var(--kyomi-command-item-padding);
+  border-radius: var(--pages-command-item-radius);
+  padding: var(--pages-command-item-padding);
   color: var(--foreground);
   outline: none;
 }
 
-.kyomi-command [cmdk-item][data-selected="true"] {
+.pages-command [cmdk-item][data-selected="true"] {
   background: var(--accent);
   color: var(--accent-foreground);
 }
 
-.kyomi-command [cmdk-item][data-disabled="true"] {
+.pages-command [cmdk-item][data-disabled="true"] {
   cursor: default;
   opacity: 0.64;
 }
 
-.kyomi-command [cmdk-empty] {
+.pages-command [cmdk-empty] {
   padding: 2.5rem 1rem;
   color: var(--muted-foreground);
   text-align: center;
@@ -200,16 +200,16 @@
   line-height: 1.375rem;
 }
 
-.kyomi-command-favicon {
+.pages-command-favicon {
   display: inline-flex;
-  width: var(--kyomi-command-favicon-size);
-  height: var(--kyomi-command-favicon-size);
+  width: var(--pages-command-favicon-size);
+  height: var(--pages-command-favicon-size);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
 }
 
-.kyomi-command-favicon-media {
+.pages-command-favicon-media {
   display: inline-flex;
   width: 100%;
   height: 100%;
@@ -221,38 +221,38 @@
   object-fit: cover;
 }
 
-.kyomi-command-item-icon {
+.pages-command-item-icon {
   width: 1em;
   height: 1em;
   flex-shrink: 0;
 }
 
-.kyomi-command-item-copy {
+.pages-command-item-copy {
   min-width: 0;
   flex: 1;
 }
 
-.kyomi-command-item-copy p {
+.pages-command-item-copy p {
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.kyomi-command-item-copy p:first-child {
+.pages-command-item-copy p:first-child {
   color: var(--foreground);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
 }
 
-.kyomi-command-item-copy p:last-child {
+.pages-command-item-copy p:last-child {
   color: var(--muted-foreground);
   font-size: 0.75rem;
   line-height: 1rem;
 }
 
-.kyomi-command-item-action {
+.pages-command-item-action {
   appearance: none;
   display: inline-flex;
   width: 1.5rem;
@@ -269,33 +269,33 @@
   color: color-mix(in srgb, var(--foreground) 78%, transparent);
 }
 
-.kyomi-command-item-action:disabled {
+.pages-command-item-action:disabled {
   cursor: default;
 }
 
-.kyomi-command [cmdk-item][data-selected="true"] .kyomi-command-item-action {
+.pages-command [cmdk-item][data-selected="true"] .pages-command-item-action {
   color: var(--foreground);
 }
 
-.kyomi-command-action-icon {
+.pages-command-action-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.kyomi-command-item-action svg {
+.pages-command-item-action svg {
   display: block;
   width: 1.25rem;
   height: 1.25rem;
 }
 
-.kyomi-command-hint {
+.pages-command-hint {
   color: var(--muted-foreground);
   font-size: 0.75rem;
   line-height: 1rem;
 }
 
-.kyomi-command-footer {
+.pages-command-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -312,9 +312,9 @@
  * glyph so icons and favicons share one optical axis, and 14px medium text on a 20px line, which
  * centres in the row with no extra padding. Group labels start where the glyph column does.
  */
-.kyomi-command-compact [cmdk-item] {
-  --kyomi-command-favicon-size: 1.5rem;
-  --kyomi-command-item-padding: 0 0.625rem;
+.pages-command-compact [cmdk-item] {
+  --pages-command-favicon-size: 1.5rem;
+  --pages-command-item-padding: 0 0.625rem;
 
   min-height: 2.5rem;
   gap: 0.625rem;
@@ -323,14 +323,14 @@
   line-height: 1.25rem;
 }
 
-.kyomi-command-compact .kyomi-command-item-icon {
+.pages-command-compact .pages-command-item-icon {
   width: 1.25rem;
   height: 1.25rem;
   margin-inline: 0.125rem;
   color: var(--muted-foreground);
 }
 
-.kyomi-command-group-label {
+.pages-command-group-label {
   padding: 0.5rem 0.625rem 0.25rem;
   color: var(--muted-foreground);
   font-size: 0.75rem;
@@ -339,7 +339,7 @@
 }
 
 /* The folders page's way back: a footer hint that is also the control, in the Enter hint's place. */
-.kyomi-command-footer-action {
+.pages-command-footer-action {
   display: inline-flex;
   cursor: pointer;
   align-items: center;
@@ -349,11 +349,11 @@
   transition: color 150ms var(--ease-out-quint);
 }
 
-.kyomi-command-footer-action:hover {
+.pages-command-footer-action:hover {
   color: var(--foreground);
 }
 
-.kyomi-command-footer-action:focus-visible {
+.pages-command-footer-action:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }

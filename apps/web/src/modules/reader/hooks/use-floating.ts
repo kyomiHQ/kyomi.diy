@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useMediaQuery } from "@kyomi/ui/hooks/use-media-query";
+import { useMediaQuery } from "@pages/ui/hooks/use-media-query";
 
 export function useFloatingToolbar({
   itemId,

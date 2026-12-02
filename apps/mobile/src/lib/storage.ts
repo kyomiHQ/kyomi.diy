@@ -7,7 +7,7 @@ export type AppStorage = {
 };
 
 export function createAppStorage(id: string): AppStorage {
-  const prefix = `kyomi:${id}:`;
+  const prefix = `pages:${id}:`;
   const keyFor = (key: string) => `${prefix}${key}`;
 
   return {

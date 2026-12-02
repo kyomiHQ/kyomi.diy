@@ -1,6 +1,6 @@
 import { readCookie } from "@lib/cookies";
 
-const TIMEZONE_OFFSET_COOKIE_NAME = "kyomi_timezone_offset";
+const TIMEZONE_OFFSET_COOKIE_NAME = "pages_timezone_offset";
 const TIMEZONE_OFFSET_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 const MAX_TIMEZONE_OFFSET_MINUTES = 24 * 60;
 

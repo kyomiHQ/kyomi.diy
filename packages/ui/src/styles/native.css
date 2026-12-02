@@ -1,4 +1,4 @@
-/* Kyomi color, type and corner tokens for the Uniwind renderer. */
+/* Pages color, type and corner tokens for the Uniwind renderer. */
 @theme inline {
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);

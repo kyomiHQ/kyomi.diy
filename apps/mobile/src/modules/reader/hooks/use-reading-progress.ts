@@ -8,7 +8,7 @@ import {
   createReadingSession,
   type ActiveTimer,
   type ReadingSession,
-} from "@kyomi/reader/core";
+} from "@pages/reader/core";
 import { toHtmlReaderContent } from "@/lib/reader-document";
 import type { ReaderArticle } from "../lib/article";
 import { applyReadingProgressToCache } from "../lib/progress-cache";

@@ -2,14 +2,14 @@ import type { ReaderEmbedProvider, ReaderImage, ReaderInline } from "../../core/
 import { normalizeSafeHttpUrl } from "../../core/url";
 import { transformedImageUrl, type ReaderImageUrlTransformer } from "../html/url-resolve";
 
-/** Compiler anchors are bare slugs; the DOM id gets the same `kyomi-` prefix the HTML path uses. */
+/** Compiler anchors are bare slugs; the DOM id gets the same `pages-` prefix the HTML path uses. */
 export function anchorId(anchor: string): string {
-  return `kyomi-${anchor}`;
+  return `pages-${anchor}`;
 }
 
 /** Underscore is not a valid anchor character, so this id can never collide with a block anchor. */
 export function footnoteRefId(id: string): string {
-  return `kyomi-fnref_${id}`;
+  return `pages-fnref_${id}`;
 }
 
 export function resolveImageUrl(

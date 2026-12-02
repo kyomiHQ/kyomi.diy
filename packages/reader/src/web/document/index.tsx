@@ -11,7 +11,7 @@ import { Footnotes } from "./footnotes";
 import { collectDocumentPhotos } from "./photos";
 
 /**
- * Renders a compiled Kyomi Document. Output is plain semantic markup inside `.article-body`, so
+ * Renders a compiled Pages Document. Output is plain semantic markup inside `.article-body`, so
  * reader preferences (font size, width, theme) flow through the same CSS variables and classes
  * the HTML reader uses and nothing re-flows after hydration.
  */

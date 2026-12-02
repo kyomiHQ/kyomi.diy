@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { MenuItem as MenuPrimitiveItem } from "@kyomi/ui/components/menu";
+import { MenuItem as MenuPrimitiveItem } from "@pages/ui/components/menu";
 
 export function ItemToolbarMenuItem({
   children,

@@ -1,4 +1,4 @@
-# Component usage in @kyomi/ui
+# Component usage in @pages/ui
 
 This inventory covers 438 JSX component instances across 66 source files.
 Each entry gives the containing function and JSX ancestry, variant and state props at the call

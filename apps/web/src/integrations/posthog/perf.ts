@@ -23,7 +23,7 @@ function serverTimings(entry: PerformanceNavigationTiming | undefined) {
 }
 
 /**
- * Collects the page's Core Web Vitals, the `kyomi:` marks, the server's timing and how the hot cache
+ * Collects the page's Core Web Vitals, the `pages:` marks, the server's timing and how the hot cache
  * fared, and sends them as one event when the page is hidden or closed. One event per page
  * lifecycle keeps the volume low; a soft navigation inside the app is part of the same lifecycle.
  */

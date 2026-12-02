@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toastManager } from "@kyomi/ui/components/toast";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { toastManager } from "@pages/ui/components/toast";
+import { logClientError } from "@pages/reader/lib/errors";
 import { recordInboxItemView, updateInboxItemState, type InboxItem } from "../lib/api";
 import {
   getInboxItemCacheSnapshot,

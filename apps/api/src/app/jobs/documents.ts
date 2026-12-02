@@ -4,7 +4,7 @@ import type {
   DocumentEmbedSnapshotJob,
   DocumentImageMeasureJob,
   DocumentTarget,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import type { Db } from "@adapters/db/service";
 import type { AppLogger } from "@adapters/logger/service";
 import type { JobQueue } from "@adapters/queue/service";

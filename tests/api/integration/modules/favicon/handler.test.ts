@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Effect, Layer } from "effect";
 import { TestClock } from "effect/testing";
-import type { FaviconHostStore, PersistedFaviconHostResult } from "@kyomi/ingest/favicon";
+import type { FaviconHostStore, PersistedFaviconHostResult } from "@pages/ingest/favicon";
 import { handleFaviconRequestWithStore } from "@modules/favicon/handler";
 import { FaviconResolver } from "@modules/favicon/service";
 import { DatabaseError } from "@shared/effect/errors";
@@ -11,7 +11,7 @@ const ICON_URL = `${ORIGIN}/icon-256.png`;
 const HOSTNAME = new URL(ORIGIN).hostname;
 
 function faviconRequest(rawDomain: string) {
-  return new Request(`https://kyomi.test/api/favicon?domain=${encodeURIComponent(rawDomain)}`);
+  return new Request(`https://pages.test/api/favicon?domain=${encodeURIComponent(rawDomain)}`);
 }
 
 const hit = (url = ICON_URL): PersistedFaviconHostResult => ({

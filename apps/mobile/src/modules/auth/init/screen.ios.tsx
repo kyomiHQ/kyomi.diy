@@ -18,7 +18,7 @@ import {
 } from "@expo/ui/swift-ui/modifiers";
 import { useState } from "react";
 import { useColorScheme } from "react-native";
-import { AppleIcon, GoogleIcon, KyomiIcon } from "@/components/icons";
+import { AppleIcon, GoogleIcon, PagesIcon } from "@/components/icons";
 import { mobileColors } from "@/theme/colors";
 import { FONT_FAMILIES, FONT_SIZES, SWIFT_FONT_WEIGHTS } from "@/theme/fonts";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
@@ -52,7 +52,7 @@ export function InitScreen() {
         <Spacer />
 
         <RNHostView matchContents>
-          <KyomiIcon size={48} />
+          <PagesIcon size={48} />
         </RNHostView>
 
         <Text

@@ -7,7 +7,7 @@ const fixtures: string[] = [];
 type FixtureFiles = Record<string, string>;
 
 async function createFixture(files: FixtureFiles): Promise<string> {
-  const root = await mkdtemp(join("/tmp", "kyomi-boundaries-"));
+  const root = await mkdtemp(join("/tmp", "pages-boundaries-"));
   fixtures.push(root);
 
   for (const [path, contents] of Object.entries(files)) {
@@ -129,7 +129,7 @@ describe("check-boundaries", () => {
 
   test("checks package roots for deep package imports", async () => {
     const root = await createFixture({
-      "packages/reader/src/invalid.ts": 'import { button } from "@kyomi/ui/src/button";\n',
+      "packages/reader/src/invalid.ts": 'import { button } from "@pages/ui/src/button";\n',
     });
     const [violation] = checkBoundaries(root);
 
@@ -141,8 +141,8 @@ describe("check-boundaries", () => {
 
   test("allows public package imports in db and reader roots", async () => {
     const root = await createFixture({
-      "packages/db/src/valid.ts": 'import { button } from "@kyomi/ui/button";\n',
-      "packages/reader/src/valid.ts": 'import { input } from "@kyomi/ui/input";\n',
+      "packages/db/src/valid.ts": 'import { button } from "@pages/ui/button";\n',
+      "packages/reader/src/valid.ts": 'import { input } from "@pages/ui/input";\n',
     });
 
     expect(checkBoundaries(root)).toEqual([]);
@@ -362,7 +362,7 @@ describe("check-boundaries: import cycles", () => {
   test("does not count a file that imports itself or packages outside the tree", async () => {
     const root = await createFixture({
       "packages/ingest/src/a.ts":
-        'import { x } from "effect";\nimport { y } from "@kyomi/db";\nimport { z } from "./a";\n',
+        'import { x } from "effect";\nimport { y } from "@pages/db";\nimport { z } from "./a";\n',
     });
 
     expect(checkBoundaries(root)).toEqual([]);

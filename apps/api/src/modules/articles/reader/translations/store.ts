@@ -1,5 +1,5 @@
 import type { Database as DB } from "@adapters/db/service";
-import { feedItemTranslations } from "@kyomi/db";
+import { feedItemTranslations } from "@pages/db";
 import { and, eq, lt, or, sql } from "drizzle-orm";
 
 import { sha256Hex } from "./hash";

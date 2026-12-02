@@ -1,11 +1,11 @@
 ---
 name: mobile
-description: Build, refactor, review, or debug the Kyomi Expo Router mobile application in apps/mobile. Use for route and domain structure, Uniwind-first React Native styling, @expo/ui universal components, platform-native SwiftUI and Jetpack Compose renderers, Material 3 Expressive, active mobile dependency selection, native-safe shared UI, reader native or WebView integration, mobile data and persistence, Expo configuration, Swift or Kotlin Expo modules, iOS or Android work, and mobile tests. Use when deciding whether behavior belongs in an Expo route, a mobile domain, packages/ui, packages/reader, an existing apps/mobile dependency, an @expo/ui platform component, or a native module. Not for web-only, API-only, or final repository-wide verification work.
+description: Build, refactor, review, or debug the Pages Expo Router mobile application in apps/mobile. Use for route and domain structure, Uniwind-first React Native styling, @expo/ui universal components, platform-native SwiftUI and Jetpack Compose renderers, Material 3 Expressive, active mobile dependency selection, native-safe shared UI, reader native or WebView integration, mobile data and persistence, Expo configuration, Swift or Kotlin Expo modules, iOS or Android work, and mobile tests. Use when deciding whether behavior belongs in an Expo route, a mobile domain, packages/ui, packages/reader, an existing apps/mobile dependency, an @expo/ui platform component, or a native module. Not for web-only, API-only, or final repository-wide verification work.
 ---
 
 # Mobile
 
-Build one Kyomi product language with platform-native iOS and Android expressions.
+Build one Pages product language with platform-native iOS and Android expressions.
 
 ## Establish context
 
@@ -17,7 +17,7 @@ Build one Kyomi product language with platform-native iOS and Android expression
 3. Inventory `apps/mobile/package.json`, actual imports, configuration, and installed package types
    before selecting a library or assuming an SDK, component, modifier, or native-build capability.
    Package presence means the capability is available, not that product behavior is implemented.
-4. Prefer an active dependency or public `@kyomi/*` contract over adding an overlapping library.
+4. Prefer an active dependency or public `@pages/*` contract over adding an overlapping library.
 5. Treat `apps/mobile` as an evolving product, not a template. Add structure only for present
    behavior and preserve decisions already established by an active plan.
 6. Load `$architecture` before adding a domain convention, native dependency, test runner, shared
@@ -32,8 +32,8 @@ Load the smallest relevant Expo skill set:
 | ----------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Native component trees              | `$expo-ui`            | Load for every `@expo/ui` implementation or review. Confirm the installed API with its component-list script and `.d.ts` files.                   |
 | Routes and navigation               | `$expo-router`        | Own stacks, tabs, links, headers, search, modals, sheets, route groups, and route parameters here.                                                |
-| Native interaction and presentation | `$expo-native-ui`     | Use for semantic colors, safe areas, controls, accessibility, motion, media, and visual effects; apply Kyomi project rules over generic defaults. |
-| Existing app placement              | `$architecture`       | Follow Kyomi's domain layout. Use `$expo-project-structure` only as new-project background, never as a reason to migrate an established tree.     |
+| Native interaction and presentation | `$expo-native-ui`     | Use for semantic colors, safe areas, controls, accessibility, motion, media, and visual effects; apply Pages project rules over generic defaults. |
+| Existing app placement              | `$architecture`       | Follow Pages's domain layout. Use `$expo-project-structure` only as new-project background, never as a reason to migrate an established tree.     |
 | Network and offline behavior        | `$expo-data-fetching` | Use for every request, API client, cache, cancellation, and offline contract. Pair with `$security` and `$environment` when applicable.           |
 | Actual Swift or Kotlin              | `$expo-module`        | Use only after Expo and `@expo/ui` cannot express a required native capability.                                                                   |
 | Custom native runtime               | `$expo-dev-client`    | Use when local modules, config plugins, or native dependencies require a development build.                                                       |
@@ -146,10 +146,10 @@ using a mobile dependency.
 
 ## Preserve native boundaries
 
-- Consume only native-safe `@kyomi/ui` exports. Do not import DOM components, app source, or the
+- Consume only native-safe `@pages/ui` exports. Do not import DOM components, app source, or the
   complete web stylesheet into mobile.
-- Use `@kyomi/reader/native` for native rendering and `@kyomi/reader/webview` for WebView document
-  generation. Keep `@kyomi/reader/web` out of native code.
+- Use `@pages/reader/native` for native rendering and `@pages/reader/webview` for WebView document
+  generation. Keep `@pages/reader/web` out of native code.
 - Keep browser globals, Node-only modules, web CSS, and server secrets out of native bundles.
 - Define serialization, fallback, migration, and unavailable-module behavior before using native
   persistence or Nitro modules.

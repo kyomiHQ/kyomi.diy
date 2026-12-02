@@ -14,7 +14,7 @@ type ReaderAssetRuntime = ManagedRuntime.ManagedRuntime<
 
 /** Public, bounded image transport for reader documents rendered in Expo DOM. */
 export function readerAssetPlugin(runtime: ReaderAssetRuntime) {
-  return new Elysia({ name: "kyomi.reader.assets" })
+  return new Elysia({ name: "pages.reader.assets" })
     .use(requestObservationPlugin(runtime))
     .use(effectPlugin(runtime))
     .get("/api/reader-image", ({ request, runEffect }) => runEffect(serveReaderImage(request.url)));

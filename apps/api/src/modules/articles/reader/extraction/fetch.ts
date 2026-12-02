@@ -1,6 +1,6 @@
 import { Effect, Stream } from "effect";
 import { HttpClientError, type HttpClientResponse } from "effect/http";
-import type { HostRateLimiter } from "@kyomi/ingest";
+import type { HostRateLimiter } from "@pages/ingest";
 import { RedisError, type UpstreamError } from "@shared/effect/errors";
 import { assertHttpOrHttpsUrl } from "@shared/net/http";
 import { safeFetch, type SafeFetchError } from "@shared/net/safe-fetch";

@@ -6,7 +6,7 @@ import {
   runFeedRefresh,
   syncInferredFeedCategories,
   syncItemInferences,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import {
   createFeedRefreshDb,
   KEYWORD_MODEL,

@@ -1,4 +1,4 @@
-import { buildClientFaviconUrl, buildFaviconUrlCandidates } from "@kyomi/ingest/favicon/browser";
+import { buildClientFaviconUrl, buildFaviconUrlCandidates } from "@pages/ingest/favicon/browser";
 import {
   clearFaviconMetadataMemoryCache,
   writeCachedFaviconHit,

@@ -1,4 +1,4 @@
-import type { ReaderBlock, ReaderInline } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderInline } from "@pages/reader/document";
 import type { BlockHint, DocumentPass } from "../document-draft";
 import { inlinesText, walkBlockLists } from "../kdm-tree";
 

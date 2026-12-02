@@ -1,7 +1,7 @@
 # API on Effect
 
 `apps/api` runs on [Effect](https://effect.website) v4
-(`effect@4.1.4`). Elysia stays the HTTP adapter. `@kyomi/db`, `@kyomi/ingest`, `@kyomi/reader`,
+(`effect@4.1.4`). Elysia stays the HTTP adapter. `@pages/db`, `@pages/ingest`, `@pages/reader`,
 drizzle-orm 0.45 and better-auth stay Promise-based and are wrapped at the API boundary.
 
 **Most Effect examples online and in model memory are v3 and do not compile.** Learn an API from the
@@ -26,10 +26,10 @@ memory. The names below were checked against 4.1.4.
 | `src/adapters/auth/service.ts`                                                                | `Auth` (Better Auth: `handle`, `sessionUserId`, `listSessions`). Sign-in emails run on a layer-owned `FiberSet`. `redact.ts`: strips the session token from every auth response body (`get-session`, and the sign-in, sign-up and email-verification answers) except the mobile `oauth/token` exchange, and from `listSessions` output. `session.ts`: `requireAuth`, `resolveSessionContext(runtime, request, set)`.                                                                                                                                                                                                                                                      |
 | `src/adapters/rate-limit/service.ts`                                                          | `RateLimiter.enforce(subject, rule)`: Redis counters, scoped in-memory fallback. `plugin.ts`: `rateLimitPlugin(runtime)` puts `enforceRateLimit` on the Elysia context for `enforceRateLimitForContext`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `src/adapters/search/service.ts`                                                              | `FeedSearch` (Meilisearch over `HttpClient`): `isConfigured`, `upsert`, `remove`, `search`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `src/shared/net/outbound.ts`, `safe-fetch.ts`, `packages/ingest/src/lib/outbound.ts`          | The one outbound policy for a URL somebody else chose. `@kyomi/ingest/lib/outbound` holds the rules (http(s) only; no private, loopback, link-local, multicast, reserved or documentation address; no single-label or `.local`/`.internal` name) and `fetchPublic`/`pinnedFetch`, which check every redirect hop and then connect to a checked address with the name as `Host` and TLS server name, so DNS rebinding cannot move a request. `checkOutboundUrl` and `HostResolver` (a `Context.Reference` whose default is system DNS; tests `Effect.provideService(HostResolver, ...)`) are the Effect face, and `safe-fetch.ts` pins each hop of the API's own requests. |
+| `src/shared/net/outbound.ts`, `safe-fetch.ts`, `packages/ingest/src/lib/outbound.ts`          | The one outbound policy for a URL somebody else chose. `@pages/ingest/lib/outbound` holds the rules (http(s) only; no private, loopback, link-local, multicast, reserved or documentation address; no single-label or `.local`/`.internal` name) and `fetchPublic`/`pinnedFetch`, which check every redirect hop and then connect to a checked address with the name as `Host` and TLS server name, so DNS rebinding cannot move a request. `checkOutboundUrl` and `HostResolver` (a `Context.Reference` whose default is system DNS; tests `Effect.provideService(HostResolver, ...)`) are the Effect face, and `safe-fetch.ts` pins each hop of the API's own requests. |
 | `src/app/setup/request-guard.ts`                                                              | `requestGuardPlugin`: runs first and refuses a body over 4 MiB or with a malformed `Content-Length` (413) and a chunked body with no length (411), before any parser reads it; the OPML import path is exempt.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `src/shared/http/shed.ts`                                                                     | `makeLoadShedder(name, max)`: answers 429 (`TOO_MANY_CONCURRENT_REQUESTS`) when `max` requests are already in flight on an unauthenticated, outward-fetching route (favicon, reader images) instead of queueing.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `src/modules/feeds/service.ts`, `favicon/service.ts`, `catalog/embeddings.ts`, `opml/live.ts` | Module seams: `FeedBackground` (post-response work on the runtime scope), `FaviconResolver` and `Embeddings` (the `@kyomi/ingest` favicon client and local embedding classifier, wrapped once with typed errors), `OpmlFeedsLive` (`OpmlFeeds` over feeds and folders, so OPML code needs only `OpmlFeeds`). All are in `AppLive`; tests provide fake Layers instead of patching `fetch`.                                                                                                                                                                                                                                                                                 |
+| `src/modules/feeds/service.ts`, `favicon/service.ts`, `catalog/embeddings.ts`, `opml/live.ts` | Module seams: `FeedBackground` (post-response work on the runtime scope), `FaviconResolver` and `Embeddings` (the `@pages/ingest` favicon client and local embedding classifier, wrapped once with typed errors), `OpmlFeedsLive` (`OpmlFeeds` over feeds and folders, so OPML code needs only `OpmlFeeds`). All are in `AppLive`; tests provide fake Layers instead of patching `fetch`.                                                                                                                                                                                                                                                                                 |
 | `src/modules/catalog/`                                                                        | Operator scripts' behaviour (`import/`, `backfill/`, `category-model/`) as Effects with their own tagged errors (`errors.ts`); `app/boot/*.ts` only run them.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `src/app/jobs/`                                                                               | `handler.ts` (job dispatch), `classify.ts` (typed failure classes), `consumer.ts` (`WorkerLive`), `scheduler.ts`, `dispatcher.ts` (loops).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `src/app/setup/main.ts`                                                                       | `runMain(effect)`: process entrypoint that turns SIGINT/SIGTERM into fiber interruption.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -52,7 +52,7 @@ files; break it by moving the shared piece down, or by passing it in.
 ## Services and Layers
 
 ```ts
-export class Db extends Context.Service<Db, DbShape>()("kyomi/Db") {
+export class Db extends Context.Service<Db, DbShape>()("pages/Db") {
   static readonly layer = Layer.effect(
     Db,
     Effect.gen(function* () {
@@ -64,7 +64,7 @@ export class Db extends Context.Service<Db, DbShape>()("kyomi/Db") {
 }
 ```
 
-- One class per service, key `"kyomi/<Name>"`, shape is a plain object type. Put `static layer`
+- One class per service, key `"pages/<Name>"`, shape is a plain object type. Put `static layer`
   next to the class. `Service.of(shape)` builds the value.
 - Wrap each Promise API in the service with `use(operation, run)` that maps throws to a typed
   error (`DatabaseError`, `RedisError`). Never expose raw clients to Effect code that can avoid it.
@@ -173,7 +173,7 @@ claim-then-publish section in `Effect.uninterruptible`. On failure `runEffect` t
 export function healthPlugin(
   runtime: ManagedRuntime.ManagedRuntime<Db | AppLogger | Redis | AppConfig, unknown>,
 ) {
-  return new Elysia({ name: "kyomi.health" })
+  return new Elysia({ name: "pages.health" })
     .use(requestObservationPlugin(runtime))
     .use(effectPlugin(runtime))
     .get("/ready", ({ runEffect }) => runEffect(checkReadiness));
@@ -278,7 +278,7 @@ For routes, build `ManagedRuntime.make(Layer.mergeAll(...))`, call the plugin fa
 `registerTestErrorHandlers(plugin)` (from `support/elysia.ts`; it runs `registerErrorHandlers` over a
 silent logger and the test config), then `plugin.handle(new Request(...))`; dispose the runtime in
 `afterEach`. Fetch patching remains only for tests of Promise packages that call the global `fetch` themselves
-(`@kyomi/ingest` feed refresh, Better Auth OAuth); Effect code
+(`@pages/ingest` feed refresh, Better Auth OAuth); Effect code
 reaches those packages through the `FaviconResolver` and `Embeddings` seams, which tests replace
 with Layers. `tests/package.json` depends on `effect` for this. Run focused tests:
 
@@ -290,7 +290,7 @@ SKIP_ENV_VALIDATION=true bunx --no-install dotenvx run -f ../../docker/.env.exam
 
 ## What stays Promise
 
-`@kyomi/db`, `@kyomi/ingest`, `@kyomi/reader`, drizzle queries, better-auth, ioredis, `pg`,
+`@pages/db`, `@pages/ingest`, `@pages/reader`, drizzle queries, better-auth, ioredis, `pg`,
 Elysia handlers and plugins. Wrap them once (`Db.use`, `Redis.use`, `Effect.tryPromise`) and keep
 the Promise API out of Effect signatures.
 

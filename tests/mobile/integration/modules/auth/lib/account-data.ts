@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 
 /**
  * The stores one account fills on a device. The test passes the real modules, loaded after its
@@ -46,7 +46,7 @@ export const progressUpdate = {
 };
 
 /** The query cache key the persister writes, as `createSyncStoragePersister` names it by default. */
-export const PERSISTED_QUERY_CACHE_KEY = "kyomi:query-cache:REACT_QUERY_OFFLINE_CACHE";
+export const PERSISTED_QUERY_CACHE_KEY = "pages:query-cache:REACT_QUERY_OFFLINE_CACHE";
 
 /** Ids of the reading history as a screen reads it. */
 export function recentIds(stores: AccountStores): string[] {

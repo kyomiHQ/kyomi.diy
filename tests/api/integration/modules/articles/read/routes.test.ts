@@ -90,7 +90,7 @@ describe("article read routes", () => {
     const response = await get(appWith(db.layer), `/articles/${ARTICLE_ID}`);
 
     expect(response.status).toBe(200);
-    expect(response.headers.get("vary")).toContain("X-Kyomi-Document-Version");
+    expect(response.headers.get("vary")).toContain("X-Pages-Document-Version");
     expect(await response.json()).toMatchObject({ id: ARTICLE_ID, articleType: "feed" });
   });
 
@@ -149,7 +149,7 @@ describe("article read routes", () => {
     const app = appWith(
       fakeDb({
         select: () => {
-          throw new Error("password authentication failed for user kyomi");
+          throw new Error("password authentication failed for user pages");
         },
       }),
     );

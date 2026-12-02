@@ -7,12 +7,12 @@ import {
   QueryClientProvider,
 } from "../../../../../../../apps/web/node_modules/@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { READING_FLUSH_INTERVAL_MS, scrollTopForProgress } from "@kyomi/reader/core";
+import { READING_FLUSH_INTERVAL_MS, scrollTopForProgress } from "@pages/reader/core";
 import type {
   ReadingPositionDto,
   ReadingProgressDto,
   ReadingProgressUpdateBody,
-} from "@kyomi/reader/schemas/article";
+} from "@pages/reader/schemas/article";
 import { useReadingProgress } from "@modules/reader/hooks/use-reading-progress";
 import { queryKeys } from "@lib/query/keys";
 

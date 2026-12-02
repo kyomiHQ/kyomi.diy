@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
-import { opmlImportItems, opmlImports } from "@kyomi/db";
+import { opmlImportItems, opmlImports } from "@pages/db";
 
 const root = join(import.meta.dir, "../../../..");
 

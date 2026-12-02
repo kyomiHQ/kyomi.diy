@@ -6,9 +6,9 @@ import {
   PlusCircleFilledIcon,
   RssIcon,
   SearchIcon,
-} from "@kyomi/ui/icons/blode";
+} from "@pages/ui/icons/blode";
 import { useRef } from "react";
-import { useSquircle } from "@kyomi/ui/lib/squircle";
+import { useSquircle } from "@pages/ui/lib/squircle";
 import {
   AnimatePresence,
   LazyMotion,
@@ -16,17 +16,17 @@ import {
   m,
   useReducedMotion,
   springTransition,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 import {
   Command,
   CommandEmpty,
   CommandInput,
   CommandItem,
   CommandList,
-} from "@kyomi/ui/components/command";
-import { Kbd } from "@kyomi/ui/components/kbd";
-import { ScrollAreaPrimitive, ScrollBar } from "@kyomi/ui/components/scroll-area";
-import { useFeedback } from "@kyomi/ui/hooks/use-feedback";
+} from "@pages/ui/components/command";
+import { Kbd } from "@pages/ui/components/kbd";
+import { ScrollAreaPrimitive, ScrollBar } from "@pages/ui/components/scroll-area";
+import { useFeedback } from "@pages/ui/hooks/use-feedback";
 import { FeedFavicon } from "@modules/feeds/components/favicon";
 import type { DiscoverFeedResult } from "@modules/feeds/lib/api";
 
@@ -80,7 +80,7 @@ export function FollowSourcesCommand({
 }) {
   return (
     <Command
-      className="kyomi-command"
+      className="pages-command"
       data-has-search-query={state.kind === "idle" ? undefined : "true"}
       data-has-results-panel={state.kind === "search" ? "true" : undefined}
       label="Add feed"
@@ -117,8 +117,8 @@ function CommandSearch({
   );
 
   return (
-    <div ref={squircle.ref} className="kyomi-command-search" style={squircle.style}>
-      <SearchIcon className="kyomi-command-search-icon" />
+    <div ref={squircle.ref} className="pages-command-search" style={squircle.style}>
+      <SearchIcon className="pages-command-search-icon" />
       <CommandInput
         placeholder="Search feeds or paste a feed URL"
         value={query}
@@ -127,7 +127,7 @@ function CommandSearch({
       {opmlImportUrl ? (
         <button
           aria-label="Import feeds from OPML"
-          className="kyomi-command-import-button"
+          className="pages-command-import-button"
           disabled={Boolean(pendingOpmlImportUrl)}
           type="button"
           onClick={() => onStartOpmlImport(opmlImportUrl)}
@@ -155,13 +155,13 @@ function CommandResults({
 
   return (
     <>
-      <ScrollAreaPrimitive.Root className="kyomi-command-list-scroll">
+      <ScrollAreaPrimitive.Root className="pages-command-list-scroll">
         <ScrollAreaPrimitive.Viewport
-          className="kyomi-command-list-viewport"
+          className="pages-command-list-viewport"
           data-slot="scroll-area-viewport"
         >
           <CommandList className="not-empty:p-0">
-            <div className="kyomi-command-list-inner">
+            <div className="pages-command-list-inner">
               {state.showEmpty ? (
                 <CommandEmpty>
                   No feeds found yet. Try a broader topic or paste a feed URL.
@@ -187,7 +187,7 @@ function CommandResults({
         <ScrollBar orientation="vertical" track="none" />
         <ScrollAreaPrimitive.Corner data-slot="scroll-area-corner" />
       </ScrollAreaPrimitive.Root>
-      <div className="kyomi-command-footer">
+      <div className="pages-command-footer">
         <span>Search by topic or paste a feed URL to follow it.</span>
         <Kbd className="px-1.5 text-[10px] leading-none">Esc</Kbd>
       </div>
@@ -198,7 +198,7 @@ function CommandResults({
 function CommandLoading() {
   return (
     <CommandItem disabled value="searching">
-      <RssIcon className="kyomi-command-item-icon" />
+      <RssIcon className="pages-command-item-icon" />
       <span>Searching feeds</span>
     </CommandItem>
   );
@@ -207,7 +207,7 @@ function CommandLoading() {
 function CommandTruncatedHint() {
   return (
     <CommandItem disabled value="discover-truncated-hint">
-      <span className="kyomi-command-hint">
+      <span className="pages-command-hint">
         Showing first {DISCOVER_RESULTS_UI_CAP} results, refine your search to narrow matches.
       </span>
     </CommandItem>
@@ -243,9 +243,9 @@ function CommandResultItem({
       value={`${item.title} ${item.url} ${item.description ?? ""}`}
       onSelect={followFromAction}
     >
-      <span className="kyomi-command-favicon">
+      <span className="pages-command-favicon">
         <FeedFavicon
-          className="kyomi-command-favicon-media"
+          className="pages-command-favicon-media"
           faviconUrl={item.faviconUrl}
           feedUrl={item.url}
           shape="squircle"
@@ -254,14 +254,14 @@ function CommandResultItem({
           title={item.title}
         />
       </span>
-      <div className="kyomi-command-item-copy">
+      <div className="pages-command-item-copy">
         <p>{item.title || item.url}</p>
         <p>{item.description || item.url}</p>
       </div>
       <button
         ref={actionRef}
         aria-label={showFollowedState ? "Following" : "Add feed"}
-        className="kyomi-command-item-action"
+        className="pages-command-item-action"
         disabled={showFollowedState}
         tabIndex={-1}
         title={showFollowedState ? "Following" : "Add feed"}
@@ -288,7 +288,7 @@ function FollowActionIcon({ isFollowing }: { isFollowing: boolean }) {
       <AnimatePresence mode="popLayout" initial={false}>
         <m.span
           key={isFollowing ? "following" : "add"}
-          className="kyomi-command-action-icon"
+          className="pages-command-action-icon"
           initial={prefersReducedMotion ? false : FOLLOW_ACTION_ICON_HIDDEN_STATE}
           animate={FOLLOW_ACTION_ICON_STATE}
           exit={prefersReducedMotion ? undefined : FOLLOW_ACTION_ICON_HIDDEN_STATE}

@@ -20,7 +20,7 @@ export function AccountLayout({
         {children}
         {!onBack && (
           <p className="text-sm text-muted-foreground">
-            {register ? "Already have an account? " : "New to Kyomi? "}
+            {register ? "Already have an account? " : "New to Pages? "}
             <Link
               to={register ? "/" : "/register"}
               search={{ redirect }}

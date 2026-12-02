@@ -26,6 +26,6 @@ if (status !== 0) {
 }
 await mkdir(join(directory, "dist"), { recursive: true });
 await copyFile(
-  join(directory, "target/wasm32-unknown-unknown/release/kyomi_encoders.wasm"),
-  join(directory, "dist/kyomi_encoders.wasm"),
+  join(directory, "target/wasm32-unknown-unknown/release/pages_encoders.wasm"),
+  join(directory, "dist/pages_encoders.wasm"),
 );

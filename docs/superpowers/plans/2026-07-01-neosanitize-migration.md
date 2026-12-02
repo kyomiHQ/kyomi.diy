@@ -2,7 +2,7 @@
 
 ## Goal
 
-Migrate Kyomi article HTML sanitization from DOMPurify to the main `neosanitize` engine while preserving the current reader/security behavior:
+Migrate Pages article HTML sanitization from DOMPurify to the main `neosanitize` engine while preserving the current reader/security behavior:
 
 - Keep article-safe structural markup, code blocks, tables, MathML/KaTeX, figures, captions, and publisher layout wrappers.
 - Preserve current class-token filtering, TypeDoc `data-tsd-*` stripping, image attribute normalization, and empty-element cleanup.
@@ -154,12 +154,12 @@ Change:
 
 Preferred implementation:
 
-- Make `@kyomi/worker/sanitization` browser-safe by ensuring the exported sanitization subpath imports only:
+- Make `@pages/worker/sanitization` browser-safe by ensuring the exported sanitization subpath imports only:
   - `neosanitize`
   - local pure constants/functions
   - no DB, queue, JSDOM, Redis, `pg`, or Node-only modules
-- Then import `sanitizeArticleHtmlFragment` from `@kyomi/worker/sanitization` in `packages/reader/src/web/html/purify.ts`.
-- Add `@kyomi/worker` as an explicit dependency of `@kyomi/reader` only if package typecheck requires it.
+- Then import `sanitizeArticleHtmlFragment` from `@pages/worker/sanitization` in `packages/reader/src/web/html/purify.ts`.
+- Add `@pages/worker` as an explicit dependency of `@pages/reader` only if package typecheck requires it.
 
 Fallback if Vite bundle analysis shows worker package leakage:
 
@@ -235,12 +235,12 @@ Update references from DOMPurify to `neosanitize`.
 
 Reader README should explicitly say:
 
-- `@kyomi/reader/web` sanitizes with the same article policy used by the API.
+- `@pages/reader/web` sanitizes with the same article policy used by the API.
 - The browser path uses `neosanitize` browser export behavior and must not import JSDOM or Node-only modules.
 
 Worker README should explicitly say:
 
-- `@kyomi/worker/sanitization` exports the shared article HTML policy and sanitizer.
+- `@pages/worker/sanitization` exports the shared article HTML policy and sanitizer.
 - The subpath is intentionally browser-safe.
 
 ## Implementation Plan
@@ -302,7 +302,7 @@ Implementation note:
 - [x] Update `packages/reader/src/web/html/purify.ts` to use the shared article sanitizer.
 - [x] Remove or collapse `packages/reader/src/web/html/sanitization.ts`.
 - [x] Confirm `packages/reader/src/web/html/string-prep.ts` still resolves URLs before sanitization.
-- [x] Confirm `@kyomi/reader/web` does not import JSDOM or other Node-only modules.
+- [x] Confirm `@pages/reader/web` does not import JSDOM or other Node-only modules.
 - [x] Re-run reader web tests.
 
 ### Phase 5 - Dependencies and Docs
@@ -359,7 +359,7 @@ Status note:
 | --------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
 | Hook behavior drift from DOMPurify to `neosanitize` | Unsafe or broken reader HTML                           | Golden tests before implementation; explicit post-processing functions |
 | Relative URLs become allowed before normalization   | Broken links or policy mismatch                        | Keep URL resolution before sanitization in API and reader              |
-| Browser imports pull Node-only worker code          | Vite build failure or bundle bloat                     | Keep `@kyomi/worker/sanitization` pure; verify app typecheck/build     |
+| Browser imports pull Node-only worker code          | Vite build failure or bundle bloat                     | Keep `@pages/worker/sanitization` pure; verify app typecheck/build     |
 | DOMPurify removed too early                         | Runtime import errors                                  | Remove deps only after `rg dompurify` is empty                         |
 | Style handling changes                              | KaTeX/MathML rendering regressions                     | Preserve style only for `span` and MathML; add tests                   |
 | Class filtering changes                             | Reader enhancements stop detecting author/media blocks | Add class-token parity tests and reader DOM enhancement tests          |
@@ -409,7 +409,7 @@ Approach options considered:
 Scope expansion considered:
 
 - New shared `packages/sanitization` workspace package.
-- Deferred. Current workspace facts say shared article sanitization lives in `packages/worker`; the selected plan keeps that ownership and makes the `@kyomi/worker/sanitization` subpath browser-safe. Create a new package only if Vite/typecheck evidence proves worker subpath isolation is not enough.
+- Deferred. Current workspace facts say shared article sanitization lives in `packages/worker`; the selected plan keeps that ownership and makes the `@pages/worker/sanitization` subpath browser-safe. Create a new package only if Vite/typecheck evidence proves worker subpath isolation is not enough.
 
 Completeness checklist:
 

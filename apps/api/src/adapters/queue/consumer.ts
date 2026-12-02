@@ -25,7 +25,7 @@ import {
   type JobMessage,
   type StreamEntry,
   type StreamTarget,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { AppLogger } from "@adapters/logger/service";
 import { DEFAULT_RETRY_BACKOFF, retryDelayMs, type RetryBackoff } from "./backoff";
 import { Redis, makeRedis, redisReplyCode } from "@adapters/redis/service";

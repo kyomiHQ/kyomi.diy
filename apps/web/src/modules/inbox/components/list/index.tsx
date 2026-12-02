@@ -2,9 +2,9 @@
 
 import { useViewport } from "@modules/inbox/hooks/use-viewport";
 import { type RowsPaginationState } from "./rows";
-import { ScrollAreaPrimitive, ScrollBar } from "@kyomi/ui/components/scroll-area";
+import { ScrollAreaPrimitive, ScrollBar } from "@pages/ui/components/scroll-area";
 import { useElementScrollRestoration } from "@tanstack/react-router";
-import { cn } from "@kyomi/ui/lib/utils";
+import { cn } from "@pages/ui/lib/utils";
 import { useRef } from "react";
 import { useHydrated } from "@hooks/use-hydrated";
 import type { InboxFilter, InboxItem, InboxSort } from "@modules/articles/lib/api";
@@ -12,7 +12,7 @@ import type {
   ArticleDetailDto,
   InboxDensityDto,
   InboxTimestampDisplayDto,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 import { type PinnedFolderFilter } from "./header";
 import { ListBody } from "./body";
 import { ListHeader } from "./scope-bar";

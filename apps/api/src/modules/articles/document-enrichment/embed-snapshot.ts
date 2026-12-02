@@ -8,8 +8,8 @@ import {
   parseSnapshot,
   snapshotRequest,
   type EmbedSnapshot,
-} from "@kyomi/ingest/enrichment";
-import type { DocumentTarget } from "@kyomi/ingest";
+} from "@pages/ingest/enrichment";
+import type { DocumentTarget } from "@pages/ingest";
 import { currentDate } from "@shared/effect/clock";
 import type { DatabaseError } from "@shared/effect/errors";
 import { fetchBounded } from "./fetch";

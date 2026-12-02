@@ -96,7 +96,7 @@ struct TabBarFontPanel: View {
 @MainActor
 final class ReaderTransitionTracker {
   /// The test ID of the reader's root view (`READER_SCREEN_ID`); iOS exposes it as the accessibility identifier.
-  static let screenIdentifier = "kyomi.reader.screen"
+  static let screenIdentifier = "pages.reader.screen"
   /// Views searched for the identifier per screen, so a list below the reader is never walked.
   private static let searchBudget = 160
 

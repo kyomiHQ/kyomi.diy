@@ -1,6 +1,6 @@
 ---
 name: api
-description: Build, refactor, review, or debug Kyomi backend code in apps/api. Use for Elysia HTTP composition, domain routes and operations, adapters for auth, database, logging, Redis, queues, search, CORS, rate limits, and OpenAPI, typed runtime configuration, worker and scheduler process boot, health behavior, outbound network policy, database-backed product behavior, queue publishing, catalog import, and API or backend tests. Use when deciding whether code belongs in an API domain, app composition, an adapter, shared server infrastructure, packages/db, or packages/ingest. Not for frontend-only or final repository-wide verification work.
+description: Build, refactor, review, or debug Pages backend code in apps/api. Use for Elysia HTTP composition, domain routes and operations, adapters for auth, database, logging, Redis, queues, search, CORS, rate limits, and OpenAPI, typed runtime configuration, worker and scheduler process boot, health behavior, outbound network policy, database-backed product behavior, queue publishing, catalog import, and API or backend tests. Use when deciding whether code belongs in an API domain, app composition, an adapter, shared server infrastructure, packages/db, or packages/ingest. Not for frontend-only or final repository-wide verification work.
 ---
 
 # API
@@ -43,7 +43,7 @@ apps/api/src/
   `JobQueue`, `Auth`, `RateLimiter`, `FeedSearch`, `HttpClient`). Add new ones to `AppLive` in
   `app/runtime.ts`. Do not add module-level singletons for env, logger, database, Redis, or
   clients, and do not import `@app/*` from a module.
-- Wrap Promise APIs (drizzle, ioredis, better-auth, `@kyomi/ingest`, `@kyomi/reader`) once, at the
+- Wrap Promise APIs (drizzle, ioredis, better-auth, `@pages/ingest`, `@pages/reader`) once, at the
   adapter or call site: `Db.use`, `Redis.use`, or `Effect.tryPromise` mapped to a catalogue error.
   Keep Promise types out of Effect signatures.
 - Fail with the typed catalogue in `shared/effect/errors.ts` (`NotFound`, `Conflict`, ...), keeping
@@ -103,14 +103,14 @@ The full rule set, its cal.com analogue, and the differences from web naming liv
   authorization in the owning API module.
 - Keep queue contracts, feed ingestion, favicon resolution, and shared sanitization in
   `packages/ingest`. Keep API, worker, and scheduler entrypoints in `apps/api/src/app/boot`.
-- Import packages through `@kyomi/*` exports, never package source paths.
+- Import packages through `@pages/*` exports, never package source paths.
 - Validate request and response shapes at the HTTP boundary. Return stable status-specific public
   errors.
 - Authenticate and authorize every user-owned read or mutation at the server boundary.
 - Give outbound requests finite time, size, redirect, and retry policies. Reuse `shared/net`
   protections (`checkOutboundUrl`, `HostResolver`, `safe-fetch`) for untrusted URLs, send provider
   calls through the `HttpClient` service, and preserve caller cancellation. The destination rules
-  and pinned connection live once, in `@kyomi/ingest/lib/outbound`; do not copy a blocklist.
+  and pinned connection live once, in `@pages/ingest/lib/outbound`; do not copy a blocklist.
 - Rate-limit by user (`enforceRateLimitForContext`) every authenticated action that fetches another
   server, compiles a page or calls a model; bound unauthenticated outward-fetching routes with
   `makeLoadShedder`. Body size is capped once, by `requestGuardPlugin`.

@@ -1,6 +1,6 @@
 import { renderHtml } from "@tanstack/markdown/html";
-import type { ReaderDocument, ReaderImage } from "@kyomi/reader/document";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import type { ReaderDocument, ReaderImage } from "@pages/reader/document";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 import { compileArticleHtml, compileArticleRoot } from "./compile";
 import { parseArticleFragment } from "./context";
 import { createDraft, warn, type DocumentDraft, type DocumentPass } from "./document-draft";
@@ -119,7 +119,7 @@ function mergeDropped(into: Record<string, number>, from: Record<string, number>
 }
 
 /**
- * Compiles one article body into sanitized HTML plus a validated Kyomi Document Model tree.
+ * Compiles one article body into sanitized HTML plus a validated Pages Document Model tree.
  * Never throws on bad input: a failed or oversized document comes back as `document: null` with
  * a warning, and the HTML body is still returned.
  */

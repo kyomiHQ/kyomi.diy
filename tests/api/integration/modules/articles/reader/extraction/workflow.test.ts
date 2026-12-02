@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { articleExtractionCache, feedItems } from "@kyomi/db";
+import { articleExtractionCache, feedItems } from "@pages/db";
 import {
   requestFullTextExtractionForUser,
   runArticleExtractionForUser,

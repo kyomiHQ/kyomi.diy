@@ -28,7 +28,7 @@ tiers the hook already exposes are not usable as Tailwind variants at all today 
 `apps/web/src` confirms zero usages of `3xl:`/`4xl:` and exactly one usage of `2xl:` anywhere in the
 app.
 
-**Tech Stack:** React 19, TanStack Start/Router, Tailwind CSS v4 (`@theme inline`), `@kyomi/ui`
+**Tech Stack:** React 19, TanStack Start/Router, Tailwind CSS v4 (`@theme inline`), `@pages/ui`
 shared package, Vitest + Testing Library for integration tests.
 
 ---
@@ -257,7 +257,7 @@ columns comfortable, not by mechanically scaling `84rem` — see Task 1's accept
       ordinary window resize, not just on page load — an abrupt `hidden`→`flex` snap reads as broken
       per "elements appearing or disappearing without transition feel broken." This is an occasional
       event (resize crossing a threshold), not a high-frequency one, so a small transition is
-      justified. Reuse the `@kyomi/ui/motion` `LazyMotion`/`m`/`domAnimation` + `AnimatePresence`
+      justified. Reuse the `@pages/ui/motion` `LazyMotion`/`m`/`domAnimation` + `AnimatePresence`
       pattern already used a few lines above for `feedTransition` and in
       `apps/web/src/modules/inbox/components/list/index.tsx`'s header controls, gated on the existing
       `useReducedMotion()` convention from that same file — do not introduce a second animation
@@ -291,7 +291,7 @@ columns comfortable, not by mechanically scaling `84rem` — see Task 1's accept
       convention). **Correction from the initial draft:** the existing `useMediaQuery` mocking
       pattern in this repo (`tests/web/integration/src/modules/inbox/components/page/article/toolbar.test.tsx`
       and `tests/web/integration/src/modules/reader/components/toolbar/index.test.tsx` both do
-      `vi.mock("@kyomi/ui/hooks/use-media-query", () => ({ useMediaQuery: () => false }))`) only
+      `vi.mock("@pages/ui/hooks/use-media-query", () => ({ useMediaQuery: () => false }))`) only
       fixes one boolean; it cannot exercise a multi-tier CSS breakpoint ladder, and Vitest/JSDOM does
       not evaluate CSS media queries against a simulated viewport at all — there is no `useMediaQuery`
       call involved in Task 2's shell change, since the ladder is pure Tailwind classes. So this test
@@ -398,7 +398,7 @@ The manual review additionally focused on:
 - **Risk surface:** flagged the `md` 768→800px shift as the one change with the widest blast radius
   (it's a shared-package theme token), and scoped Task 1 to explicitly audit every current `md:`
   consumer before landing, rather than assuming Tailwind/JS realignment is risk-free.
-- **Blast radius confirmation (this review pass):** confirmed `@kyomi/ui` is a dependency of
+- **Blast radius confirmation (this review pass):** confirmed `@pages/ui` is a dependency of
   `apps/web` only — `apps/mobile/package.json` does not depend on it — so the `md`/`3xl`/`4xl`
   breakpoint-token change is contained to the web app; it does not need mobile sign-off.
 
@@ -420,7 +420,7 @@ than silently omitted.
 | Eng Review    | `/plan-eng-review` (substituted for the requested `/plan-tune`)         | Architecture & tests           | 1    | CLEAR — issues found and folded into the plan           | 3 findings: (1) two Task 5 assertions described JSDOM-untestable runtime behavior — corrected to class-presence/build-output checks; (2) Task 2's width ladder should be a named constant, matching `GRID_TEMPLATE_COLUMNS`/`APP_SIDEBAR_WIDTH` in the same file — adopted; (3) no visual-regression harness exists in this repo — resolved: logged to `TODOS.md` (decision A)                                                                                                                                                        |
 | CEO Review    | —                                                                       | Not requested                  | 0    | —                                                       | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Codex Review  | —                                                                       | Outside-voice cross-model pass | 0    | skipped — `codex` CLI not available in this environment | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Design Review | `make-interfaces-feel-better` + `emil-design-eng` (requested this pass) | UI polish / motion correctness | 1    | CLEAR — 2 findings, both folded into the plan           | 2 findings, both scoped to code this plan already touches: (1) Task 2's shell max-width ladder should explicitly stay un-transitioned (layout-affecting property, fires during continuous window drag-resize) — documented as a deliberate no-animation decision; (2) Task 3's recap rail now appears/disappears on ordinary resize, not just load — added an opacity/scale enter-exit via the existing `@kyomi/ui/motion` + `useReducedMotion()` convention already used on the same page, instead of an abrupt `hidden`/`flex` snap |
+| Design Review | `make-interfaces-feel-better` + `emil-design-eng` (requested this pass) | UI polish / motion correctness | 1    | CLEAR — 2 findings, both folded into the plan           | 2 findings, both scoped to code this plan already touches: (1) Task 2's shell max-width ladder should explicitly stay un-transitioned (layout-affecting property, fires during continuous window drag-resize) — documented as a deliberate no-animation decision; (2) Task 3's recap rail now appears/disappears on ordinary resize, not just load — added an opacity/scale enter-exit via the existing `@pages/ui/motion` + `useReducedMotion()` convention already used on the same page, instead of an abrupt `hidden`/`flex` snap |
 | DX Review     | —                                                                       | Not requested                  | 0    | —                                                       | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 **VERDICT:** ENG REVIEW + DESIGN REVIEW findings folded into the plan — CLEARED.

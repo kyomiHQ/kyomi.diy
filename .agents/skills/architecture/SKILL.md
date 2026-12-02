@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: Evaluate, design, review, or implement Kyomi architecture and repository-organization changes. Use when deciding where code belongs; adding, moving, renaming, extracting, or removing an app, package, domain module, process, public entrypoint, shared contract, runtime, or major dependency; changing dependency direction, data ownership, environment ownership, generated-artifact handling, or test ownership; or auditing filesystem structure and naming across apps, packages, tests, scripts, and Docker. Use before owner skills when placement or ownership is ambiguous. Not for routine edits that clearly follow an established boundary.
+description: Evaluate, design, review, or implement Pages architecture and repository-organization changes. Use when deciding where code belongs; adding, moving, renaming, extracting, or removing an app, package, domain module, process, public entrypoint, shared contract, runtime, or major dependency; changing dependency direction, data ownership, environment ownership, generated-artifact handling, or test ownership; or auditing filesystem structure and naming across apps, packages, tests, scripts, and Docker. Use before owner skills when placement or ownership is ambiguous. Not for routine edits that clearly follow an established boundary.
 ---
 
 # Architecture
@@ -33,7 +33,7 @@ present need.
 6. Define migration, rollback, generated outputs, verification, and removal of transitional paths
    when the boundary changes.
 
-## Preserve Kyomi invariants
+## Preserve Pages invariants
 
 - Keep `apps/web`, `apps/mobile`, and `apps/api` independently runnable.
 - Keep PostgreSQL schema and migrations in `packages/db`; keep product queries and authorization in

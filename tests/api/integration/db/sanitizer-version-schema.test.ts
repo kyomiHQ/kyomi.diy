@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
-import { articleClips, articleExtractionCache, feedItems } from "@kyomi/db";
+import { articleClips, articleExtractionCache, feedItems } from "@pages/db";
 
 const drizzleDir = join(import.meta.dir, "../../../../packages/db/drizzle");
 

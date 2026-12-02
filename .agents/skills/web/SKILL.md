@@ -1,6 +1,6 @@
 ---
 name: web
-description: Build, refactor, review, or debug the Kyomi TanStack Start web application in apps/web. Use for routes, SSR and server functions, product modules, app-local integrations and infrastructure, authentication UI, query behavior, responsive reader and inbox layouts, accessibility, shared UI or reader consumption, web environment values, and web tests or builds. Use when deciding whether frontend code belongs in a web domain, apps/web infrastructure, packages/ui, or packages/reader. Not for mobile-only, API-only, or final repository-wide verification work.
+description: Build, refactor, review, or debug the Pages TanStack Start web application in apps/web. Use for routes, SSR and server functions, product modules, app-local integrations and infrastructure, authentication UI, query behavior, responsive reader and inbox layouts, accessibility, shared UI or reader consumption, web environment values, and web tests or builds. Use when deciding whether frontend code belongs in a web domain, apps/web infrastructure, packages/ui, or packages/reader. Not for mobile-only, API-only, or final repository-wide verification work.
 ---
 
 # Web
@@ -84,9 +84,9 @@ sidebar, settings, auth -> inbox -> reader -> articles -> feeds, folders, prefer
   validated `createServerFn` or API boundary.
 - Do not import `@tanstack/react-start/server` from route files. Put server functions in the owning
   module's `lib/api.ts` (or `lib/<area>/api.ts`) and call them from loaders.
-- Import shared UI, icons, utilities, motion, and styles through `@kyomi/ui/*`.
-- Import article behavior through the appropriate `@kyomi/reader` entrypoint.
-- Import `LazyMotion`, `m`, `domAnimation`, or `domMax` from `@kyomi/ui/motion`; use `domMax` only
+- Import shared UI, icons, utilities, motion, and styles through `@pages/ui/*`.
+- Import article behavior through the appropriate `@pages/reader` entrypoint.
+- Import `LazyMotion`, `m`, `domAnimation`, or `domMax` from `@pages/ui/motion`; use `domMax` only
   when layout animation is required.
 - Prefer Tailwind utilities over inline styles for small layout and typography changes.
 - Keep the navigation sidebar on the left at every breakpoint. Change reader columns, not sidebar

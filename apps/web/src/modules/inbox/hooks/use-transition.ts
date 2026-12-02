@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { TransitionProps } from "@kyomi/ui/components/transition";
+import type { TransitionProps } from "@pages/ui/components/transition";
 
 export type UseTransitionOptions = Omit<TransitionProps, "children">;
 

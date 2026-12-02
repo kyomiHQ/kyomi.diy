@@ -1,4 +1,4 @@
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 
 export const MAX_RECENT_ARTICLES = 100;
 

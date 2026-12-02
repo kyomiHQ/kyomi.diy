@@ -3,8 +3,8 @@ import {
   SNAPSHOT_PROVIDERS,
   collectEmbedsToSnapshot,
   collectImagesToMeasure,
-} from "@kyomi/ingest/enrichment";
-import type { DocumentTarget } from "@kyomi/ingest";
+} from "@pages/ingest/enrichment";
+import type { DocumentTarget } from "@pages/ingest";
 import { AppLogger } from "@adapters/logger/service";
 import { JobQueue } from "@adapters/queue/service";
 import { serializeError } from "@shared/errors/serialize";

@@ -1,7 +1,7 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@kyomi/ui/components/avatar";
-import { cn } from "@kyomi/ui/lib/utils";
+import { Avatar, AvatarFallback, AvatarImage } from "@pages/ui/components/avatar";
+import { cn } from "@pages/ui/lib/utils";
 import { useState } from "react";
 import type { ReaderBlock, ReaderEmbedProvider } from "../../core/document";
 import { getReaderSourceLabel, normalizeSafeHttpUrl } from "../../core/url";
@@ -160,7 +160,7 @@ export function EmbedBlock({ block, id }: { block: EmbedBlockModel; id: string |
     : {};
 
   return (
-    <figure data-kyomi-embed={block.provider} data-reader-placement={block.placement} id={id}>
+    <figure data-pages-embed={block.provider} data-reader-placement={block.placement} id={id}>
       {frameUrl ? (
         <EmbedFrame
           aspectRatio={block.aspectRatio}

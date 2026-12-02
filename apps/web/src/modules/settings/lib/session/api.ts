@@ -1,5 +1,5 @@
-import { readResponseErrorSummary, getUserSafeErrorMessage } from "@kyomi/reader/lib/errors";
-import { authSessionListSchema } from "@kyomi/reader/schemas";
+import { readResponseErrorSummary, getUserSafeErrorMessage } from "@pages/reader/lib/errors";
+import { authSessionListSchema } from "@pages/reader/schemas";
 import type { SessionRow } from "./types";
 
 export function parseSessionsResponse(value: unknown): SessionRow[] {

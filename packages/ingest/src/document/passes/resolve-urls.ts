@@ -1,7 +1,7 @@
-import { parseSrcset, serializeSrcset } from "@kyomi/reader/sanitization";
+import { parseSrcset, serializeSrcset } from "@pages/reader/sanitization";
 import { resolveHttpUrl, type ArticlePass, type CompileContext } from "../context";
 
-const ANCHOR_PREFIX = "kyomi-";
+const ANCHOR_PREFIX = "pages-";
 /** Leaves room for a `-NN` dedupe suffix inside the 64-character anchor limit. */
 const MAX_SLUG_LENGTH = 54;
 
@@ -24,7 +24,7 @@ function slugify(value: string): string {
 }
 
 /**
- * Rewrites every id (and legacy `a[name]` target) to a unique `kyomi-` anchor, returning the
+ * Rewrites every id (and legacy `a[name]` target) to a unique `pages-` anchor, returning the
  * mapping from each original value to its new anchor.
  */
 function rewriteAnchors(root: HTMLElement): Map<string, string> {
@@ -151,7 +151,7 @@ function resolveMedia(root: HTMLElement, context: CompileContext) {
 
 /**
  * Pass 3. Makes every link and media URL absolute against the article URL, and turns ids into
- * `kyomi-` anchors with in-page links rewritten to match. Links to anchors that do not exist
+ * `pages-` anchors with in-page links rewritten to match. Links to anchors that do not exist
  * lose their `href`.
  */
 export const resolveUrls: ArticlePass = (root, context) => {

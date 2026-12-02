@@ -7,7 +7,7 @@ import {
   m,
   springTransition,
   useReducedMotion,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate as useRouterNavigate, useSearch } from "@tanstack/react-router";

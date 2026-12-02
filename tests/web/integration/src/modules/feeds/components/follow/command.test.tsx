@@ -114,14 +114,14 @@ describe("FollowSourcesCommand", () => {
     );
 
     expect(screen.queryByText("Feeds")).toBeNull();
-    expect(container.querySelector(".kyomi-command")?.getAttribute("data-has-results-panel")).toBe(
+    expect(container.querySelector(".pages-command")?.getAttribute("data-has-results-panel")).toBe(
       "true",
     );
     expect(container.querySelector("[data-slot='command-list']")?.className).toContain(
       "not-empty:p-0",
     );
-    expect(container.querySelector(".kyomi-command-list-scroll")).not.toBeNull();
-    expect(container.querySelector(".kyomi-command-list-viewport")).not.toBeNull();
+    expect(container.querySelector(".pages-command-list-scroll")).not.toBeNull();
+    expect(container.querySelector(".pages-command-list-viewport")).not.toBeNull();
   });
 
   test("renders more than the old eight-result search limit", () => {

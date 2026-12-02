@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslation } from "./use-translation";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 import { useActions } from "@modules/articles/hooks/use-actions";
 import { useFloatingToolbar } from "@modules/reader/hooks/use-floating";
 import { useReaderDisplay } from "@modules/reader/hooks/use-display";

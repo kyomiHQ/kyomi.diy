@@ -1,5 +1,5 @@
-import type { InboxDensityDto } from "@kyomi/reader/schemas";
-import type { TransitionOffset } from "@kyomi/ui/components/transition";
+import type { InboxDensityDto } from "@pages/reader/schemas";
+import type { TransitionOffset } from "@pages/ui/components/transition";
 
 export const INBOX_PANEL_SPACING_PX = 4;
 

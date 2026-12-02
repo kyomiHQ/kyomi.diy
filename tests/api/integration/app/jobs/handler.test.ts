@@ -3,7 +3,7 @@ import { Effect, Exit, Fiber, Layer } from "effect";
 import { TestClock } from "effect/testing";
 import { attemptJob, makeFailureReporter, makeJobHandler } from "@app/jobs/handler";
 import { INTERRUPTED_JOB_SETTLE_MS } from "@app/jobs/shutdown";
-import type { JobMessage } from "@kyomi/ingest";
+import type { JobMessage } from "@pages/ingest";
 import {
   fakeDb,
   fakeHttpClient,

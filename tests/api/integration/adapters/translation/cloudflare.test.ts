@@ -18,7 +18,7 @@ describe("Cloudflare article translations", () => {
 
     const translated = await translateTextWithCloudflare(
       {
-        text: "Kyomi organizes your feeds.",
+        text: "Pages organizes your feeds.",
         sourceLanguage: "en",
         targetLanguage: "es",
       },
@@ -27,16 +27,16 @@ describe("Cloudflare article translations", () => {
         fetchImpl: async (input, init) => {
           request = new Request(input, init);
           return Response.json({
-            translated_text: "Kyomi organiza tus feeds.",
+            translated_text: "Pages organiza tus feeds.",
           });
         },
       },
     );
 
-    expect(translated).toBe("Kyomi organiza tus feeds.");
+    expect(translated).toBe("Pages organiza tus feeds.");
     expect(request?.headers.get("Authorization")).toBe("Bearer test-token");
     expect(await request?.json()).toEqual({
-      text: "Kyomi organizes your feeds.",
+      text: "Pages organizes your feeds.",
       source_language: "en",
       target_language: "es",
     });

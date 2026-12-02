@@ -1,4 +1,4 @@
-import { articleClips, articleReadingState, feedItems } from "@kyomi/db";
+import { articleClips, articleReadingState, feedItems } from "@pages/db";
 import { and, eq, inArray, or } from "drizzle-orm";
 import type { Database } from "@adapters/db/service";
 import { isEngaged } from "@modules/articles/resurface/schedule";

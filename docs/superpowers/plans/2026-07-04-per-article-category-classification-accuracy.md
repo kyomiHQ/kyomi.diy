@@ -6,7 +6,7 @@
 
 **Architecture:** Keep the existing deterministic taxonomy, category assignment tables, provenance ranking SQL, and chip rendering path. Change the worker and backfill paths so item classification runs for every feed item, not only hardcoded mixed-feed hosts, and score item categories only from item title, item summary/content, and item URL host. Preserve explicit RSS/Atom/JSON/catalog categories by writing classifier assignments with lower-ranked `provenance = "classifier"`.
 
-**Tech Stack:** Bun, TypeScript, Drizzle/Postgres, `@kyomi/db`, `@kyomi/worker`, API integration tests, GitButler for checkpoint commits.
+**Tech Stack:** Bun, TypeScript, Drizzle/Postgres, `@pages/db`, `@pages/worker`, API integration tests, GitButler for checkpoint commits.
 
 ## Global Constraints
 
@@ -831,7 +831,7 @@ Expected:
 Run from repo root:
 
 ```bash
-docker compose --env-file docker/.env.example --env-file docker/.env --project-directory docker exec -T postgres psql -U postgres -d kyomi -c "SELECT c.label, count(*)::int AS item_count FROM feed_item_category_assignments fica INNER JOIN categories c ON c.id = fica.category_id INNER JOIN feed_items fi ON fi.id = fica.feed_item_id WHERE fi.feed_id = '6b5c6215-a4f8-42cf-bfeb-e98d3dfd76a4' AND fica.provenance = 'classifier' GROUP BY c.label ORDER BY item_count DESC, c.label LIMIT 10;"
+docker compose --env-file docker/.env.example --env-file docker/.env --project-directory docker exec -T postgres psql -U postgres -d pages -c "SELECT c.label, count(*)::int AS item_count FROM feed_item_category_assignments fica INNER JOIN categories c ON c.id = fica.category_id INNER JOIN feed_items fi ON fi.id = fica.feed_item_id WHERE fi.feed_id = '6b5c6215-a4f8-42cf-bfeb-e98d3dfd76a4' AND fica.provenance = 'classifier' GROUP BY c.label ORDER BY item_count DESC, c.label LIMIT 10;"
 ```
 
 Verify rows exist in `feed_item_category_assignments` with `provenance = 'classifier'` for the chosen feed's items.

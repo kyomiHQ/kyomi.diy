@@ -1,5 +1,5 @@
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 import { FeedFavicon } from "@modules/articles/components/feed-favicon";
 import { continueReadingBadge } from "@modules/articles/lib/continue-reading";
 import { feedItemTypography } from "@modules/articles/lib/layout";

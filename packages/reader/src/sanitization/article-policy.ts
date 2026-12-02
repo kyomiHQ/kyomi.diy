@@ -45,11 +45,11 @@ export const ARTICLE_MATHML_TAGS = [
 
 /** Layout hints captured by compiler pass 7 and read by the lowering pass. */
 export const ARTICLE_LAYOUT_HINT_ATTRS = [
-  "data-kyomi-placement",
-  "data-kyomi-gallery",
-  "data-kyomi-media-text",
-  "data-kyomi-callout",
-  "data-kyomi-role",
+  "data-pages-placement",
+  "data-pages-gallery",
+  "data-pages-media-text",
+  "data-pages-callout",
+  "data-pages-role",
 ] as const;
 
 export const ARTICLE_HTML_ALLOWED_TAGS = [
@@ -156,15 +156,15 @@ export const ARTICLE_HTML_TAG_ATTRS = {
   td: ["colspan", "rowspan", "align"],
   th: ["colspan", "rowspan", "scope", "align"],
   ol: ["start", "reversed"],
-  li: ["value", "data-kyomi-checked"],
+  li: ["value", "data-pages-checked"],
   time: ["datetime"],
   del: ["datetime"],
   ins: ["datetime"],
   details: ["open"],
   math: ["xmlns", "display", "mathvariant"],
   annotation: ["encoding"],
-  pre: ["data-kyomi-lang", "data-kyomi-filename", "data-kyomi-lines"],
-  figure: ["data-kyomi-embed", "data-kyomi-url"],
+  pre: ["data-pages-lang", "data-pages-filename", "data-pages-lines"],
+  figure: ["data-pages-embed", "data-pages-url"],
 } as const satisfies Record<string, readonly string[]>;
 
 /**
@@ -194,7 +194,7 @@ export const ARTICLE_HTML_DROP_CONTENT_TAGS = [
 /** Backward-compatible policy name for callers that treat these as forbidden tags. */
 export const ARTICLE_HTML_FORBID_TAGS = ARTICLE_HTML_DROP_CONTENT_TAGS;
 
-/** Providers the compiler may record in `figure[data-kyomi-embed]`; matches the reader document model. */
+/** Providers the compiler may record in `figure[data-pages-embed]`; matches the reader document model. */
 export const ARTICLE_EMBED_PROVIDERS = [
   "youtube",
   "vimeo",

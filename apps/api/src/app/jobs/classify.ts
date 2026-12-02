@@ -1,5 +1,5 @@
 import { Data } from "effect";
-import type { FeedRefreshFailureClass, FeedRefreshResult } from "@kyomi/ingest";
+import type { FeedRefreshFailureClass, FeedRefreshResult } from "@pages/ingest";
 import { ERROR_CATALOGUE, InternalError, isApiError, type ApiError } from "@shared/effect/errors";
 import { errorMessage } from "@shared/errors/serialize";
 

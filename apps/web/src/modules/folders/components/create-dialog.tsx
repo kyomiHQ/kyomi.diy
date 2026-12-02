@@ -2,8 +2,8 @@
 
 import { useReducer } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { PlusIcon } from "@kyomi/ui/icons/blode";
-import { Button } from "@kyomi/ui/components/button";
+import { PlusIcon } from "@pages/ui/icons/blode";
+import { Button } from "@pages/ui/components/button";
 import {
   Dialog as UiDialog,
   DialogClose,
@@ -14,12 +14,12 @@ import {
   DialogPopup,
   DialogTitle,
   DialogTrigger,
-} from "@kyomi/ui/components/dialog";
-import { Field, FieldError } from "@kyomi/ui/components/field";
-import { Form } from "@kyomi/ui/components/form";
-import { Input } from "@kyomi/ui/components/input";
-import { toastManager } from "@kyomi/ui/components/toast";
-import { logClientError } from "@kyomi/reader/lib/errors";
+} from "@pages/ui/components/dialog";
+import { Field, FieldError } from "@pages/ui/components/field";
+import { Form } from "@pages/ui/components/form";
+import { Input } from "@pages/ui/components/input";
+import { toastManager } from "@pages/ui/components/toast";
+import { logClientError } from "@pages/reader/lib/errors";
 import { createFolder } from "@modules/folders/lib/api";
 import { queryKeys } from "@lib/query/keys";
 

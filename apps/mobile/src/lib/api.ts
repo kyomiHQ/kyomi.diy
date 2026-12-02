@@ -4,7 +4,7 @@ import {
   extractErrorMessageFromBody,
   getUserSafeErrorMessage,
   logClientError,
-} from "@kyomi/reader/lib/errors";
+} from "@pages/reader/lib/errors";
 
 export type ApiFetchInit = RequestInit & {
   /** An internal Nitro cache key. It is never sent to the API. */

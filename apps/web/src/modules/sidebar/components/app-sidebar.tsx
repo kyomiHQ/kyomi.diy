@@ -3,9 +3,9 @@
 import type { CSSProperties } from "react";
 import { Suspense, useReducer, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { MessageCircleFilledIcon, PlusIcon, SettingsFilledIcon } from "@kyomi/ui/icons/blode";
-import { KyomiLogo } from "@kyomi/ui/icons";
-import { ScrollArea } from "@kyomi/ui/components/scroll-area";
+import { MessageCircleFilledIcon, PlusIcon, SettingsFilledIcon } from "@pages/ui/icons/blode";
+import { PagesLogo } from "@pages/ui/icons";
+import { ScrollArea } from "@pages/ui/components/scroll-area";
 import {
   Sidebar,
   SidebarFooter,
@@ -13,8 +13,8 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@kyomi/ui/components/sidebar";
-import { cn } from "@kyomi/ui/lib/utils";
+} from "@pages/ui/components/sidebar";
+import { cn } from "@pages/ui/lib/utils";
 import { lazyNamed } from "@lib/lazy-named";
 import { useScope } from "@modules/sidebar/hooks/use-scope";
 import { INBOX_PREVIOUS_FEED_ID_STATE_KEY } from "@modules/inbox/lib/layout/history";
@@ -121,11 +121,11 @@ export function AppSidebar({ className, style }: { className?: string; style?: C
         <SidebarMenu className="gap-4.5">
           <SidebarMenuItem className="flex justify-center">
             <SidebarMenuButton
-              tooltip="Kyomi"
+              tooltip="Pages"
               className="size-11 justify-center rounded-full! p-0 hover:bg-transparent focus-visible:ring-0 focus-visible:ring-transparent active:bg-transparent group-data-[collapsible=icon]:size-11! group-data-[collapsible=icon]:p-0!"
               render={<Link to="/inbox" search={{ filter: "my-feed" as const }} />}
             >
-              <KyomiLogo size={44} className="size-8" />
+              <PagesLogo size={44} className="size-8" />
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem className="flex justify-center">

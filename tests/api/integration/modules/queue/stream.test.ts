@@ -12,11 +12,11 @@ import {
   scheduleRetry,
   type JobMessage,
   type StreamTarget,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 
 const target: StreamTarget = {
   streamKey: "jobs:feed-refresh",
-  group: "kyomi-workers",
+  group: "pages-workers",
   deadLetterStreamKey: JOBS_DEAD_LETTER_STREAM_KEY,
   streamMaxLength: 5_000,
 };
@@ -104,7 +104,7 @@ describe("scheduleRetry", () => {
     await scheduleRetry(redis, target, message, "boom", 1);
 
     expect(commands.map(([command]) => command)).toEqual(["zadd", "xack"]);
-    expect(commands[1]).toEqual(["xack", "jobs:feed-refresh", "kyomi-workers", "10-0"]);
+    expect(commands[1]).toEqual(["xack", "jobs:feed-refresh", "pages-workers", "10-0"]);
   });
 
   test("a retried job parses back with its previous failure and attempt count", async () => {
@@ -205,7 +205,7 @@ describe("deadLetterJob", () => {
       failed_at: "2026-02-03T04:05:06.000Z",
       original_stream_id: "10-0",
     });
-    expect(commands[1]).toEqual(["xack", "jobs:feed-refresh", "kyomi-workers", "10-0"]);
+    expect(commands[1]).toEqual(["xack", "jobs:feed-refresh", "pages-workers", "10-0"]);
   });
 
   test("fails when Redis reports an error for a command inside the transaction", async () => {

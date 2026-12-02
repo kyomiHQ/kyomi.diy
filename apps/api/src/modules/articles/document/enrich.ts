@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import type { DocumentTarget } from "@kyomi/ingest";
+import type { DocumentTarget } from "@pages/ingest";
 import { AppLogger } from "@adapters/logger/service";
 import { enqueueDocumentEnrichment } from "@modules/articles/document-enrichment/enqueue";
 import { serializeError } from "@shared/errors/serialize";

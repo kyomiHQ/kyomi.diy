@@ -1,13 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Button, type ButtonProps } from "@kyomi/ui/components/button";
-import { CopyIcon } from "@kyomi/ui/icons/copy";
-import { ToolbarButton } from "@kyomi/ui/components/toolbar";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@kyomi/ui/components/tooltip";
-import { useFeedback } from "@kyomi/ui/hooks/use-feedback";
-import { useSquircle } from "@kyomi/ui/lib/squircle";
-import { cn } from "@kyomi/ui/lib/utils";
+import { Button, type ButtonProps } from "@pages/ui/components/button";
+import { CopyIcon } from "@pages/ui/icons/copy";
+import { ToolbarButton } from "@pages/ui/components/toolbar";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@pages/ui/components/tooltip";
+import { useFeedback } from "@pages/ui/hooks/use-feedback";
+import { useSquircle } from "@pages/ui/lib/squircle";
+import { cn } from "@pages/ui/lib/utils";
 
 const TOOLBAR_ICON_CLASS = "size-5";
 const TOOLBAR_TOOLTIP_SIDE_OFFSET = 6;

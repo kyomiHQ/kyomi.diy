@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { RenderDocument } from "@kyomi/reader/web";
+import { RenderDocument } from "@pages/reader/web";
 import { isTrustedKatexHtml } from "../../../../../../../../packages/reader/src/web/document/katex-html";
 import { documentOf } from "./fixtures";
 
@@ -126,7 +126,7 @@ describe("isTrustedKatexHtml", () => {
     ["an unknown style property", '<span class="katex" style="pointer-events:none">x</span>'],
     ["app utility classes", '<span class="fixed inset-0 z-50">x</span>'],
     ["a KaTeX class beside a utility class", '<span class="katex fixed">x</span>'],
-    ["an id", '<span class="katex" id="kyomi-command-description">x</span>'],
+    ["an id", '<span class="katex" id="pages-command-description">x</span>'],
     ["a data attribute", '<span class="katex" data-x="1">x</span>'],
     ["an entity in an attribute", '<span class="katex" title="&quot;">x</span>'],
     ["a prototype key as an attribute", '<span class="katex" constructor="x">x</span>'],

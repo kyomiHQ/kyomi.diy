@@ -1,13 +1,13 @@
 "use client";
 
-import { FolderFilledIcon, StarFilledIcon, StarIcon } from "@kyomi/ui/icons/blode";
+import { FolderFilledIcon, StarFilledIcon, StarIcon } from "@pages/ui/icons/blode";
 import {
   AnimatePresence,
   LazyMotion,
   domAnimation,
   m,
   useReducedMotion,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 import { useState } from "react";
 import type { RecapFolder } from "../../lib/recap/types";
 

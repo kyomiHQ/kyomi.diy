@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { Effect, Layer } from "effect";
-import { setStoredDocumentCompiler } from "@kyomi/ingest/lib/stored-document";
+import { setStoredDocumentCompiler } from "@pages/ingest/lib/stored-document";
 import {
   runDocumentBackfillScope,
   type DocumentBackfillOptions,

@@ -10,7 +10,7 @@ import {
   DEFAULT_ITEM_SELECTION_RULE,
   type CategoryScore,
   type CategorySelectionRule,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { embeddingsCacheFile } from "./embedding-cache";
 import { CLASSIFIER_EVAL_FIXTURE, type ClassifierEvalCase } from "./classifier-eval-fixture";
 import { CLASSIFIER_EVAL_STORED_CASES } from "./classifier-eval-stored-fixture";

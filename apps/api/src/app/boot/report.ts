@@ -1,7 +1,7 @@
 import { Console, Effect } from "effect";
 import { sql } from "drizzle-orm";
-import { feedCategoryAssignments, feedItemCategoryAssignments, feedItems } from "@kyomi/db";
-import { EMBEDDING_CLASSIFIER_METHOD, KEYWORD_CLASSIFIER_METHOD } from "@kyomi/ingest";
+import { feedCategoryAssignments, feedItemCategoryAssignments, feedItems } from "@pages/db";
+import { EMBEDDING_CLASSIFIER_METHOD, KEYWORD_CLASSIFIER_METHOD } from "@pages/ingest";
 import { Db, type Database } from "@adapters/db/service";
 import { activeEmbeddingModelId } from "@config/embeddings";
 import { InvalidArguments } from "@modules/catalog/errors";

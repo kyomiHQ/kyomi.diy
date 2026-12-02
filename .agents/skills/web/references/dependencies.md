@@ -5,12 +5,12 @@ are authoritative for callable APIs; use official documentation matching those v
 
 ## Framework ownership
 
-| Dependency               | Use in Kyomi                                                                              | Documentation boundary                                                                        |
+| Dependency               | Use in Pages                                                                              | Documentation boundary                                                                        |
 | ------------------------ | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `@tanstack/react-start`  | Own SSR, server functions, request/runtime boundaries, and full-stack route composition.  | [TanStack Start](https://tanstack.com/start/latest/docs/framework/react/overview)             |
 | `@tanstack/react-router` | Own file-based routes, layouts, loaders, search params, navigation, and route validation. | [TanStack Router](https://tanstack.com/router/latest/docs/framework/react/overview)           |
 | `@tanstack/react-query`  | Own client data fetching, query keys, mutation state, cache updates, and invalidation.    | [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview)             |
-| `@kyomi/ui`              | Own shared primitives, icons, motion, and styles. Import through public subpaths.         | Read the package exports and nearest existing component before adding or copying a primitive. |
+| `@pages/ui`              | Own shared primitives, icons, motion, and styles. Import through public subpaths.         | Read the package exports and nearest existing component before adding or copying a primitive. |
 
 ## Documentation-first workflow
 
@@ -24,7 +24,7 @@ Before editing framework-sensitive code:
    loader, and search behavior, and Query for cache, mutation, and invalidation behavior.
 4. Prefer official Markdown or `llms.txt` indexes over broad crawls. Do not commit fetched vendor
    documentation or treat a latest-page example as version proof.
-5. Record the page URLs, package/version evidence, applied API rule, Kyomi divergence, and focused
+5. Record the page URLs, package/version evidence, applied API rule, Pages divergence, and focused
    checks in the completion report.
 
 ## Primitive styling

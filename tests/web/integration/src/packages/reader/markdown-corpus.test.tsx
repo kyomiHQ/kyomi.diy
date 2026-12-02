@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { RenderMarkdown } from "@kyomi/reader/web";
+import { RenderMarkdown } from "@pages/reader/web";
 import corpus from "./markdown-corpus.json";
 
 /**

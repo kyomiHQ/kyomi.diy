@@ -1,6 +1,6 @@
 import { DateTime, Effect } from "effect";
 import { and, eq } from "drizzle-orm";
-import { opmlImports } from "@kyomi/db";
+import { opmlImports } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { Conflict } from "@shared/effect/errors";
 import { assertOpmlSourceAdmission } from "../parse";

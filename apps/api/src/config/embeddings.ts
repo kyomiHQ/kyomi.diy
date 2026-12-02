@@ -1,4 +1,4 @@
-import { embeddingModelInfo, type EmbeddingClassifierConfig } from "@kyomi/ingest";
+import { embeddingModelInfo, type EmbeddingClassifierConfig } from "@pages/ingest";
 
 /** Shared local encoder settings for refresh, extraction, training, and backfill. */
 export function embeddingClassifierConfig(): EmbeddingClassifierConfig {

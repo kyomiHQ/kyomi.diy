@@ -3,13 +3,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
 import { Article } from "@modules/reader/components/article";
-import type { ArticleDetailDto, ReaderContentDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto, ReaderContentDto } from "@pages/reader/schemas";
 
 vi.mock("@modules/articles/components/source", () => ({
   Source: ({ feedTitle }: { feedTitle: string }) => <div>{feedTitle}</div>,
 }));
 
-vi.mock("@kyomi/reader/web", () => ({
+vi.mock("@pages/reader/web", () => ({
   hasReaderContentBody: () => true,
   ReaderContent: () => <div>Reader body</div>,
 }));

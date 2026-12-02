@@ -7,7 +7,7 @@ import {
 } from "../../../../../../../apps/web/node_modules/@tanstack/react-query";
 import { expect, test, vi } from "vitest";
 import { useTranslation } from "@modules/reader/hooks/use-translation";
-import { ToastProvider, toastManager } from "@kyomi/ui/components/toast";
+import { ToastProvider, toastManager } from "@pages/ui/components/toast";
 
 const { requestTranslation, getTranslation } = vi.hoisted(() => ({
   requestTranslation: vi.fn(),

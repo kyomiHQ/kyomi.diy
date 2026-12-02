@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
-import { compileArticleHtml } from "@kyomi/ingest/document";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
+import { compileArticleHtml } from "@pages/ingest/document";
 import {
   buildExtractedReaderViewFromDb,
   buildStoredReaderContent,
@@ -124,7 +124,7 @@ describe("buildExtractedReaderViewFromDb sanitizer-version trust", () => {
 
 describe("compiler hints on the read path", () => {
   const HINTED =
-    '<pre data-kyomi-lang="ts"><code>x</code></pre><p><a href="#kyomi-fn-1">1</a></p><p id="kyomi-fn-1">Note</p>';
+    '<pre data-pages-lang="ts"><code>x</code></pre><p><a href="#pages-fn-1">1</a></p><p id="pages-fn-1">Note</p>';
 
   function storedFeedInput(contentHtml: string, contentSanitizerVersion: string | null) {
     return {
@@ -145,10 +145,10 @@ describe("compiler hints on the read path", () => {
   }
 
   test("the full path strips hints unless the caller trusts them", () => {
-    expect(processArticleHtml(HINTED, { sanitizerVersion: null }).html).not.toContain("data-kyomi");
+    expect(processArticleHtml(HINTED, { sanitizerVersion: null }).html).not.toContain("data-pages");
     expect(
       processArticleHtml(HINTED, { sanitizerVersion: null, trustCompilerHints: true }).html,
-    ).toContain('data-kyomi-lang="ts"');
+    ).toContain('data-pages-lang="ts"');
   });
 
   test("the current-version fast path keeps hints", () => {
@@ -156,8 +156,8 @@ describe("compiler hints on the read path", () => {
       sanitizerVersion: ARTICLE_HTML_SANITIZER_VERSION,
     }).html;
 
-    expect(html).toContain('data-kyomi-lang="ts"');
-    expect(html).toContain('<a href="#kyomi-fn-1">1</a>');
+    expect(html).toContain('data-pages-lang="ts"');
+    expect(html).toContain('<a href="#pages-fn-1">1</a>');
   });
 
   test("stored reader content trusts hints only on rows stored at the current version", () => {
@@ -171,9 +171,9 @@ describe("compiler hints on the read path", () => {
     );
     const legacy = buildStoredReaderContent(storedFeedInput(compiled, null));
 
-    expect(current.contentHtml).toContain('data-kyomi-lang="ts"');
-    expect(current.contentHtml).toContain('data-kyomi-embed="youtube"');
-    expect(legacy.contentHtml).not.toContain("data-kyomi");
+    expect(current.contentHtml).toContain('data-pages-lang="ts"');
+    expect(current.contentHtml).toContain('data-pages-embed="youtube"');
+    expect(legacy.contentHtml).not.toContain("data-pages");
   });
 
   test("reads never run the compiler", () => {
@@ -184,7 +184,7 @@ describe("compiler hints on the read path", () => {
       ),
     );
 
-    expect(stored.contentHtml).not.toContain("data-kyomi-embed");
+    expect(stored.contentHtml).not.toContain("data-pages-embed");
     expect(stored.contentHtml).not.toContain("/a.png");
   });
 });

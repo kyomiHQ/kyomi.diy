@@ -7,7 +7,7 @@ import {
   selectCategories,
   DEFAULT_FEED_SELECTION_RULE,
   type CategoryScore,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { round3 } from "./classifier-eval-scoring";
 import {
   describeRule,

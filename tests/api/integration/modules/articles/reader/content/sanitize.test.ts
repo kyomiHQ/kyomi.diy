@@ -370,53 +370,53 @@ describe("articles.sanitize.content – policy v2", () => {
     expect(sanitized.match(/<audio/g)).toHaveLength(1);
   });
 
-  test("keeps only kyomi- ids and in-page links, including empty anchor targets", () => {
+  test("keeps only pages- ids and in-page links, including empty anchor targets", () => {
     const sanitized = sanitizeArticleHtml(
-      `<p>Claim<sup><a href="#kyomi-fn-1">1</a></sup> and <a href="#fn-1">raw fragment</a>.</p>
-       <h2 id="location">Raw id</h2><h2 id="kyomi-intro">Prefixed id</h2>
-       <p><a id="kyomi-fnref-1"></a>Target</p><p id="kyomi-Bad_Id">Upper case</p>`,
+      `<p>Claim<sup><a href="#pages-fn-1">1</a></sup> and <a href="#fn-1">raw fragment</a>.</p>
+       <h2 id="location">Raw id</h2><h2 id="pages-intro">Prefixed id</h2>
+       <p><a id="pages-fnref-1"></a>Target</p><p id="pages-Bad_Id">Upper case</p>`,
       { baseUrl },
     );
 
-    expect(sanitized).toContain('<a href="#kyomi-fn-1">1</a>');
+    expect(sanitized).toContain('<a href="#pages-fn-1">1</a>');
     expect(sanitized).toContain('<a href="https://example.com/posts/entry#fn-1">raw fragment</a>');
     expect(sanitized).toContain("<h2>Raw id</h2>");
-    expect(sanitized).toContain('<h2 id="kyomi-intro">Prefixed id</h2>');
-    expect(sanitized).toContain('<a id="kyomi-fnref-1"></a>Target');
+    expect(sanitized).toContain('<h2 id="pages-intro">Prefixed id</h2>');
+    expect(sanitized).toContain('<a id="pages-fnref-1"></a>Target');
     expect(sanitized).toContain("<p>Upper case</p>");
   });
 
   test("keeps well-formed compiler hints on their tags and drops forged or misplaced ones", () => {
     const sanitized = sanitizeArticleHtml(
-      `<pre data-kyomi-lang="ts" data-kyomi-filename="src/server.ts" data-kyomi-lines="2-3, 5"><code>a</code></pre>
-       <pre data-kyomi-lang="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;" data-kyomi-lines="all"><code>b</code></pre>
-       <figure data-kyomi-embed="youtube" data-kyomi-url="https://www.youtube.com/watch?v=abc"><a href="https://www.youtube.com/watch?v=abc">Video</a></figure>
-       <figure data-kyomi-embed="myspace" data-kyomi-url="javascript:alert(1)"><a href="https://example.org/">Post</a></figure>
-       <p data-kyomi-embed="youtube" data-kyomi-url="https://www.youtube.com/watch?v=abc">Misplaced</p>
-       <ul><li data-kyomi-checked="true">Done</li><li data-kyomi-checked="maybe">Unknown</li></ul>`,
+      `<pre data-pages-lang="ts" data-pages-filename="src/server.ts" data-pages-lines="2-3, 5"><code>a</code></pre>
+       <pre data-pages-lang="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;" data-pages-lines="all"><code>b</code></pre>
+       <figure data-pages-embed="youtube" data-pages-url="https://www.youtube.com/watch?v=abc"><a href="https://www.youtube.com/watch?v=abc">Video</a></figure>
+       <figure data-pages-embed="myspace" data-pages-url="javascript:alert(1)"><a href="https://example.org/">Post</a></figure>
+       <p data-pages-embed="youtube" data-pages-url="https://www.youtube.com/watch?v=abc">Misplaced</p>
+       <ul><li data-pages-checked="true">Done</li><li data-pages-checked="maybe">Unknown</li></ul>`,
       { baseUrl, trustCompilerHints: true },
     );
 
     expect(sanitized).toContain(
-      '<pre data-kyomi-lang="ts" data-kyomi-filename="src/server.ts" data-kyomi-lines="2-3, 5"><code>a</code></pre>',
+      '<pre data-pages-lang="ts" data-pages-filename="src/server.ts" data-pages-lines="2-3, 5"><code>a</code></pre>',
     );
     expect(sanitized).toContain("<pre><code>b</code></pre>");
     expect(sanitized).toContain(
-      '<figure data-kyomi-embed="youtube" data-kyomi-url="https://www.youtube.com/watch?v=abc">',
+      '<figure data-pages-embed="youtube" data-pages-url="https://www.youtube.com/watch?v=abc">',
     );
     expect(sanitized).toContain('<figure><a href="https://example.org/">Post</a></figure>');
     expect(sanitized).toContain("<p>Misplaced</p>");
-    expect(sanitized).toContain('<li data-kyomi-checked="true">Done</li><li>Unknown</li>');
+    expect(sanitized).toContain('<li data-pages-checked="true">Done</li><li>Unknown</li>');
   });
 
   test("drops every compiler hint from HTML that is not trusted compiler output", () => {
     const sanitized = sanitizeArticleHtml(
-      `<pre data-kyomi-lang="ts"><code>a</code></pre><figure data-kyomi-embed="youtube" data-kyomi-url="https://www.youtube.com/watch?v=abc"><a href="https://www.youtube.com/watch?v=abc">v</a></figure><kyomi-embed>forged</kyomi-embed>`,
+      `<pre data-pages-lang="ts"><code>a</code></pre><figure data-pages-embed="youtube" data-pages-url="https://www.youtube.com/watch?v=abc"><a href="https://www.youtube.com/watch?v=abc">v</a></figure><pages-embed>forged</pages-embed>`,
       { baseUrl },
     );
 
-    expect(sanitized).not.toContain("data-kyomi");
-    expect(sanitized).not.toContain("kyomi-embed");
+    expect(sanitized).not.toContain("data-pages");
+    expect(sanitized).not.toContain("pages-embed");
     expect(sanitized).toContain("forged");
   });
 
@@ -471,7 +471,7 @@ describe("articles.sanitize.content – hostile metadata", () => {
   });
 
   describe("a body of thousands of siblings that carry ids", () => {
-    // The compiler keeps these anchors (rewritten to `kyomi-aN`), and the leading heading sits in
+    // The compiler keeps these anchors (rewritten to `pages-aN`), and the leading heading sits in
     // front of them, so every read of the article asks for its first meaningful child.
     const anchors = (count: number) =>
       Array.from({ length: count }, (_, index) => `<a id="a${index}"></a>`).join("");

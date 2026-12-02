@@ -1,9 +1,9 @@
 "use client";
 
 import type { CSSProperties, SyntheticEvent } from "react";
-import { ArrowShareRightIcon, BookmarkFilledIcon, BookmarkIcon } from "@kyomi/ui/icons/blode";
-import { Toolbar as ToolbarRoot, ToolbarGroup } from "@kyomi/ui/components/toolbar";
-import { cn } from "@kyomi/ui/lib/utils";
+import { ArrowShareRightIcon, BookmarkFilledIcon, BookmarkIcon } from "@pages/ui/icons/blode";
+import { Toolbar as ToolbarRoot, ToolbarGroup } from "@pages/ui/components/toolbar";
+import { cn } from "@pages/ui/lib/utils";
 import type { AnchoredToolbarAction, ToolbarSide } from "@modules/articles/lib/types";
 import { ItemToolbarButton, type ItemToolbarCorners } from "./button";
 import { ItemToolbarMenu } from "./menu";

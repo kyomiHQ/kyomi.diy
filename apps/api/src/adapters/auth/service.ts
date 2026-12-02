@@ -58,7 +58,7 @@ function toAuthError(cause: unknown): PublicError {
  * emails are sent in the background on a fiber set owned by the layer, so closing the runtime
  * interrupts deliveries still in flight instead of leaving them detached.
  */
-export class Auth extends Context.Service<Auth, AuthShape>()("kyomi/Auth") {
+export class Auth extends Context.Service<Auth, AuthShape>()("pages/Auth") {
   static readonly layer = Layer.effect(
     Auth,
     Effect.gen(function* () {

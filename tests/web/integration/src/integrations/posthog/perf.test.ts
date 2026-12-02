@@ -39,7 +39,7 @@ describe("startPagePerfReporting", () => {
   }
 
   test("sends one event with the vitals, marks and cache outcome when the page is hidden", async () => {
-    performance.mark("kyomi:hydrate-start");
+    performance.mark("pages:hydrate-start");
     await start();
     mocks.callbacks.TTFB!({ name: "TTFB", value: 120.4 });
     mocks.callbacks.LCP!({ name: "LCP", value: 1800.6 });

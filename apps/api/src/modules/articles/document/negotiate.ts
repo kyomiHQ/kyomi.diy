@@ -1,5 +1,5 @@
 /** Request header carrying the highest KDM document version the client renders. */
-export const DOCUMENT_VERSION_HEADER = "x-kyomi-document-version";
+export const DOCUMENT_VERSION_HEADER = "x-pages-document-version";
 
 /**
  * The highest document version the client declared, or 0 when it did not opt in. Anything

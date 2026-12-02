@@ -1,4 +1,4 @@
-# kyomi
+# Pages
 
 a personal reading inbox for RSS.
 
@@ -23,13 +23,15 @@ product code lives inside its owning app or package. runtime code shared across 
 
 ## releases
 
+The repository and product rename is documented in [docs/pages-rename.md](docs/pages-rename.md).
+
 Release versions and publication steps are documented in [docs/releasing.md](docs/releasing.md).
 
 ## setup
 
 ```sh
-git clone https://github.com/kyomiHQ/kyomi.diy.git
-cd kyomi.diy
+git clone https://github.com/mthdOS/pages.git
+cd pages
 bun install
 bun run bootstrap
 ```

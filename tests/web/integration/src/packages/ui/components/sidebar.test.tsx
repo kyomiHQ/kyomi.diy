@@ -6,7 +6,7 @@ import {
   SidebarContext,
   SidebarMenuButton,
   type SidebarContextProps,
-} from "@kyomi/ui/components/sidebar";
+} from "@pages/ui/components/sidebar";
 
 const sidebarContext: SidebarContextProps = {
   state: "expanded",

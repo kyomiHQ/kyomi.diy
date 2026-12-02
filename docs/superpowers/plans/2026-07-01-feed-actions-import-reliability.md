@@ -6,14 +6,14 @@
 
 **Architecture:** Keep UI behavior thin and push durable state into the article API and database. OPML import should reuse the existing feed-subscription refresh enqueue path instead of inventing a second refresh path. Feed refresh should fail loudly on unexpected HTML at ingestion time so the UI shows a refresh problem instead of a clean empty feed.
 
-**Tech Stack:** Bun, Elysia, Drizzle/Postgres, TanStack React Start server functions, React 19, Vitest, Bun test, Base UI via `@kyomi/ui`, `@kyomi/worker` feed ingestion.
+**Tech Stack:** Bun, Elysia, Drizzle/Postgres, TanStack React Start server functions, React 19, Vitest, Bun test, Base UI via `@pages/ui`, `@pages/worker` feed ingestion.
 
 ## Global Constraints
 
 - Do not edit this plan while executing it; advance checkbox status only.
 - Preserve the app shell sidebar position and existing inbox layout behavior.
-- Prefer existing Kyomi module boundaries and concrete imports; avoid feeds/inbox/sidebar barrel cycles.
-- Use `@kyomi/ui` primitives for dialogs, fields, forms, buttons, and toasts.
+- Prefer existing Pages module boundaries and concrete imports; avoid feeds/inbox/sidebar barrel cycles.
+- Use `@pages/ui` primitives for dialogs, fields, forms, buttons, and toasts.
 - Use Tailwind utility classes for small frontend styling changes.
 - Keep `apps/api/src/modules/feeds/routes.ts` thin; feed refresh enqueue remains under `apps/api/src/modules/feeds/refresh/`.
 - Normal app runtime/setup must not require Poetry or catalog sync.
@@ -675,7 +675,7 @@ Create `apps/api/src/modules/articles/write/reports.ts`:
 
 ```ts
 import type { db } from "@adapters/db/client";
-import { articleClips, articleReports, feedItems, feedSubscriptions, feeds } from "@kyomi/db";
+import { articleClips, articleReports, feedItems, feedSubscriptions, feeds } from "@pages/db";
 import { and, eq } from "drizzle-orm";
 import { AppError } from "@shared/errors/app";
 import type { BrokenArticleReportBody } from "../types";
@@ -944,7 +944,7 @@ Create `apps/web/src/modules/feeds/components/item/broken-article-report-dialog.
 "use client";
 
 import { useState } from "react";
-import { Button } from "@kyomi/ui/button";
+import { Button } from "@pages/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -954,11 +954,11 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
-} from "@kyomi/ui/dialog";
-import { Field } from "@kyomi/ui/field";
-import { Form } from "@kyomi/ui/form";
-import { Textarea } from "@kyomi/ui/textarea";
-import { toastManager } from "@kyomi/ui/toast";
+} from "@pages/ui/dialog";
+import { Field } from "@pages/ui/field";
+import { Form } from "@pages/ui/form";
+import { Textarea } from "@pages/ui/textarea";
+import { toastManager } from "@pages/ui/toast";
 import { reportBrokenArticle, type InboxItem } from "@modules/inbox/services/api";
 
 export function BrokenArticleReportDialog({

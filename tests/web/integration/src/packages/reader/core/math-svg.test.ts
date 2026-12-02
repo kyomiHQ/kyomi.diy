@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { isSafeMathSvg } from "@kyomi/reader/document/math-svg";
+import { isSafeMathSvg } from "@pages/reader/document/math-svg";
 
 const SVG = (attributes: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="2ex" height="1ex"${attributes}><path d="M0 0"/></svg>`;

@@ -1,6 +1,6 @@
 /**
  * Lightweight reader timing, used to compare the DOM WebView reader with the native renderer.
- * Enabled in dev builds, or in any build with `EXPO_PUBLIC_KYOMI_READER_METRICS=1`.
+ * Enabled in dev builds, or in any build with `EXPO_PUBLIC_PAGES_READER_METRICS=1`.
  * Output: one `[reader-metrics]` console line per article open. See `apps/mobile/README.md`.
  */
 export type ReaderRenderer = "dom" | "native";
@@ -12,7 +12,7 @@ export type ReaderTrace = {
 
 export const READER_METRICS_ENABLED =
   (typeof __DEV__ !== "undefined" && __DEV__) ||
-  process.env.EXPO_PUBLIC_KYOMI_READER_METRICS === "1";
+  process.env.EXPO_PUBLIC_PAGES_READER_METRICS === "1";
 
 type HermesInternal = { getInstrumentedStats?: () => Record<string, unknown> };
 

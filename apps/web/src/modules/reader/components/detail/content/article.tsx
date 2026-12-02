@@ -1,12 +1,12 @@
 "use client";
 
-import { ChevronLeftIcon } from "@kyomi/ui/icons/blode";
-import { Button } from "@kyomi/ui/components/button";
+import { ChevronLeftIcon } from "@pages/ui/icons/blode";
+import { Button } from "@pages/ui/components/button";
 import type {
   ArticleDetailDto,
   InboxDensityDto,
   InboxTimestampDisplayDto,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 import { Article } from "../../article";
 
 export function ArticleContent({

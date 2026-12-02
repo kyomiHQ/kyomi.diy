@@ -6,7 +6,7 @@ export { DotGridIcon, type DotGridIconProps } from "./dot-grid";
 export { FilterIcon, type FilterIconProps } from "./filter";
 export { GoogleIcon, type GoogleIconProps } from "./google";
 export { InboxIcon, type InboxIconProps } from "./inbox";
-export { KyomiIcon, type KyomiIconProps } from "./kyomi";
+export { PagesIcon, type PagesIconProps } from "./pages";
 export { MoreIcon, type MoreIconProps } from "./more";
 export { RecentsIcon, type RecentsIconProps } from "./recents";
 export { RssIcon, type RssIconProps } from "./rss";

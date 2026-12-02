@@ -48,7 +48,7 @@ const readerContentCommonProperties = {
 const readerDocumentBodySchema = t.Object({
   ...readerContentCommonProperties,
   bodyKind: t.Literal("document"),
-  /** Kyomi Document Model JSON; the shape is `readerDocumentSchema` in `@kyomi/reader/document`. */
+  /** Pages Document Model JSON; the shape is `readerDocumentSchema` in `@pages/reader/document`. */
   document: t.Record(t.String(), t.Unknown()),
   documentVersion: t.Integer(),
   compilerVersion: t.String(),

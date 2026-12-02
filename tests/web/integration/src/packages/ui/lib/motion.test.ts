@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { SPRING_DURATIONS, springTransition } from "@kyomi/ui/lib/motion";
+import { SPRING_DURATIONS, springTransition } from "@pages/ui/lib/motion";
 
 describe("springTransition", () => {
   test("returns a bounce-free spring for each named duration", () => {

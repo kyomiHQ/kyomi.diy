@@ -1,5 +1,5 @@
 {
-  "description": "Article translation provider eval. Article bodies stay in the local database; this file holds only feed_items ids, drawn one per feed and stratified by HTML shape (seed kyomi-eval-1).",
+  "description": "Article translation provider eval. Article bodies stay in the local database; this file holds only feed_items ids, drawn one per feed and stratified by HTML shape (seed pages-eval-1).",
   "languages": ["ja", "es", "de", "zh-Hans"],
   "articles": [
     { "id": "46168859-5fe5-5ccf-968d-c6e7bc2300be", "stratum": "code" },

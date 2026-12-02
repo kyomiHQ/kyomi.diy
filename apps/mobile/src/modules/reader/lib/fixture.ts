@@ -1,13 +1,13 @@
-import type { ArticleDetailDto } from "@kyomi/reader/schemas/article";
+import type { ArticleDetailDto } from "@pages/reader/schemas/article";
 
 type ReaderBody = ArticleDetailDto["reader"]["selected"];
 
 /**
- * Long-article fixture for on-device comparison. Set `EXPO_PUBLIC_KYOMI_READER_FIXTURE=long` and the
+ * Long-article fixture for on-device comparison. Set `EXPO_PUBLIC_PAGES_READER_FIXTURE=long` and the
  * reader shows this article, as HTML for the DOM path and as KDM for the native path, so both render
  * identical content. Block mix mirrors a long-form essay: prose, headings, lists, a table, code.
  */
-export const READER_FIXTURE_ENABLED = process.env.EXPO_PUBLIC_KYOMI_READER_FIXTURE === "long";
+export const READER_FIXTURE_ENABLED = process.env.EXPO_PUBLIC_PAGES_READER_FIXTURE === "long";
 
 const SENTENCE =
   "The quick brown fox jumps over the lazy dog while the reader scrolls steadily through a very long article. ";

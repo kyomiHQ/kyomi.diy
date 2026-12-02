@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { render, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import { RenderHtml } from "@kyomi/reader/web";
+import { RenderHtml } from "@pages/reader/web";
 
-/** HTML as the ingest compiler stores it: absolute URLs, `kyomi-` anchors, `data-kyomi-*` hints. */
+/** HTML as the ingest compiler stores it: absolute URLs, `pages-` anchors, `data-pages-*` hints. */
 describe("RenderHtml with compiled article HTML", () => {
   test("keeps image dimensions so the browser reserves space before load", () => {
     const { container } = render(
@@ -34,7 +34,7 @@ describe("RenderHtml with compiled article HTML", () => {
 
   test("routes every image request, including srcset candidates and posters, through the transport", () => {
     const transformImageUrl = vi.fn(
-      (url: string) => `https://app.kyomi.test/api/reader-image?url=${encodeURIComponent(url)}`,
+      (url: string) => `https://app.pages.test/api/reader-image?url=${encodeURIComponent(url)}`,
     );
     const { container } = render(
       <RenderHtml
@@ -45,7 +45,7 @@ describe("RenderHtml with compiled article HTML", () => {
       />,
     );
     const proxied = (path: string) =>
-      `https://app.kyomi.test/api/reader-image?url=${encodeURIComponent(`https://publisher.example${path}`)}`;
+      `https://app.pages.test/api/reader-image?url=${encodeURIComponent(`https://publisher.example${path}`)}`;
 
     expect(container.querySelector("source")?.getAttribute("srcset")).toBe(
       `${proxied("/a.webp")} 1x, ${proxied("/a@2x.webp")} 2x`,
@@ -76,20 +76,20 @@ describe("RenderHtml with compiled article HTML", () => {
   test("keeps compiler anchors as in-page links", () => {
     const { container } = render(
       <RenderHtml
-        html='<p>Claim<sup><a href="#kyomi-fn-1">1</a></sup></p><ol><li id="kyomi-fn-1">Note</li></ol>'
+        html='<p>Claim<sup><a href="#pages-fn-1">1</a></sup></p><ol><li id="pages-fn-1">Note</li></ol>'
         baseUrl="https://example.com/p"
       />,
     );
 
-    expect(container.querySelector("sup a")?.getAttribute("href")).toBe("#kyomi-fn-1");
-    expect(container.querySelector("#kyomi-fn-1")?.textContent).toBe("Note");
+    expect(container.querySelector("sup a")?.getAttribute("href")).toBe("#pages-fn-1");
+    expect(container.querySelector("#pages-fn-1")?.textContent).toBe("Note");
   });
 
   test("labels code blocks from the compiler's language and filename hints", async () => {
     const { container } = render(
       <RenderHtml
-        html={`<pre data-kyomi-lang="ts" data-kyomi-filename="src/server.ts"><code>const port: number = 3000;</code></pre>
-          <pre data-kyomi-lang="Bash"><code class="language-python">echo hi</code></pre>`}
+        html={`<pre data-pages-lang="ts" data-pages-filename="src/server.ts"><code>const port: number = 3000;</code></pre>
+          <pre data-pages-lang="Bash"><code class="language-python">echo hi</code></pre>`}
         baseUrl="https://example.com/p"
       />,
     );

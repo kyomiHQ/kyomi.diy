@@ -1,19 +1,19 @@
-import { NATIVE_DOCUMENT_VERSION, isSupportedDocumentVersion } from "@kyomi/reader/native";
-import { readerDocumentSchema, type ReaderDocument } from "@kyomi/reader/document";
-import type { ReaderContent } from "@kyomi/reader";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas/article";
+import { NATIVE_DOCUMENT_VERSION, isSupportedDocumentVersion } from "@pages/reader/native";
+import { readerDocumentSchema, type ReaderDocument } from "@pages/reader/document";
+import type { ReaderContent } from "@pages/reader";
+import type { ArticleDetailDto } from "@pages/reader/schemas/article";
 
 /**
  * Native KDM reader flag. Build-time (`EXPO_PUBLIC_*`), so the reader never flips renderers mid-session.
  * On by default on iOS, where the native reader measured 0 hitches against the DOM reader's 5 on a
- * long article. Set `EXPO_PUBLIC_KYOMI_NATIVE_READER=0` to fall back to the DOM WebView reader.
+ * long article. Set `EXPO_PUBLIC_PAGES_NATIVE_READER=0` to fall back to the DOM WebView reader.
  * Other platforms stay on DOM until they are measured.
  */
 export const NATIVE_READER_ENABLED =
-  process.env.EXPO_OS === "ios" && process.env.EXPO_PUBLIC_KYOMI_NATIVE_READER !== "0";
+  process.env.EXPO_OS === "ios" && process.env.EXPO_PUBLIC_PAGES_NATIVE_READER !== "0";
 
 /** Approved API contract: the highest KDM version this client renders; absent or 0 means no document. */
-export const READER_DOCUMENT_VERSION_HEADER = "X-Kyomi-Document-Version";
+export const READER_DOCUMENT_VERSION_HEADER = "X-Pages-Document-Version";
 
 /** Headers that tell the API which document versions this client can render. */
 export function readerDocumentHeaders(enabled = NATIVE_READER_ENABLED): Record<string, string> {

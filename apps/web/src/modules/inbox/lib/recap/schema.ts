@@ -1,4 +1,4 @@
-import { articleListItemSchema } from "@kyomi/reader/schemas";
+import { articleListItemSchema } from "@pages/reader/schemas";
 import { z } from "zod";
 
 const inboxRecapFolderSchema = z.object({

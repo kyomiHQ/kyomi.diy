@@ -11,7 +11,7 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useState } from "react";
 import { useColorScheme } from "react-native";
-import { AppleIcon, GoogleIcon, KyomiIcon } from "@/components/icons";
+import { AppleIcon, GoogleIcon, PagesIcon } from "@/components/icons";
 import { FONT_STYLES } from "@/theme/fonts";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
 import { EmailSheet } from "@modules/auth/email/screen";
@@ -36,7 +36,7 @@ export function InitScreen() {
         <Spacer modifiers={[weight(1)]} />
 
         <RNHostView matchContents>
-          <KyomiIcon size={64} />
+          <PagesIcon size={64} />
         </RNHostView>
 
         <Text color={theme.foreground} style={{ ...FONT_STYLES.hero, textAlign: "center" }}>

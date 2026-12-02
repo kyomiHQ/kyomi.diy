@@ -122,7 +122,7 @@ describe("logging out", () => {
     expect(recentIds()).toEqual([]);
     expect(readReaderPosition("a1")).toBeUndefined();
     expect(
-      [...localStorage.raw.keys()].filter((key) => !key.startsWith("kyomi:appearance:")),
+      [...localStorage.raw.keys()].filter((key) => !key.startsWith("pages:appearance:")),
     ).toEqual([]);
   });
 

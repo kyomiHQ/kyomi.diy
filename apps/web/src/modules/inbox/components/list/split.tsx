@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@kyomi/ui/components/button";
-import { cn } from "@kyomi/ui/lib/utils";
+import { Button } from "@pages/ui/components/button";
+import { cn } from "@pages/ui/lib/utils";
 import type { ComponentProps } from "react";
 
 /**

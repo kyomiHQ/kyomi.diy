@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@kyomi/ui/components/button";
+import { Button } from "@pages/ui/components/button";
 import {
   Dialog,
   DialogDescription,
@@ -9,9 +9,9 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
-} from "@kyomi/ui/components/dialog";
-import { Form } from "@kyomi/ui/components/form";
-import { ScrollAreaPrimitive, ScrollBar } from "@kyomi/ui/components/scroll-area";
+} from "@pages/ui/components/dialog";
+import { Form } from "@pages/ui/components/form";
+import { ScrollAreaPrimitive, ScrollBar } from "@pages/ui/components/scroll-area";
 
 /** The feedback composer, opened from the sidebar's feedback button. */
 export function FeedbackDialog({

@@ -4,7 +4,7 @@ import { createContext, createElement, use, useMemo, type ReactNode } from "reac
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@integrations/better-auth/provider";
 import { INBOX_PREFERENCES_STORAGE_KEY } from "@lib/shell/keys";
-import type { InboxPreferencesDto } from "@kyomi/reader/schemas";
+import type { InboxPreferencesDto } from "@pages/reader/schemas";
 import { usePreferences } from "@modules/preferences/hooks/use-preferences";
 import { writeInboxArticleOpenBehaviorCookie } from "../lib/layout/persistence";
 import {

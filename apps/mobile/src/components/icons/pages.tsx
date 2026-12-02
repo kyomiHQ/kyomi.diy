@@ -1,11 +1,11 @@
 import { mobileColors } from "@/theme/colors";
 import Svg, { Path, type SvgProps } from "react-native-svg";
 
-export type KyomiIconProps = Omit<SvgProps, "width" | "height"> & {
+export type PagesIconProps = Omit<SvgProps, "width" | "height"> & {
   size?: number;
 };
 
-export function KyomiIcon({ size = 24, fill = mobileColors.matcha, ...props }: KyomiIconProps) {
+export function PagesIcon({ size = 24, fill = mobileColors.matcha, ...props }: PagesIconProps) {
   return (
     <Svg
       accessibilityElementsHidden

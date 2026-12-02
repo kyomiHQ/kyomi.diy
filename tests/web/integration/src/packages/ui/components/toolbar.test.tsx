@@ -2,7 +2,7 @@
 
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { Toolbar, ToolbarSeparator, toolbarVariants } from "@kyomi/ui/components/toolbar";
+import { Toolbar, ToolbarSeparator, toolbarVariants } from "@pages/ui/components/toolbar";
 
 describe("Toolbar", () => {
   test("offers surface, ghost, and pill variants", () => {

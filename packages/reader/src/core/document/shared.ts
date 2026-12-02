@@ -6,7 +6,7 @@ export const httpUrlSchema = z.url({ protocol: /^https?$/ });
 /** Same-document link target produced by the compiler (footnotes, headings). */
 export const fragmentHrefSchema = z.string().regex(/^#[a-z0-9][a-z0-9-]{0,63}$/);
 
-/** Compiler-assigned anchor. Renderers prefix it (e.g. `kyomi-`) to avoid DOM clobbering. */
+/** Compiler-assigned anchor. Renderers prefix it (e.g. `pages-`) to avoid DOM clobbering. */
 export const anchorSchema = z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/);
 
 /** Renderers interpolate colours into `style`, so only plain hex is accepted. */

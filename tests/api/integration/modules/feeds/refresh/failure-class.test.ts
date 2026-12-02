@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { runFeedRefresh } from "@kyomi/ingest";
+import { runFeedRefresh } from "@pages/ingest";
 
 /**
- * Exercises the framework-free refresh service in `@kyomi/ingest`, which fetches through the
+ * Exercises the framework-free refresh service in `@pages/ingest`, which fetches through the
  * global `fetch` by design, so these tests patch it. The job classifier tests live with
  * `app/jobs/classify.test.ts` and need no patching.
  */

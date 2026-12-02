@@ -2,19 +2,19 @@ import { describe, expect, test } from "bun:test";
 import { runPass } from "./run-pass";
 
 describe("compiler pass: strip-reserved", () => {
-  test("removes data-kyomi-* attributes from every source element", () => {
+  test("removes data-pages-* attributes from every source element", () => {
     const { html } = runPass(
       "strip-reserved",
-      `<figure data-kyomi-embed="youtube" data-kyomi-url="https://evil.example/" class="wp"><pre data-KYOMI-lang="ts" data-lang="ts"><code>x</code></pre></figure>`,
+      `<figure data-pages-embed="youtube" data-pages-url="https://evil.example/" class="wp"><pre data-PAGES-lang="ts" data-lang="ts"><code>x</code></pre></figure>`,
     );
 
     expect(html).toBe('<figure class="wp"><pre data-lang="ts"><code>x</code></pre></figure>');
   });
 
-  test("unwraps kyomi-* elements and keeps their content", () => {
+  test("unwraps pages-* elements and keeps their content", () => {
     const { html } = runPass(
       "strip-reserved",
-      `<p>Before <kyomi-embed data-kyomi-url="https://evil.example/">forged <b>text</b></kyomi-embed> after</p>`,
+      `<p>Before <pages-embed data-pages-url="https://evil.example/">forged <b>text</b></pages-embed> after</p>`,
     );
 
     expect(html).toBe("<p>Before forged <b>text</b> after</p>");

@@ -9,7 +9,7 @@ import type { InboxFilter } from "../../model";
 import { getTabBarOcclusionHeight } from "@ui/tab-bar/lib/styles";
 import { useTabBarMinimizeScroll } from "@ui/tab-bar/hooks/use-minimize";
 import { type ArticleScope, useArticles } from "@modules/inbox/hooks/use-articles";
-import type { ArticleListItemDto } from "@kyomi/reader/schemas/article";
+import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 import { useEmptyPage } from "@modules/inbox/hooks/use-empty-page";
 import { usePullToRefresh } from "@modules/inbox/hooks/use-pull-to-refresh";
 import { prefetchReaderArticle } from "@modules/articles/lib/requests";

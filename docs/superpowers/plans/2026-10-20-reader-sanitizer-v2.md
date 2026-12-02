@@ -65,14 +65,14 @@ text today. neosanitize has no hooks, so dropping with content needs a DOM pre-p
 1. **Compile at write time; apply only the policy when reading.** A new `compileArticleHtml(raw, { baseUrl })` runs
    the ingest passes once. The read path and the browser keep running only the policy and
    normalization (`sanitizeStoredArticleHtml`). The ingest passes must not run on stored HTML,
-   because pass 2 would strip the compiler's own `data-kyomi-*` hints.
+   because pass 2 would strip the compiler's own `data-pages-*` hints.
 2. **Reserved-attribute invariant.** v1 output cannot contain `data-*` attributes, and every v2
-   write goes through `compileArticleHtml`, which strips incoming `data-kyomi-*` first. So any
-   `data-kyomi-*` in stored HTML was produced by the compiler. Renderers still revalidate URLs
+   write goes through `compileArticleHtml`, which strips incoming `data-pages-*` first. So any
+   `data-pages-*` in stored HTML was produced by the compiler. Renderers still revalidate URLs
    from these attributes.
 3. **Owner.** `compileArticleHtml` and its passes live in `packages/worker/src/document/` and are
-   exported as `@kyomi/worker/document` (Node-only, adds `linkedom`). The policy stays in
-   `@kyomi/worker/sanitization`, which stays browser-safe.
+   exported as `@pages/worker/document` (Node-only, adds `linkedom`). The policy stays in
+   `@pages/worker/sanitization`, which stays browser-safe.
 4. **Retain raw source now (decision 8).** Without it, v2 and Phase 1 only help new articles,
    because v1 output has already lost the content. Raw source goes in a `content_raw` column with
    `lz4` compression and is never serialized to clients.
@@ -99,10 +99,10 @@ per-tag lists, which neosanitize supports.
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Tags added          | `b i u s del ins kbd samp var small cite q time dl dt dd caption tfoot picture source video audio aside footer ruby rt rp bdi wbr`                                                                                                     |
 | MathML added        | `mtable mtr mtd msubsup munderover mroot mspace mstyle mpadded menclose mmultiscripts mprescripts mphantom`; `annotation-xml` and `maction` stay excluded                                                                              |
-| Global attributes   | `lang dir`, plus `id` (pass 3 rewrites every id to `kyomi-<slug>`)                                                                                                                                                                     |
+| Global attributes   | `lang dir`, plus `id` (pass 3 rewrites every id to `pages-<slug>`)                                                                                                                                                                     |
 | Per-tag attributes  | `img: srcset sizes`; `source: srcset sizes media type src`; `ol: start reversed`; `li: value`; `time del ins: datetime`; `video: src poster controls preload playsinline width height`; `audio: src controls preload`; `details: open` |
-| Compiler attributes | `pre: data-kyomi-lang data-kyomi-filename data-kyomi-lines`; `figure: data-kyomi-embed data-kyomi-url`; `li: data-kyomi-checked`                                                                                                       |
-| URL rules           | `href` accepts `http(s)` or `#kyomi-[a-z0-9-]{1,64}`. Each `srcset` candidate must be `http(s)`, and at most 8 are kept. `poster` and `source[src]` must be `http(s)`                                                                  |
+| Compiler attributes | `pre: data-pages-lang data-pages-filename data-pages-lines`; `figure: data-pages-embed data-pages-url`; `li: data-pages-checked`                                                                                                       |
+| URL rules           | `href` accepts `http(s)` or `#pages-[a-z0-9-]{1,64}`. Each `srcset` candidate must be `http(s)`, and at most 8 are kept. `poster` and `source[src]` must be `http(s)`                                                                  |
 | Forced values       | `video`/`audio`: `controls` set, `preload="none"`, never `autoplay`, `loop`, or `muted`                                                                                                                                                |
 
 ## Passes Implemented in Phase 0
@@ -113,11 +113,11 @@ hints) is deferred: with raw source retained, Phase 1 can derive it, and Phase 0
 
 | #   | Pass                 | Phase 0 scope                                                                                                                                                                                                                                                                                                                                             |
 | --- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2   | `strip-reserved`     | Remove incoming `data-kyomi-*` attributes and `kyomi-*` elements.                                                                                                                                                                                                                                                                                         |
-| 3   | `resolve-urls`       | Absolutize `href src srcset poster` on `a img source video audio`. Rewrite ids to `kyomi-<slug>`, deduplicated, and rewrite matching `#id` hrefs. Drop fragment links whose target does not exist.                                                                                                                                                        |
+| 2   | `strip-reserved`     | Remove incoming `data-pages-*` attributes and `pages-*` elements.                                                                                                                                                                                                                                                                                         |
+| 3   | `resolve-urls`       | Absolutize `href src srcset poster` on `a img source video audio`. Rewrite ids to `pages-<slug>`, deduplicated, and rewrite matching `#id` hrefs. Drop fragment links whose target does not exist.                                                                                                                                                        |
 | 4   | `unlazy-media`       | Promote `data-src`, `data-srcset`, `data-lazy-src`, and `<noscript><img>` fallbacks when `src` is missing or a known placeholder.                                                                                                                                                                                                                         |
-| 5   | `recognize-embeds`   | Provider iframes (YouTube, Vimeo, Spotify, SoundCloud, CodePen, CodeSandbox, Loom, Figma) and provider blockquotes (X, Instagram, TikTok, Bluesky, Mastodon) become `<figure data-kyomi-embed="{provider}" data-kyomi-url="{canonical}"><a href="{canonical}">{title or URL}</a></figure>`. Unknown iframes are dropped and counted.                      |
-| 6   | `capture-code-hints` | Write `data-kyomi-lang` from `language-*`, `lang-*`, `highlight-source-*`, `brush:`, `data-lang`, and Prism or WordPress hints. Write `data-kyomi-filename` from a `title` or caption, and `data-kyomi-lines` from highlighted-line markers. Also write `data-kyomi-checked` (`true` or `false`) on task-list items before pass 8 drops their checkboxes. |
+| 5   | `recognize-embeds`   | Provider iframes (YouTube, Vimeo, Spotify, SoundCloud, CodePen, CodeSandbox, Loom, Figma) and provider blockquotes (X, Instagram, TikTok, Bluesky, Mastodon) become `<figure data-pages-embed="{provider}" data-pages-url="{canonical}"><a href="{canonical}">{title or URL}</a></figure>`. Unknown iframes are dropped and counted.                      |
+| 6   | `capture-code-hints` | Write `data-pages-lang` from `language-*`, `lang-*`, `highlight-source-*`, `brush:`, `data-lang`, and Prism or WordPress hints. Write `data-pages-filename` from a `title` or caption, and `data-pages-lines` from highlighted-line markers. Also write `data-pages-checked` (`true` or `false`) on task-list items before pass 8 drops their checkboxes. |
 | 8   | `strip-chrome`       | Enforce decision 6, then move `stripCarouselArtifacts` and `stripLeadingArticleMetadata` here from `content/sanitize.ts`.                                                                                                                                                                                                                                 |
 | 9   | `sanitize`           | Serialize, apply policy v2, re-parse, then `normalizeSanitizedArticleRoot`.                                                                                                                                                                                                                                                                               |
 
@@ -165,7 +165,7 @@ counts drops by tag in the shape of the document model's `droppedElements`.
 - `web/html/string-prep.ts`: stop stripping `width`/`height`.
 - `web/html/url-resolve.ts`: rewrite `srcset` candidates and `poster` through
   `transformImageUrl`, and drop any candidate that does not come back as `http(s)`.
-- `web/lib/code-block.tsx`: read `data-kyomi-lang` and `data-kyomi-filename` before class hints,
+- `web/lib/code-block.tsx`: read `data-pages-lang` and `data-pages-filename` before class hints,
   and show the filename in the chrome label.
 - `README.md`: note the v2 policy and the stored-vs-ingest split.
 
@@ -175,13 +175,13 @@ counts drops by tag in the shape of the document model's `droppedElements`.
 
 - **Images:** `img { height: auto }`, so `width`/`height` attributes give the browser an aspect
   ratio and reserve space before load.
-- **Inline elements:** `kbd` matches the `@kyomi/ui` Kbd component. `del`/`s` and `ins` get
+- **Inline elements:** `kbd` matches the `@pages/ui` Kbd component. `del`/`s` and `ins` get
   readable strike and underline colours. `q` gets locale quotes.
 - **Blocks:** `dl`/`dt`/`dd` use the paragraph rhythm. `caption` matches figure captions. `aside`
   gets the note treatment.
 - **Media:** `video` and `audio` use the image frame radius and the 1px pure-black / pure-white
   10% outline.
-- **Embed placeholder:** `figure[data-kyomi-embed]` reserves no fake aspect ratio; it is a link
+- **Embed placeholder:** `figure[data-pages-embed]` reserves no fake aspect ratio; it is a link
   until Phase 2.
 
 ## Implementation Steps
@@ -194,14 +194,14 @@ counts drops by tag in the shape of the document model's `droppedElements`.
 3. **Policy v2.** Done 2026-10-20. The policy is split into `article-policy.ts` (allowlists),
    `article-classes.ts`, `article-attributes.ts` (value rules, spec-style `srcset` parsing), and
    `article-html.ts`. Beyond the table above it also allows `footer` (pass 8 drops page
-   footers), keeps empty table cells and empty `kyomi-` anchor targets, drops media with no
+   footers), keeps empty table cells and empty `pages-` anchor targets, drops media with no
    valid source, and validates `align`, `scope`, `width`, `height`, and `type`. Both URL resolvers
-   (API `content/sanitize.ts`, reader `web/html/url-resolve.ts`) now leave `#kyomi-` links
+   (API `content/sanitize.ts`, reader `web/html/url-resolve.ts`) now leave `#pages-` links
    relative. Corpus: 78 → 112 of 176 checks, no regressions. Until passes 2–6 and 8 land, the
-   policy alone keeps forged `data-kyomi-*` values inert but does not remove well-formed ones, so
+   policy alone keeps forged `data-pages-*` values inert but does not remove well-formed ones, so
    ship steps 3–5 together.
 4. **Passes and compiler.** Done 2026-10-20 in `packages/worker/src/document/`, exported as
-   `@kyomi/worker/document` (`compileArticleHtml`, `ARTICLE_COMPILE_PASSES`, `parseArticleFragment`).
+   `@pages/worker/document` (`compileArticleHtml`, `ARTICLE_COMPILE_PASSES`, `parseArticleFragment`).
    Run order is strip-reserved, unlazy-media, resolve-urls, recognize-embeds, capture-code-hints,
    strip-chrome, sanitize: unlazy runs before resolve so promoted lazy URLs are resolved too.
    Tests are one file per pass under `tests/api/integration/modules/articles/reader/content/compile/`
@@ -233,7 +233,7 @@ counts drops by tag in the shape of the document model's `droppedElements`.
      now write the new columns.
 6. **Read path.** Done 2026-10-20.
    - Reads never run the compiler. They re-apply the policy, and on the full path they now also strip
-     `data-kyomi-*` and `kyomi-*` markup (`stripReservedArticleMarkup`, shared with pass 2) unless
+     `data-pages-*` and `pages-*` markup (`stripReservedArticleMarkup`, shared with pass 2) unless
      the caller passes `trustCompilerHints`. Pre-v2 clips stored raw client HTML in
      `content_html`, so without this, well-formed forged hints in old rows would have survived.
    - `buildStoredReaderContent` trusts hints only when the row's `contentSanitizerVersion` is current
@@ -249,13 +249,13 @@ counts drops by tag in the shape of the document model's `droppedElements`.
    - `url-resolve.ts` sends `img[src]`, every `srcset` candidate (on `img` and `picture > source`), and
      `video[poster]` through `transformImageUrl`; video and audio files are resolved only. A
      transformer returning `null` keeps the original URL; a non-http result drops it.
-   - `code-block.tsx` reads `data-kyomi-lang` before class hints and shows `data-kyomi-filename` in
+   - `code-block.tsx` reads `data-pages-lang` before class hints and shows `data-pages-filename` in
      the chrome (monospace, ellipsized; the aria-label keeps both filename and language).
      Highlighted lines are not rendered yet; that lands with Shiki (plan 0b).
    - `packages/ui/src/styles/reader.css` styles `kbd` (matches the `Kbd` primitive), `s`/`del`/`ins`,
      `q`, `small`, `rt`, definition lists, quote footers, asides, table `caption` and `tfoot`,
      publisher column `align`, tabular numbers in cells, task-list checkboxes drawn from
-     `data-kyomi-checked` (with CSS alt text for screen readers), `video`/`audio`, and wrapping
+     `data-pages-checked` (with CSS alt text for screen readers), `video`/`audio`, and wrapping
      embed links.
    - Fixed in passing: `:is(mark, .highlight)` painted GitHub, Jekyll, and Hugo `div.highlight` code
      wrappers with the highlighter colour; it is now `:is(mark, span.highlight)` in both stylesheets.
@@ -276,8 +276,8 @@ counts drops by tag in the shape of the document model's `droppedElements`.
 
 | Risk                          | Control                                                                                                    | Test                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Forged compiler hints         | Pass 2 strips incoming `data-kyomi-*`; renderers revalidate URLs                                           | Feed HTML carrying `data-kyomi-url="javascript:…"` and `<kyomi-embed>` |
-| DOM clobbering via `id`       | Every id is prefixed `kyomi-`; `name` is not allowed                                                       | `id="location"` and `id="__proto__"` fixtures                          |
+| Forged compiler hints         | Pass 2 strips incoming `data-pages-*`; renderers revalidate URLs                                           | Feed HTML carrying `data-pages-url="javascript:…"` and `<pages-embed>` |
+| DOM clobbering via `id`       | Every id is prefixed `pages-`; `name` is not allowed                                                       | `id="location"` and `id="__proto__"` fixtures                          |
 | Script URLs in new attributes | `srcset` is parsed per candidate; `poster`, `source[src]`, and `href` are checked against the scheme rules | `javascript:` and `data:text/html` in each attribute                   |
 | Autoplaying or tracking media | Forced `controls` and `preload="none"`; no `autoplay`                                                      | Fixture with `autoplay muted loop`                                     |
 | MathML script vectors         | `annotation-xml` and `maction` excluded                                                                    | MathML fixture with embedded HTML                                      |

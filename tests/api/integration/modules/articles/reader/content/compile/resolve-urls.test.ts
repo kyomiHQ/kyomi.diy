@@ -27,19 +27,19 @@ describe("compiler pass: resolve-urls", () => {
     expect(html).toBe('<a>x</a><a>mail</a><img alt="">');
   });
 
-  test("rewrites ids to unique kyomi- anchors and points in-page links at them", () => {
+  test("rewrites ids to unique pages- anchors and points in-page links at them", () => {
     const { html } = runPass(
       "resolve-urls",
       `<sup><a href="#fn:1">1</a></sup><a href="#S1.E1">eq</a><a href="https://example.com/posts/entry#fn:1">long form</a>
        <li id="fn:1">Note</li><table id="S1.E1"></table><h2 id="Fn-1">Clash</h2><h2 id="__proto__">Proto</h2>`,
     );
 
-    expect(html).toContain('<a href="#kyomi-fn-1">1</a>');
-    expect(html).toContain('<a href="#kyomi-s1-e1">eq</a>');
-    expect(html).toContain('<a href="#kyomi-fn-1">long form</a>');
-    expect(html).toContain('<li id="kyomi-fn-1">Note</li>');
-    expect(html).toContain('<h2 id="kyomi-fn-1-2">Clash</h2>');
-    expect(html).toContain('<h2 id="kyomi-proto">Proto</h2>');
+    expect(html).toContain('<a href="#pages-fn-1">1</a>');
+    expect(html).toContain('<a href="#pages-s1-e1">eq</a>');
+    expect(html).toContain('<a href="#pages-fn-1">long form</a>');
+    expect(html).toContain('<li id="pages-fn-1">Note</li>');
+    expect(html).toContain('<h2 id="pages-fn-1-2">Clash</h2>');
+    expect(html).toContain('<h2 id="pages-proto">Proto</h2>');
   });
 
   test("turns legacy a[name] targets into anchors and drops links to missing targets", () => {
@@ -48,14 +48,14 @@ describe("compiler pass: resolve-urls", () => {
       `<a href="#notes">Notes</a> <a href="#missing">Missing</a> <a name="notes"></a>`,
     );
 
-    expect(html).toBe('<a href="#kyomi-notes">Notes</a> <a>Missing</a> <a id="kyomi-notes"></a>');
+    expect(html).toBe('<a href="#pages-notes">Notes</a> <a>Missing</a> <a id="pages-notes"></a>');
   });
 
   test("keeps anchors within the 64-character limit", () => {
     const { html } = runPass("resolve-urls", `<h2 id="${"x".repeat(120)}">Long</h2>`);
     const id = html.match(/id="([^"]+)"/)?.[1] ?? "";
 
-    expect(id.startsWith("kyomi-x")).toBe(true);
+    expect(id.startsWith("pages-x")).toBe(true);
     expect(id.length).toBeLessThanOrEqual(64);
   });
 

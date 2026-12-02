@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import type { OpmlImportStatusDto } from "@kyomi/reader/schemas";
+import type { OpmlImportStatusDto } from "@pages/reader/schemas";
 import type { PlatformState } from "@hooks/use-platform";
 import { FollowSourcesDialog } from "@modules/feeds/components/follow/dialog.tsx";
 
@@ -55,7 +55,7 @@ vi.mock("@modules/feeds/lib/opml", () => ({
   pollOpmlImportStatus: mocks.pollOpmlImportStatus,
 }));
 
-vi.mock("@kyomi/ui/components/toast", () => ({
+vi.mock("@pages/ui/components/toast", () => ({
   anchoredToastManager: {
     add: mocks.anchoredToastAdd,
   },
@@ -164,17 +164,17 @@ describe("SourcesDialog OPML import", () => {
     delete (Element.prototype as { getAnimations?: unknown }).getAnimations;
   });
 
-  test("describes itself by an id outside the kyomi- namespace that article anchors use", () => {
+  test("describes itself by an id outside the pages- namespace that article anchors use", () => {
     renderDialog();
 
     const popup = screen.getByRole("dialog");
     const describedBy = popup.getAttribute("aria-describedby");
     const description = describedBy ? document.getElementById(describedBy) : null;
 
-    // The compiler turns a publisher's id="command-description" into kyomi-command-description, so a
+    // The compiler turns a publisher's id="command-description" into pages-command-description, so a
     // fixed id of that shape can be shadowed by an article's anchor.
     expect(description?.textContent).toContain("paste a feed URL");
-    expect(describedBy).not.toMatch(/^kyomi-/);
+    expect(describedBy).not.toMatch(/^pages-/);
   });
 
   test("shows the import button for OPML-looking URLs", () => {

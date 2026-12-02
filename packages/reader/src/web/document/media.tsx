@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@kyomi/ui/lib/utils";
+import { cn } from "@pages/ui/lib/utils";
 import type { ReaderBlock } from "../../core/document";
 import { keyedByContent } from "../../core/keys";
 import { normalizeSafeHttpUrl } from "../../core/url";

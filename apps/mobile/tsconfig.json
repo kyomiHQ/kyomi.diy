@@ -19,7 +19,7 @@
       "@hooks/*": ["./src/hooks/*"],
       "@lib/*": ["./src/lib/*"],
       "@ui/*": ["./src/components/ui/*"],
-      "@kyomi/ui/*": ["../../packages/ui/src/*"]
+      "@pages/ui/*": ["../../packages/ui/src/*"]
     }
   }
 }

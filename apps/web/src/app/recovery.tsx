@@ -2,8 +2,8 @@
 
 import { Link, useLocation, useRouteContext } from "@tanstack/react-router";
 import type { MouseEventHandler, ReactNode } from "react";
-import { Button } from "@kyomi/ui/components/button";
-import { Empty } from "@kyomi/ui/components/empty";
+import { Button } from "@pages/ui/components/button";
+import { Empty } from "@pages/ui/components/empty";
 import {
   getAuthRecoveryAction,
   getPathRecoveryAction,

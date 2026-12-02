@@ -110,7 +110,7 @@
       ]
     },
     {
-      "anchor": "kyomi-what-changed",
+      "anchor": "pages-what-changed",
       "type": "heading",
       "level": 2,
       "children": [
@@ -194,7 +194,7 @@
       "highlight": "shiki@4.5.0:github-light/github-dark styles=5 lines=1 hash=d73d01b2fdf94443"
     },
     {
-      "anchor": "kyomi-f1a2-link",
+      "anchor": "pages-f1a2-link",
       "type": "paragraph",
       "children": [
         {

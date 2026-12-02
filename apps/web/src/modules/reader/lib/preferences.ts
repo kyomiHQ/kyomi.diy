@@ -2,7 +2,7 @@ import type {
   ReaderContentWidthDto,
   ReaderDefaultModeDto,
   ReaderPreferencesDto,
-} from "@kyomi/reader/schemas";
+} from "@pages/reader/schemas";
 import { getUserPreferences, updateUserPreferences } from "@modules/preferences/lib/api";
 
 const MIN_FONT_SIZE_PX = 14;

@@ -77,7 +77,7 @@ describe("html island links", () => {
       "intent://scan/#Intent;scheme=zxing;end",
       "itms-services://?action=download-manifest",
       "tel:+15555550100",
-      "kyomi://settings",
+      "pages://settings",
     ]) {
       anchor.setAttribute("href", href);
       const event = page!.click(anchor);

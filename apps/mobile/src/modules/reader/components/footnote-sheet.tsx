@@ -1,6 +1,6 @@
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
-import type { ReaderFootnote, ReaderNativeContextValue } from "@kyomi/reader/native";
-import { Blocks, ReaderNativeProvider } from "@kyomi/reader/native";
+import type { ReaderFootnote, ReaderNativeContextValue } from "@pages/reader/native";
+import { Blocks, ReaderNativeProvider } from "@pages/reader/native";
 
 /** Native page sheet on iOS, full-screen modal on Android. Content reuses the reader's own block renderers. */
 export function FootnoteSheet({

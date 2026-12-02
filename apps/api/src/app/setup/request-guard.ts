@@ -35,7 +35,7 @@ function refusal(status: 411 | 413, code: string, message: string) {
  * browser. A body with no `Content-Length` (chunked) is refused too, because its size is not known
  * until it has been read; the clients in this repo send a length with every JSON body.
  */
-export const requestGuardPlugin = new Elysia({ name: "kyomi.request-guard" }).onRequest(
+export const requestGuardPlugin = new Elysia({ name: "pages.request-guard" }).onRequest(
   ({ request, set }) => {
     set.headers["x-content-type-options"] = "nosniff";
     if (!BODY_METHODS.has(request.method)) {
@@ -70,7 +70,7 @@ export const isLargeBodyRequest = (request: Request) =>
 export const largeBodyAuthPlugin = (
   authenticate: (request: Request, set: { headers: MutableResponseHeaders }) => Promise<unknown>,
 ) =>
-  new Elysia({ name: "kyomi.large-body-auth" }).onRequest(async ({ request, set }) => {
+  new Elysia({ name: "pages.large-body-auth" }).onRequest(async ({ request, set }) => {
     if (!isLargeBodyRequest(request)) {
       return;
     }

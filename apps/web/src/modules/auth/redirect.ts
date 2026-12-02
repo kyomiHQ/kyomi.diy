@@ -1,6 +1,6 @@
 export const DEFAULT_AUTH_RETURN_TO = "/inbox";
 
-const AUTH_RETURN_TO_ORIGIN = "https://kyomi.invalid";
+const AUTH_RETURN_TO_ORIGIN = "https://pages.invalid";
 
 type AuthSearch = {
   redirect?: string;

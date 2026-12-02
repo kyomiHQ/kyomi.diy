@@ -24,7 +24,7 @@ Verified via `ast-grep outline` + structural pattern search across
    `string | null`; web `total_count` absent on mobile; web snake_case API
    fields vs mobile's manual camelCase mapping; web discriminated-union
    `readerContentSchema` vs mobile importing the looser `ReaderContent` from
-   `@kyomi/reader`).
+   `@pages/reader`).
 
 2. **Mobile has no client-side email validation.** Web defines
    `isValidEmail` + `EMAIL_PATTERN` + `loginFormValidator` /
@@ -67,7 +67,7 @@ Verified via `ast-grep outline` + structural pattern search across
 
 | Commit                             | Scope                      | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ed605e0e`, `edf0d32b`, `1635d361` | **atoms import migration** | Moves every `packages/ui/src/*.tsx` → `src/atoms/*.tsx`, rewrites **all** imports `@kyomi/ui/{button,card,toast,…}` → `@kyomi/ui/atoms/{button,…}` across 159 files. Updates `packages/ui/package.json` exports map.                                                                                                                                                                                                                                                                                                     |
+| `ed605e0e`, `edf0d32b`, `1635d361` | **atoms import migration** | Moves every `packages/ui/src/*.tsx` → `src/atoms/*.tsx`, rewrites **all** imports `@pages/ui/{button,card,toast,…}` → `@pages/ui/atoms/{button,…}` across 159 files. Updates `packages/ui/package.json` exports map.                                                                                                                                                                                                                                                                                                     |
 | `fc726ef0`                         | **toast rewrite**          | Deletes `packages/ui/toast/index.tsx`, adds `packages/ui/src/atoms/toast/index.tsx` (Base UI toast + `use-toast-squircle.ts`).                                                                                                                                                                                                                                                                                                                                                                                           |
 | `05f9ca2d`                         | **auth enhancements**      | Adds Google OAuth + password-recovery: new API adapters `capabilities.ts` (`AUTH_CAPABILITIES_HEADER`, `getAuthCapabilities`), `password-reset-email.ts` (Resend); wraps auth routes with capabilities header; env additions `AUTH_EMAIL_FROM`/`RESEND_API_KEY`/`GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`; new web components `auth-card.tsx`, `password-field.tsx`, `forgot-password/`, `reset-password/`; schema.ts additions (`ForgotPasswordFormValues`/`ResetPasswordFormValidators`/`resetPasswordFormValidator`). |
 | `8c9fec1b`                         | auth UI polish             | password tooltip offsets                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -76,9 +76,9 @@ Verified via `ast-grep outline` + structural pattern search across
 
 - **Verdict: ❌ cannot merge as-is.** The atoms migration is a structural
   rewrite of `packages/ui`'s export surface that conflicts with every
-  `@kyomi/ui/*` import in the current HEAD. The auth enhancements
+  `@pages/ui/*` import in the current HEAD. The auth enhancements
   (Google sign-in, password recovery) are coupled to the atoms import
-  structure (new components import `@kyomi/ui/atoms/*`). However,
+  structure (new components import `@pages/ui/atoms/*`). However,
   **sub-components are cherry-pickable**: the API auth capabilities
   endpoint (`capabilities.ts`, `password-reset-email.ts`, env additions,
   routes.ts wrapper) is independent of the atoms migration and can be
@@ -152,7 +152,7 @@ packages/reader/
 
 - `zod@^4.3.6` added to `packages/reader` dependencies.
 - `apps/mobile/package.json` gains `zod@^4.3.6` as a direct dependency (for future schema validation use).
-- Resolution path: both web and mobile resolve `@kyomi/reader/schemas` via
+- Resolution path: both web and mobile resolve `@pages/reader/schemas` via
   the workspace `exports` map (`moduleResolution: "bundler"`). No tsconfig path
   alias needed — workspace symlinks + exports map handle subpath resolution.
 
@@ -167,17 +167,17 @@ import { isValidEmail } from "@modules/auth/schema";
 import { getUserSafeErrorMessage, readResponseErrorSummary } from "@lib/errors";
 
 // After
-import { articleDetailSchema } from "@kyomi/reader/schemas";
-import { isValidEmail } from "@kyomi/reader/schemas/auth";
-import { getUserSafeErrorMessage, readResponseErrorSummary } from "@kyomi/reader/lib/errors";
+import { articleDetailSchema } from "@pages/reader/schemas";
+import { isValidEmail } from "@pages/reader/schemas/auth";
+import { getUserSafeErrorMessage, readResponseErrorSummary } from "@pages/reader/lib/errors";
 ```
 
-- 33 source files + 8 test files: `@lib/schemas/index` → `@kyomi/reader/schemas`.
-- 15 source files: `@lib/errors` → `@kyomi/reader/lib/errors`.
+- 33 source files + 8 test files: `@lib/schemas/index` → `@pages/reader/schemas`.
+- 15 source files: `@lib/errors` → `@pages/reader/lib/errors`.
 - 3 files importing `@modules/auth/schema`: left unchanged — the module
   re-exports everything from the shared package (see below).
 - `apps/web/src/modules/auth/schema.ts`: converted to a single re-export
-  `export * from "@kyomi/reader/schemas/auth"` — the shared module owns all
+  `export * from "@pages/reader/schemas/auth"` — the shared module owns all
   form-value types, `isValidEmail`, `EMAIL_PATTERN`, validators, default
   values, and `getFieldErrorMessage`. No per-symbol splitting needed because
   the shared module already exports everything the web auth components
@@ -194,7 +194,7 @@ import { getUserSafeErrorMessage, readResponseErrorSummary } from "@kyomi/reader
 
 - Deleted `apps/mobile/src/modules/inbox/lib/articles.ts`; all 12 import sites
   now import `ArticleListItemDto` / `CursorListResponseDto` from
-  `@kyomi/reader/schemas/article`.
+  `@pages/reader/schemas/article`.
 - `apps/mobile/src/modules/inbox/hooks/use-articles.ts`: replaced hand-rolled
   `ArticlesAllResponse` type with the shared `CursorListResponseDto`. The API
   already returns snake_case (`next_cursor`, `has_more`); mobile now consumes
@@ -229,7 +229,7 @@ import {
   extractErrorMessageFromBody,
   getUserSafeErrorMessage,
   logClientError,
-} from "@kyomi/reader/lib/errors";
+} from "@pages/reader/lib/errors";
 
 export class MobileApiError extends Error {
   readonly status: number;
@@ -269,7 +269,7 @@ In `apps/mobile/src/modules/auth/email/screen.{tsx,ios.tsx,android.tsx}`,
 guard `handleSendCode` with `isValidEmail`:
 
 ```ts
-import { isValidEmail } from "@kyomi/reader/schemas/auth";
+import { isValidEmail } from "@pages/reader/schemas/auth";
 
 async function handleSendCode() {
   if (isSubmitting) return;
@@ -290,10 +290,10 @@ async function handleSendCode() {
 ### Step 7 — Merge `fix/hot-cache` (DONE)
 
 Applied the enhancement directly to `apps/web/src/lib/query/cache.ts`. The
-`articleDetailSchema` import now resolves from `@kyomi/reader/schemas`
+`articleDetailSchema` import now resolves from `@pages/reader/schemas`
 (replacing the deleted `@lib/schemas/index` path). Changes:
 
-- `import { articleDetailSchema } from "@kyomi/reader/schemas";`
+- `import { articleDetailSchema } from "@pages/reader/schemas";`
 - `function dropCorruptInboxItemQueries` → `export function dropCorruptInboxItemQueries`
 - Added 8-line loop: validates `["inbox", "item-detail"]` entries via
   `articleDetailSchema.safeParse()`, removes entries whose parsed `id` doesn't
@@ -304,7 +304,7 @@ Applied the enhancement directly to `apps/web/src/lib/query/cache.ts`. The
 Cherry-picked the auth capabilities work that is independent of the atoms
 migration. Both API-side and web-side client pieces were applied; the web auth
 _UI components_ (auth-card, password-field, forgot-password, reset-password,
-routes) were **not** cherry-picked because they depend on the `@kyomi/ui/atoms/*`
+routes) were **not** cherry-picked because they depend on the `@pages/ui/atoms/*`
 import structure introduced by the atoms migration commits.
 
 **API-side:**
@@ -336,18 +336,18 @@ import structure introduced by the atoms migration commits.
   `DEFAULT_AUTH_CAPABILITIES`, `AuthCapabilities` type.
 - `apps/web/src/lib/auth/functions.ts` — renames
   `getAuthSessionState` → `getAuthBootstrapState`, parses the
-  `x-kyomi-auth-capabilities` response header, and returns
+  `x-pages-auth-capabilities` response header, and returns
   `{ authState, authCapabilities }`.
 - `apps/web/src/routes/__root.tsx` — updated to call `getAuthBootstrapState`,
   passes `authCapabilities` through `RootLoaderData`.
 - `apps/web/src/modules/auth/schema.ts` — already re-exports
   `ForgotPasswordFormValues`/`ResetPasswordFormValues` + validators from
-  `@kyomi/reader/schemas/auth` (included in Step 3).
+  `@pages/reader/schemas/auth` (included in Step 3).
 
 **Excluded (require atoms migration first):**
 
 - `packages/ui` toast rewrite (`atoms/toast/`)
-- All `@kyomi/ui/*` → `@kyomi/ui/atoms/*` import rewrites (194 files)
+- All `@pages/ui/*` → `@pages/ui/atoms/*` import rewrites (194 files)
 - Web auth UI components (`auth-card.tsx`, `password-field.tsx`,
   `forgot-password/`, `reset-password/`)
 - `redirect.ts` `ResetPasswordSearch` / OAuth error href additions
@@ -389,13 +389,13 @@ remain).
 - **New:** `tests/web/integration/src/lib/auth/capabilities.test.ts` (2 tests)
   — covers `parseAuthCapabilities` header parsing.
 - **Modified:** `tests/web/integration/src/lib/query/cache.test.ts` — imports
-  `articleDetailSchema` from `@kyomi/reader/schemas`, added helper functions
+  `articleDetailSchema` from `@pages/reader/schemas`, added helper functions
   (`fallbackReaderContent`, `articleDetail`), and 3 new tests for
   `dropCorruptInboxItemQueries` (mismatched item id, schema failure, valid retention).
 - **Modified:** `tests/api/integration/adapters/auth/routes.test.ts` — asserts
   `AUTH_CAPABILITIES_HEADER` is present on auth route responses.
 - **Modified:** All web integration tests importing `@lib/schemas/index` —
-  updated to `@kyomi/reader/schemas`.
+  updated to `@pages/reader/schemas`.
 
 ### Not implemented (future work)
 

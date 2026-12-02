@@ -8,7 +8,7 @@ import {
   ButtonLabel,
   buttonGroupVariants,
   buttonVariants,
-} from "@kyomi/ui/components/button";
+} from "@pages/ui/components/button";
 
 function stubReducedMotion(reduce: boolean) {
   vi.stubGlobal(

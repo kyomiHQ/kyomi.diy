@@ -59,7 +59,7 @@ function getVendorChunkName(id: string) {
 
 function staticAssetServiceWorkerPlugin(): Plugin {
   return {
-    name: "kyomi-static-asset-service-worker",
+    name: "pages-static-asset-service-worker",
     apply: "build",
     enforce: "post",
     async generateBundle(outputOptions, bundle) {
@@ -133,14 +133,14 @@ const config = defineConfig(({ command }) => {
       noExternal: ["blode-icons-react"],
     },
     optimizeDeps: {
-      // Pre-bundle the npm packages, never `@kyomi/ui` source files: Vite keys its dependency cache
-      // on the lockfile and config, so a workspace re-export (`@kyomi/ui/icons/blode`) that gained a
+      // Pre-bundle the npm packages, never `@pages/ui` source files: Vite keys its dependency cache
+      // on the lockfile and config, so a workspace re-export (`@pages/ui/icons/blode`) that gained a
       // name stayed stale until `vite --force` ("does not provide an export named ...").
       include: [
         "react",
         "react-dom",
-        "@kyomi/ui > blode-icons-react",
-        "@kyomi/ui > motion/react",
+        "@pages/ui > blode-icons-react",
+        "@pages/ui > motion/react",
         "@tanstack/react-query",
         "@tanstack/react-router",
         "@tanstack/react-virtual",

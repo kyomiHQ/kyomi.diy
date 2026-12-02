@@ -3,7 +3,7 @@
 import { useMemo, type ReactNode } from "react";
 import { Detail } from "@modules/reader/components/detail";
 import type { DetailHeaderState } from "@modules/reader/lib/detail";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 import type { InboxPreferences } from "@modules/inbox/hooks/use-preferences";
 
 export function DetailSection({

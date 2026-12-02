@@ -2,7 +2,7 @@ import {
   findIconFromHtml,
   findIconsFromHtml,
   linkRelDeclaresSiteIcon,
-} from "@kyomi/ingest/favicon";
+} from "@pages/ingest/favicon";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("linkRelDeclaresSiteIcon", () => {

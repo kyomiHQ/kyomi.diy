@@ -1,4 +1,4 @@
-import type { ReaderBlock, ReaderInline } from "@kyomi/reader/document";
+import type { ReaderBlock, ReaderInline } from "@pages/reader/document";
 
 /** Every nested block list a block owns, so passes can recurse without knowing each type. */
 export function childBlockLists(block: ReaderBlock): ReaderBlock[][] {

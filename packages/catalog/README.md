@@ -1,4 +1,4 @@
-# @kyomi/catalog
+# @pages/catalog
 
 offline Python pipeline that builds the seeded RSS feed catalog used by discovery.
 
@@ -50,4 +50,4 @@ run from the repository root.
 
 - `scripts/catalog/sync.ts` writes logs to `.catalog-sync-logs/` and holds `.catalog-sync.lock` to prevent overlapping local runs.
 - run `bun run setup:app` before importing into a fresh local database.
-- keep catalog dependencies isolated here. a normal kyomi setup should not require Poetry, `uv`, or the pipeline.
+- keep catalog dependencies isolated here. a normal pages setup should not require Poetry, `uv`, or the pipeline.

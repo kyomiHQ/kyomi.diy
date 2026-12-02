@@ -1,4 +1,4 @@
-# @kyomi/tests
+# @pages/tests
 
 integration and end-to-end suites for the monorepo.
 

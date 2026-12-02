@@ -1,5 +1,5 @@
 import { Effect, Stream } from "effect";
-import { toCategorySlug } from "@kyomi/db";
+import { toCategorySlug } from "@pages/db";
 import { AppLogger } from "@adapters/logger/service";
 import { serializeError } from "@shared/errors/serialize";
 import { CatalogFileError } from "../errors";

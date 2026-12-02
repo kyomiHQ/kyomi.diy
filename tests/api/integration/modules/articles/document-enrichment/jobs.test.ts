@@ -18,7 +18,7 @@ import {
   applyImageMeasurements,
   collectEmbedsToSnapshot,
   collectImagesToMeasure,
-} from "@kyomi/ingest/enrichment";
+} from "@pages/ingest/enrichment";
 
 const be32 = (n: number) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
 

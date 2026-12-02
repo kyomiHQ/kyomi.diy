@@ -1,4 +1,4 @@
-import type { articleReadingState } from "@kyomi/db";
+import type { articleReadingState } from "@pages/db";
 import { htmlToText, type ArticleReaderContentDto } from "@modules/articles/reader/content";
 import {
   applyProgressWrite,

@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
 import { Effect, Layer } from "effect";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 import { Db } from "@adapters/db/service";
 import { JobQueue } from "@adapters/queue/service";
 import { getClipDetailForUser } from "@modules/articles/write/clips/detail";
@@ -295,7 +295,7 @@ describe("clip raw source", () => {
         expect(row.contentRaw).toBe(content);
         expect(row.contentSanitizerVersion).toBe(ARTICLE_HTML_SANITIZER_VERSION);
         expect(String(row.contentHtml)).toContain('href="https://example.com/docs"');
-        expect(String(row.contentHtml)).toContain('data-kyomi-embed="youtube"');
+        expect(String(row.contentHtml)).toContain('data-pages-embed="youtube"');
         expect(String(row.contentHtml)).not.toContain("<iframe");
       },
       returning: (fields) => {
@@ -316,7 +316,7 @@ describe("clip raw source", () => {
 
   test("update compiles client HTML and stores it as raw source", async () => {
     const db = selectingDb(pendingClipRow());
-    const contentHtml = `<p data-kyomi-url="javascript:alert(1)">Clipped <img src="data:image/gif;base64,R0" data-src="hero.png" alt="Hero"></p>`;
+    const contentHtml = `<p data-pages-url="javascript:alert(1)">Clipped <img src="data:image/gif;base64,R0" data-src="hero.png" alt="Hero"></p>`;
 
     await Effect.runPromise(
       updateArticleClipForUser("user_1", "clip_1", { contentHtml }).pipe(
@@ -331,7 +331,7 @@ describe("clip raw source", () => {
     expect(patch.contentRaw).toBe(contentHtml);
     expect(patch.contentSanitizerVersion).toBe(ARTICLE_HTML_SANITIZER_VERSION);
     expect(String(patch.contentHtml)).toContain('src="https://example.com/hero.png"');
-    expect(String(patch.contentHtml)).not.toContain("data-kyomi-url");
+    expect(String(patch.contentHtml)).not.toContain("data-pages-url");
   });
 
   test("update that leaves contentHtml alone does not touch the raw columns", async () => {

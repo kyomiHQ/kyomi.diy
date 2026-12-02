@@ -58,7 +58,7 @@ export const makeEnrichmentGates: Effect.Effect<EnrichmentGatesShape> = Effect.g
 
 /** Per-host politeness for the enrichment jobs. */
 export class EnrichmentGates extends Context.Service<EnrichmentGates, EnrichmentGatesShape>()(
-  "kyomi/EnrichmentGates",
+  "pages/EnrichmentGates",
 ) {
   static readonly layer = Layer.effect(EnrichmentGates, makeEnrichmentGates);
 }

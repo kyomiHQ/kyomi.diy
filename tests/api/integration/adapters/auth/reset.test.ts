@@ -14,7 +14,7 @@ const PRODUCTION_SENDER = {
   ...PRODUCTION_BASE,
   NODE_ENV: "production",
   RESEND_API_KEY: "re_test",
-  AUTH_EMAIL_FROM: "Kyomi <auth@example.com>",
+  AUTH_EMAIL_FROM: "Pages <auth@example.com>",
 };
 
 function delivery(
@@ -34,13 +34,13 @@ function delivery(
   return { requests, logs, layer };
 }
 
-const message = { to: "reader@example.com", url: "https://kyomi.test/reset-password?token=abc" };
+const message = { to: "reader@example.com", url: "https://pages.test/reset-password?token=abc" };
 
 describe("reset password email", () => {
   test("escapes the reset URL in the HTML body", () => {
     const body = createResetPasswordEmailBody({
       to: "reader@example.com",
-      url: "https://kyomi.test/reset-password?token=abc&redirect=/inbox",
+      url: "https://pages.test/reset-password?token=abc&redirect=/inbox",
     });
 
     expect(body.html).toContain("token=abc&amp;redirect=/inbox");
@@ -61,9 +61,9 @@ describe("reset password email", () => {
     expect(requests[0]?.url).toBe("https://api.resend.com/emails");
     expect(requests[0]?.headers.authorization).toBe("Bearer re_test");
     expect(JSON.parse(requests[0]?.body ?? "")).toMatchObject({
-      from: "Kyomi <auth@example.com>",
+      from: "Pages <auth@example.com>",
       to: ["reader@example.com"],
-      subject: "Reset your Kyomi password",
+      subject: "Reset your Pages password",
     });
   });
 

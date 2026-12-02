@@ -1,6 +1,6 @@
 import { Clock, Duration, Effect, Schedule } from "effect";
 import { and, eq, inArray, lt, or } from "drizzle-orm";
-import { feedItemTranslations as translations } from "@kyomi/db";
+import { feedItemTranslations as translations } from "@pages/db";
 import { Db } from "@adapters/db/service";
 import { JobQueue } from "@adapters/queue/service";
 import { AppLogger } from "@adapters/logger/service";

@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from "vitest";
-import { detectCodeLanguage } from "@kyomi/reader/core";
+import { detectCodeLanguage } from "@pages/reader/core";
 import { prepareArticleHtml } from "../../../../../../packages/reader/src/web/html/string-prep";
 import {
   hasLikelyDelimitedTex,
   hasLikelyMarkdownMath,
 } from "../../../../../../packages/reader/src/shared/math";
-import { stripDangerousMarkupForWebViewFragment } from "@kyomi/reader/webview";
+import { stripDangerousMarkupForWebViewFragment } from "@pages/reader/webview";
 import { readerMarkdownToHtmlWithKatex } from "../../../../../../packages/reader/src/shared/markdown-katex";
 
 /**

@@ -1,5 +1,5 @@
 {
-  "name": "@kyomi/tests",
+  "name": "@pages/tests",
   "private": true,
   "type": "module",
   "scripts": {
@@ -19,10 +19,10 @@
     "test:web:e2e": "vitest run --config web/vitest.config.ts e2e"
   },
   "devDependencies": {
-    "@kyomi/db": "workspace:*",
-    "@kyomi/ingest": "workspace:*",
-    "@kyomi/reader": "workspace:*",
-    "@kyomi/ui": "workspace:*",
+    "@pages/db": "workspace:*",
+    "@pages/ingest": "workspace:*",
+    "@pages/reader": "workspace:*",
+    "@pages/ui": "workspace:*",
     "@tanstack/react-query": "^5.62.8",
     "@tanstack/react-router": "^1.92.10",
     "@testing-library/dom": "^10.4.1",

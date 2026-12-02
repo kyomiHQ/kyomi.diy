@@ -94,6 +94,6 @@ export function mockMobileAuth(authClient: object = {}) {
   mock.module(AUTH_MODULE, () => ({
     authClient,
     getAuthCookie: () => "",
-    resolveAuthOrigin: () => "https://api.kyomi.test",
+    resolveAuthOrigin: () => "https://api.pages.test",
   }));
 }

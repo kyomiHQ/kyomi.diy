@@ -31,7 +31,7 @@ function rewriteGhostBookmarks(root: HTMLElement, context: CompileContext): void
       continue;
     }
     const block = document.createElement("div");
-    block.setAttribute("data-kyomi-role", "bookmark");
+    block.setAttribute("data-pages-role", "bookmark");
     const title = document.createElement("a");
     title.setAttribute("href", link.getAttribute("href") ?? "");
     title.textContent = text(link.querySelector(".kg-bookmark-title")) || link.getAttribute("href");
@@ -109,7 +109,7 @@ const wordpress: LayoutAdapter = {
         continue;
       }
       const figure = context.document.createElement("figure");
-      for (const name of ["data-kyomi-placement"]) {
+      for (const name of ["data-pages-placement"]) {
         const value = wrapper.getAttribute(name);
         if (value) {
           figure.setAttribute(name, value);

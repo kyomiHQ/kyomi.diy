@@ -8,8 +8,8 @@ import {
   m,
   useReducedMotion,
   springTransition,
-} from "@kyomi/ui/lib/motion";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+} from "@pages/ui/lib/motion";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 import { BackToInboxButton } from "@modules/inbox/components/list/header";
 import { ReaderFontSizeControls } from "@modules/reader/components/toolbar";
 import { useReaderToolbar } from "@modules/reader/hooks/use-toolbar";

@@ -1,4 +1,4 @@
-const PREFIX = "kyomi:";
+const PREFIX = "pages:";
 
 /**
  * A named point on the page's timeline. The marks show up in DevTools' Performance panel (Timings
@@ -15,7 +15,7 @@ export function mark(name: string) {
   }
 }
 
-/** Milliseconds since navigation start at which each `kyomi:` mark was first recorded. */
+/** Milliseconds since navigation start at which each `pages:` mark was first recorded. */
 export function readMarks(): Record<string, number> {
   const marks: Record<string, number> = {};
   if (typeof performance === "undefined") {

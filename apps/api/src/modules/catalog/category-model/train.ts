@@ -5,7 +5,7 @@ import {
   type CategoryModel,
   type CategoryScore,
   type CategorySelectionRule,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 
 export type TrainingExample = { vector: readonly number[]; label: string };
 

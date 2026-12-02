@@ -76,7 +76,7 @@ describe("footnotes (pass 12)", () => {
   });
 
   test("resolves Markdown footnotes", async () => {
-    const { compileArticleDocument } = await import("@kyomi/ingest/document");
+    const { compileArticleDocument } = await import("@pages/ingest/document");
     const result = await compileArticleDocument({
       body: "Claim[^a].\n\n[^a]: The note.",
       format: "markdown",
@@ -91,6 +91,6 @@ describe("footnotes (pass 12)", () => {
   test("leaves ordinary in-page links alone", async () => {
     const draft = await run(`<h2 id="h">Head</h2><p><a href="#h">jump</a></p>`);
     expect(draft.footnotes).toEqual([]);
-    expect(draft.blocks[1]).toMatchObject({ children: [{ type: "link", href: "#kyomi-h" }] });
+    expect(draft.blocks[1]).toMatchObject({ children: [{ type: "link", href: "#pages-h" }] });
   });
 });

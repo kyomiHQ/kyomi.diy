@@ -52,7 +52,7 @@ describe("normalize (pass 16)", () => {
         },
       ],
     });
-    const { ARTICLE_DOCUMENT_PASSES } = await import("@kyomi/ingest/document");
+    const { ARTICLE_DOCUMENT_PASSES } = await import("@pages/ingest/document");
     await ARTICLE_DOCUMENT_PASSES.find((pass) => pass.name === "normalize")!.run(draft);
     const json = JSON.stringify(draft.blocks[1]);
     expect(json.match(/"type":"link"/g)).toHaveLength(1);
@@ -66,7 +66,7 @@ describe("normalize (pass 16)", () => {
     );
     expect(draft.blocks[1]).toMatchObject({
       children: [
-        { type: "link", href: "#kyomi-here" },
+        { type: "link", href: "#pages-here" },
         { type: "text", value: " dangling" },
       ],
     });
@@ -127,17 +127,17 @@ describe("normalize (pass 16)", () => {
     draft.blocks.push({
       type: "heading",
       level: 2,
-      anchor: "kyomi-a",
+      anchor: "pages-a",
       children: [{ type: "text", value: "Dup" }],
     });
-    const { ARTICLE_DOCUMENT_PASSES } = await import("@kyomi/ingest/document");
+    const { ARTICLE_DOCUMENT_PASSES } = await import("@pages/ingest/document");
     await ARTICLE_DOCUMENT_PASSES.find((pass) => pass.name === "normalize")!.run(draft);
-    expect(draft.blocks.filter((block) => block.anchor === "kyomi-a")).toHaveLength(1);
+    expect(draft.blocks.filter((block) => block.anchor === "pages-a")).toHaveLength(1);
   });
 });
 
 async function runThroughWithLead(html: string, leadSrc: string) {
-  const { ARTICLE_DOCUMENT_PASSES } = await import("@kyomi/ingest/document");
+  const { ARTICLE_DOCUMENT_PASSES } = await import("@pages/ingest/document");
   const { lowerToDraft } = await import("./document-helpers");
   const draft = lowerToDraft(html);
   draft.leadImage = { src: leadSrc, alt: "" };

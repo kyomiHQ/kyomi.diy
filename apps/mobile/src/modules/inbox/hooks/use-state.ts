@@ -5,7 +5,7 @@ import type {
   ArticleDetailDto,
   ArticleListItemDto,
   CursorListResponseDto,
-} from "@kyomi/reader/schemas/article";
+} from "@pages/reader/schemas/article";
 
 type ArticleStatePatch = Partial<Pick<ArticleListItemDto, "isRead" | "isSaved">> & {
   readonly isHidden?: boolean;

@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   springTransition,
   EASE_OUT_QUINT,
-} from "@kyomi/ui/lib/motion";
+} from "@pages/ui/lib/motion";
 import { Timestamp } from "@modules/articles/components/timestamp";
 import { Categories } from "@modules/articles/components/categories";
 import { Source } from "@modules/articles/components/source";
@@ -16,16 +16,16 @@ import { getTypography } from "@modules/articles/lib/typography";
 import { Toolbar } from "../toolbar";
 import { useReaderToolbar } from "@modules/reader/hooks/use-toolbar";
 import type { ToolbarModel } from "@modules/reader/lib/toolbar";
-import { hasReaderContentBody, ReaderContent } from "@kyomi/reader/web";
-import { Button } from "@kyomi/ui/components/button";
-import { Spinner } from "@kyomi/ui/components/spinner";
+import { hasReaderContentBody, ReaderContent } from "@pages/reader/web";
+import { Button } from "@pages/ui/components/button";
+import { Spinner } from "@pages/ui/components/spinner";
 import type {
   ArticleDetailDto,
   InboxDensityDto,
   InboxTimestampDisplayDto,
-} from "@kyomi/reader/schemas";
-import { cn } from "@kyomi/ui/lib/utils";
-import { useTimestamp } from "@kyomi/ui/hooks/use-timestamp";
+} from "@pages/reader/schemas";
+import { cn } from "@pages/ui/lib/utils";
+import { useTimestamp } from "@pages/ui/hooks/use-timestamp";
 import { captureReaderBody } from "@integrations/posthog/capture";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RefObject } from "react";

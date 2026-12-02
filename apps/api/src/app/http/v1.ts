@@ -38,7 +38,7 @@ function applyDomainRoutes(app: Elysia, runtime: AppRuntime): Elysia {
 /** Versioned JSON API (`/api/v1/...`): shared adapters, session context, then domain routers. */
 export function createApiV1Router(runtime: AppRuntime) {
   return new Elysia({
-    name: "kyomi.api.v1",
+    name: "pages.api.v1",
   })
     .use(requestObservationPlugin(runtime))
     .use(largeBodyAuthPlugin((request, set) => resolveSessionContext(runtime, request, set)))

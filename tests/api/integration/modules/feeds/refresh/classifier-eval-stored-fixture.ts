@@ -2,7 +2,7 @@
 import type { ClassifierEvalCase } from "./classifier-eval-fixture";
 
 /**
- * Stored-article calibration set: real articles sampled from a local Kyomi database (2026-10),
+ * Stored-article calibration set: real articles sampled from a local Pages database (2026-10),
  * stratified across the 17 categories, with drafted labels. Text is trimmed to the opening the
  * classifier sees first. Every case was spot-checked on 2026-10-19; topics the taxonomy has no
  * category for (religion, pets, hobbies, home decor, weddings, beauty) expect no label. Never add

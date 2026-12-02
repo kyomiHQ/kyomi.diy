@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import { and, desc, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
-import { feedCategoryBackfillStatus, feedItems, feeds } from "@kyomi/db";
+import { feedCategoryBackfillStatus, feedItems, feeds } from "@pages/db";
 import { Db, type Database } from "@adapters/db/service";
 import {
   BACKFILL_STATUS_FAILED,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 import { runArticleExtractionForUser } from "@modules/articles/reader/extraction/workflow";
 import {
   cacheRow,
@@ -29,7 +29,7 @@ describe("article extraction raw source", () => {
   });
 
   test("stale ready cache with raw source is recompiled instead of re-sanitized", async () => {
-    const rawHtml = `<div><p data-kyomi-url="javascript:alert(1)">Body text for the article.</p>
+    const rawHtml = `<div><p data-pages-url="javascript:alert(1)">Body text for the article.</p>
       <img src="data:image/gif;base64,R0" data-src="images/flow.png" alt="Flow">
       <iframe src="https://player.vimeo.com/video/76979871" title="Demo"></iframe></div>`;
     const db = createExtractionDb({
@@ -49,7 +49,7 @@ describe("article extraction raw source", () => {
     const html = String(item.extractedContentHtml);
     expect(services.requests).toEqual([]);
     expect(html).toContain('src="https://93.184.216.34/posts/flow/images/flow.png"');
-    expect(html).toContain('data-kyomi-embed="vimeo"');
+    expect(html).toContain('data-pages-embed="vimeo"');
     expect(html).not.toContain("Old v1 body");
     expect(html).not.toContain("javascript:");
     expect(item.extractedContentRaw).toBe(rawHtml);

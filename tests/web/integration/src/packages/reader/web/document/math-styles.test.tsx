@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import { RenderDocument } from "@kyomi/reader/web";
+import { RenderDocument } from "@pages/reader/web";
 import { documentOf, text } from "./fixtures";
 
 const katexCss = vi.hoisted(() => vi.fn());

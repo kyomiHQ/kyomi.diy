@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { parseSnapshot, snapshotRequest } from "@kyomi/ingest/enrichment";
+import { parseSnapshot, snapshotRequest } from "@pages/ingest/enrichment";
 import { expectLinear, hostileInputs } from "@api-tests/support/hostile-text";
 import { htmlFragmentToText } from "../../../../../../packages/ingest/src/enrichment/snapshot";
 
@@ -73,7 +73,7 @@ describe("parseSnapshot", () => {
 
   test("x oembed", () => {
     const snapshot = parseSnapshot("x", fixture("x-oembed.json"), FETCHED_AT);
-    expect(snapshot?.text?.[0]?.value).toBe("Kyomi is out & about pic.twitter.com/x");
+    expect(snapshot?.text?.[0]?.value).toBe("Pages is out & about pic.twitter.com/x");
     expect(snapshot?.author).toEqual({
       name: "Carol",
       handle: "@carol",

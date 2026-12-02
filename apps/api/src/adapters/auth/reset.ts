@@ -21,9 +21,9 @@ function escapeHtml(value: string): string {
 export function createResetPasswordEmailBody({ url }: ResetPasswordEmail) {
   const safeUrl = escapeHtml(url);
   return {
-    subject: "Reset your Kyomi password",
-    text: `Reset your Kyomi password:\n\n${url}\n\nThis link expires in one hour. If you did not request this, you can ignore this email.`,
-    html: `<p>Reset your Kyomi password using the link below.</p><p><a href="${safeUrl}">Reset password</a></p><p>This link expires in one hour. If you did not request this, you can ignore this email.</p>`,
+    subject: "Reset your Pages password",
+    text: `Reset your Pages password:\n\n${url}\n\nThis link expires in one hour. If you did not request this, you can ignore this email.`,
+    html: `<p>Reset your Pages password using the link below.</p><p><a href="${safeUrl}">Reset password</a></p><p>This link expires in one hour. If you did not request this, you can ignore this email.</p>`,
   };
 }
 

@@ -1,8 +1,8 @@
 import { type ArticlePass, type CompileContext } from "../context";
 import { recognizeEmbedUrl, recognizeMastodonUrl, type RecognizedEmbed } from "../embed-providers";
 
-const EMBED_ATTR = "data-kyomi-embed";
-const EMBED_URL_ATTR = "data-kyomi-url";
+const EMBED_ATTR = "data-pages-embed";
+const EMBED_URL_ATTR = "data-pages-url";
 
 /** Provider blockquotes, each with the attributes that carry the post URL. */
 const BLOCKQUOTE_EMBEDS: readonly { selector: string; urlAttributes: readonly string[] }[] = [
@@ -108,7 +108,7 @@ function bareLinkEmbed(paragraph: Element): RecognizedEmbed | null {
 
 /**
  * Pass 5. Replaces provider iframes, scripts, blockquotes, and bare-link paragraphs with a
- * `figure[data-kyomi-embed][data-kyomi-url]` holding a plain link to the canonical post, so the
+ * `figure[data-pages-embed][data-pages-url]` holding a plain link to the canonical post, so the
  * embed survives sanitizing as something a reader can open. Unrecognized iframes are left for
  * `strip-chrome` to drop.
  */

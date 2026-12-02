@@ -1,8 +1,8 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toastManager } from "@kyomi/ui/components/toast";
-import { logClientError } from "@kyomi/reader/lib/errors";
+import { toastManager } from "@pages/ui/components/toast";
+import { logClientError } from "@pages/reader/lib/errors";
 import { deleteFolder, updateFolder, type Folder } from "@modules/folders/lib/api";
 import { applyFolderPinState } from "@modules/inbox/queries/cache";
 import type { InboxRecapDto } from "@modules/inbox/lib/recap/schema";

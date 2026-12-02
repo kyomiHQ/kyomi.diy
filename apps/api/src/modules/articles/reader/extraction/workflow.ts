@@ -9,12 +9,12 @@ import {
 } from "@modules/articles/reader/content";
 import { getArticleDetail } from "@modules/articles/read/detail";
 import type { ArticleDetailDto } from "@modules/articles/types";
-import type { EmbeddingClassifierConfig, HostRateLimiter } from "@kyomi/ingest";
+import type { EmbeddingClassifierConfig, HostRateLimiter } from "@pages/ingest";
 import {
   compileStoredDocument,
   currentCompilerVersion,
   type StoredDocument,
-} from "@kyomi/ingest/lib/stored-document";
+} from "@pages/ingest/lib/stored-document";
 import { unexpected } from "@shared/effect/errors";
 import { serializeError } from "@shared/errors/serialize";
 import {

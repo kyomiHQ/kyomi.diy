@@ -2,7 +2,7 @@ import {
   formatErrorForLog,
   getUserSafeErrorMessage,
   readResponseErrorSummary,
-} from "@kyomi/reader/lib/errors";
+} from "@pages/reader/lib/errors";
 import { HttpStatusError } from "@lib/status";
 
 const HOP_BY_HOP_HEADERS = new Set([

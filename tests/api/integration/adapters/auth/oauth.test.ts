@@ -11,13 +11,13 @@ const { memoryAdapter } = await import(
   Bun.resolveSync("better-auth/adapters/memory", authAdapterDir)
 );
 
-const API_ORIGIN = "http://api.kyomi.test";
-const AUTH_ORIGIN = "http://auth.kyomi.test";
-const CLIENT_ID = "kyomi-mobile";
-const REDIRECT_URI = "kyomi://oauth/callback";
-const OTHER_REDIRECT_URI = "kyomi://oauth/other";
+const API_ORIGIN = "http://api.pages.test";
+const AUTH_ORIGIN = "http://auth.pages.test";
+const CLIENT_ID = "pages-mobile";
+const REDIRECT_URI = "pages://oauth/callback";
+const OTHER_REDIRECT_URI = "pages://oauth/other";
 const APP_STATE = "app-state-0123456789";
-const CODE_VERIFIER = "Kyomi0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUV";
+const CODE_VERIFIER = "Pages0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUV";
 const CODE_CHALLENGE = createHash("sha256").update(CODE_VERIFIER).digest("base64url");
 const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
 

@@ -1,5 +1,5 @@
 import { and, asc, eq, ilike, inArray, or, sql } from "drizzle-orm";
-import { feedSubscriptions, feeds } from "@kyomi/db";
+import { feedSubscriptions, feeds } from "@pages/db";
 import { Db, type Database } from "@adapters/db/service";
 
 const isSubscribed = sql<boolean>`CASE WHEN ${feedSubscriptions.id} IS NULL THEN false ELSE true END`;

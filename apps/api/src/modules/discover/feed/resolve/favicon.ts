@@ -3,7 +3,7 @@ import {
   createDrizzleFaviconHostStore,
   resolvePersistedFeedFaviconUrl,
   tryFetchImageIfHostSafe,
-} from "@kyomi/ingest/favicon";
+} from "@pages/ingest/favicon";
 import { Db } from "@adapters/db/service";
 import { AppLogger } from "@adapters/logger/service";
 import { serializeError } from "@shared/errors/serialize";

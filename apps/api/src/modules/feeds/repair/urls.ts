@@ -1,4 +1,4 @@
-import { absoluteHttpUrl } from "@kyomi/ingest/lib/feed-text";
+import { absoluteHttpUrl } from "@pages/ingest/lib/feed-text";
 
 /**
  * What the one-off URL repair decides about a stored row, without touching the database. Stored

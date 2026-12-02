@@ -3,7 +3,7 @@ import {
   embedTexts,
   type CategorySelectionRule,
   type EmbeddingClassifierConfig,
-} from "@kyomi/ingest";
+} from "@pages/ingest";
 import { cachedEmbeddings, embeddingsCacheFile } from "./embedding-cache";
 
 /** Shared setup for the opt-in (`CLASSIFIER_SWEEP=1`) article and feed rule sweeps. */

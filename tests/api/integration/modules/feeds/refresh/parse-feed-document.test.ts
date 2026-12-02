@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { parseFeedDocument } from "@kyomi/ingest";
-import { normalizeArticleUrl } from "@kyomi/ingest/lib/article-identity";
-import { ARTICLE_HTML_SANITIZER_VERSION } from "@kyomi/reader/sanitization";
+import { parseFeedDocument } from "@pages/ingest";
+import { normalizeArticleUrl } from "@pages/ingest/lib/article-identity";
+import { ARTICLE_HTML_SANITIZER_VERSION } from "@pages/reader/sanitization";
 
 function repeatEntity(entity: string, count: number): string {
   return Array.from({ length: count }, () => entity).join("");
@@ -195,7 +195,7 @@ describe("parseFeedDocument", () => {
     expect(item?.contentHtml).toContain("<figure>");
     expect(item?.contentHtml).toContain("<figcaption>Chart caption</figcaption>");
     expect(item?.contentHtml).toContain("<table>");
-    expect(item?.contentHtml).toContain('<pre data-kyomi-lang="ts"><code');
+    expect(item?.contentHtml).toContain('<pre data-pages-lang="ts"><code');
     expect(item?.contentHtml).toContain("const answer = 42;");
     expect(item?.contentText).toContain("Important source paragraph.");
     expect(item?.contentText).toContain("Metric");
@@ -208,7 +208,7 @@ describe("parseFeedDocument", () => {
   });
 
   test("compiles item HTML against the item link and keeps the raw body", () => {
-    const body = `<p data-kyomi-url="javascript:alert(1)">See note<sup><a href="#fn1">1</a></sup>.</p>
+    const body = `<p data-pages-url="javascript:alert(1)">See note<sup><a href="#fn1">1</a></sup>.</p>
       <img src="data:image/gif;base64,R0" data-src="images/chart.png" alt="Chart">
       <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Talk"></iframe>
       <ol><li id="fn1">The note.</li></ol>`;
@@ -250,9 +250,9 @@ const x = 1;
     expect(html?.contentHtml).toContain(
       'src="https://example.com/posts/compiled/images/chart.png"',
     );
-    expect(html?.contentHtml).toContain('<a href="#kyomi-fn1">1</a>');
-    expect(html?.contentHtml).toContain('id="kyomi-fn1"');
-    expect(html?.contentHtml).toContain('data-kyomi-embed="youtube"');
+    expect(html?.contentHtml).toContain('<a href="#pages-fn1">1</a>');
+    expect(html?.contentHtml).toContain('id="pages-fn1"');
+    expect(html?.contentHtml).toContain('data-pages-embed="youtube"');
     expect(html?.contentHtml).not.toContain("javascript:");
     expect(html?.contentHtml).not.toContain("<iframe");
 

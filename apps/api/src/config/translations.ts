@@ -16,7 +16,7 @@ type TranslationProviderEnv = Pick<
 
 /**
  * Translation is deliberately opt-in: a configured token alone does not make article text leave
- * Kyomi. The runtime environment schema enforces the URL/token pair whenever this flag is true.
+ * Pages. The runtime environment schema enforces the URL/token pair whenever this flag is true.
  */
 export function cloudflareTranslationConfig(
   values: TranslationProviderEnv,

@@ -99,7 +99,7 @@ test("bounds deep links to username, reports field errors, and resumes the authe
   expect(screen.getByRole("alert").textContent).toContain("Use 3–30");
   expect(saveOnboardingStep).not.toHaveBeenCalled();
   vi.mocked(saveOnboardingStep).mockRejectedValueOnce(new HttpStatusError(409, "Taken"));
-  fireEvent.change(username, { target: { value: "@Kyomi" } });
+  fireEvent.change(username, { target: { value: "@Pages" } });
   next();
   expect((await screen.findByRole("alert")).textContent).toContain("taken");
   fireEvent.change(username, { target: { value: "@Ada_Reads" } });

@@ -1,4 +1,4 @@
-import { formatErrorForLog } from "@kyomi/reader/lib/errors";
+import { formatErrorForLog } from "@pages/reader/lib/errors";
 import { STATUS_ERROR_HEADER, getErrorStatus } from "@lib/status";
 
 function isHtml(response: Response) {

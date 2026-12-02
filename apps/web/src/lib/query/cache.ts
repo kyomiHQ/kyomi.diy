@@ -3,12 +3,12 @@ import { dehydrate, hydrate } from "@tanstack/react-query";
 import { mark } from "@lib/perf/marks";
 import { queryKeys } from "./keys";
 
-const HOT_CACHE_KEY = "kyomi:hot-query-cache:v2";
+const HOT_CACHE_KEY = "pages:hot-query-cache:v2";
 /** Removed on load (from localStorage and IndexedDB) if an older build left it behind. */
-const HOT_CACHE_LEGACY_KEY = "kyomi:hot-query-cache:v1";
+const HOT_CACHE_LEGACY_KEY = "pages:hot-query-cache:v1";
 /** Bump when the data shape of a persisted query changes: older snapshots are discarded unread. */
 const HOT_CACHE_SCHEMA = 3;
-const HOT_CACHE_DB_NAME = "kyomi.query-cache";
+const HOT_CACHE_DB_NAME = "pages.query-cache";
 const HOT_CACHE_STORE_NAME = "snapshots";
 const HOT_CACHE_DB_VERSION = 1;
 const HOT_CACHE_MAX_AGE_MS = 24 * 60 * 60_000;

@@ -1,12 +1,12 @@
 import { Effect, Layer } from "effect";
-import type { ReaderDocument } from "@kyomi/reader/document";
+import type { ReaderDocument } from "@pages/reader/document";
 import { Db } from "@adapters/db/service";
 import { DocumentPatchStore } from "@modules/articles/document-enrichment/store";
 import { loadStoredDocument, patchStoredDocument } from "./patch";
 
 /**
  * Binds `Db` to the storage functions in the shape of enrichment's `DocumentPatchStore` port
- * (`document-enrichment/store.ts`). `DocumentTarget` is the one type from `@kyomi/ingest` both
+ * (`document-enrichment/store.ts`). `DocumentTarget` is the one type from `@pages/ingest` both
  * sides share.
  */
 export const makeDocumentPatchStore = Effect.gen(function* () {

@@ -1,7 +1,7 @@
 import { DateTime, Effect } from "effect";
 import { Db } from "@adapters/db/service";
-import { articleExtractionCache } from "@kyomi/db";
-import { toStoredDocumentColumns, type StoredDocument } from "@kyomi/ingest/lib/stored-document";
+import { articleExtractionCache } from "@pages/db";
+import { toStoredDocumentColumns, type StoredDocument } from "@pages/ingest/lib/stored-document";
 import { eq } from "drizzle-orm";
 
 const READY_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;

@@ -6,7 +6,7 @@
 
 **Architecture:** Feed parsing extracts feed-level and item-level category labels from RSS and Atom metadata. Feed refresh persists those labels with `provenance = "feed"` into the existing category and assignment tables, syncing only feed-provenance rows so catalog assignments remain untouched. Article list queries return up to two labels with item-level categories first, then feed-level categories.
 
-**Tech Stack:** Bun, TypeScript, fast-xml-parser, Drizzle ORM, Postgres, existing `@kyomi/db` schema.
+**Tech Stack:** Bun, TypeScript, fast-xml-parser, Drizzle ORM, Postgres, existing `@pages/db` schema.
 
 ## Global Constraints
 
@@ -74,7 +74,7 @@ article list SQL
 - Produces: `toCategorySlug(label: string): string`
 - Consumes: existing catalog import tests and worker category assignment code.
 
-- [ ] **Step 1: Move slug normalization into `@kyomi/db`**
+- [ ] **Step 1: Move slug normalization into `@pages/db`**
 
 Create `packages/db/src/categories.ts`:
 
@@ -115,7 +115,7 @@ export * from "./categories";
 Modify `apps/api/src/modules/catalog/import.ts`:
 
 ```ts
-import { toCategorySlug } from "@kyomi/db";
+import { toCategorySlug } from "@pages/db";
 export { toCategorySlug };
 ```
 
@@ -268,7 +268,7 @@ import {
   feedCategoryAssignments,
   feedItemCategoryAssignments,
   toCategorySlug,
-} from "@kyomi/db";
+} from "@pages/db";
 import type { FeedIngestDatabase, ParsedFeedItem } from "./types";
 
 type CategoryAssignmentDatabase = Pick<FeedIngestDatabase, "delete" | "insert">;

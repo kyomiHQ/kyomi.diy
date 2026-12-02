@@ -7,7 +7,7 @@ import {
   QueryClientProvider,
 } from "../../../../../../../apps/web/node_modules/@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 import { useReaderExtract } from "@modules/reader/hooks/use-extraction";
 
 const { extractInboxItemFullText, promise } = vi.hoisted(() => ({
@@ -16,7 +16,7 @@ const { extractInboxItemFullText, promise } = vi.hoisted(() => ({
 }));
 
 vi.mock("@modules/articles/lib/api", () => ({ extractInboxItemFullText }));
-vi.mock("@kyomi/ui/components/toast", () => ({ toastManager: { promise } }));
+vi.mock("@pages/ui/components/toast", () => ({ toastManager: { promise } }));
 
 function item(status: "pending" | "failed" = "pending"): ArticleDetailDto {
   return {

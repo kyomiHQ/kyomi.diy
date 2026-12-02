@@ -7,7 +7,7 @@ import {
   feedSubscriptions,
   feedUserStats,
   folders,
-} from "@kyomi/db";
+} from "@pages/db";
 import { Db, type Database } from "@adapters/db/service";
 import { articleIsReadSql } from "@modules/articles/read/sql";
 import { CLIP_LIST_FEED_ID, CLIP_LIST_FEED_TITLE } from "@modules/articles/write/clips/constants";

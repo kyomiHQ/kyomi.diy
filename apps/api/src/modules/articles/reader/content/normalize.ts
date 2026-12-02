@@ -35,7 +35,7 @@ type HtmlSanitizer = (
 
 /**
  * Write paths compile untrusted HTML once; read paths re-apply only the policy, because the
- * compiler's first pass would strip the `data-kyomi-*` hints it wrote on ingest.
+ * compiler's first pass would strip the `data-pages-*` hints it wrote on ingest.
  */
 const READ_SANITIZER: HtmlSanitizer = sanitizeArticleHtml;
 const INGEST_SANITIZER: HtmlSanitizer = (html, options) =>

@@ -185,7 +185,7 @@ describe("legacy opml.import.feed job", () => {
       { folderId: null, customTitle: "Example" },
     ]);
     expect(feeds.calls.requestInitialRefresh).toEqual([["feed-1", "user-1"]]);
-    expect(transaction[0]).toEqual(["hincrby", "kyomi:opml:task:task-1:counters", "subscribed", 1]);
+    expect(transaction[0]).toEqual(["hincrby", "pages:opml:task:task-1:counters", "subscribed", 1]);
   });
 
   test("records a typed failure against the task and still succeeds", async () => {
@@ -206,7 +206,7 @@ describe("legacy opml.import.feed job", () => {
 
     expect(transaction.find(([command]) => command === "rpush")).toEqual([
       "rpush",
-      "kyomi:opml:task:task-1:errors",
+      "pages:opml:task:task-1:errors",
       JSON.stringify({
         url: "https://example.com/feed.xml",
         code: "INVALID_FEED_URL",

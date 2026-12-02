@@ -6,7 +6,7 @@ import {
   isBlockedOutboundHostname,
   isBlockedOutboundIpAddress,
   normalizeIpAddress,
-} from "@kyomi/ingest/lib/outbound";
+} from "@pages/ingest/lib/outbound";
 import { UpstreamError } from "@shared/effect/errors";
 
 export class BlockedOutboundUrlError extends Error {
@@ -30,7 +30,7 @@ export { isBlockedOutboundIpAddress };
  */
 export const HostResolver = Context.Reference<
   (hostname: string) => Effect.Effect<readonly string[], UpstreamError>
->("kyomi/HostResolver", {
+>("pages/HostResolver", {
   defaultValue: () => (hostname) =>
     Effect.tryPromise({
       try: async () => {

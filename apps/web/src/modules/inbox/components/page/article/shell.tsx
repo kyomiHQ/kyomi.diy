@@ -1,7 +1,7 @@
 "use client";
 
 import type { DetailHeaderState } from "@modules/reader/lib/detail";
-import type { ArticleDetailDto } from "@kyomi/reader/schemas";
+import type { ArticleDetailDto } from "@pages/reader/schemas";
 import type { InboxPreferences } from "@modules/inbox/hooks/use-preferences";
 import { DetailSection } from "../detail";
 import { ArticleHeader } from "./header";

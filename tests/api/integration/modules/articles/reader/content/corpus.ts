@@ -8,7 +8,7 @@ import { JSDOM } from "jsdom";
 export const CORPUS_DIR = new URL("../../../../../fixtures/articles/corpus/", import.meta.url);
 
 /** Set to `1` to rewrite the baseline for the current sanitizer version instead of comparing. */
-export const UPDATE_CORPUS_ENV = "KYOMI_UPDATE_READER_CORPUS";
+export const UPDATE_CORPUS_ENV = "PAGES_UPDATE_READER_CORPUS";
 
 export type CorpusCheck =
   | { id: string; assert: "present" | "absent"; selector: string }

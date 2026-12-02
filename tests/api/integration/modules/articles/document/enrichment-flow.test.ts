@@ -5,7 +5,7 @@ import { handleDocumentEnrichmentJob } from "@modules/articles/document-enrichme
 import { EnrichmentGates } from "@modules/articles/document-enrichment/limits";
 import { runDocumentBackfillScope } from "@modules/articles/document/backfill";
 import { DocumentPatchStoreLive } from "@modules/articles/document/store";
-import { setStoredDocumentCompiler } from "@kyomi/ingest/lib/stored-document";
+import { setStoredDocumentCompiler } from "@pages/ingest/lib/stored-document";
 import { fakeDb, fakeHttpClient, fakeQueue, recordingLogger } from "@api-tests/support/layers";
 import { fakeDocument, TEST_COMPILER_VERSION } from "./helpers";
 

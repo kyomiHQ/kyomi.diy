@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders, setResponseHeader } from "@tanstack/react-start/server";
-import { translationLanguages } from "@kyomi/reader/schemas/translation";
+import { translationLanguages } from "@pages/reader/schemas/translation";
 import { z } from "zod";
 import { apiJson, buildForwardHeaders } from "@lib/api";
 import { getErrorStatus, HttpStatusError } from "@lib/status";

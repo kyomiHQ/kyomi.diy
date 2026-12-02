@@ -1,5 +1,5 @@
 import { eq, inArray } from "drizzle-orm";
-import { feeds, userOnboarding, userPreferences, users } from "@kyomi/db";
+import { feeds, userOnboarding, userPreferences, users } from "@pages/db";
 import { Effect } from "effect";
 import { Db, type Database } from "@adapters/db/service";
 import { CurrentUser } from "@shared/effect/request";
@@ -7,7 +7,7 @@ import { currentDate } from "@shared/effect/clock";
 import { inTransaction, subscribeUserToFeed } from "@modules/feeds/subscription/persistence";
 import { getOrCreateFolderByName } from "@modules/folders/operations";
 import { Conflict } from "@shared/effect/errors";
-import { starterBundles as bundles } from "@kyomi/ingest/ingestion/starter-bundles";
+import { starterBundles as bundles } from "@pages/ingest/ingestion/starter-bundles";
 import { form, handle, invalidForm, patch } from "./schemas";
 import type { TakenUsernames } from "./usernames";
 

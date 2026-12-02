@@ -7,7 +7,7 @@ export type TabBarIconPath = {
   readonly strokeWidth?: number;
 };
 
-/** SVG geometry drawn natively, in the shape of `@kyomi/ui` native icons. */
+/** SVG geometry drawn natively, in the shape of `@pages/ui` native icons. */
 export type TabBarIcon = {
   readonly viewBox: string;
   /** Clockwise rotation about the icon's centre, in degrees. */
@@ -69,7 +69,7 @@ export type TabBarSwitcherFolderAction = {
 /** A feed the add composer offers to follow, or the one it previews to import. */
 export type TabBarComposerFeed = {
   readonly id: string;
-  /** Set for a feed Kyomi already knows; the composer follows it by id instead of by address. */
+  /** Set for a feed Pages already knows; the composer follows it by id instead of by address. */
   readonly feedId?: string;
   readonly url: string;
   readonly title: string;
