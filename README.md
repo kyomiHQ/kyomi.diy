@@ -59,9 +59,11 @@ run from the repository root unless noted.
 | `bun run test`         | run web and api integration tests.                         |
 | `bun run catalog:sync` | export, import, and smoke-test the feed catalog.           |
 
-## notes
+## contributions
 
-- shared UI primitives live in `packages/ui`; app-specific UI stays in the owning app.
-- shared ingestion and queue code lives in `packages/ingest`; the executable api and worker processes live in `apps/api`.
-- database schema lives in `packages/db`.
-- generated files (route trees, migrations) change through their owning scripts, not by hand.
+contributions are welcome: bug reports, documentation improvements, and pull requests.
+for larger changes, open an issue first to discuss the approach.
+
+follow the setup above, keep changes focused, and run `bun run fmt:check`,
+`bun run lint`, `bun run typecheck:app`, and the relevant tests before opening a pull
+request. include a short description of the change and how you verified it.
