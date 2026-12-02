@@ -29,8 +29,16 @@
     "fmt:check": {
       "outputs": []
     },
+    "codegen": {
+      "dependsOn": ["^codegen"],
+      "outputs": ["nitrogen/generated/**"]
+    },
     "typecheck": {
-      "dependsOn": ["^typecheck"],
+      "dependsOn": ["^typecheck", "^codegen", "codegen"],
+      "outputs": []
+    },
+    "@pages/ui#typecheck": {
+      "dependsOn": ["^typecheck", "@pages/mobile-platform#codegen"],
       "outputs": []
     },
     "test": {
