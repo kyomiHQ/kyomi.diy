@@ -47,3 +47,24 @@ Existing domains, provider accounts, encrypted credentials, registry permissions
 and CI service connections need their own service-side configuration; the source
 rename does not provision them. Feed fetchers identify the project using its GitHub
 URL rather than assuming ownership of a new domain.
+
+## Stored article markup
+
+The renamed compiler markers change the sanitizer contract to `article-html-v5`
+(and the derived document compiler version to `article-html-v5+kdm.5`). Historical
+corpus snapshots keep their original version and names; the current snapshots are
+regenerated with the Pages compiler. Existing stored documents must be rebuilt
+from their retained raw source before serving the renamed reader in production.
+
+Review a dry run of each existing backfill, then run with `--apply` against the
+intended database after taking a backup:
+
+```sh
+bun run content:sanitizer-backfill
+bun run content:document-backfill
+# After reviewing the dry-run reports:
+bun run content:sanitizer-backfill -- --apply
+bun run content:document-backfill -- --apply
+```
+
+These are deployment steps; this PR does not run a backfill against existing data.

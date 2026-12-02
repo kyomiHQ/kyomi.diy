@@ -29,7 +29,7 @@
   },
   "blocks": [
     {
-      "anchor": "pages-s1",
+      "anchor": "kyomi-s1",
       "type": "heading",
       "level": 2,
       "children": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "anchor": "pages-s1-p1-1",
+      "anchor": "kyomi-s1-p1-1",
       "type": "paragraph",
       "children": [
         {
@@ -75,7 +75,7 @@
             },
             {
               "type": "link",
-              "href": "#pages-bib-bib3",
+              "href": "#kyomi-bib-bib3",
               "children": [
                 {
                   "type": "text",
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "anchor": "pages-s1-e1",
+      "anchor": "kyomi-s1-e1",
       "type": "math",
       "tex": "A=\\begin{pmatrix}1&0\\\\ 0&1\\end{pmatrix}",
       "rendered": "katex:2668:1595aad6c5bcd1fb"
@@ -119,7 +119,7 @@
         },
         {
           "type": "link",
-          "href": "#pages-s1-e1",
+          "href": "#kyomi-s1-e1",
           "title": "In 1 Introduction",
           "children": [
             {
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "anchor": "pages-s1-f1",
+      "anchor": "kyomi-s1-f1",
       "type": "figure",
       "placement": "content",
       "image": {
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "anchor": "pages-bib",
+      "anchor": "kyomi-bib",
       "type": "heading",
       "level": 2,
       "children": [
@@ -170,7 +170,7 @@
           "checked": null,
           "children": [
             {
-              "anchor": "pages-bib-bib3",
+              "anchor": "kyomi-bib-bib3",
               "type": "paragraph",
               "children": [
                 {

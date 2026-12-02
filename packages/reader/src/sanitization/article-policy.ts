@@ -9,7 +9,7 @@
  * row's stored version is compared against this to decide whether a fresh sanitizer pass
  * is required before it can be treated as already-safe.
  */
-export const ARTICLE_HTML_SANITIZER_VERSION = "article-html-v4" as const;
+export const ARTICLE_HTML_SANITIZER_VERSION = "article-html-v5" as const;
 
 /** MathML presentation elements. `annotation-xml` and `maction` stay out: both can carry HTML. */
 export const ARTICLE_MATHML_TAGS = [

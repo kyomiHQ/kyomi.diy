@@ -54,7 +54,7 @@
       "label": "Plain text"
     },
     {
-      "anchor": "pages-location",
+      "anchor": "kyomi-location",
       "type": "heading",
       "level": 2,
       "children": [
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "anchor": "pages-proto",
+      "anchor": "kyomi-proto",
       "type": "heading",
       "level": 2,
       "children": [
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "anchor": "pages-cookie",
+      "anchor": "kyomi-cookie",
       "type": "paragraph",
       "children": [
         {
@@ -116,7 +116,7 @@
         },
         {
           "type": "link",
-          "href": "#pages-location",
+          "href": "#kyomi-location",
           "children": [
             {
               "type": "text",
