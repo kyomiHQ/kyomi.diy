@@ -38,6 +38,8 @@ src/
 ## notes
 
 - `core` and `webview` must not import React.
+- `webview` parses fragments with the existing article allowlist and bounded KaTeX styles before
+  embedding them. It drops scripts, handlers, unsafe URLs and non-math styles without regex deletion.
 - `web` expects React as a peer dependency.
 - `sanitization` must stay browser-safe — no JSDOM or Node-only modules. It owns the article HTML policy shared by web, API, and the worker compiler; `packages/reader` must never import `@pages/ingest`.
 - article HTML is compiled once at ingest by `@pages/ingest/document`. the web renderer re-applies

@@ -47,10 +47,7 @@ function sanitizeStoredContent(value: string | null, baseUrl: string | null): st
   }
   const sanitized = looksLikeHtml(value)
     ? compileArticleHtml(value, { baseUrl }).html
-    : removeScriptsAndStyles(value)
-        .replace(/\son\w+="[^"]*"/gi, "")
-        .replace(/\son\w+='[^']*'/gi, "")
-        .trim();
+    : removeScriptsAndStyles(value).trim();
   return sanitized || null;
 }
 

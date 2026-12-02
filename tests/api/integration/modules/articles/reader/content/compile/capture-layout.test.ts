@@ -1,3 +1,5 @@
+import { LAYOUT_ADAPTERS } from "../../../../../../../../packages/ingest/src/document/passes/layout-adapters";
+import { parseArticleFragment } from "../../../../../../../../packages/ingest/src/document/context";
 import { describe, expect, test } from "bun:test";
 import { compileArticleHtml } from "@pages/ingest/document";
 import { runPass } from "./run-pass";
@@ -186,4 +188,19 @@ describe("capture-layout (pass 7)", () => {
     expect(compiled).not.toContain('data-pages-placement="full"');
     expect(compiled).not.toContain("data-pages-role");
   });
+});
+
+test("Substack adapter respects hostname label boundaries", () => {
+  const adapter = LAYOUT_ADAPTERS.find(({ name }) => name === "substack")!;
+  for (const [host, matches] of [
+    ["substack.com", true],
+    ["blog.substack.com", true],
+    ["evilsubstack.com", false],
+    ["substack.com.evil.test", false],
+  ] as const) {
+    const { root, context } = parseArticleFragment("<p>article</p>", {
+      baseUrl: `https://${host}`,
+    });
+    expect(adapter.matches(root, context)).toBe(matches);
+  }
 });

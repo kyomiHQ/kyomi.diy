@@ -95,14 +95,14 @@ function isKatexClassList(value: string): boolean {
   return value.split(" ").every((name) => KATEX_CLASSES.has(name) || KATEX_SIZE_CLASS.test(name));
 }
 
-function isKatexStyle(value: string): boolean {
+export function isTrustedKatexStyle(value: string): boolean {
   return value.split(";").every((declaration) => {
     if (!declaration) {
       return true;
     }
     const colon = declaration.indexOf(":");
     const property = declaration.slice(0, colon).trim();
-    const setting = declaration.slice(colon + 1);
+    const setting = declaration.slice(colon + 1).trim();
     return (
       colon > 0 &&
       STYLE_PROPERTIES.has(property) &&
@@ -156,7 +156,7 @@ const MATHML_ATTRIBUTES = [
 const ATTRIBUTE_RULES = new Map<string, (value: string) => boolean>([
   ...MATHML_ATTRIBUTES.map((name): [string, (value: string) => boolean] => [name, matches(TOKEN)]),
   ["class", isKatexClassList],
-  ["style", isKatexStyle],
+  ["style", isTrustedKatexStyle],
   ["aria-hidden", (value) => value === "true"],
   [
     "xmlns",
