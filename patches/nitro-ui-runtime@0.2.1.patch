@@ -1,0 +1,56 @@
+diff --git a/src/globals.d.ts b/src/globals.d.ts
+--- a/src/globals.d.ts
++++ b/src/globals.d.ts
+@@ -14,11 +14,11 @@
+   /** Schedules a callback after the given delay in milliseconds. Returns a numeric timer ID. */
+   var setTimeout: Timers['setTimeout']
+   /** Cancels a timeout or interval by its numeric ID. */
+-  var clearTimeout: Timers['clearTimeout']
++  var clearTimeout: (timeoutId?: number | null) => void
+   /** Schedules a repeating callback with the given delay in milliseconds. */
+   var setInterval: Timers['setInterval']
+   /** Cancels an interval or timeout by its numeric ID. */
+-  var clearInterval: Timers['clearInterval']
++  var clearInterval: (timeoutId?: number | null) => void
+ 
+   /** Schedules a callback on an upcoming display refresh. Returns a numeric request ID. */
+   var requestAnimationFrame: AnimationFrameScheduler['requestAnimationFrame']
+@@ -62,8 +62,8 @@
+ 
+   /** Minimal process shim installed by `nitro-ui-runtime`. */
+   var process: {
+-    /** The runtime's environment string. */
+-    env: string
++    /** Build mode only; private host environment variables are never copied. */
++    env: { NODE_ENV: 'development' | 'production' }
+   }
+ 
+   /** Hermes job queue support used by {@link queueMicrotask}. */
+diff --git a/src/installGlobals.ts b/src/installGlobals.ts
+--- a/src/installGlobals.ts
++++ b/src/installGlobals.ts
+@@ -21,7 +21,8 @@
+ }
+ 
+ globalThis.process = {
+-  env: "development"
++  // Universal clients expect a Node-shaped environment, never a host environment copy.
++  env: { NODE_ENV: __DEV__ ? "development" : "production" }
+ }
+ 
+ const performance = new Performance()
+@@ -32,12 +33,14 @@
+   return timers.setTimeout(callback, ms)
+ }
+ globalThis.clearTimeout = (timeoutId) => {
++  if (timeoutId == null) return
+   return timers.clearTimeout(timeoutId)
+ }
+ globalThis.setInterval = (callback, ms) => {
+   return timers.setInterval(callback, ms)
+ }
+ globalThis.clearInterval = (timeoutId) => {
++  if (timeoutId == null) return
+   return timers.clearInterval(timeoutId)
+ }
+ 

@@ -1,54 +1,76 @@
-import { useMemo } from "react";
-import { Gesture } from "react-native-gesture-handler";
-import { cancelAnimation, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
-import { PILL_HEIGHT, PILL_WIDTH, SPRING_BOUNCY } from "../lib/constants";
-
-/** Handles the liquid-glass pull without changing the selected tab while dragging. */
-export function usePill() {
-  const pillPressed = useSharedValue(0);
-  const overflowX = useSharedValue(0);
-  const overflowY = useSharedValue(0);
-  const touchX = useSharedValue(PILL_WIDTH / 2);
-  const touchY = useSharedValue(PILL_HEIGHT / 2);
-  const glowProgress = useSharedValue(0);
-
-  const panGesture = useMemo(
-    () =>
-      Gesture.Pan()
-        .minDistance(10)
-        .onStart((event) => {
-          cancelAnimation(overflowX);
-          cancelAnimation(overflowY);
-          cancelAnimation(glowProgress);
-
-          touchX.set(event.x);
-          touchY.set(event.y);
-          pillPressed.set(withTiming(1, { duration: 80 }));
-          glowProgress.set(1);
-        })
-        .onUpdate((event) => {
-          touchX.set(event.x);
-          touchY.set(event.y);
-
-          overflowX.set(event.x < 0 ? event.x : event.x > PILL_WIDTH ? event.x - PILL_WIDTH : 0);
-          overflowY.set(event.y < 0 ? event.y : event.y > PILL_HEIGHT ? event.y - PILL_HEIGHT : 0);
-        })
-        .onEnd(() => {
-          pillPressed.set(withTiming(0, { duration: 150 }));
-          glowProgress.set(withTiming(2, { duration: 300 }));
-          overflowX.set(withSpring(0, SPRING_BOUNCY));
-          overflowY.set(withSpring(0, SPRING_BOUNCY));
-        }),
-    [glowProgress, overflowX, overflowY, pillPressed, touchX, touchY],
-  );
-
+import { useRef } from "react";
+import type { DragPoint } from "@pages/mobile-platform";
+import { useScalarMotion } from "./use-animation";
+import { SPRING_BOUNCY } from "../lib/constants";
+/** Local feedback used by the existing pill and search controls; no tab selection occurs during drag. */
+export function usePullFeedback(
+  width: number,
+  height: number,
+  onPress?: () => void,
+  allowPull = true,
+) {
+  const pressed = useScalarMotion(0),
+    overflowX = useScalarMotion(0),
+    overflowY = useScalarMotion(0),
+    touchX = useScalarMotion(width / 2),
+    touchY = useScalarMotion(height / 2),
+    glow = useScalarMotion(0),
+    dragging = useRef(false);
+  function begin(x: number, y: number) {
+    dragging.current = false;
+    overflowX.stop();
+    overflowY.stop();
+    glow.stop();
+    touchX.jump(x);
+    touchY.jump(y);
+    pressed.timing(1, 80);
+    glow.jump(1);
+  }
+  function end() {
+    pressed.timing(0, 150);
+    glow.timing(2, 300);
+    overflowX.spring(0, SPRING_BOUNCY);
+    overflowY.spring(0, SPRING_BOUNCY);
+  }
   return {
-    glowProgress,
-    overflowX,
-    overflowY,
-    panGesture,
-    pillPressed,
-    touchX,
-    touchY,
+    pressed: pressed.value,
+    overflowX: overflowX.value,
+    overflowY: overflowY.value,
+    touchX: touchX.value,
+    touchY: touchY.value,
+    glowProgress: glow.value,
+    begin,
+    end,
+    onPressIn: () => {
+      dragging.current = false;
+      begin(width / 2, height / 2);
+    },
+    onPressOut: () => {
+      if (!dragging.current) end();
+    },
+    onPress: () => {
+      if (!dragging.current) onPress?.();
+    },
+    onDrag: allowPull
+      ? (point: DragPoint) => {
+          if (point.phase === "began") {
+            begin(point.x, point.y);
+            dragging.current = true;
+          }
+          if (point.phase === "changed") {
+            touchX.jump(point.x);
+            touchY.jump(point.y);
+            overflowX.jump(point.x < 0 ? point.x : point.x > width ? point.x - width : 0);
+            overflowY.jump(point.y < 0 ? point.y : point.y > height ? point.y - height : 0);
+          }
+          if (point.phase === "ended" || point.phase === "cancelled") {
+            end();
+          }
+        }
+      : undefined,
   };
+}
+export type PullFeedback = ReturnType<typeof usePullFeedback>;
+export function usePill(width: number, height: number) {
+  return usePullFeedback(width, height);
 }

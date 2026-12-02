@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { AppState } from "react-native";
+import { nativePlatform } from "@lib/platform";
 import {
   READING_FLUSH_INTERVAL_MS,
   buildContentKey,
@@ -46,7 +46,7 @@ export function useReadingProgress(article: ReaderArticle | undefined) {
 
     const timer = createActiveTimer();
     const session = createReadingSession({ contentKey, timer });
-    timer.setVisible(AppState.currentState === "active");
+    timer.setVisible(nativePlatform.isAppActive());
     sessionRef.current = { session, timer };
 
     const flush = () => {
@@ -61,9 +61,9 @@ export function useReadingProgress(article: ReaderArticle | undefined) {
     };
 
     const interval = setInterval(flush, READING_FLUSH_INTERVAL_MS);
-    const subscription = AppState.addEventListener("change", (state) => {
-      timer.setVisible(state === "active");
-      if (state !== "active") flush();
+    const subscription = nativePlatform.addAppStateListener((foreground) => {
+      timer.setVisible(foreground);
+      if (!foreground) flush();
     });
 
     return () => {

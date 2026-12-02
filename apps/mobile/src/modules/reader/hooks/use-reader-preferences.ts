@@ -8,7 +8,9 @@ import {
   clampReaderFontSize,
 } from "@pages/reader/core";
 import type { UserPreferencesDto } from "@pages/reader/schemas";
-import { mobileReaderLayout } from "../lib/layout";
+import { Platform } from "nitro-ui-core";
+import { getMobileReaderLayout } from "../lib/layout";
+const mobileReaderLayout = getMobileReaderLayout(Platform.OS);
 
 type ReaderPreferences = Pick<UserPreferencesDto, "fontSizePx" | "rememberPosition">;
 

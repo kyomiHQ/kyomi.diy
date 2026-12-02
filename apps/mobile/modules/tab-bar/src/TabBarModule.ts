@@ -1,10 +1,14 @@
-import { NativeModule, requireNativeModule } from "expo";
+// Read the same Swift geometry constants through generated Nitro static getters.
+import { PagesTabBar } from "./PagesTabBar.nitro";
 import type { TabBarMetrics } from "./TabBar.types";
-
-declare class TabBarModule extends NativeModule<{}> implements TabBarMetrics {
-  readonly containerHeight: number;
-  readonly edgeInset: number;
-  readonly keyboardGap: number;
-}
-
-export const tabBarMetrics: TabBarMetrics = requireNativeModule<TabBarModule>("TabBar");
+export const tabBarMetrics: TabBarMetrics = {
+  get containerHeight() {
+    return PagesTabBar.containerHeight;
+  },
+  get edgeInset() {
+    return PagesTabBar.edgeInset;
+  },
+  get keyboardGap() {
+    return PagesTabBar.keyboardGap;
+  },
+};

@@ -1,3 +1,4 @@
+import { READER_METRICS } from "../../../../.nitro/public-config";
 /**
  * Lightweight reader timing, used to compare the DOM WebView reader with the native renderer.
  * Enabled in dev builds, or in any build with `EXPO_PUBLIC_PAGES_READER_METRICS=1`.
@@ -11,8 +12,7 @@ export type ReaderTrace = {
 };
 
 export const READER_METRICS_ENABLED =
-  (typeof __DEV__ !== "undefined" && __DEV__) ||
-  process.env.EXPO_PUBLIC_PAGES_READER_METRICS === "1";
+  (typeof __DEV__ !== "undefined" && __DEV__) || READER_METRICS === "1";
 
 type HermesInternal = { getInstrumentedStats?: () => Record<string, unknown> };
 

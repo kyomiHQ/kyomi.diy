@@ -1,7 +1,8 @@
-import { Platform } from "react-native";
+import { Platform } from "nitro-ui-core";
+import { AUTH_ORIGIN } from "../../.nitro/public-config";
 
 type OriginEnvironment = {
-  /** `__DEV__`: a Metro development bundle rather than a release bundle. */
+  /** `__DEV__`: a native development bundle rather than a release bundle. */
   readonly dev: boolean;
   readonly platform: string;
 };
@@ -36,8 +37,8 @@ export function parseAuthOrigin(
 }
 
 export function resolveAuthOrigin(): string {
-  // The variable is read by name so Metro inlines it into the bundle at build time.
-  return parseAuthOrigin(process.env.EXPO_PUBLIC_AUTH_ORIGIN, {
+  // Nitro runtime has no Node process.env; generated public configuration is bundled statically.
+  return parseAuthOrigin(AUTH_ORIGIN, {
     dev: __DEV__,
     platform: Platform.OS,
   });

@@ -1,4 +1,4 @@
-import type { EdgeInsets } from "react-native-safe-area-context";
+type EdgeInsets = { top: number; right: number; bottom: number; left: number };
 
 export const SEPARATE_ACTION_WIDTH = 56;
 const FLOATING_BAR_SAFE_AREA_TAIL_OVERLAP = 12;

@@ -1,7 +1,10 @@
-import type { ReactNode } from "react";
-import { Text, View, type TextStyle, type ViewProps } from "react-native";
+// Same sizes/palette as original Badge; native.css tokens converted with checked OKLCH-to-sRGB script.
+import { useColorScheme, type SharedViewProps } from "nitro-ui-renderer";
+import { Text, type TextProps } from "./text";
+import { Pressable } from "./pressable";
+import type { AccessibilityProps } from "./accessibility";
 import { FONT_STYLES } from "@/theme/fonts";
-
+import { getMobileSurfaceTheme } from "@/theme/surfaces";
 export type BadgeVariant =
   | "default"
   | "destructive"
@@ -13,86 +16,88 @@ export type BadgeVariant =
   | "secondary"
   | "success"
   | "warning";
-
 export type BadgeSize = "default" | "lg" | "sm" | "xs";
-
-const BASE_CLASS =
-  "shrink-0 items-center justify-center overflow-hidden rounded-full border border-transparent";
-const SIZE_CLASS: Record<BadgeSize, string> = {
-  default: "h-[26px] min-w-6.5 px-1.5",
-  lg: "h-[30px] min-w-7.5 px-2",
-  sm: "h-[22px] min-w-7 px-2",
-  xs: "h-[14px] min-w-6 px-1.5",
+const SIZE = {
+  default: { height: 26, minWidth: 26, paddingHorizontal: 6 },
+  lg: { height: 30, minWidth: 30, paddingHorizontal: 8 },
+  sm: { height: 22, minWidth: 28, paddingHorizontal: 8 },
+  xs: { height: 14, minWidth: 24, paddingHorizontal: 6 },
 };
-
-const TEXT_STYLE: Record<BadgeSize, TextStyle> = {
+const TEXT = {
   default: FONT_STYLES.badgeDefault,
   lg: FONT_STYLES.badgeLarge,
   sm: FONT_STYLES.badgeSmall,
   xs: FONT_STYLES.badgeExtraSmall,
 };
-
-const VARIANT_CLASS: Record<BadgeVariant, { container: string; text: string }> = {
-  default: { container: "bg-primary", text: "text-primary-foreground" },
-  destructive: { container: "bg-destructive", text: "text-white" },
-  error: {
-    container: "bg-destructive/8 dark:bg-destructive/16",
-    text: "text-destructive-foreground",
-  },
-  info: { container: "bg-info/8 dark:bg-info/16", text: "text-info-foreground" },
-  matcha: {
-    container: "bg-matcha/8 dark:bg-matcha/16",
-    text: "text-matcha-foreground dark:text-matcha",
-  },
-  mizu: { container: "bg-mizu/8 dark:bg-mizu/16", text: "text-mizu-foreground" },
-  outline: { container: "border-input bg-background dark:bg-input/32", text: "text-foreground" },
-  secondary: { container: "bg-secondary", text: "text-secondary-foreground" },
-  success: {
-    container: "bg-success/8 dark:bg-success/16",
-    text: "text-success-foreground",
-  },
-  warning: {
-    container: "bg-warning/8 dark:bg-warning/16",
-    text: "text-warning-foreground",
-  },
-};
-
-type BadgeSharedProps = {
-  readonly children: ReactNode;
-  readonly className?: string;
-  readonly size?: BadgeSize;
-  readonly textClassName?: string;
-  readonly variant?: BadgeVariant;
-};
-
-export type BadgeProps = BadgeSharedProps & Omit<ViewProps, keyof BadgeSharedProps | "children">;
-
+export type BadgeProps = Omit<SharedViewProps, "children"> &
+  AccessibilityProps & {
+    children: TextProps["children"];
+    size?: BadgeSize;
+    variant?: BadgeVariant;
+    textColor?: TextProps["color"];
+  };
+const alpha = (hex: string, a: number) =>
+  `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
 export function Badge({
   accessibilityLabel,
   children,
-  className,
   size = "default",
-  textClassName,
   variant = "default",
+  layout,
+  style,
+  textColor,
   ...props
 }: BadgeProps) {
-  const variantClasses = VARIANT_CLASS[variant];
-
+  const dark = useColorScheme() === "dark",
+    t = getMobileSurfaceTheme(dark ? "dark" : "light");
+  const soft = dark ? 0.16 : 0.08;
+  const palettes: Record<
+    BadgeVariant,
+    { background: string; color: string; borderColor?: string }
+  > = {
+    default: { background: t.primary, color: t.primaryForeground },
+    destructive: { background: t.destructive, color: "#fff" },
+    error: { background: alpha(t.destructive, soft), color: t.destructiveForeground },
+    info: { background: alpha(t.info, soft), color: t.infoForeground },
+    matcha: { background: alpha(t.matcha, soft), color: dark ? t.matcha : t.matchaForeground },
+    mizu: { background: alpha(t.mizu, soft), color: t.mizuForeground },
+    outline: {
+      background: dark ? "rgba(255,255,255,.0256)" : t.background,
+      color: t.foreground,
+      borderColor: t.input,
+    },
+    secondary: {
+      background: dark ? "rgba(255,255,255,.04)" : "rgba(0,0,0,.04)",
+      color: t.secondaryForeground,
+    },
+    success: { background: alpha(t.success, soft), color: t.successForeground },
+    warning: { background: alpha(t.warning, soft), color: t.warningForeground },
+  };
+  const palette = palettes[variant];
   return (
-    <View
-      accessible={accessibilityLabel ? true : undefined}
-      accessibilityLabel={accessibilityLabel}
-      className={[BASE_CLASS, SIZE_CLASS[size], variantClasses.container, className]
-        .filter(Boolean)
-        .join(" ")}
+    <Pressable
       {...props}
+      accessible={Boolean(accessibilityLabel)}
+      accessibilityLabel={accessibilityLabel}
+      layout={{
+        flexShrink: 0,
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+        borderWidth: 1,
+        ...SIZE[size],
+        ...layout,
+      }}
+      style={{
+        cornerRadius: 999,
+        background: palette.background,
+        borderColor: palette.borderColor ?? "transparent",
+        ...style,
+      }}
     >
-      <Text
-        className={[variantClasses.text, textClassName].filter(Boolean).join(" ")}
-        style={[TEXT_STYLE[size], { includeFontPadding: false, textAlignVertical: "center" }]}
-      >
+      <Text {...TEXT[size]} color={textColor ?? palette.color}>
         {children}
       </Text>
-    </View>
+    </Pressable>
   );
 }

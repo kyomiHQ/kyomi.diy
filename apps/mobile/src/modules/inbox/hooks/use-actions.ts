@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { Linking, Share } from "react-native";
+import { nativePlatform } from "@lib/platform";
 import { normalizeSafeHttpUrl } from "@pages/reader/core";
 import { fetchMobileApiJson } from "@/lib/api";
 import { toast } from "@ui/toast";
@@ -32,18 +32,22 @@ export function createArticleActions(item: ArticleListItemDto, updateItem: Artic
     const link = normalizeSafeHttpUrl(item.link);
     if (!link) return;
 
-    void Share.share({
-      message: item.summary ? `${item.title}\n${item.summary}\n${link}` : `${item.title}\n${link}`,
-      title: item.title,
-      url: link,
-    }).catch(() => undefined);
+    void nativePlatform
+      .share({
+        message: item.summary
+          ? `${item.title}\n${item.summary}\n${link}`
+          : `${item.title}\n${link}`,
+        title: item.title,
+        url: link,
+      })
+      .catch(() => undefined);
   };
 
   const openSource = () => {
     const link = normalizeSafeHttpUrl(item.link);
     if (!link) return;
 
-    void Linking.openURL(link).catch(() => showActionError("Couldn't open the source"));
+    void nativePlatform.openURL(link).catch(() => showActionError("Couldn't open the source"));
   };
 
   const hideArticle = () => {

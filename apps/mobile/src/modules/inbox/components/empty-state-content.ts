@@ -1,4 +1,4 @@
-import type { EmptyStateScene } from "@/components/icons/empty-state-scenes";
+import type { EmptyStateScene } from "@/components/icons/empty-state";
 
 export type EmptyStateContent = {
   readonly header: string;

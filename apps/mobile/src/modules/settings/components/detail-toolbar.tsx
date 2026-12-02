@@ -1,5 +1,7 @@
-import { router, Stack } from "expo-router";
-import { Text, View } from "react-native";
+// App-owned native leading-toolbar portal is required; stock Nitro navigation has no toolbar view API.
+import { router, Stack } from "@lib/navigation";
+import { View } from "nitro-ui-renderer";
+import { Text } from "@ui/text";
 import { FONT_STYLES } from "@/theme/fonts";
 import { useTheme } from "@ui/liquid-glass/hooks/use-theme";
 
@@ -36,18 +38,13 @@ export function SettingsDetailToolbar({ title }: SettingsDetailToolbarProps) {
         <Stack.Toolbar placement="left">
           <Stack.Toolbar.View hidesSharedBackground>
             <View
-              style={{
+              layout={{
                 height: TOOLBAR_TITLE_HEIGHT,
                 justifyContent: "center",
                 width: TOOLBAR_TITLE_WIDTH,
               }}
             >
-              <Text
-                style={[
-                  FONT_STYLES.toolbarTitle,
-                  { color: colors.foreground, letterSpacing: -0.3 },
-                ]}
-              >
+              <Text {...FONT_STYLES.toolbarTitle} color={colors.foreground} tracking={-0.3}>
                 {title}
               </Text>
             </View>

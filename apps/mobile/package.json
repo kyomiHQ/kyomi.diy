@@ -2,169 +2,56 @@
   "name": "@pages/mobile",
   "version": "1.0.0",
   "private": true,
-  "main": "expo-router/entry",
+  "main": "src/index.tsx",
   "scripts": {
-    "start": "EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- sh ./scripts/expo.sh start",
-    "start:tunnel": "EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- expo start --tunnel",
-    "android": "EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- expo run:android",
-    "ios": "EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- expo run:ios",
-    "ios:device": "EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- sh ./scripts/expo.sh run:ios --device",
-    "web": "EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- expo start --web",
-    "build": "EXPO_NO_DOTENV=1 bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- expo export --platform all --output-dir dist",
-    "fmt": "oxfmt src",
-    "fmt:check": "oxfmt --check src",
-    "lint": "oxlint src",
-    "lint:fix": "oxlint --fix src",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "start": "bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- sh ./scripts/nitro.sh start",
+    "android": "bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- sh ./scripts/nitro.sh android",
+    "ios": "bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- sh ./scripts/nitro.sh ios",
+    "ios:device": "bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- bun scripts/ios-device.ts",
+    "build": "bunx --no-install dotenvx run -f .env.local -fk .env.keys --ignore=MISSING_ENV_FILE -- sh ./scripts/build.sh",
+    "prepare:source": "bun scripts/configure.ts && bun scripts/build-reader.ts",
+    "prepare:native": "bun run prepare:source && nitro-ui prepare",
+    "fmt": "oxfmt src scripts modules app.json package.json tsconfig.json tsconfig.scripts.json",
+    "fmt:check": "oxfmt --check src scripts modules app.json package.json tsconfig.json tsconfig.scripts.json",
+    "lint": "oxlint src scripts modules/*/src",
+    "lint:fix": "oxlint --fix src scripts modules/*/src",
+    "typecheck": "bun run prepare:native && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json --noEmit"
   },
   "dependencies": {
-    "@better-auth/expo": "1.7.26",
-    "@callstack/liquid-glass": "^0.8.1",
+    "@better-auth/core": "1.7.26",
     "@expo-google-fonts/inter": "^0.4.2",
     "@expo-google-fonts/jetbrains-mono": "^0.4.1",
+    "@expo-google-fonts/material-symbols": "0.4.44",
     "@expo-google-fonts/newsreader": "^0.4.1",
-    "@expo/material-symbols": "^0.1.1",
-    "@expo/metro-runtime": "~57.0.18",
-    "@expo/ui": "~57.0.26",
     "@pages/ingest": "workspace:*",
+    "@pages/mobile-platform": "workspace:*",
+    "@pages/mobile-reader": "workspace:*",
+    "@pages/mobile-tab-bar": "workspace:*",
     "@pages/reader": "workspace:*",
     "@pages/ui": "workspace:*",
-    "@legendapp/list": "^3.3.3",
-    "@react-native-masked-view/masked-view": "0.3.2",
-    "@react-navigation/bottom-tabs": "^7.18.14",
-    "@react-navigation/native": "^7.3.14",
+    "@react-navigation/core": "7.24.0",
+    "@react-navigation/routers": "7.6.5",
     "@tanstack/query-sync-storage-persister": "^5.101.4",
     "@tanstack/react-query": "^5.99.0",
     "@tanstack/react-query-persist-client": "^5.101.4",
     "better-auth": "1.7.26",
-    "expo": "~57.0.33",
-    "expo-auth-session": "~57.0.17",
-    "expo-blur": "~57.0.3",
-    "expo-clipboard": "~57.0.2",
-    "expo-constants": "~57.0.24",
-    "expo-crypto": "~57.0.4",
-    "expo-dev-client": "~57.0.21",
-    "expo-document-picker": "~57.0.3",
-    "expo-font": "~57.0.4",
-    "expo-glass-effect": "~57.0.5",
-    "expo-haptics": "~57.0.3",
-    "expo-image": "~57.0.5",
-    "expo-linear-gradient": "~57.0.2",
-    "expo-linking": "~57.0.14",
-    "expo-modules-core": "~57.0.26",
-    "expo-network": "~57.0.3",
-    "expo-router": "~57.0.31",
-    "expo-secure-store": "~57.0.4",
-    "expo-splash-screen": "~57.0.11",
-    "expo-symbols": "~57.0.3",
-    "expo-system-ui": "~57.0.4",
-    "expo-web-browser": "~57.0.3",
     "katex": "^0.16.45",
-    "moti": "^0.30.0",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.3",
-    "react-native-gesture-handler": "~2.32.0",
-    "react-native-mmkv": "^4.3.2",
-    "react-native-nitro-fetch": "^1.6.3",
-    "react-native-nitro-modules": "^0.37.0",
-    "react-native-reanimated": "4.5.1",
-    "react-native-safe-area-context": "~5.7.0",
-    "react-native-svg": "15.15.4",
-    "react-native-web": "^0.21.2",
-    "react-native-worklets": "0.10.1",
-    "tailwindcss": "^4.3.3",
-    "uniwind": "^1.10.0"
+    "nanostores": "1.5.2",
+    "nitro-mmkv": "0.2.1",
+    "nitro-networking": "0.2.1",
+    "nitro-ui-cli": "0.2.1",
+    "nitro-ui-core": "0.2.1",
+    "nitro-ui-glass": "0.2.1",
+    "nitro-ui-navigation": "0.2.1",
+    "nitro-ui-renderer": "0.2.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "thumbhash": "0.1.1",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@types/react": "~19.2.14",
-    "typescript": "~6.0.3"
-  },
-  "reactDoctor": {
-    "ignore": {
-      "rules": [
-        "deslop/unused-file",
-        "deslop/unused-export"
-      ],
-      "overrides": [
-        {
-          "files": [
-            "dist/**"
-          ],
-          "rules": [
-            "react-doctor/artifact-secret-leak"
-          ]
-        },
-        {
-          "files": [
-            "package.json"
-          ],
-          "rules": [
-            "react-doctor/expo-no-redundant-dependency"
-          ]
-        },
-        {
-          "files": [
-            "modules/*/src/**"
-          ],
-          "rules": [
-            "unicorn/filename-case"
-          ]
-        },
-        {
-          "files": [
-            "src/components/ui/tab-bar/**"
-          ],
-          "rules": [
-            "react-doctor/react-compiler-no-manual-memoization"
-          ]
-        },
-        {
-          "files": [
-            "src/components/ui/toast/atoms/viewport.tsx"
-          ],
-          "rules": [
-            "eslint/complexity"
-          ]
-        },
-        {
-          "files": [
-            "src/modules/inbox/components/list/index.tsx"
-          ],
-          "rules": [
-            "react-doctor/rn-scrollview-dynamic-padding"
-          ]
-        },
-        {
-          "files": [
-            "src/components/ui/search-field/atoms/index.tsx",
-            "src/modules/auth/email/screen.tsx"
-          ],
-          "rules": [
-            "react-hooks-js/immutability"
-          ]
-        },
-        {
-          "files": [
-            "src/modules/auth/email/screen.ios.tsx",
-            "src/modules/inbox/hooks/use-articles.ts",
-            "src/modules/reader/screen.tsx",
-            "src/modules/recents/components/list.tsx",
-            "src/modules/recents/screen.tsx"
-          ],
-          "rules": [
-            "react-doctor/react-compiler-no-manual-memoization"
-          ]
-        },
-        {
-          "files": [
-            "src/modules/auth/email/screen.android.tsx"
-          ],
-          "rules": [
-            "react-hooks-js/refs"
-          ]
-        }
-      ]
-    }
+    "@types/react": "19.3.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "7.0.2"
   }
 }

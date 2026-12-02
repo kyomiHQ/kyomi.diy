@@ -1,116 +1,67 @@
-import { useCallback, useMemo, type ComponentType } from "react";
-import { StyleSheet, View } from "react-native";
-import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, {
-  cancelAnimation,
-  interpolate,
-  useAnimatedStyle,
-  type SharedValue,
-  withTiming,
-} from "react-native-reanimated";
-import { scheduleOnRN } from "react-native-worklets";
-import * as Haptics from "expo-haptics";
-import {
-  COLORS,
-  PRIMARY_TAB_ICON_SIZE,
-  SELECTOR_TAB_ICON_SIZE,
-  PILL_HEIGHT,
-  TAB_CENTER_XS,
-  TAB_ITEM_HEIGHT,
-  TAB_ITEM_RADIUS,
-} from "../../lib/constants";
-
-interface TabIconProps {
-  readonly glowProgress: SharedValue<number>;
-  readonly icon: ComponentType<{ color?: string; focused?: boolean; size?: number }>;
-  readonly index: number;
-  readonly isActive: boolean;
-  readonly onPress: (index: number) => void;
-  readonly pillPressed: SharedValue<number>;
-  readonly searchProgress: SharedValue<number>;
-  readonly touchX: SharedValue<number>;
-  readonly touchY: SharedValue<number>;
-  readonly width?: number;
-}
-
+import type { ComponentType } from "react";
+import { View } from "nitro-ui-renderer";
+import { Pressable } from "../../../pressable";
+import { nativePlatform } from "@lib/platform";
+import { COLORS } from "../../lib/constants";
+import { interpolate } from "../../hooks/use-animation";
+import type { PullFeedback } from "../../hooks/use-pill";
+type Props = {
+  feedback: PullFeedback;
+  icon: ComponentType<{ color?: string; focused?: boolean; size?: number }>;
+  index: number;
+  isActive: boolean;
+  onPress: (index: number) => void;
+  searchProgress: number;
+  width: number;
+  height: number;
+  centerX: number;
+};
 export function TabIcon({
-  glowProgress,
+  feedback,
   icon: Icon,
   index,
   isActive,
   onPress,
-  pillPressed,
-  searchProgress,
-  touchX,
-  touchY,
+  searchProgress: sp,
   width,
-}: TabIconProps) {
-  const triggerHaptic = useCallback(() => {
-    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-  }, []);
-
-  const handlePress = useCallback(() => {
-    onPress(index);
-  }, [index, onPress]);
-
-  const tap = useMemo(
-    () =>
-      Gesture.Tap()
-        .onBegin(() => {
-          touchX.set(TAB_CENTER_XS[index]);
-          touchY.set(PILL_HEIGHT / 2);
-          pillPressed.set(withTiming(1, { duration: 80 }));
-          cancelAnimation(glowProgress);
-          glowProgress.set(1);
-        })
-        .onFinalize(() => {
-          pillPressed.set(withTiming(0, { duration: 150 }));
-          glowProgress.set(withTiming(2, { duration: 300 }));
-          scheduleOnRN(triggerHaptic);
-          scheduleOnRN(handlePress);
-        }),
-    [glowProgress, handlePress, index, pillPressed, touchX, touchY, triggerHaptic],
-  );
-
-  const iconAnimatedStyle = useAnimatedStyle(() => {
-    const sp = searchProgress.get();
-    if (index === 0) {
-      return { opacity: 1, transform: [{ scale: 1 }] };
-    }
-
-    return {
-      opacity: interpolate(sp, [0, 0.3], [1, 0]),
-      transform: [{ scale: interpolate(sp, [0, 0.3], [1, 0.5]) }],
-    };
-  });
-
-  const iconColor = isActive ? COLORS.iconActive : COLORS.iconDefault;
-  const iconSize = index === 2 ? SELECTOR_TAB_ICON_SIZE : PRIMARY_TAB_ICON_SIZE;
-
+  height,
+  centerX,
+}: Props) {
   return (
-    <GestureDetector gesture={tap}>
-      <Animated.View
-        style={[styles.container, width ? { flex: 0, width } : null, iconAnimatedStyle]}
+    <Pressable
+      accessibilityLabel={
+        index === 0 ? "Feeds" : index === 1 ? "Explore articles" : "Choose source"
+      }
+      accessibilityRole="button"
+      accessibilityState={{ selected: isActive }}
+      onPressIn={() => feedback.begin(centerX, height / 2)}
+      onPressOut={feedback.onPressOut}
+      onPress={() => {
+        nativePlatform.haptic("light");
+        onPress(index);
+      }}
+      layout={{ width, height: "100%", alignItems: "center", justifyContent: "center" }}
+      style={{
+        cornerRadius: (height - 8) / 2,
+        opacity: index === 0 ? 1 : interpolate(sp, 0, 0.3, 1, 0, false),
+        scale: index === 0 ? 1 : interpolate(sp, 0, 0.3, 1, 0.5, false),
+      }}
+    >
+      <View
+        isUserInteractionEnabled={false}
+        layout={{
+          alignItems: "center",
+          justifyContent: "center",
+          height: height - 8,
+          width: "100%",
+        }}
       >
-        <View style={styles.iconWrapper}>
-          <Icon color={iconColor} focused={isActive} size={iconSize} />
-        </View>
-      </Animated.View>
-    </GestureDetector>
+        <Icon
+          color={isActive ? COLORS.iconActive : COLORS.iconDefault}
+          focused={isActive}
+          size={index === 2 ? 25 : 28}
+        />
+      </View>
+    </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-    borderRadius: TAB_ITEM_RADIUS,
-    height: "100%",
-    justifyContent: "center",
-  },
-  iconWrapper: {
-    alignItems: "center",
-    height: TAB_ITEM_HEIGHT,
-    justifyContent: "center",
-    width: "100%",
-  },
-});

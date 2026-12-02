@@ -1,11 +1,16 @@
-import { Pressable, Text, useWindowDimensions, View } from "react-native";
+// Typography/layout mapping: https://nitro-ui.com/docs/components/text and /docs/layout.
+import { View, useColorScheme } from "nitro-ui-renderer";
+import { Text } from "@ui/text";
+import { Pressable } from "@ui/pressable";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
+import { getMobileSurfaceTheme } from "@/theme/surfaces";
 import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 import { FeedFavicon } from "@modules/articles/components/feed-favicon";
 import { continueReadingBadge } from "@modules/articles/lib/continue-reading";
 import { feedItemTypography } from "@modules/articles/lib/layout";
 import { formatArticleTimestamp } from "@modules/articles/lib/format-timestamp";
 import { getFeedSourceLabel } from "@modules/articles/lib/source-label";
-import { Badge } from "../../../../components/ui/badge";
+import { Badge } from "@ui/badge";
 import { ItemToolbar } from "../toolbar/toolbar";
 import { FONT_STYLES } from "@/theme/fonts";
 
@@ -18,6 +23,8 @@ export type ItemProps = {
 
 export function Item({ item, isFirst, onPress, onPressIn }: ItemProps) {
   const { width } = useWindowDimensions();
+  const theme = getMobileSurfaceTheme(useColorScheme());
+  const separator = useColorScheme() === "dark" ? "rgba(255,255,255,0.056)" : "rgba(0,0,0,0.056)";
   const {
     titleFontSizePx,
     titleLineHeightPx,
@@ -32,17 +39,31 @@ export function Item({ item, isFirst, onPress, onPressIn }: ItemProps) {
   const continuationBadgeSize = width <= 360 ? "sm" : "lg";
 
   return (
-    <View className="relative">
-      {!isFirst && <View className="absolute top-0 right-5 left-5 h-px bg-border/70" />}
+    <View layout={{ position: "relative" }}>
+      {!isFirst && (
+        <View
+          layout={{ position: "absolute", top: 0, right: 20, left: 20, height: 1 }}
+          style={{ background: separator }}
+        />
+      )}
 
       <Pressable
         accessibilityRole="button"
         onPress={() => onPress(item)}
         onPressIn={() => onPressIn(item)}
       >
-        <View className="gap-4 px-5 pt-5 pb-2.5">
-          <View className="flex-row items-center justify-between gap-4">
-            <View className="min-w-0 flex-1 flex-row items-center gap-3">
+        <View layout={{ gap: 16, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 10 }}>
+          <View
+            layout={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 16,
+            }}
+          >
+            <View
+              layout={{ minWidth: 0, flex: 1, flexDirection: "row", alignItems: "center", gap: 12 }}
+            >
               <FeedFavicon
                 faviconUrl={item.feedFaviconUrl}
                 feedUrl={item.feedUrl ?? item.link}
@@ -51,46 +72,61 @@ export function Item({ item, isFirst, onPress, onPressIn }: ItemProps) {
                 title={item.feedTitle}
               />
               <Text
-                className="flex-1 text-muted-foreground/95"
+                layout={{ flex: 1 }}
+                color={theme.mutedForeground}
+                style={{ opacity: 0.95 }}
                 numberOfLines={1}
-                style={[FONT_STYLES.meta, { fontSize: metaFontSizePx }]}
+                {...FONT_STYLES.meta}
+                fontSize={metaFontSizePx}
               >
                 {sourceLabel}
               </Text>
             </View>
             <Text
-              className="shrink-0 text-muted-foreground/80"
-              style={[FONT_STYLES.meta, { fontSize: metaFontSizePx }]}
+              layout={{ flexShrink: 0 }}
+              color={theme.mutedForeground}
+              style={{ opacity: 0.8 }}
+              {...FONT_STYLES.meta}
+              fontSize={metaFontSizePx}
             >
               {formatArticleTimestamp(item.publishedAt)}
             </Text>
           </View>
 
           <Text
-            className="text-foreground"
+            color={theme.foreground}
             numberOfLines={2}
-            style={[
-              FONT_STYLES.screenTitle,
-              { fontSize: titleFontSizePx, lineHeight: titleLineHeightPx },
-            ]}
+            {...FONT_STYLES.screenTitle}
+            fontSize={titleFontSizePx}
+            lineHeight={titleLineHeightPx}
           >
             {item.title}
           </Text>
         </View>
 
         <Text
-          className="px-5 text-muted-foreground/95"
+          layout={{ paddingHorizontal: 20 }}
+          color={theme.mutedForeground}
+          style={{ opacity: 0.95 }}
           numberOfLines={summaryMaxLines}
-          style={[
-            FONT_STYLES.body,
-            { fontSize: summaryFontSizePx, lineHeight: summaryLineHeightPx },
-          ]}
+          {...FONT_STYLES.body}
+          fontSize={summaryFontSizePx}
+          lineHeight={summaryLineHeightPx}
         >
           {item.summary || "No summary available."}
         </Text>
       </Pressable>
 
-      <View className="mt-3 flex-row items-center gap-3 px-5 pb-4">
+      <View
+        layout={{
+          marginTop: 12,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 12,
+          paddingHorizontal: 20,
+          paddingBottom: 16,
+        }}
+      >
         {continueLabel ? (
           <Badge
             accessibilityLabel={continueAccessibilityLabel ?? continueLabel}
@@ -100,7 +136,7 @@ export function Item({ item, isFirst, onPress, onPressIn }: ItemProps) {
             {continueLabel}
           </Badge>
         ) : null}
-        <View className="ml-auto shrink-0">
+        <View layout={{ marginLeft: "auto", flexShrink: 0 }}>
           <ItemToolbar item={item} />
         </View>
       </View>

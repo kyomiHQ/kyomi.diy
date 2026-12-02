@@ -13,6 +13,25 @@ describe("native intent routing", () => {
     expect(redirectSystemPath({ path: OAUTH_REDIRECT, initial: true })).toBe("/");
   });
 
+  test.each(["pages://oauth/callback", "pages://oauth/callback#code=abc&state=xyz"])(
+    "leaves native auth callback %s to its browser session",
+    (path) => {
+      expect(redirectSystemPath({ path, initial: false })).toBeNull();
+      expect(redirectSystemPath({ path, initial: true })).toBe("/");
+    },
+  );
+  test.each(["/bad%", "/bad%xy", "pages://explore?q=%A", "pages://explore?q=%G0"])(
+    "rejects malformed escape in %s before route decoding",
+    (path) => {
+      expect(redirectSystemPath({ path, initial: false })).toBeNull();
+      expect(redirectSystemPath({ path, initial: true })).toBe("/");
+    },
+  );
+  test("keeps a correctly escaped Unicode/fragment path intact for the route registry", () => {
+    const path = "/(inbox)/%E0%A4%A6?from=a+b#anchor";
+    expect(redirectSystemPath({ path, initial: false })).toBe(path);
+  });
+
   test.each(["pages://settings", "pages://oauth/callbacks?code=abc", "/explore"])(
     "routes %s unchanged",
     (path) => {
@@ -28,8 +47,7 @@ describe("native intent routing", () => {
     expect(redirectSystemPath({ path: `${atLimit}a`, initial: false })).toBeNull();
   });
 
-  // expo-router decodes every percent escape with a quadratic decoder, so a long escaped path is
-  // a denial of service unless it is dropped before the router sees it.
+  // Preserve the input-size bound before route parameters are decoded.
   test.each([
     ["a long run of escapes", `pages://explore?q=${"%E0%A4%A".repeat(50_000)}`],
     ["a long path", `/${"a".repeat(1_000_000)}`],

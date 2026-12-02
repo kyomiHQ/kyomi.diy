@@ -5,14 +5,14 @@
 //   seam=none;
 //   no_claim=green does not prove the native list reports these ids or that the mutation updates the cached list.
 import { afterAll, afterEach, beforeEach, describe, expect, mock, spyOn, test } from "bun:test";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { createElement, renderToStaticMarkup } from "../../../lib/mobile-runtime";
 import type { ArticleListItemDto } from "@pages/reader/schemas/article";
-import { mockMobileAuth, mockReactNative } from "../../../lib/module-mocks";
+import { mockMobileAuth } from "../../../lib/module-mocks";
 
-const openURL = mock(async (_url: string) => true);
-const share = mock(async (_content: unknown) => ({ action: "sharedAction" }));
-const selectionAsync = mock(async () => undefined);
+import { nativePlatform } from "../../../lib/native-boundaries";
+const openURL = nativePlatform.openURL,
+  share = nativePlatform.share,
+  selectionAsync = nativePlatform.haptic;
 const mutateAsync = mock(async (_input: unknown) => ({ message: "ok" }));
 const fetchMock = mock(
   async (_url: string, _init: RequestInit) =>
@@ -22,15 +22,8 @@ const originalFetch = globalThis.fetch;
 
 // React Native, Expo and the secure-store backed auth client cannot load under bun, so only they
 // and the react-query mutation are stubbed. The real haptics helper and fetchMobileApiJson run.
-mockReactNative({ Linking: { openURL }, Share: { share } });
-// Only the native viewport is stubbed (as in the toast manager test) so the real `toast` is spied on.
 mock.module("../../../../../../apps/mobile/src/components/ui/toast/atoms/viewport", () => ({
   ToastViewport: () => null,
-}));
-mock.module("expo-haptics", () => ({
-  AndroidHaptics: { Toggle_Off: "toggle-off", Toggle_On: "toggle-on" },
-  performAndroidHapticsAsync: async () => undefined,
-  selectionAsync,
 }));
 mockMobileAuth();
 // Module mocks outlive the file that registers them, and use-state.test.tsx runs the real hook, so
@@ -60,6 +53,7 @@ const item = (overrides: Partial<ArticleListItemDto> = {}): ArticleListItemDto =
   isRead: false,
   isSaved: false,
   lastViewedAt: null,
+  readingProgress: null,
   link: "https://example.com/posts/1",
   publishedAt: "2026-08-05T10:00:00.000Z",
   summary: "A short summary.",
@@ -115,8 +109,8 @@ afterEach(() => {
     async () => new Response(JSON.stringify({ message: "ok" }), { status: 200 }),
   );
   mutateAsync.mockImplementation(async () => ({ message: "ok" }));
-  openURL.mockImplementation(async () => true);
-  share.mockImplementation(async () => ({ action: "sharedAction" }));
+  openURL.mockImplementation(async () => {});
+  share.mockImplementation(async () => {});
 });
 
 describe("useArticleRowActions routing", () => {
@@ -221,7 +215,7 @@ const HOSTILE_LINKS = [
 ] as const;
 
 describe("useArticleRowActions link scheme", () => {
-  test.each(HOSTILE_LINKS)("never launches %p when opening the source", async (link) => {
+  test.each([...HOSTILE_LINKS])("never launches %p when opening the source", async (link) => {
     mountRowActions([item({ link })])("article-1", "openSource");
     await settle();
 
@@ -229,7 +223,7 @@ describe("useArticleRowActions link scheme", () => {
     expect(toastError).not.toHaveBeenCalled();
   });
 
-  test.each(HOSTILE_LINKS)("never shares %p as the article link", async (link) => {
+  test.each([...HOSTILE_LINKS])("never shares %p as the article link", async (link) => {
     mountRowActions([item({ link })])("article-1", "share");
     await settle();
 

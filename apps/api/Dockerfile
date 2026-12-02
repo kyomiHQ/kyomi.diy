@@ -17,9 +17,13 @@ FROM oven/bun:${BUN_VERSION}-alpine AS deps
 WORKDIR /app
 
 COPY .bun-version bun.lock package.json turbo.json ./
+COPY patches patches
 COPY apps/api/package.json apps/api/package.json
 COPY apps/ai-gateway/package.json apps/ai-gateway/package.json
 COPY apps/mobile/package.json apps/mobile/package.json
+COPY apps/mobile/modules/platform/package.json apps/mobile/modules/platform/package.json
+COPY apps/mobile/modules/reader/package.json apps/mobile/modules/reader/package.json
+COPY apps/mobile/modules/tab-bar/package.json apps/mobile/modules/tab-bar/package.json
 COPY apps/web/package.json apps/web/package.json
 COPY apps/www/package.json apps/www/package.json
 COPY packages/catalog/package.json packages/catalog/package.json

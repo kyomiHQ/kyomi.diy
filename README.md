@@ -7,7 +7,7 @@ a personal reading inbox for RSS.
 ```text
 apps/
   api/     Bun/Elysia backend.
-  mobile/  react native client.
+  mobile/  NitroUI client for iOS and Android.
   web/     TanStack Start web client.
 packages/
   catalog/  offline feed catalog pipeline.

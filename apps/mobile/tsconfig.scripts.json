@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["bun"]
+  },
+  "include": ["scripts/**/*", "assets/empty-state-sources/**/*"],
+  "exclude": ["node_modules", "native", "ios", "android", "dist"]
+}

@@ -1,6 +1,4 @@
 import { pagesNativeBrand } from "@pages/ui/native/theme";
-import type { NativeSyntheticEvent } from "react-native";
-import Animated, { useAnimatedProps } from "react-native-reanimated";
 import {
   BarsThreeNativeIcon,
   ChevronGrabberVerticalNativeIcon,
@@ -20,7 +18,7 @@ import {
   TrashCanNativeIcon,
   type BlodeNativeIcon,
 } from "@pages/ui/icons/blode-native";
-import { useOptionalTabBarMinimize } from "./hooks/use-minimize";
+import { useTabBarMinimized } from "./hooks/use-minimize";
 import { toTabBarIcon } from "./lib/icon";
 import { useReaderBar } from "./lib/reader-bar";
 import { mobileColors } from "@/theme/colors";
@@ -70,9 +68,6 @@ const SWITCHER: TabBarSwitcher = {
   addIcon: ADD_ICON,
 };
 
-// Animated so the scroll worklet's `minimized` reaches the native bar from the UI thread.
-const AnimatedTabBarView = Animated.createAnimatedComponent(TabBarView);
-
 /** Floating tab bar drawn natively in SwiftUI by the local `tab-bar` module. */
 export function TabBar({
   navigation,
@@ -83,15 +78,12 @@ export function TabBar({
   onTabChange,
   state,
 }: TabBarProps) {
-  const minimizedSV = useOptionalTabBarMinimize()?.minimizedSV;
+  const minimized = useTabBarMinimized();
   // While a reader is open the capsule shows its tools; the native bar morphs between the two.
   const readerBar = useReaderBar();
-  // Committed on the UI thread the moment the scroll worklet decides, with no JS round trip and no
-  // re-render; SwiftUI animates the change.
-  const animatedProps = useAnimatedProps(() => ({ minimized: minimizedSV?.get() ?? false }));
   const selectedIndex = Math.min(Math.max(state?.index ?? 0, 0), TABS.length - 1);
 
-  function handleTabPress({ nativeEvent: { index } }: NativeSyntheticEvent<{ index: number }>) {
+  function handleTabPress({ nativeEvent: { index } }: { nativeEvent: { index: number } }) {
     onTabChange?.(index);
 
     const route = state?.routes[index];
@@ -103,11 +95,11 @@ export function TabBar({
   }
 
   return (
-    <AnimatedTabBarView
+    <TabBarView
       activeTintColor={mobileColors.matcha}
       addIcon={ADD_ICON}
       addIconColor={pagesNativeBrand.matcha.onColor}
-      animatedProps={animatedProps}
+      minimized={minimized}
       composerAddIcon={COMPOSER_ADD_ICON}
       composerAddedIcon={COMPOSER_ADDED_ICON}
       composerFeeds={composer?.feeds}
@@ -142,7 +134,7 @@ export function TabBar({
       // Spans the screen so the switcher sheet can grow out of the bar; touches outside the bar
       // pass through natively. Screens reserve only the bar itself (`getTabBarOcclusionHeight`).
       // The bar clears the keyboard natively, so the host never moves with it.
-      style={{ bottom: 0, left: 0, position: "absolute", right: 0, top: 0 }}
+      layout={{ bottom: 0, left: 0, position: "absolute", right: 0, top: 0 }}
       switcher={SWITCHER}
       switcherFeeds={sources?.feeds}
       switcherFolders={sources?.folders}

@@ -1,8 +1,10 @@
-import { Pressable, Text, View } from "react-native";
-import { useState } from "react";
+import { LongPressGestureRecognizer, GestureRecognizerState, View } from "nitro-ui-renderer";
+import { Pressable } from "@pages/ui/native/pressable";
+import { RichText } from "./rich-text";
+import { useState, useMemo, useRef } from "react";
 import type { ReaderBlock, ReaderImage } from "../../core/document";
 import { useReaderNative } from "./context";
-import { Inlines } from "./inline";
+
 import { Caption } from "./media";
 import { imageAspectRatio } from "./style";
 import { hostnameOf, inlinesToText, providerName } from "./text";
@@ -17,20 +19,25 @@ function CardFrame({
   readonly url: string;
 }) {
   const { host, theme } = useReaderNative();
+  const share = useRef(() => host.shareUrl?.(url));
+  share.current = () => host.shareUrl?.(url);
+  const hold = useMemo(() => {
+    const recognizer = new LongPressGestureRecognizer();
+    recognizer.minimumPressDuration = 0.5;
+    recognizer.onLongPress = (gesture) => {
+      if (gesture.state === GestureRecognizerState.Began) share.current();
+    };
+    return recognizer;
+  }, []);
   return (
     <Pressable
       accessibilityHint="Opens in the browser"
       accessibilityLabel={label}
       accessibilityRole="link"
-      onLongPress={() => host.shareUrl?.(url)}
+      gestureRecognizers={[hold]}
       onPress={() => host.openUrl(url)}
-      style={{
-        backgroundColor: theme.colors.card,
-        borderColor: theme.colors.border,
-        borderRadius: 12,
-        borderWidth: 1,
-        overflow: "hidden",
-      }}
+      layout={{ borderWidth: 1, overflow: "hidden" }}
+      style={{ background: theme.colors.card, borderColor: theme.colors.border, cornerRadius: 12 }}
     >
       {children}
     </Pressable>
@@ -58,38 +65,34 @@ export function LinkCardBlock({
   const { theme } = useReaderNative();
   const site = block.siteName ?? hostnameOf(block.url);
   const title = block.title ?? block.url;
-  const text = { fontFamily: theme.fonts.body, maxFontSizeMultiplier: theme.maxFontSizeMultiplier };
   return (
     <CardFrame label={`${title}, ${site}`} url={block.url}>
       {block.image ? <Thumb image={block.image} /> : null}
-      <View style={{ gap: 4, padding: 12 }}>
-        <Text
-          {...text}
+      <View layout={{ gap: 4, padding: 12 }}>
+        <RichText
           numberOfLines={2}
-          style={{
+          typography={{
             color: theme.colors.foreground,
             fontFamily: theme.fonts.strong,
             fontSize: theme.fontSize * 0.95,
           }}
         >
           {title}
-        </Text>
+        </RichText>
         {block.description ? (
-          <Text
-            {...text}
+          <RichText
             numberOfLines={3}
-            style={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.85 }}
+            typography={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.85 }}
           >
             {block.description}
-          </Text>
+          </RichText>
         ) : null}
-        <Text
-          {...text}
+        <RichText
           numberOfLines={1}
-          style={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.78 }}
+          typography={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.78 }}
         >
           {site}
-        </Text>
+        </RichText>
       </View>
     </CardFrame>
   );
@@ -110,62 +113,56 @@ function SnapshotCard({
   const label = [author?.name, inlinesToText(snapshot.text) || snapshot.title, provider]
     .filter(Boolean)
     .join(", ");
-  const text = { fontFamily: theme.fonts.body, maxFontSizeMultiplier: theme.maxFontSizeMultiplier };
   return (
     <CardFrame label={label} url={block.url}>
-      <View style={{ gap: 8, padding: 12 }}>
+      <View layout={{ gap: 8, padding: 12 }}>
         {author ? (
-          <View style={{ alignItems: "center", flexDirection: "row", gap: 8 }}>
-            <View style={{ flex: 1 }}>
-              <Text
-                {...text}
+          <View layout={{ alignItems: "center", flexDirection: "row", gap: 8 }}>
+            <View layout={{ flex: 1 }}>
+              <RichText
                 numberOfLines={1}
-                style={{
+                typography={{
                   color: theme.colors.foreground,
                   fontFamily: theme.fonts.strong,
                   fontSize: theme.fontSize * 0.9,
                 }}
               >
                 {author.name}
-              </Text>
+              </RichText>
               {author.handle ? (
-                <Text
-                  {...text}
+                <RichText
                   numberOfLines={1}
-                  style={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.78 }}
+                  typography={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.78 }}
                 >
                   {author.handle}
-                </Text>
+                </RichText>
               ) : null}
             </View>
-            <Text {...text} style={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.78 }}>
+            <RichText typography={{ color: theme.colors.muted, fontSize: theme.fontSize * 0.78 }}>
               {provider}
-            </Text>
+            </RichText>
           </View>
         ) : null}
         {snapshot.title ? (
-          <Text
-            {...text}
-            style={{
+          <RichText
+            typography={{
               color: theme.colors.foreground,
               fontFamily: theme.fonts.strong,
               fontSize: theme.fontSize * 0.95,
             }}
           >
             {snapshot.title}
-          </Text>
+          </RichText>
         ) : null}
         {snapshot.text?.length ? (
-          <Text
-            {...text}
-            style={{
+          <RichText
+            typography={{
               color: theme.colors.foreground,
               fontSize: theme.fontSize * 0.95,
               lineHeight: theme.fontSize * 0.95 * 1.5,
             }}
-          >
-            <Inlines inlines={snapshot.text} />
-          </Text>
+            inlines={snapshot.text}
+          ></RichText>
         ) : null}
       </View>
       {(snapshot.media ?? (snapshot.thumbnail ? [snapshot.thumbnail] : []))
@@ -195,7 +192,10 @@ function PlayerIsland({
 
   if (island)
     return (
-      <View style={{ aspectRatio, borderRadius: 10, overflow: "hidden", width: "100%" }}>
+      <View
+        layout={{ aspectRatio, overflow: "hidden", width: "100%" }}
+        style={{ cornerRadius: 10 }}
+      >
         {island}
       </View>
     );
@@ -204,27 +204,24 @@ function PlayerIsland({
       accessibilityLabel={`Load ${provider} player`}
       accessibilityRole="button"
       onPress={() => setActive(true)}
-      style={{
+      layout={{
         alignItems: "center",
         aspectRatio,
-        backgroundColor: theme.colors.card,
-        borderColor: theme.colors.border,
-        borderRadius: 10,
         borderWidth: 1,
         justifyContent: "center",
         width: "100%",
       }}
+      style={{ background: theme.colors.card, borderColor: theme.colors.border, cornerRadius: 10 }}
     >
-      <Text
-        maxFontSizeMultiplier={theme.maxFontSizeMultiplier}
-        style={{
+      <RichText
+        typography={{
           color: theme.colors.foreground,
           fontFamily: theme.fonts.strong,
           fontSize: theme.fontSize * 0.95,
         }}
       >
         ▶ {provider}
-      </Text>
+      </RichText>
     </Pressable>
   );
 }

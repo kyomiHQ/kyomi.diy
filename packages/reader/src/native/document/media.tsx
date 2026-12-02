@@ -1,13 +1,33 @@
-import { FlatList, Image, Pressable, Text, View } from "react-native";
-import { useCallback, useMemo, type ReactElement } from "react";
+import { ImageLoader } from "nitro-ui-renderer/hybrids";
+import { ReaderFrame } from "./frame";
+import { List, createListDataSource, Image, View, type ViewRef } from "nitro-ui-renderer";
+import { Pressable } from "@pages/ui/native/pressable";
+import { RichText, measureRichContent } from "./rich-text";
+import { renderInlines } from "./inline-runs";
+import {
+  useCallback,
+  useMemo,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactElement,
+} from "react";
 import type { ReaderBlock, ReaderImage, ReaderInline, ReaderPlacement } from "../../core/document";
 import { keyedByContent } from "../../core/keys";
 import { useReaderNative } from "./context";
-import { Inlines } from "./inline";
+
 import { imageAspectRatio } from "./style";
 import { inlinesToText } from "./text";
 
 const IMAGE_RADIUS = 6;
+function remoteImage(url: string) {
+  return new ImageLoader(async () => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Reader image request failed: ${response.status}`);
+    return response.arrayBuffer();
+  });
+}
 
 function useMediaRenderer() {
   const { host, theme } = useReaderNative();
@@ -40,19 +60,16 @@ function useMediaRenderer() {
           accessibilityRole="imagebutton"
           disabled={!open}
           onPress={open}
+          layout={{ aspectRatio, overflow: "hidden", width: "100%" }}
           style={{
-            aspectRatio,
-            backgroundColor: theme.colors.codeBackground,
-            borderRadius: options.radius ?? IMAGE_RADIUS,
-            overflow: "hidden",
-            width: "100%",
+            background: theme.colors.codeBackground,
+            cornerRadius: options.radius ?? IMAGE_RADIUS,
           }}
         >
           <Image
-            accessibilityIgnoresInvertColors
             resizeMode={options.fit === "contain" ? "contain" : "cover"}
-            source={{ uri: image.src }}
-            style={{ height: "100%", width: "100%" }}
+            image={remoteImage(image.src)}
+            layout={{ height: "100%", width: "100%" }}
           />
         </Pressable>
       );
@@ -92,17 +109,11 @@ export function Caption({
     lineHeight: theme.fontSize * 0.82 * 1.45,
   };
   return (
-    <View style={{ gap: 2, marginTop: 8 }}>
+    <View layout={{ gap: 2, marginTop: 8 }}>
       {caption?.length ? (
-        <Text maxFontSizeMultiplier={theme.maxFontSizeMultiplier} selectable style={style}>
-          <Inlines inlines={caption} />
-        </Text>
+        <RichText selectable typography={style} inlines={caption}></RichText>
       ) : null}
-      {credit?.length ? (
-        <Text maxFontSizeMultiplier={theme.maxFontSizeMultiplier} selectable style={style}>
-          <Inlines inlines={credit} />
-        </Text>
-      ) : null}
+      {credit?.length ? <RichText selectable typography={style} inlines={credit}></RichText> : null}
     </View>
   );
 }
@@ -115,13 +126,13 @@ export function FigureBlock({
   const { theme } = useReaderNative();
   const renderMedia = useMediaRenderer();
   return (
-    <View accessibilityRole="image" style={placementStyle(block.placement, theme.bleed)}>
+    <ReaderFrame accessibilityRole="image" layout={placementStyle(block.placement, theme.bleed)}>
       {renderMedia(block.image, {
         caption: inlinesToText(block.caption) || undefined,
         fit: "contain",
       })}
       <Caption caption={block.caption} credit={block.credit} />
-    </View>
+    </ReaderFrame>
   );
 }
 
@@ -131,50 +142,169 @@ const CAROUSEL_GAP = 8;
 
 // Virtualized: photo essays can hold dozens of images, and each cell has a fixed width.
 function CarouselGallery({ block }: { readonly block: Extract<ReaderBlock, { type: "gallery" }> }) {
-  const { theme } = useReaderNative();
+  const native = useReaderNative();
+  const { theme } = native;
   const renderMedia = useMediaRenderer();
   const itemWidth = Math.round(theme.columnWidth * 0.86);
   const stride = itemWidth + CAROUSEL_GAP;
-  const itemStyle = useMemo(() => ({ width: itemWidth }), [itemWidth]);
-  const getItemLayout = useCallback(
-    (_: unknown, index: number) => ({ index, length: stride, offset: stride * index }),
-    [stride],
+  const source = useMemo(() => createListDataSource<{ image: GalleryItem }>(), []);
+  useEffect(() => {
+    source.replaceData(
+      block.items.map((data, index) => ({
+        type: "image",
+        key: galleryItemKey(data, index),
+        data,
+        width: index === block.items.length - 1 ? itemWidth : stride,
+      })),
+    );
+  }, [source, block.items, itemWidth, stride]);
+  const carousel = useRef<ViewRef | null>(null);
+  const { host } = useReaderNative();
+  useEffect(() => {
+    if (carousel.current) {
+      host.native.configureScroll(carousel.current, {
+        snapToInterval: stride,
+        decelerationRate: "fast",
+      });
+      host.native.configureAccessibility(carousel.current, {
+        label: `Gallery of ${block.items.length} images`,
+      });
+    }
+  }, [host, stride, block.items.length]);
+  // RN0.86 VirtualizedList._createRenderMask retains initialNumToRender(3) cells,
+  // then sizes horizontal content from those plus its actually rendered window.
+  // Stock Nitro List needs an explicit cross-axis size, so retain that initial floor and
+  // measure later captions only as real recycled cells mount; do not scan the whole essay.
+  const measurement = useMemo(() => {
+    const initialKeys = new Set(block.items.slice(0, 3).map(galleryItemKey));
+    const cache = new Map<string, number>();
+    const tokens = new Map<string, object>();
+    const measure = (item: GalleryItem, index: number) => {
+      const key = galleryItemKey(item, index);
+      const known = cache.get(key);
+      if (known !== undefined) return known;
+      const height =
+        itemWidth / imageAspectRatio(item.image, 4 / 3) +
+        ((item.caption?.length ?? 0) > 0
+          ? measureRichContent(
+              renderInlines(
+                item.caption!,
+                { ...native, fontScale: theme.fontScale },
+                `gallery.${index}`,
+              ),
+              {
+                color: theme.colors.muted,
+                fontFamily: theme.fonts.body,
+                fontSize: theme.fontSize * 0.82,
+                lineHeight: theme.fontSize * 0.82 * 1.45,
+              },
+              itemWidth,
+              native,
+            ) + 8
+          : 0);
+      cache.set(key, height);
+      return height;
+    };
+    const floor = Math.max(0, ...block.items.slice(0, 3).map(measure));
+    return { measure, floor, initialKeys, cache, tokens };
+  }, [block.items, itemWidth, native, theme]);
+  const [mounted, setMounted] = useState(() => ({
+    measurement,
+    heights: new Map<string, number>(),
+  }));
+  const mount = useCallback(
+    (key: string, height: number) => {
+      const token = {};
+      measurement.tokens.set(key, token);
+      setMounted((current) => {
+        const heights = new Map(current.measurement === measurement ? current.heights : []);
+        heights.set(key, height);
+        return { measurement, heights };
+      });
+      return () => {
+        if (measurement.tokens.get(key) !== token) return;
+        measurement.tokens.delete(key);
+        if (!measurement.initialKeys.has(key)) measurement.cache.delete(key);
+        setMounted((current) => {
+          if (current.measurement !== measurement || !current.heights.has(key)) return current;
+          const heights = new Map(current.heights);
+          heights.delete(key);
+          return { measurement, heights };
+        });
+      };
+    },
+    [measurement],
   );
-  const renderItem = useCallback(
-    ({ item }: { item: GalleryItem }) => (
-      <View style={itemStyle}>
-        {renderMedia(item.image, {
-          caption: inlinesToText(item.caption) || undefined,
-          fit: "cover",
-          aspectRatio: imageAspectRatio(item.image, 4 / 3),
-        })}
-        <Caption caption={item.caption} />
-      </View>
-    ),
-    [itemStyle, renderMedia],
+  const height = Math.max(
+    measurement.floor,
+    ...(mounted.measurement === measurement ? mounted.heights.values() : []),
+  );
+  const renderers = useMemo(
+    () => ({
+      image: ({ item, index }: { item: { key: string; data: GalleryItem }; index: number }) => (
+        <CarouselCell
+          key={item.key}
+          item={item.data}
+          itemKey={item.key}
+          index={index}
+          width={itemWidth}
+          renderMedia={renderMedia}
+          measure={measurement.measure}
+          mount={mount}
+        />
+      ),
+    }),
+    [itemWidth, renderMedia, measurement, mount],
   );
   return (
-    <View style={placementStyle(block.placement, theme.bleed)}>
-      <FlatList
-        accessibilityLabel={`Gallery of ${block.items.length} images`}
-        contentContainerStyle={CAROUSEL_CONTENT_STYLE}
-        data={block.items}
-        decelerationRate="fast"
-        getItemLayout={getItemLayout}
-        horizontal
-        initialNumToRender={3}
-        keyExtractor={galleryItemKey}
-        renderItem={renderItem}
-        showsHorizontalScrollIndicator={false}
-        snapToInterval={stride}
-        windowSize={3}
-      />
+    <View layout={placementStyle(block.placement, theme.bleed)}>
+      <View ref={carousel} layout={{ height }}>
+        <List
+          horizontal
+          dataSource={source}
+          estimatedItemSize={stride}
+          showsHorizontalScrollIndicator={false}
+          renderers={renderers}
+        />
+      </View>
       <Caption caption={block.caption} />
     </View>
   );
 }
 
-const CAROUSEL_CONTENT_STYLE = { gap: CAROUSEL_GAP };
+/** A mounted Nitro cell is the lifecycle boundary for noninitial caption measurement. */
+function CarouselCell({
+  item,
+  itemKey,
+  index,
+  width,
+  renderMedia,
+  measure,
+  mount,
+}: {
+  item: GalleryItem;
+  itemKey: string;
+  index: number;
+  width: number;
+  renderMedia: ReturnType<typeof useMediaRenderer>;
+  measure: (item: GalleryItem, index: number) => number;
+  mount: (key: string, height: number) => () => void;
+}) {
+  useLayoutEffect(
+    () => mount(itemKey, measure(item, index)),
+    [item, itemKey, index, measure, mount],
+  );
+  return (
+    <View layout={{ width }}>
+      {renderMedia(item.image, {
+        caption: inlinesToText(item.caption) || undefined,
+        fit: "cover",
+        aspectRatio: imageAspectRatio(item.image, 4 / 3),
+      })}
+      <Caption caption={item.caption} />
+    </View>
+  );
+}
 
 function galleryItemKey(item: GalleryItem, index: number): string {
   return `${item.image.src}.${index}`;
@@ -196,10 +326,10 @@ export function GalleryBlock({
   const columns = 2;
   const cell = (theme.columnWidth - gap * (columns - 1)) / columns;
   return (
-    <View style={placementStyle(block.placement, theme.bleed)}>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap }}>
+    <View layout={placementStyle(block.placement, theme.bleed)}>
+      <View layout={{ flexDirection: "row", flexWrap: "wrap", gap }}>
         {keyedByContent(block.items).map(({ item, key }) => (
-          <View key={key} style={{ width: cell }}>
+          <View key={key} layout={{ width: cell }}>
             {renderMedia(item.image, {
               caption: inlinesToText(item.caption) || undefined,
               fit: "cover",
@@ -229,18 +359,17 @@ export function MediaFileBlock({
       ? { src: block.poster, alt: "", width: block.width, height: block.height }
       : undefined;
   return (
-    <View style={isVideo ? placementStyle(block.placement, theme.bleed) : undefined}>
+    <View layout={isVideo ? placementStyle(block.placement, theme.bleed) : undefined}>
       <Pressable
         accessibilityHint="Opens in the system player"
         accessibilityLabel={label}
         accessibilityRole="button"
         onPress={() => host.openUrl(source.url)}
+        layout={{ borderWidth: 1, overflow: "hidden" }}
         style={{
-          backgroundColor: theme.colors.card,
+          background: theme.colors.card,
           borderColor: theme.colors.border,
-          borderRadius: 10,
-          borderWidth: 1,
-          overflow: "hidden",
+          cornerRadius: 10,
         }}
       >
         {poster
@@ -249,17 +378,16 @@ export function MediaFileBlock({
               radius: 0,
             })
           : null}
-        <View style={{ padding: 12 }}>
-          <Text
-            maxFontSizeMultiplier={theme.maxFontSizeMultiplier}
-            style={{
+        <View layout={{ padding: 12 }}>
+          <RichText
+            typography={{
               color: theme.colors.foreground,
               fontFamily: theme.fonts.strong,
               fontSize: theme.fontSize * 0.9,
             }}
           >
             {isVideo ? "▶  Play video" : `♪  ${label}`}
-          </Text>
+          </RichText>
         </View>
       </Pressable>
       <Caption caption={block.caption} />

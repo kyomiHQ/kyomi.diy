@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, type RefObject } from "react";
-import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 import {
   READING_SAMPLE_INTERVAL_MS,
   READING_SCROLL_END_MS,
@@ -168,8 +167,8 @@ export function useReadingTracking({
   }, []);
 
   const onScroll = useCallback(
-    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      metrics.current.scrollY = event.nativeEvent.contentOffset.y;
+    (y: number) => {
+      metrics.current.scrollY = y;
       const wait = READING_SAMPLE_INTERVAL_MS - (Date.now() - state.current.lastEmitAt);
       if (wait <= 0) {
         emit();
@@ -187,22 +186,22 @@ export function useReadingTracking({
 
   return {
     onContentSizeChange: useCallback(
-      (_width: number, height: number) => {
+      (height: number) => {
         metrics.current.content = height;
         restore();
       },
       [restore],
     ),
     onHeaderLayout: useCallback(
-      (event: LayoutChangeEvent) => {
-        metrics.current.header = event.nativeEvent.layout.height;
+      (height: number) => {
+        metrics.current.header = height;
         restore();
       },
       [restore],
     ),
     onLayout: useCallback(
-      (event: LayoutChangeEvent) => {
-        metrics.current.viewport = event.nativeEvent.layout.height;
+      (height: number) => {
+        metrics.current.viewport = height;
         restore();
       },
       [restore],

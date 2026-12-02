@@ -1,6 +1,6 @@
+import { memoryStore } from "../../../lib/native-boundaries";
 import type { QueryClient } from "@tanstack/react-query";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { createElement, renderToStaticMarkup } from "../../../lib/mobile-runtime";
 import type { ArticleListItemDto } from "@pages/reader/schemas/article";
 
 /**
@@ -29,6 +29,7 @@ export const article = (id: string): ArticleListItemDto => ({
   isRead: false,
   isSaved: false,
   lastViewedAt: null,
+  readingProgress: null,
   link: `https://example.com/${id}`,
   publishedAt: "2026-08-05T12:00:00.000Z",
   summary: null,
@@ -66,14 +67,14 @@ export function recentIds(stores: AccountStores): string[] {
  */
 export async function seedAccount(
   stores: AccountStores,
-  localStorage: { setItem(key: string, value: string): void },
+  _localStorage: { setItem(key: string, value: string): void },
   id: string,
 ) {
   stores.queryClient.setQueryData(["articles", "views", "all"], {
     pages: [{ items: [article(id)] }],
   });
-  localStorage.setItem(
-    PERSISTED_QUERY_CACHE_KEY,
+  memoryStore("query-cache").set(
+    "REACT_QUERY_OFFLINE_CACHE",
     JSON.stringify({
       buster: "",
       clientState: { mutations: [], queries: [] },

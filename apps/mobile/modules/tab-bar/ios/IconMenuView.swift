@@ -1,20 +1,16 @@
-import ExpoModulesCore
 import UIKit
 
-struct IconMenuItemRecord: Record {
-  @Field var id: String = ""
-  @Field var title: String = ""
-  @Field var checked: Bool = false
-  @Field var icon: IconRecord = IconRecord()
-}
 
 /// A circular Liquid Glass button that opens a native `UIMenu` whose items carry Blode glyphs
 /// (rasterized from the same path data as the tab bar's icons). Being a real `UIButton` with a menu as
 /// its primary action, it keeps the system's interactive glass, morphing menu and haptics.
 /// A checked item shows a checkmark in the glyph's place.
-final class IconMenuView: ExpoView {
+final class IconMenuView: UIView {
+  @available(*, unavailable)
+  required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
   private let button = UIButton(type: .custom)
-  private let onSelect = EventDispatcher()
+  var menuAccessibilityLabel: String? { get { button.accessibilityLabel } set { button.accessibilityLabel = newValue } }
+  var onSelect: ([String: Any]) -> Void = { _ in }
   private static let glyphSize: CGFloat = 20
 
   var items: [IconMenuItemRecord] = [] {
@@ -32,8 +28,8 @@ final class IconMenuView: ExpoView {
 
   private static let triggerGlyphSize: CGFloat = 18
 
-  required init(appContext: AppContext? = nil) {
-    super.init(appContext: appContext)
+  override init(frame: CGRect) {
+    super.init(frame: frame)
     button.frame = bounds
     button.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     button.showsMenuAsPrimaryAction = true

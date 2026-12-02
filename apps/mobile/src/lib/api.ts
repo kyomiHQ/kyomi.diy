@@ -1,19 +1,25 @@
 import { getAuthCookie, resolveAuthOrigin } from "./auth";
-import { fetchMobile, prefetchMobile } from "./mobile-fetch";
+import {
+  MobileHeaders,
+  fetchMobile,
+  prefetchMobile,
+  type MobileFetchInit,
+  type MobileResponse,
+} from "./mobile-fetch";
 import {
   extractErrorMessageFromBody,
   getUserSafeErrorMessage,
   logClientError,
 } from "@pages/reader/lib/errors";
 
-export type ApiFetchInit = RequestInit & {
+export type ApiFetchInit = MobileFetchInit & {
   /** An internal Nitro cache key. It is never sent to the API. */
   prefetchKey?: string;
 };
 
 function buildMobileApiRequest(path: string, init?: ApiFetchInit) {
   const { prefetchKey, ...requestInit } = init ?? {};
-  const headers = new Headers(requestInit.headers);
+  const headers = new MobileHeaders(requestInit.headers);
   const cookie = getAuthCookie();
 
   headers.set("accept", "application/json");
@@ -63,7 +69,7 @@ export function mobileApiErrorMessage(error: unknown): string {
 export async function fetchMobileApiJson<T>(path: string, init?: ApiFetchInit): Promise<T> {
   const request = buildMobileApiRequest(path, init);
 
-  let response: Response;
+  let response: MobileResponse;
   try {
     response = await fetchMobile(request.url, request.init);
   } catch (error) {
@@ -92,7 +98,12 @@ export async function fetchMobileApiJson<T>(path: string, init?: ApiFetchInit): 
 }
 
 export function prefetchMobileApi(path: string, init?: ApiFetchInit): void {
-  const method = init?.method?.toUpperCase() ?? "GET";
+  const method =
+    typeof init?.method === "string"
+      ? init.method.toUpperCase()
+      : init?.method === undefined || init.method === 0
+        ? "GET"
+        : "OTHER";
   const prefetchKey = init?.prefetchKey;
 
   if (method !== "GET" || !prefetchKey || inFlightPrefetches.has(prefetchKey)) {

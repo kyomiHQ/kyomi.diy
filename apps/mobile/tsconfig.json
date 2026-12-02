@@ -1,18 +1,20 @@
 {
-  "extends": "expo/tsconfig.base",
+  "extends": "nitro-ui-cli/tsconfig.json",
   "exclude": [
     "node_modules",
-    "babel.config.js",
-    "metro.config.js",
-    "jest.config.js",
-    "android",
+    "native",
     "ios",
+    "android",
     "dist",
-    "scripts"
+    "scripts",
+    "src/**/*.dom.tsx",
+    "src/modules/reader/browser/**",
+    "src/modules/reader/components/article-body.dom.tsx",
+    "src/modules/reader/components/html-island.dom.tsx"
   ],
   "compilerOptions": {
     "strict": true,
-    "types": ["uniwind/types"],
+    "types": [],
     "paths": {
       "@/*": ["./src/*"],
       "@modules/*": ["./src/modules/*"],
@@ -20,6 +22,8 @@
       "@lib/*": ["./src/lib/*"],
       "@ui/*": ["./src/components/ui/*"],
       "@pages/ui/*": ["../../packages/ui/src/*"]
-    }
-  }
+    },
+    "lib": ["ESNext", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src", ".nitro/public-config.ts"]
 }

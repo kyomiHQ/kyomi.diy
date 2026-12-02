@@ -1,4 +1,7 @@
-import type { ColorValue, NativeSyntheticEvent, ViewProps } from "react-native";
+import type { ColorValue, SharedViewProps as ViewProps } from "nitro-ui-renderer";
+
+/** Event envelope retained for the existing mobile callers. */
+type NativeSyntheticEvent<T> = { readonly nativeEvent: T };
 
 export type TabBarIconPath = {
   readonly d: string;

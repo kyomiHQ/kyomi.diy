@@ -1,8 +1,20 @@
-import { Stack } from "expo-router";
+import { Platform as NativeFontPlatform } from "nitro-ui-core";
+import { Stack } from "@lib/navigation";
+import { nativePlatform } from "@lib/platform";
+import { getMobileSurfaceTheme } from "@/theme/surfaces";
+import { Text } from "@ui/text";
+import { Pressable } from "@ui/pressable";
 import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Pressable, Text, View, useColorScheme } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { View, useColorScheme, useSafeAreaInsets, type ViewRef } from "nitro-ui-renderer";
 import { getReaderTabBarOcclusionHeight } from "@/components/ui/tab-bar/lib/styles";
 import { Skeleton } from "@ui/skeleton";
 import { fetchMobileApiJson, resolveMobileApiUrl } from "@/lib/api";
@@ -16,7 +28,7 @@ import {
   selectReaderBody,
   toHtmlReaderContent,
 } from "@/lib/reader-document";
-import ArticleBody from "./components/article-body.dom";
+import ArticleBody from "./components/article-body";
 import { NativeArticleBody } from "./components/native-article-body";
 import { READER_FIXTURE_ENABLED, createLongArticleBody } from "./lib/fixture";
 import { startReaderTrace, type ReaderTrace } from "./lib/metrics";
@@ -26,7 +38,10 @@ import { useReaderToolbar } from "./hooks/use-toolbar";
 import { READER_SCREEN_ID } from "./lib/toolbar";
 import { getReaderCanvasColor, getReaderColorScheme } from "./lib/theme";
 import { FONT_STYLES } from "@/theme/fonts";
-import { mobileReaderLayout, mobileReaderSkeletonLayout } from "./lib/layout";
+import { getMobileReaderLayout, getMobileReaderSkeletonLayout } from "./lib/layout";
+
+const mobileReaderLayout = getMobileReaderLayout(NativeFontPlatform.OS);
+const mobileReaderSkeletonLayout = getMobileReaderSkeletonLayout(mobileReaderLayout);
 
 export type ReaderScreenProps = {
   readonly articleId: string;
@@ -41,6 +56,7 @@ const READER_SKELETON_PARAGRAPHS = [
 
 export function ReaderScreen({ articleId }: ReaderScreenProps) {
   const colorScheme = useColorScheme();
+  const theme = getMobileSurfaceTheme(colorScheme);
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();
   const readerColorScheme = getReaderColorScheme(colorScheme);
@@ -68,7 +84,12 @@ export function ReaderScreen({ articleId }: ReaderScreenProps) {
   // The bar's tools act on the article, and its slider sets the size the body is drawn at.
   const { article, fontSizePx } = useReaderToolbar(baseArticle);
   const currentKey = article ? `${article.id}:${article.reader.activeMode}` : null;
+  const committedKey = useRef(currentKey);
+  useLayoutEffect(() => {
+    committedKey.current = currentKey;
+  }, [currentKey]);
   const handleArticleReady = useCallback(() => {
+    if (committedKey.current !== currentKey) return;
     setReadyKey(currentKey);
     if (traceRef.current?.articleId === articleId) traceRef.current.trace.ready();
   }, [articleId, currentKey]);
@@ -158,19 +179,39 @@ export function ReaderScreen({ articleId }: ReaderScreenProps) {
   if (!article) {
     return (
       <ReaderCanvas color={readerCanvasColor} colorScheme={readerColorScheme}>
-        <View className="flex-1 items-center justify-center px-8">
-          <Text className="text-center text-foreground" style={FONT_STYLES.screenTitle}>
+        <View
+          layout={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            paddingHorizontal: 32,
+          }}
+        >
+          <Text {...FONT_STYLES.screenTitle} textAlign="center" color={theme.foreground}>
             Couldn’t load article
           </Text>
-          <Text className="mt-2 text-center text-muted-foreground" style={FONT_STYLES.bodySmall}>
+          <Text
+            {...FONT_STYLES.bodySmall}
+            textAlign="center"
+            color={theme.mutedForeground}
+            layout={{ marginTop: 8 }}
+          >
             {error instanceof Error ? error.message : "Please try again."}
           </Text>
           <Pressable
             accessibilityRole="button"
-            className="mt-5 min-h-12 items-center justify-center rounded-full bg-secondary px-5 active:opacity-70"
+            pressedOpacity={0.7}
             onPress={() => void refetch()}
+            layout={{
+              marginTop: 20,
+              minHeight: 48,
+              alignItems: "center",
+              justifyContent: "center",
+              paddingHorizontal: 20,
+            }}
+            style={{ cornerRadius: 999, background: theme.secondary }}
           >
-            <Text className="text-foreground" style={FONT_STYLES.button}>
+            <Text {...FONT_STYLES.button} color={theme.foreground}>
               Try again
             </Text>
           </Pressable>
@@ -181,7 +222,7 @@ export function ReaderScreen({ articleId }: ReaderScreenProps) {
 
   return (
     <ReaderCanvas color={readerCanvasColor} colorScheme={readerColorScheme}>
-      <View style={{ flex: 1 }}>
+      <View layout={{ flex: 1 }}>
         {isNative ? (
           <NativeArticleBody
             key={`${article.id}:${article.reader.activeMode}`}
@@ -199,13 +240,12 @@ export function ReaderScreen({ articleId }: ReaderScreenProps) {
           />
         ) : (
           <ArticleBody
+            platform={NativeFontPlatform.OS}
+            documentId={`${article.id}:${article.reader.activeMode}`}
             key={`${article.id}:${article.reader.activeMode}`}
             colorScheme={readerColorScheme}
             bottomInset={tabBarOcclusionHeight}
-            dom={{
-              scrollEnabled: true,
-              style: { backgroundColor: readerCanvasColor, flex: 1, opacity: isReady ? 1 : 0 },
-            }}
+            style={{ background: readerCanvasColor, opacity: isReady ? 1 : 0 }}
             faviconUrls={faviconUrls}
             feedTitle={article.feedTitle}
             fontSizePx={fontSizePx}
@@ -218,9 +258,9 @@ export function ReaderScreen({ articleId }: ReaderScreenProps) {
         )}
         {!isReady ? (
           <View
-            pointerEvents="none"
-            style={{
-              backgroundColor: readerCanvasColor,
+            isUserInteractionEnabled={false}
+            style={{ background: readerCanvasColor }}
+            layout={{
               bottom: 0,
               left: 0,
               position: "absolute",
@@ -251,14 +291,14 @@ function ReaderSkeleton({
 }) {
   return (
     <View
-      className="flex-1"
-      style={{
+      layout={{
+        flex: 1,
         paddingBottom: bottomInset,
         paddingHorizontal: mobileReaderLayout.contentInsetPx,
         paddingTop: topInset + mobileReaderLayout.contentInsetPx,
       }}
     >
-      <View style={{ gap: mobileReaderLayout.headerBottomMarginPx }}>
+      <View layout={{ gap: mobileReaderLayout.headerBottomMarginPx }}>
         <View>
           <Skeleton
             height={mobileReaderLayout.source.fontSizePx}
@@ -266,7 +306,7 @@ function ReaderSkeleton({
             surfaceColor={surfaceColor}
             width={96}
           />
-          <View style={{ marginTop: mobileReaderLayout.source.marginBottomPx }}>
+          <View layout={{ marginTop: mobileReaderLayout.source.marginBottomPx }}>
             <Skeleton.Lines
               gap={mobileReaderSkeletonLayout.titleLineSpacingPx}
               lineHeight={mobileReaderSkeletonLayout.titleLineHeightPx}
@@ -275,7 +315,7 @@ function ReaderSkeleton({
             />
           </View>
         </View>
-        <View style={{ gap: mobileReaderSkeletonLayout.paragraphGapPx }}>
+        <View layout={{ gap: mobileReaderSkeletonLayout.paragraphGapPx }}>
           {READER_SKELETON_PARAGRAPHS.map((widths) => (
             <Skeleton.Lines
               gap={mobileReaderSkeletonLayout.bodyLineSpacingPx}
@@ -300,6 +340,11 @@ function ReaderCanvas({
   readonly color: string;
   readonly colorScheme: "dark" | "light";
 }) {
+  const canvas = useRef<ViewRef | null>(null);
+  useLayoutEffect(() => {
+    if (canvas.current)
+      nativePlatform.configureAccessibility(canvas.current, { identifier: READER_SCREEN_ID });
+  });
   return (
     <>
       <Stack.Screen
@@ -308,7 +353,7 @@ function ReaderCanvas({
           statusBarStyle: colorScheme === "dark" ? "light" : "dark",
         }}
       />
-      <View style={{ backgroundColor: color, flex: 1 }} testID={READER_SCREEN_ID}>
+      <View ref={canvas} style={{ background: color }} layout={{ flex: 1 }}>
         {children}
       </View>
     </>

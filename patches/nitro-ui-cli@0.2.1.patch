@@ -1,0 +1,44 @@
+diff --git a/src/buildIOS.ts b/src/buildIOS.ts
+index 2d37d07c0b42f1660a6a93b60f752af390e4926b..8084fe0d69f6e26bd0ddd65ef3e2527e99ce77a6 100644
+--- a/src/buildIOS.ts
++++ b/src/buildIOS.ts
+@@ -50,7 +50,7 @@ function xcodebuildArguments(root: string, config: AppConfig, release: boolean,
+   return [
+     'xcodebuild', '-project', resolve(root, config.ios.project), '-scheme', config.ios.scheme,
+     '-configuration', release ? 'Release' : 'Debug', '-destination', destination,
+-    '-derivedDataPath', join(root, '.nitro/build'), 'CODE_SIGNING_ALLOWED=NO',
++    '-derivedDataPath', join(root, '.nitro/build'), 'CODE_SIGNING_ALLOWED=YES',
+   ]
+ }
+ 
+diff --git a/src/upgrade.ts b/src/upgrade.ts
+index 509908474e2f3a9ccbcfde6932fef4bd56cf6c5c..547ef60c94a851c868b48118c616d1c88cb92d89 100644
+--- a/src/upgrade.ts
++++ b/src/upgrade.ts
+@@ -1,4 +1,4 @@
+-import { join, resolve } from 'node:path'
++import { dirname, join, resolve } from 'node:path'
+ import { z } from 'zod'
+ import manifest from '../package.json'
+ import nativeProject from '../native-project.json'
+@@ -22,7 +22,7 @@ export async function upgradeStatus(root: string) {
+   const config = await readAppConfig(root)
+   const platforms = []
+   for (const platform of platformSchema.options) {
+-    const project = platform === 'ios' ? 'ios' : config.android.project
++    const project = platform === 'ios' ? dirname(config.ios.project) : config.android.project
+     const directory = resolve(root, project)
+     const present = await directoryExists(directory)
+     const baselinePath = join(directory, 'nitro-ui.json')
+diff --git a/android/gradle-plugin/src/main/kotlin/com/margelo/nitroui/gradle/NitroUIAppPlugin.kt b/android/gradle-plugin/src/main/kotlin/com/margelo/nitroui/gradle/NitroUIAppPlugin.kt
+--- a/android/gradle-plugin/src/main/kotlin/com/margelo/nitroui/gradle/NitroUIAppPlugin.kt
++++ b/android/gradle-plugin/src/main/kotlin/com/margelo/nitroui/gradle/NitroUIAppPlugin.kt
+@@ -110,7 +110,7 @@
+         val appSources = project.fileTree(applicationRoot) { tree ->
+           tree.include("**/*.ts", "**/*.tsx", "**/*.js", "**/*.cjs", "**/*.mjs", "**/*.json", "**/*.svg", "**/*.png", "**/*.jpg", "**/*.jpeg")
+           tree.include(fontSource)
+-          tree.exclude("node_modules/**", ".nitro/**", "android/**", "ios/**", ".git/**")
++          tree.exclude("node_modules/**", ".nitro/**", "android/**", "ios/**", "native/**", "**/node_modules/**", "**/.nitro/**", "**/build/**", ".git/**")
+         }
+         task.inputs.files(appSources)
+         for (directory in sourceDirectories) {

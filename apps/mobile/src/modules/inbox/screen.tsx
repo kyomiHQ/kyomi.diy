@@ -1,106 +1,93 @@
-import { router } from "expo-router";
-import { useState } from "react";
-import { Platform, useColorScheme, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useSharedValue } from "react-native-reanimated";
-import { Badge } from "@/components/ui/badge";
-import { Host } from "@expo/ui";
-import { SymbolView } from "expo-symbols";
-import type { IconMenuItem } from "../../../modules/tab-bar";
+import { router } from "@lib/navigation";
+import { nativePlatform } from "@lib/platform";
+import { useEffect, useRef, useState } from "react";
+import { Platform } from "nitro-ui-core";
+import { View, useColorScheme, useSafeAreaInsets, type ViewRef } from "nitro-ui-renderer";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
+import { useScrollState } from "@ui/header/scroll";
+import { Text } from "@ui/text";
+import { Badge } from "@ui/badge";
+import { SymbolView } from "@ui/symbol";
+import { IconMenuView, type IconMenuItem } from "../../../modules/tab-bar";
 import { toTabBarIcon } from "@/components/ui/tab-bar/lib/icon";
 import {
   BookmarkNativeIcon,
   CircleDashedNativeIcon,
   LayoutAlignBottomNativeIcon,
 } from "@pages/ui/icons/blode-native";
-import { MenuView } from "@expo/ui/community/menu";
 import { FilterIcon } from "@/components/icons/filter";
 import { CollapsingHeader, HeaderActionButton, COMPACT_NAV_HEIGHT } from "@ui/header";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
+import { FONT_STYLES } from "@/theme/fonts";
 import type { InboxFilter } from "./model";
-import { EmptyStateView, type EmptyStateVariant } from "@modules/inbox/components/empty-states";
-import { List } from "@modules/inbox/components/list";
-import { type ArticleScope } from "@modules/inbox/hooks/use-articles";
-import { useSubscribedFeeds } from "@modules/inbox/hooks/use-feeds";
-
+import { EmptyStateView, type EmptyStateVariant } from "./components/empty-states";
+import { List } from "./components/list";
+import type { ArticleScope } from "./hooks/use-articles";
+import { useSubscribedFeeds } from "./hooks/use-feeds";
 const FILTER_MENU: readonly (Pick<IconMenuItem, "icon" | "title"> & { id: InboxFilter })[] = [
   { icon: toTabBarIcon(LayoutAlignBottomNativeIcon), id: "all", title: "All" },
   { icon: toTabBarIcon(CircleDashedNativeIcon), id: "unread", title: "Unread" },
   { icon: toTabBarIcon(BookmarkNativeIcon), id: "saved", title: "Saved" },
 ];
-
-type InboxScreenProps = {
-  scope?: ArticleScope;
-  title?: string;
-};
-
 type HeaderActionsProps = {
   filter: InboxFilter;
   onFilterChange: (filter: InboxFilter) => void;
   foreground: string;
 };
-
 function IosHeaderActions({ filter, onFilterChange, foreground }: HeaderActionsProps) {
-  // The tab bar module is registered on Apple platforms only, so it is loaded here, not at the top.
-  const { IconMenuView } = require("../../../modules/tab-bar");
-  const { Image } = require("@expo/ui/swift-ui");
-  const { accessibilityLabel, frame, glassEffect, tint } = require("@expo/ui/swift-ui/modifiers");
-  const actionModifiers = [
-    frame({ height: 38, width: 38 }),
-    glassEffect({
-      glass: { interactive: true, variant: "regular" },
-      shape: "circle",
-    }),
-  ];
-
   return (
     <>
       <IconMenuView
         accessibilityLabel="Sources and filters"
         symbol="line.3.horizontal.decrease"
-        items={FILTER_MENU.map((item) => ({
-          checked: filter === item.id,
-          icon: item.icon,
-          id: item.id,
-          title: item.title,
-        }))}
-        onSelect={({ nativeEvent }: { nativeEvent: { id: string } }) =>
-          onFilterChange(nativeEvent.id as InboxFilter)
-        }
-        style={{ height: 38, width: 38 }}
+        items={FILTER_MENU.map((item) => ({ ...item, checked: filter === item.id }))}
+        onSelect={({ nativeEvent }: { nativeEvent: { id: string } }) => {
+          const id = nativeEvent.id;
+          if (id === "all" || id === "unread" || id === "saved") onFilterChange(id);
+        }}
+        layout={{ width: 38, height: 38 }}
         tintColor={foreground}
       />
-      <Host style={{ height: 38, width: 38 }}>
-        <Image
-          onPress={() => router.push("/(protected)/settings")}
-          systemName="gearshape"
-          size={18}
-          modifiers={[...actionModifiers, accessibilityLabel("Settings"), tint(foreground)]}
-        />
-      </Host>
+      <HeaderActionButton
+        label="Settings"
+        onPress={() => router.push("/(protected)/settings")}
+        icon={
+          <SymbolView
+            accessibilityElementsHidden
+            name={{ android: "settings", ios: "gearshape", web: "settings" }}
+            size={18}
+            tintColor={foreground}
+            weight="regular"
+          />
+        }
+      />
     </>
   );
 }
-
 function AndroidHeaderActions({ filter, onFilterChange, foreground }: HeaderActionsProps) {
+  const trigger = useRef<ViewRef | null>(null);
+  const menu = useRef<ReturnType<typeof nativePlatform.showMenu> | undefined>(undefined);
+  useEffect(() => () => menu.current?.remove(), []);
+  const showFilters = () => {
+    if (!trigger.current) return;
+    menu.current?.remove();
+    menu.current = nativePlatform.showMenu(
+      trigger.current,
+      FILTER_MENU.map((item) => ({ id: item.id, title: item.title, checked: filter === item.id })),
+      (id) => {
+        if (id === "all" || id === "unread" || id === "saved") onFilterChange(id);
+      },
+    );
+  };
   return (
     <>
-      <MenuView
-        actions={[
-          { id: "all", state: filter === "all" ? "on" : "off", title: "All" },
-          { id: "unread", state: filter === "unread" ? "on" : "off", title: "Unread" },
-          { id: "saved", state: filter === "saved" ? "on" : "off", title: "Saved" },
-        ]}
-        onPressAction={({ nativeEvent }) => {
-          const nextFilter = nativeEvent.event;
-          if (nextFilter === "all" || nextFilter === "unread" || nextFilter === "saved") {
-            onFilterChange(nextFilter);
-          }
-        }}
-        style={{ height: 38, width: 38 }}
-      >
-        <HeaderActionButton icon={<FilterIcon color={foreground} size={18} />} label="Filters" />
-      </MenuView>
+      <View ref={trigger} layout={{ width: 38, height: 38 }}>
+        <HeaderActionButton
+          icon={<FilterIcon color={foreground} size={18} />}
+          label="Filters"
+          onPress={showFilters}
+        />
+      </View>
       <HeaderActionButton
         icon={
           <SymbolView
@@ -117,7 +104,6 @@ function AndroidHeaderActions({ filter, onFilterChange, foreground }: HeaderActi
     </>
   );
 }
-
 function emptyVariant(
   hasNoSubscribedFeeds: boolean,
   scope: ArticleScope,
@@ -128,25 +114,41 @@ function emptyVariant(
   if (filter === "unread") return "unread-caught-up";
   return scope === "explore" ? "all-feeds" : "my-feed";
 }
-
 function ExploreHint() {
+  const theme = getMobileSurfaceTheme(useColorScheme());
   return (
-    <>
-      Add a new feed or check out{" "}
-      <Badge size="default" style={{ transform: [{ translateY: 3 }] }} variant="secondary">
+    <View
+      layout={{
+        flexDirection: "row",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 4,
+      }}
+    >
+      <Text {...FONT_STYLES.bodyMediumMedium} color={theme.mutedForeground} textAlign="center">
+        Add a new feed or check out
+      </Text>
+      <Badge size="default" style={{ translateY: 3 }} variant="secondary">
         Explore
-      </Badge>{" "}
-      to get started.
-    </>
+      </Badge>
+      <Text {...FONT_STYLES.bodyMediumMedium} color={theme.mutedForeground} textAlign="center">
+        to get started.
+      </Text>
+    </View>
   );
 }
-
-export function InboxScreen({ scope = "subscribed", title }: InboxScreenProps) {
-  const colorScheme = useColorScheme();
-  const theme = getMobileSurfaceTheme(colorScheme);
+export function InboxScreen({
+  scope = "subscribed",
+  title,
+}: {
+  scope?: ArticleScope;
+  title?: string;
+}) {
+  const theme = getMobileSurfaceTheme(useColorScheme());
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const scrollY = useSharedValue(0);
+  const scrollY = useScrollState(0);
   const topContentInset = insets.top + COMPACT_NAV_HEIGHT + 14;
   const subscribedFeeds = useSubscribedFeeds(scope === "subscribed");
   const screenTitle = title ?? (scope === "explore" ? "Explore" : "My Feeds");
@@ -156,8 +158,6 @@ export function InboxScreen({ scope = "subscribed", title }: InboxScreenProps) {
     !subscribedFeeds.isError &&
     subscribedFeeds.count === 0;
   const [filter, setFilter] = useState<InboxFilter>("all");
-
-  // Keep native menu imports out of the other platform bundle.
   const headerActions =
     Platform.OS === "ios" ? (
       <IosHeaderActions filter={filter} foreground={theme.foreground} onFilterChange={setFilter} />
@@ -168,9 +168,8 @@ export function InboxScreen({ scope = "subscribed", title }: InboxScreenProps) {
         onFilterChange={setFilter}
       />
     );
-
   return (
-    <View className="flex-1 bg-background">
+    <View layout={{ flex: 1 }} style={{ background: theme.background }}>
       <List
         filter={filter}
         ListEmptyComponent={

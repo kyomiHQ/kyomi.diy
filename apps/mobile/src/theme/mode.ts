@@ -1,4 +1,5 @@
-import { Appearance, Platform } from "react-native";
+// Appearance override uses "auto" for the system: NitroUIRenderer/Appearance.ts (0.2.1).
+import { Appearance } from "nitro-ui-renderer";
 import { createAppStorage } from "@lib/storage";
 
 export type ThemeMode = "system" | "light" | "dark";
@@ -16,14 +17,7 @@ export function saveThemeMode(mode: ThemeMode) {
 }
 
 export function applyThemeMode(mode: ThemeMode) {
-  if (Platform.OS === "web") {
-    if (typeof document !== "undefined") {
-      document.documentElement.style.colorScheme = mode === "system" ? "" : mode;
-    }
-    return;
-  }
-
-  Appearance.setColorScheme(mode === "system" ? "unspecified" : mode);
+  Appearance.setColorScheme(mode === "system" ? "auto" : mode);
 }
 
 /** Apply the saved mode once at startup, before the first screen renders. */

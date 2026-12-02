@@ -1,4 +1,8 @@
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { View } from "nitro-ui-renderer";
+import { Pressable } from "@ui/pressable";
+import { Text } from "@ui/text";
+// Native spinner and selectable Text retain the existing pending/error behavior.
+import { ActivityIndicator } from "@ui/activity-indicator";
 import { List, ROW_ICON_SIZE } from "./components/list";
 import { SettingsScreenLayout } from "./components/screen-layout";
 import { useLogout } from "./hooks/use-logout";
@@ -13,7 +17,7 @@ export function SettingsScreen() {
       <List
         footer={
           errorMessage ? (
-            <Text selectable style={{ ...FONT_STYLES.error, color: mobileColors.systemError }}>
+            <Text selectable {...FONT_STYLES.error} color={mobileColors.systemError}>
               {errorMessage}
             </Text>
           ) : null
@@ -23,18 +27,29 @@ export function SettingsScreen() {
             accessibilityLabel={isLoggingOut ? "Logging out" : "Log out"}
             accessibilityRole="button"
             accessibilityState={{ disabled: isLoggingOut }}
-            className="active:opacity-70"
+            pressedOpacity={0.7}
             disabled={isLoggingOut}
             onPress={confirmLogout}
             style={{ opacity: isLoggingOut ? 0.72 : 1 }}
           >
-            <View className="min-h-13 flex-row items-center gap-3 px-5 py-3">
+            <View
+              layout={{
+                minHeight: 52,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 12,
+                paddingHorizontal: 20,
+                paddingVertical: 12,
+              }}
+            >
               {/* No icon, but its slot, so the label lines up with the rows above. */}
-              <View style={{ height: ROW_ICON_SIZE, width: ROW_ICON_SIZE }} />
+              <View layout={{ height: ROW_ICON_SIZE, width: ROW_ICON_SIZE }} />
               {isLoggingOut ? (
                 <ActivityIndicator color={mobileColors.destructive} size={20} />
               ) : (
-                <Text style={[FONT_STYLES.body, { color: mobileColors.destructive }]}>Log out</Text>
+                <Text {...FONT_STYLES.body} color={mobileColors.destructive}>
+                  Log out
+                </Text>
               )}
             </View>
           </Pressable>

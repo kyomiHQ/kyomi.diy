@@ -1,15 +1,23 @@
-import { Image } from "expo-image";
-import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Platform } from "nitro-ui-core";
+import { View, registerView, viewPropsSetters, useSafeAreaInsets } from "nitro-ui-renderer";
+import { ReaderZoomView } from "@pages/mobile-platform";
+import { Text } from "@ui/text";
+import { Pressable } from "@ui/pressable";
+import { useWindowDimensions } from "@hooks/use-window-dimensions";
 import type { ReaderImage } from "@pages/reader/document";
 import { readerImageProxyUrl } from "./reader-image";
-
+import { RemoteImage } from "@ui/remote-image";
+import { ReaderModal } from "./reader-modal";
+declare module "nitro-ui-renderer" {
+  interface ViewDefinitionMap {
+    ReaderZoomView: { view: ReaderZoomView; props: import("nitro-ui-renderer").SharedViewProps };
+  }
+}
+const ZoomView = registerView("ReaderZoomView", () => new ReaderZoomView(), viewPropsSetters);
 export type ImageViewerState = {
   readonly image: ReaderImage;
   readonly caption?: string | undefined;
 };
-
-/** Full-screen viewer: pinch-to-zoom on iOS (ScrollView zoom); Android shows the fitted image. */
 export function ImageViewer({
   onClose,
   state,
@@ -17,61 +25,52 @@ export function ImageViewer({
   readonly onClose: () => void;
   readonly state: ImageViewerState | null;
 }) {
-  const { height, width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
   return (
-    <Modal
-      animationType="fade"
-      onRequestClose={onClose}
-      statusBarTranslucent
-      transparent={false}
-      visible={state !== null}
-    >
-      <View style={{ backgroundColor: "#000", flex: 1 }}>
-        {state ? (
-          <ScrollView
-            centerContent
-            contentContainerStyle={{
-              alignItems: "center",
-              justifyContent: "center",
-              minHeight: height,
-            }}
-            maximumZoomScale={4}
-            minimumZoomScale={1}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-          >
-            <Image
+    <ReaderModal visible={state !== null} mode="image" background="#000" onClose={onClose}>
+      {state ? <ViewerContent state={state} onClose={onClose} /> : null}
+    </ReaderModal>
+  );
+}
+function ViewerContent({ state, onClose }: { state: ImageViewerState; onClose: () => void }) {
+  const { height, width } = useWindowDimensions(),
+    insets = useSafeAreaInsets();
+  return (
+    <View layout={{ flex: 1 }} style={{ background: "#000" }}>
+      <ZoomView layout={{ flex: 1, overflow: "scroll" }}>
+        <View layout={{ width, height, alignItems: "center", justifyContent: "center" }}>
+          <View layout={{ width, height: Math.max(0, height - insets.top - insets.bottom) }}>
+            <RemoteImage
+              key={state.image.src}
+              url={readerImageProxyUrl(state.image.src)}
+              placeholder={state.image.placeholder}
               accessibilityLabel={state.image.alt || state.caption || "Image"}
-              contentFit="contain"
-              placeholder={
-                state.image.placeholder ? { thumbhash: state.image.placeholder } : undefined
-              }
-              source={{ uri: readerImageProxyUrl(state.image.src) }}
-              style={{ height: height - insets.top - insets.bottom, width }}
+              resizeMode="contain"
+              decodeSize={Platform.OS === "ios" ? "original" : "view"}
+              layout={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}
             />
-          </ScrollView>
-        ) : null}
-        <Pressable
-          accessibilityLabel="Close image"
-          accessibilityRole="button"
-          hitSlop={12}
-          onPress={onClose}
-          style={{
-            backgroundColor: "rgba(255,255,255,0.18)",
-            borderRadius: 22,
-            minHeight: 44,
-            minWidth: 44,
-            alignItems: "center",
-            justifyContent: "center",
-            position: "absolute",
-            right: 16,
-            top: insets.top + 8,
-          }}
-        >
-          <Text style={{ color: "#fff", fontSize: 20 }}>✕</Text>
-        </Pressable>
-      </View>
-    </Modal>
+          </View>
+        </View>
+      </ZoomView>
+      <Pressable
+        accessibilityLabel="Close image"
+        accessibilityRole="button"
+        hitSlop={12}
+        onPress={onClose}
+        layout={{
+          minHeight: 44,
+          minWidth: 44,
+          alignItems: "center",
+          justifyContent: "center",
+          position: "absolute",
+          right: 16,
+          top: insets.top + 8,
+        }}
+        style={{ background: "rgba(255,255,255,.18)", cornerRadius: 22 }}
+      >
+        <Text color="#fff" fontSize={20}>
+          ✕
+        </Text>
+      </Pressable>
+    </View>
   );
 }

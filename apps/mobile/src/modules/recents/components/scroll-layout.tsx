@@ -1,9 +1,8 @@
-import { BlurTargetView } from "expo-blur";
 import { useRef, type ReactNode, type RefObject } from "react";
-import { View, useColorScheme } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { SharedValue } from "react-native-reanimated";
+import { View, useColorScheme, useSafeAreaInsets } from "nitro-ui-renderer";
+import type { ScrollState } from "@ui/header/scroll";
 import { Header, TITLE_CONTENT_HEIGHT } from "@ui/header";
+import { BlurTarget, type BlurTargetRef } from "@ui/liquid-glass/blur";
 import { HeaderSurface } from "@ui/header/surface";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
 
@@ -13,9 +12,12 @@ type ScrollHeaderLayoutProps = {
    * Driven by the consuming screen so the material stays synced to whatever
    * scrollable it owns (a plain ScrollView, a LegendList with a top inset, …).
    */
-  scrollY: SharedValue<number>;
+  scrollY: ScrollState;
   /** Total header height including the safe-area inset, for content padding. */
-  children: (args: { blurTarget: RefObject<View | null>; headerHeight: number }) => ReactNode;
+  children: (args: {
+    blurTarget: RefObject<BlurTargetRef | null>;
+    headerHeight: number;
+  }) => ReactNode;
   /** Optional header supplied by the owning screen. */
   header?: ReactNode;
 };
@@ -29,18 +31,18 @@ export function ScrollHeaderLayout({ children, header, scrollY, title }: ScrollH
   const insets = useSafeAreaInsets();
   const theme = getMobileSurfaceTheme(useColorScheme());
   const headerHeight = insets.top + TITLE_CONTENT_HEIGHT;
-  const blurTarget = useRef<View>(null);
+  const blurTarget = useRef<BlurTargetRef>(null);
 
   return (
-    <View className="flex-1" style={{ backgroundColor: theme.background }}>
-      <BlurTargetView ref={blurTarget} style={{ flex: 1 }}>
+    <View layout={{ flex: 1 }} style={{ background: theme.background }}>
+      <BlurTarget ref={blurTarget} layout={{ flex: 1 }}>
         {children({ blurTarget, headerHeight })}
-      </BlurTargetView>
+      </BlurTarget>
       {header ?? (
         <HeaderSurface
           blurTarget={blurTarget}
           scrollY={scrollY}
-          style={{ left: 0, position: "absolute", right: 0, top: 0 }}
+          layout={{ left: 0, position: "absolute", right: 0, top: 0 }}
         >
           <Header surface="transparent" title={title} />
         </HeaderSurface>

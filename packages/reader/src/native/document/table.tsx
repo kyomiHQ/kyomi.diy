@@ -1,8 +1,10 @@
-import { ScrollView, Text, View } from "react-native";
+import { ReaderFrame } from "./frame";
+import { ScrollView, ScrollViewContent, View } from "nitro-ui-renderer";
+import { RichText } from "./rich-text";
 import type { ReactNode } from "react";
 import type { ReaderBlock, ReaderInline, ReaderTableCell } from "../../core/document";
 import { useReaderNative } from "./context";
-import { Inlines } from "./inline";
+
 import { useBodyTextStyle } from "./style";
 import { inlinesToText } from "./text";
 import { tableColumnWidths } from "./table-layout";
@@ -45,80 +47,73 @@ export function TableBlock({
   return (
     <View>
       {block.caption?.length ? (
-        <Text
-          maxFontSizeMultiplier={theme.maxFontSizeMultiplier}
-          style={{
-            ...base,
-            color: theme.colors.muted,
-            fontSize: theme.fontSize * 0.85,
-            marginBottom: 6,
-          }}
-        >
-          <Inlines inlines={block.caption} />
-        </Text>
+        <RichText
+          layout={{ marginBottom: 6 }}
+          typography={{ ...base, color: theme.colors.muted, fontSize: theme.fontSize * 0.85 }}
+          inlines={block.caption}
+        ></RichText>
       ) : null}
       <ScrollView
-        accessibilityLabel="Table"
-        horizontal
         showsHorizontalScrollIndicator
-        style={{ borderColor: theme.colors.border, borderRadius: 8, borderWidth: 1 }}
+        layout={{ flex: 0, borderWidth: 1 }}
+        style={{ borderColor: theme.colors.border, cornerRadius: 8 }}
       >
-        <View>
-          {rows.map(({ row, head }, rowIndex) => (
-            <View
-              key={rowIndex}
-              style={{
-                borderTopColor: theme.colors.border,
-                borderTopWidth: rowIndex === 0 ? 0 : 1,
-                flexDirection: "row",
-              }}
-            >
-              {row.map((cell, cellIndex) => {
-                const column = row
-                  .slice(0, cellIndex)
-                  .reduce((sum, previous) => sum + (previous.colSpan ?? 1), 0);
-                const inlines = cellInlines(cell);
-                const header = head || cell.header;
-                return (
-                  <View
-                    key={cellIndex}
-                    style={{
-                      backgroundColor: header ? theme.colors.codeBackground : undefined,
-                      borderLeftColor: theme.colors.border,
-                      borderLeftWidth: cellIndex === 0 ? 0 : 1,
-                      gap: 4,
-                      padding: 10,
-                      width: widthOf(column, cell.colSpan ?? 1),
-                    }}
-                  >
-                    {inlines ? (
-                      <Text
-                        maxFontSizeMultiplier={theme.maxFontSizeMultiplier}
-                        selectable
-                        style={{
-                          ...base,
-                          fontFamily: header ? theme.fonts.strong : theme.fonts.body,
-                          fontSize: size,
-                          lineHeight: Math.round(size * 1.45),
-                          textAlign:
-                            cell.align === "end"
-                              ? "right"
-                              : cell.align === "center"
-                                ? "center"
-                                : "left",
-                        }}
-                      >
-                        <Inlines inlines={inlines} />
-                      </Text>
-                    ) : (
-                      renderBlocks(cell.children)
-                    )}
-                  </View>
-                );
-              })}
-            </View>
-          ))}
-        </View>
+        <ScrollViewContent
+          layout={{ width: widths.reduce((sum, width) => sum + width, 0), flexDirection: "row" }}
+        >
+          <View>
+            {rows.map(({ row, head }, rowIndex) => (
+              <ReaderFrame
+                key={rowIndex}
+                layout={{ flexDirection: "row" }}
+                edges={{
+                  borderTopColor: theme.colors.border,
+                  borderTopWidth: rowIndex === 0 ? 0 : 1,
+                }}
+              >
+                {row.map((cell, cellIndex) => {
+                  const column = row
+                    .slice(0, cellIndex)
+                    .reduce((sum, previous) => sum + (previous.colSpan ?? 1), 0);
+                  const inlines = cellInlines(cell);
+                  const header = head || cell.header;
+                  return (
+                    <ReaderFrame
+                      key={cellIndex}
+                      layout={{ gap: 4, padding: 10, width: widthOf(column, cell.colSpan ?? 1) }}
+                      style={{ background: header ? theme.colors.codeBackground : undefined }}
+                      edges={{
+                        borderLeftColor: theme.colors.border,
+                        borderLeftWidth: cellIndex === 0 ? 0 : 1,
+                      }}
+                    >
+                      {inlines ? (
+                        <RichText
+                          selectable
+                          typography={{
+                            ...base,
+                            fontFamily: header ? theme.fonts.strong : theme.fonts.body,
+                            fontSize: size,
+                            lineHeight: Math.round(size * 1.45),
+                            textAlign:
+                              cell.align === "end"
+                                ? "right"
+                                : cell.align === "center"
+                                  ? "center"
+                                  : "left",
+                          }}
+                          inlines={inlines}
+                        ></RichText>
+                      ) : (
+                        renderBlocks(cell.children)
+                      )}
+                    </ReaderFrame>
+                  );
+                })}
+              </ReaderFrame>
+            ))}
+          </View>
+        </ScrollViewContent>
       </ScrollView>
     </View>
   );

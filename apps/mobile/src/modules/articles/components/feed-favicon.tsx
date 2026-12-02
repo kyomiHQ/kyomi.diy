@@ -1,7 +1,8 @@
-import { Image } from "expo-image";
+import { RemoteImage } from "@ui/remote-image";
 import { buildFaviconUrlCandidates } from "@pages/ingest/favicon/browser";
-import { useState } from "react";
-import { StyleSheet, useColorScheme, View } from "react-native";
+import { useState, useLayoutEffect, useRef } from "react";
+import { useColorScheme, View, type ViewRef } from "nitro-ui-renderer";
+import { nativePlatform } from "@lib/platform";
 import { RssIcon } from "@/components/icons/rss";
 import { resolveMobileApiUrl } from "@/lib/api";
 import { getMobileSurfaceTheme } from "@/theme/surfaces";
@@ -41,24 +42,37 @@ type FeedFaviconImageProps = {
 function FeedFaviconImage({ candidateUrls, size, title }: FeedFaviconImageProps) {
   const [candidateIndex, setCandidateIndex] = useState(0);
   const [loadedFaviconUrl, setLoadedFaviconUrl] = useState<string | null>(null);
-  const { mutedForeground } = getMobileSurfaceTheme(useColorScheme());
+  const scheme = useColorScheme();
+  const { mutedForeground } = getMobileSurfaceTheme(scheme);
+  const ref = useRef<ViewRef | null>(null);
   const faviconSource = candidateUrls[candidateIndex];
   const hasLoadedFavicon = faviconSource !== undefined && loadedFaviconUrl === faviconSource;
 
+  useLayoutEffect(() => {
+    if (ref.current)
+      nativePlatform.configureAccessibility(ref.current, {
+        label: hasLoadedFavicon ? undefined : `${title} feed`,
+      });
+  });
   return (
     <View
-      accessibilityLabel={hasLoadedFavicon ? undefined : `${title} feed`}
-      className="items-center justify-center overflow-hidden bg-card/85"
-      style={{
-        borderCurve: "continuous",
-        borderRadius: size * FAVICON_RADIUS_RATIO,
+      ref={ref}
+      layout={{
+        overflow: "hidden",
+        alignItems: "center",
+        justifyContent: "center",
         height: size,
         width: size,
+      }}
+      style={{
+        cornerCurve: "continuous",
+        cornerRadius: size * FAVICON_RADIUS_RATIO,
+        background: scheme === "dark" ? "rgba(27, 27, 27, 0.85)" : "rgba(249, 247, 245, 0.85)",
       }}
     >
       {!hasLoadedFavicon ? <RssIcon color={mutedForeground} size={size * 0.6} /> : null}
       {faviconSource ? (
-        <Image
+        <RemoteImage
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
           key={faviconSource}
@@ -69,9 +83,9 @@ function FeedFaviconImage({ candidateUrls, size, title }: FeedFaviconImageProps)
             setLoadedFaviconUrl(null);
             setCandidateIndex((current) => Math.min(current + 1, candidateUrls.length));
           }}
-          contentFit="contain"
-          source={{ uri: faviconSource }}
-          style={StyleSheet.absoluteFill}
+          resizeMode="contain"
+          url={faviconSource}
+          layout={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}
         />
       ) : null}
     </View>

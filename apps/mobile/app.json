@@ -1,0 +1,13 @@
+{
+  "name": "Pages",
+  "entry": "src/index.tsx",
+  "modules": ["modules/*", "../../packages/reader"],
+  "ios": {
+    "project": "native/ios/Pages.xcodeproj",
+    "scheme": "Pages",
+    "target": "Pages"
+  },
+  "android": {
+    "project": "native/android"
+  }
+}

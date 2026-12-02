@@ -1,8 +1,8 @@
-import type { TextStyle } from "react-native";
+import type { ReaderTextStyle } from "./rich-model";
 import type { ReaderBlock, ReaderImage } from "../../core/document";
 import { useReaderNative } from "./context";
 
-export function useBodyTextStyle(): TextStyle {
+export function useBodyTextStyle(): ReaderTextStyle {
   const { theme } = useReaderNative();
   return {
     color: theme.colors.foreground,
@@ -38,9 +38,9 @@ const safeColor = (value: string | undefined) =>
 export function tokenStyle(
   style: Highlight["styles"][number] | undefined,
   scheme: "light" | "dark",
-): TextStyle | undefined {
+): ReaderTextStyle | undefined {
   if (!style) return undefined;
-  const out: TextStyle = {};
+  const out: ReaderTextStyle = {};
   const light = safeColor(style.light);
   const color = scheme === "dark" ? (safeColor(style.dark) ?? light) : light;
   if (color) out.color = color;
@@ -52,7 +52,7 @@ export function tokenStyle(
 }
 
 export type CodeLine = {
-  tokens: readonly { text: string; style: TextStyle | undefined }[];
+  tokens: readonly { text: string; style: ReaderTextStyle | undefined }[];
   /** Whether the source marked this 1-based line for emphasis. */
   emphasized: boolean;
 };

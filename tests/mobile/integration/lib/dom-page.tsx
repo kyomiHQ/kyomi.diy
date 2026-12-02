@@ -1,7 +1,7 @@
 import { JSDOM, VirtualConsole } from "jsdom";
 import type { ReactElement } from "react";
-import { act } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { act, createRoot } from "./mobile-runtime";
+import type { Root } from "react-dom/client";
 
 const GLOBAL_KEYS = [
   "AbortController",
@@ -22,7 +22,7 @@ const GLOBAL_KEYS = [
 type GlobalKey = (typeof GLOBAL_KEYS)[number];
 
 /**
- * A browser page for the Expo DOM components, which run inside a WebView. `navigations()` reports
+ * A browser page for the retained reader HTML components, which run inside a WebView. `navigations()` reports
  * every page load the page attempted: jsdom reports them instead of performing them, so a link
  * the component left alone shows up there, the way it would load inside the WebView.
  */

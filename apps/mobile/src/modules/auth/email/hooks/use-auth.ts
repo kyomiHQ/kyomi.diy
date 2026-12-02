@@ -1,19 +1,53 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Keyboard } from "react-native";
-import { useReducedMotion } from "react-native-reanimated";
-import { runOnJS } from "react-native-worklets";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from "react";
+// Keyboard API: https://nitro-ui.com/docs/keyboard
+import { Keyboard, type TextInputRef } from "nitro-ui-renderer";
+import { nativePlatform } from "@lib/platform";
 import { isValidEmail } from "@pages/reader/schemas/auth";
 import { authClient } from "@/lib/auth";
 import { OTP_LENGTH } from "../constants";
 
-type NativeStringState = {
+export type NativeStringState = {
   set: (value: string) => void;
   value: string;
   onChange: ((value: string) => void) | null;
 };
 
-// `onChange` is documented as a property you assign to attach and clear with `null`. React
-// Compiler cannot model that write to a shared native object, so keep it out of the hook body.
+/** The original normalization remains shared by both the native edit filter and auth state. */
+export function normalizeOTP(value: string): string {
+  return value.replace(/\D/g, "").slice(0, OTP_LENGTH);
+}
+
+/** Keep the existing string-state contract, localized to the two auth fields. */
+export function useEmailInput(
+  input: RefObject<Pick<TextInputRef, "setText"> | null>,
+): NativeStringState {
+  return useMemo(() => {
+    let value = "";
+    const state: NativeStringState = {
+      get value() {
+        return value;
+      },
+      onChange: null,
+      set(next) {
+        value = next;
+        // Stock setText preserves selection and defers writes while the keyboard is composing.
+        input.current?.setText(next);
+        state.onChange?.(next);
+      },
+    };
+    return state;
+  }, [input]);
+}
+
+// Keep listener assignment outside the hook body as in the existing implementation.
 function setOnChange(state: NativeStringState, listener: NativeStringState["onChange"]) {
   state.onChange = listener;
 }
@@ -35,7 +69,13 @@ export function useEmailAuth({
   onDismiss,
   otp,
 }: UseEmailAuthOptions) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useSyncExternalStore(
+    (callback) => {
+      const subscription = nativePlatform.addReduceMotionListener(callback);
+      return () => subscription.remove();
+    },
+    () => nativePlatform.isReduceMotionEnabled(),
+  );
   // Async results must not update a dismissed sheet.
   const isMountedRef = useRef(true);
   const isPresentedRef = useRef(isPresented);
@@ -74,10 +114,14 @@ export function useEmailAuth({
     setShowErrorAlert(false);
   }, []);
 
+  const handleWillDismiss = useCallback(() => {
+    isPresentedRef.current = false;
+  }, []);
+
   function handleDismiss() {
     if (!isMountedRef.current) return;
     isPresentedRef.current = false;
-    Keyboard.dismiss();
+    void Keyboard.dismiss().catch(() => undefined);
     reset();
     onDismiss();
   }
@@ -96,7 +140,7 @@ export function useEmailAuth({
 
   const handleOTPChange = useCallback(
     (typedValue: string) => {
-      const digitsOnly = typedValue.replace(/\D/g, "").slice(0, OTP_LENGTH);
+      const digitsOnly = normalizeOTP(typedValue);
       if (invalidStep === "otp" || errorMessage) clearError();
       otp.set(digitsOnly);
       setOTPValue(digitsOnly);
@@ -104,15 +148,11 @@ export function useEmailAuth({
     [clearError, errorMessage, invalidStep, otp],
   );
 
-  // Safety net: sync React state whenever the native ObservableState changes,
-  // regardless of how it was triggered (user typing, OTP autofill insertion,
-  // or programmatic set from another code path).  The worklet listener fires
-  // synchronously on the UI thread and schedules the React state update on
-  // JS — ensuring the visual slots always reflect the true native value.
+  // Native TextInput changes, autofill and programmatic reset share the existing string-state seam.
+  // NitroUI already runs this callback on the React runtime; no worklet/JS bridge is required.
   useEffect(() => {
     setOnChange(otp, (value: string) => {
-      "worklet";
-      runOnJS(setOTPValue)(value ?? "");
+      setOTPValue(value ?? "");
     });
     return () => setOnChange(otp, null);
   }, [otp]);
@@ -181,7 +221,7 @@ export function useEmailAuth({
             return;
           }
           isPresentedRef.current = false;
-          Keyboard.dismiss();
+          void Keyboard.dismiss().catch(() => undefined);
           onDismiss();
         },
         () => {
@@ -218,6 +258,7 @@ export function useEmailAuth({
   return {
     errorMessage,
     handleDismiss,
+    handleWillDismiss,
     handleEmailChange,
     handleErrorAlertChange,
     handleOTPChange,

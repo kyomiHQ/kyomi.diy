@@ -1,5 +1,10 @@
-import { router } from "expo-router";
-import { ActivityIndicator, Pressable, ScrollView, Text, useColorScheme, View } from "react-native";
+// ScrollViewContent + typography args: https://nitro-ui.com/docs/components/scroll-view and /docs/components/text.
+import { router } from "@lib/navigation";
+import { ScrollView, ScrollViewContent, useColorScheme, View } from "nitro-ui-renderer";
+import { Text } from "@ui/text";
+import { Pressable } from "@ui/pressable";
+// App-owned native spinner retains the existing indeterminate loading state.
+import { ActivityIndicator } from "@ui/activity-indicator";
 import { EmptyStateIcon } from "@/components/icons/empty-state";
 import { EMPTY_STATES } from "@modules/inbox/components/empty-states";
 import { SettingsDetailToolbar } from "@modules/settings/components/detail-toolbar";
@@ -17,63 +22,63 @@ export function ImportOpmlScreen() {
 
   return (
     <>
-      <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1,
-          gap: 20,
-          justifyContent: "center",
-          paddingBottom: 96,
-          paddingHorizontal: 32,
-        }}
-        style={{ backgroundColor: theme.background }}
-      >
-        {phase === "idle" ? (
-          <>
-            <View className="items-center">
-              <EmptyStateIcon scene="import-opml" size={176} />
-            </View>
-            {/* React Native has no `text-wrap: balance`, so the two lines are broken by hand. */}
-            <Text
-              style={[
-                FONT_STYLES.bodyMediumMedium,
-                { color: theme.mutedForeground, textAlign: "center" },
-              ]}
+      <ScrollView layout={{ flex: 1 }} style={{ background: theme.background }}>
+        <ScrollViewContent
+          layout={{
+            flexGrow: 1,
+            gap: 20,
+            justifyContent: "center",
+            paddingBottom: 96,
+            paddingHorizontal: 32,
+          }}
+        >
+          {phase === "idle" ? (
+            <>
+              <View layout={{ alignItems: "center" }}>
+                <EmptyStateIcon scene="import-opml" size={176} />
+              </View>
+              {/* Keep the existing intentional line breaks. */}
+              <Text
+                {...FONT_STYLES.bodyMediumMedium}
+                color={theme.mutedForeground}
+                textAlign="center"
+              >
+                {EMPTY_STATES["import-opml"].description}
+              </Text>
+              <PrimaryButton label="Choose File" onPress={start} />
+            </>
+          ) : null}
+
+          {phase === "starting" ? (
+            <Centered theme={theme} title="Uploading" detail="Sending your file…" busy />
+          ) : null}
+
+          {phase === "running" ? <Running summary={summary} theme={theme} /> : null}
+
+          {phase === "done" && summary ? (
+            <Finished onAnother={reset} summary={summary} theme={theme} title="Import complete" />
+          ) : null}
+
+          {phase === "stopped" ? (
+            <Centered
+              detail={importState?.message ?? "The import stopped before it finished."}
+              theme={theme}
+              title="Import stopped"
             >
-              {EMPTY_STATES["import-opml"].description}
-            </Text>
-            <PrimaryButton label="Choose File" onPress={start} />
-          </>
-        ) : null}
+              <PrimaryButton label="Try Again" onPress={reset} />
+            </Centered>
+          ) : null}
 
-        {phase === "starting" ? (
-          <Centered theme={theme} title="Uploading" detail="Sending your file…" busy />
-        ) : null}
-
-        {phase === "running" ? <Running summary={summary} theme={theme} /> : null}
-
-        {phase === "done" && summary ? (
-          <Finished onAnother={reset} summary={summary} theme={theme} title="Import complete" />
-        ) : null}
-
-        {phase === "stopped" ? (
-          <Centered
-            detail={importState?.message ?? "The import stopped before it finished."}
-            theme={theme}
-            title="Import stopped"
-          >
-            <PrimaryButton label="Try Again" onPress={reset} />
-          </Centered>
-        ) : null}
-
-        {phase === "error" ? (
-          <Centered
-            detail={errorMessage ?? "Something went wrong. Try again."}
-            theme={theme}
-            title="Couldn’t import"
-          >
-            <PrimaryButton label="Try Again" onPress={reset} />
-          </Centered>
-        ) : null}
+          {phase === "error" ? (
+            <Centered
+              detail={errorMessage ?? "Something went wrong. Try again."}
+              theme={theme}
+              title="Couldn’t import"
+            >
+              <PrimaryButton label="Try Again" onPress={reset} />
+            </Centered>
+          ) : null}
+        </ScrollViewContent>
       </ScrollView>
       <SettingsDetailToolbar title="Import OPML" />
     </>
@@ -96,15 +101,15 @@ function Centered({
   readonly title: string;
 }) {
   return (
-    <View className="items-center gap-3">
-      {busy ? <ActivityIndicator color={theme.mutedForeground} /> : null}
-      <Text style={[FONT_STYLES.sectionTitle, { color: theme.foreground, textAlign: "center" }]}>
+    <View layout={{ alignItems: "center", gap: 12 }}>
+      {busy ? <ActivityIndicator color={theme.mutedForeground} size={20} /> : null}
+      <Text {...FONT_STYLES.sectionTitle} color={theme.foreground} textAlign="center">
         {title}
       </Text>
-      <Text style={[FONT_STYLES.bodyMedium, { color: theme.mutedForeground, textAlign: "center" }]}>
+      <Text {...FONT_STYLES.bodyMedium} color={theme.mutedForeground} textAlign="center">
         {detail}
       </Text>
-      {children ? <View className="mt-2">{children}</View> : null}
+      {children ? <View layout={{ marginTop: 8 }}>{children}</View> : null}
     </View>
   );
 }
@@ -121,25 +126,23 @@ function Running({
   const fraction = total > 0 ? Math.min(1, done / total) : 0;
 
   return (
-    <View className="gap-4">
-      <Text style={[FONT_STYLES.sectionTitle, { color: theme.foreground, textAlign: "center" }]}>
+    <View layout={{ gap: 16 }}>
+      <Text {...FONT_STYLES.sectionTitle} color={theme.foreground} textAlign="center">
         Importing feeds
       </Text>
-      <View
+      <Pressable
+        accessible
         accessibilityLabel="Import progress"
         accessibilityValue={{ max: 100, min: 0, now: Math.round(fraction * 100) }}
-        style={{ backgroundColor: theme.input, borderRadius: 99, height: 6, overflow: "hidden" }}
+        layout={{ height: 6, overflow: "hidden" }}
+        style={{ background: theme.input, cornerRadius: 99 }}
       >
         <View
-          style={{
-            backgroundColor: theme.foreground,
-            borderRadius: 99,
-            height: "100%",
-            width: `${fraction * 100}%`,
-          }}
+          layout={{ height: "100%", width: `${fraction * 100}%` }}
+          style={{ background: theme.foreground, cornerRadius: 99 }}
         />
-      </View>
-      <Text style={[FONT_STYLES.bodyMedium, { color: theme.mutedForeground, textAlign: "center" }]}>
+      </Pressable>
+      <Text {...FONT_STYLES.bodyMedium} color={theme.mutedForeground} textAlign="center">
         {total > 0 ? `${done} of ${total} feeds` : "Reading your file…"}
       </Text>
     </View>
@@ -164,55 +167,55 @@ function Finished({
   ];
 
   return (
-    <View className="gap-5">
-      <Text style={[FONT_STYLES.sectionTitle, { color: theme.foreground, textAlign: "center" }]}>
+    <View layout={{ gap: 20 }}>
+      <Text {...FONT_STYLES.sectionTitle} color={theme.foreground} textAlign="center">
         {title}
       </Text>
-      <View className="gap-2">
+      <View layout={{ gap: 8 }}>
         {rows.map(([label, count]) => (
-          <View className="flex-row justify-between" key={label}>
-            <Text style={[FONT_STYLES.bodyMedium, { color: theme.mutedForeground }]}>{label}</Text>
-            <Text
-              style={[
-                FONT_STYLES.bodyMedium,
-                { color: theme.foreground, fontVariant: ["tabular-nums"] },
-              ]}
-            >
+          <View layout={{ flexDirection: "row", justifyContent: "space-between" }} key={label}>
+            <Text {...FONT_STYLES.bodyMedium} color={theme.mutedForeground}>
+              {label}
+            </Text>
+            <Text {...FONT_STYLES.bodyMedium} color={theme.foreground} tabularNumbers>
               {count}
             </Text>
           </View>
         ))}
       </View>
       {summary.failures.length > 0 ? (
-        <View className="gap-2">
+        <View layout={{ gap: 8 }}>
           {summary.failures.slice(0, MAX_FAILURES_SHOWN).map((failure) => (
             <View key={failure.url}>
-              <Text numberOfLines={1} style={[FONT_STYLES.bodySmall, { color: theme.foreground }]}>
+              <Text numberOfLines={1} {...FONT_STYLES.bodySmall} color={theme.foreground}>
                 {failure.url}
               </Text>
               <Text
                 numberOfLines={2}
-                style={[FONT_STYLES.bodyMediumMedium, { color: theme.mutedForeground }]}
+                {...FONT_STYLES.bodyMediumMedium}
+                color={theme.mutedForeground}
               >
                 {failure.message}
               </Text>
             </View>
           ))}
           {summary.failures.length > MAX_FAILURES_SHOWN ? (
-            <Text style={[FONT_STYLES.bodyMediumMedium, { color: theme.mutedForeground }]}>
+            <Text {...FONT_STYLES.bodyMediumMedium} color={theme.mutedForeground}>
               {`and ${summary.failures.length - MAX_FAILURES_SHOWN} more`}
             </Text>
           ) : null}
         </View>
       ) : null}
-      <View className="items-center gap-3">
+      <View layout={{ alignItems: "center", gap: 12 }}>
         <PrimaryButton label="Done" onPress={() => router.back()} />
         <Pressable
           accessibilityRole="button"
-          className="min-h-11 justify-center"
+          layout={{ minHeight: 44, justifyContent: "center" }}
           onPress={onAnother}
         >
-          <Text style={[FONT_STYLES.button, { color: theme.mutedForeground }]}>Import Another</Text>
+          <Text {...FONT_STYLES.button} color={theme.mutedForeground}>
+            Import Another
+          </Text>
         </Pressable>
       </View>
     </View>
@@ -226,13 +229,22 @@ function PrimaryButton({
   readonly label: string;
   readonly onPress: () => void;
 }) {
+  const theme = getMobileSurfaceTheme(useColorScheme());
   return (
     <Pressable
       accessibilityRole="button"
-      className="min-h-12 items-center justify-center self-center rounded-full bg-primary px-8 active:opacity-70"
+      layout={{
+        minHeight: 48,
+        alignItems: "center",
+        justifyContent: "center",
+        alignSelf: "center",
+        paddingHorizontal: 32,
+      }}
+      style={{ background: theme.primary, cornerRadius: 999 }}
+      pressedOpacity={0.7}
       onPress={onPress}
     >
-      <Text className="text-primary-foreground" style={FONT_STYLES.button}>
+      <Text {...FONT_STYLES.button} color={theme.primaryForeground}>
         {label}
       </Text>
     </Pressable>

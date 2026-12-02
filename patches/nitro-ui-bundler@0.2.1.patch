@@ -1,0 +1,59 @@
+diff --git a/src/appRuntimeSingletons.ts b/src/appRuntimeSingletons.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..fac2325d40d6719edd6175186d09bd3815e00772
+--- /dev/null
++++ b/src/appRuntimeSingletons.ts
+@@ -0,0 +1,16 @@
++import { createRequire } from 'node:module'
++import { resolve } from 'node:path'
++import type { Plugin } from 'rolldown'
++
++export function appRuntimeSingletons(entry: string): Plugin {
++  // One app may consume workspace packages with a different web React devDependency.
++  // Resolve runtime singletons from the app entry so hooks and RootContext stay shared.
++  const appRequire = createRequire(resolve(entry))
++  const singletons = new Map<string, string>()
++  for (const name of ['react', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'react/compiler-runtime',
++    'nitro-core', 'nitro-ui-renderer', 'nitro-ui-renderer/hybrids', 'nitro-ui-core',
++    'nitro-ui-navigation', 'nitro-ui-glass', '@react-navigation/core', '@react-navigation/routers']) {
++    try { singletons.set(name, appRequire.resolve(name)) } catch { /* Optional app packages resolve normally. */ }
++  }
++  return { name: 'dedupe-app-runtime', resolveId(source: string) { return singletons.get(source) } }
++}
+diff --git a/src/buildOptions.ts b/src/buildOptions.ts
+index 4c7090596b7ac9e6f7d56b2109be65dc8a524ad1..f172fb581acfaf46d928d26c02f81d74467da1a1 100644
+--- a/src/buildOptions.ts
++++ b/src/buildOptions.ts
+@@ -1,3 +1,4 @@
++import { appRuntimeSingletons } from './appRuntimeSingletons'
+ import type { RolldownOptions } from 'rolldown'
+ import type { BundleOptions } from './bundle'
+ import { inlinePlatform } from './inlinePlatform'
+@@ -13,7 +14,7 @@ export function buildOptions(entry: string, options: BundleOptions): RolldownOpt
+   const compiler = options.reactCompiler === false ? [] : [reactCompiler()]
+   return {
+     input: entry,
+-    plugins: [...compiler, ...plugins, removeRuntimeImports()],
++    plugins: [appRuntimeSingletons(entry), ...compiler, ...plugins, removeRuntimeImports()],
+     platform: 'neutral',
+     resolve: {
+       mainFields: ['module', 'main'],
+diff --git a/src/dev.ts b/src/dev.ts
+index 7628312c03e7dc44cde53bda8f23678b2960ab02..0d897d36b43a0a26de280b863d00fd46dd5aea52 100644
+--- a/src/dev.ts
++++ b/src/dev.ts
+@@ -1,4 +1,5 @@
+ import { serve, type ServerWebSocket } from 'bun'
++import { appRuntimeSingletons } from './appRuntimeSingletons'
+ import type { BundleError, Plugin } from 'rolldown'
+ import { dev, type DevEngine } from 'rolldown/experimental'
+ import launchEditor from 'launch-editor'
+@@ -65,7 +66,7 @@ const startEngine = async (platform: BundlePlatform, bundle: BundleState) => {
+   const engine = await dev({
+     input: entry,
+     // The React Compiler runs before refreshPlugin, so Fast Refresh registers the compiled components.
+-    plugins: [clientRuntime, inlinePlatform(platform), nativeAssets(entry, { devServer: assets }), optimizeNitroReexports(), ...compiler, refreshPlugin],
++    plugins: [clientRuntime, appRuntimeSingletons(entry), inlinePlatform(platform), nativeAssets(entry, { devServer: assets }), optimizeNitroReexports(), ...compiler, refreshPlugin],
+     platform: 'neutral',
+     resolve: {
+       mainFields: ['module', 'main'],

@@ -1,5 +1,3 @@
-"use dom";
-
 import {
   useCallback,
   useEffect,
@@ -8,7 +6,6 @@ import {
   type CSSProperties,
   type RefObject,
 } from "react";
-import type { DOMProps } from "expo/dom";
 import type { ReaderContent as ReaderContentModel } from "@pages/reader";
 import { ReaderContent } from "@pages/reader/web";
 import { RssIcon } from "@pages/ui/icons/blode";
@@ -16,14 +13,14 @@ import { createSquircleStyle } from "@pages/ui/lib/squircle";
 import "@pages/reader/web/styles.css";
 import "@pages/ui/styles/reader.css";
 import { mobileColors } from "@/theme/colors";
-import { FONT_FAMILIES, FONT_WEIGHTS } from "@/theme/fonts";
-import { mobileReaderLayout } from "../lib/layout";
+import { FONT_FAMILIES, FONT_WEIGHTS } from "@/theme/font-tokens";
+import { getMobileReaderLayout } from "../lib/layout";
 import { useReadingProgressTracking } from "./dom-reading-progress";
 import { readerCanvas } from "../lib/theme";
 import { handleLinkClick } from "../lib/web-policy";
-import { resolveMobileApiUrl } from "@/lib/api";
 
-const MOBILE_READER_STYLES = String.raw`
+function readerStyleSheet(mobileReaderLayout: ReturnType<typeof getMobileReaderLayout>) {
+  return String.raw`
   :root {
     color-scheme: light dark;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -180,6 +177,7 @@ const MOBILE_READER_STYLES = String.raw`
   }
 
 `;
+}
 
 /** The source favicon is a fixed 1.25rem (20px) squircle; WebKit has no `corner-shape`, so it is clipped. */
 const FAVICON_SIZE_PX = 20;
@@ -190,6 +188,8 @@ const FAVICON_SQUIRCLE = createSquircleStyle({
 });
 
 type ArticleBodyProps = {
+  readonly platform: "ios" | "android";
+  readonly apiOrigin: string;
   readonly bottomInset: number;
   readonly colorScheme: "dark" | "light";
   readonly faviconUrls: readonly string[];
@@ -204,7 +204,6 @@ type ArticleBodyProps = {
   readonly openUrl: (url: string) => void;
   readonly reader: ReaderContentModel;
   readonly title: string;
-  readonly dom?: DOMProps;
 };
 
 function ReaderSource({
@@ -242,11 +241,9 @@ function ReaderSource({
   );
 }
 
-function createReaderImageProxyUrl(sourceUrl: string): string {
-  return resolveMobileApiUrl(`/api/reader-image?url=${encodeURIComponent(sourceUrl)}`);
-}
-
 export default function ArticleBody({
+  platform,
+  apiOrigin,
   bottomInset,
   colorScheme,
   faviconUrls,
@@ -259,6 +256,14 @@ export default function ArticleBody({
   reader,
   title,
 }: ArticleBodyProps) {
+  const mobileReaderLayout = getMobileReaderLayout(platform);
+  // Same existing proxy endpoint; inject only the origin boundary so this browser bundle never
+  // imports native auth/api/storage code. Native supplies the configured app API origin.
+  const createReaderImageProxyUrl = useCallback(
+    (sourceUrl: string) =>
+      new URL(`/api/reader-image?url=${encodeURIComponent(sourceUrl)}`, apiOrigin).toString(),
+    [apiOrigin],
+  );
   const didNotifyReady = useRef(false);
   const articleRef = useRef<HTMLElement>(null);
   const notifyReady = useCallback(() => {
@@ -297,7 +302,7 @@ export default function ArticleBody({
         } as CSSProperties
       }
     >
-      <style>{MOBILE_READER_STYLES}</style>
+      <style>{readerStyleSheet(mobileReaderLayout)}</style>
       <header className="mobile-reader__header">
         <ReaderSource
           key={faviconUrls.join("\n")}

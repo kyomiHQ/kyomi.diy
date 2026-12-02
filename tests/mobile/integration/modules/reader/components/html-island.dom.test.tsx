@@ -1,30 +1,22 @@
 // Value: protects=a link tapped inside an html island opens in the system browser instead of loading inside the reader's WebView, and an embed frame is limited to https and sandboxed;
 //   fails_when=a publisher link replaces the island (and the bridge it can call) with a remote page, a non-web scheme reaches the host, or a frame can navigate the island or open windows;
 //   why_new=Expo's WebView has no navigation policy, so the click handler in the DOM component is the only control and nothing tested it;
-//   seam=the real component rendered in jsdom, with the native openUrl action stubbed;
+//   seam=the actual compiled browser producer and typed document/message bridge in jsdom; only the native launcher is replaced;
 //   no_claim=green does not prove the WebView stops other navigations (iOS long-press menu) or that Custom Tabs opens on a device.
 import { afterEach, describe, expect, mock, test } from "bun:test";
-import { createElement } from "react";
-import { createDomPage } from "../../../lib/dom-page";
-
-const { default: HtmlIsland } =
-  await import("../../../../../../apps/mobile/src/modules/reader/components/html-island.dom");
-
+import { createReaderBrowserPage } from "../../../lib/reader-browser-page";
 const openUrl = mock((_url: string) => undefined);
-let page: ReturnType<typeof createDomPage> | undefined;
+let page: ReturnType<typeof createReaderBrowserPage> | undefined;
 
 async function mountHtml(html: string) {
-  page = createDomPage();
-  return page.mount(
-    createElement(HtmlIsland, {
-      colorScheme: "light",
-      fontSizePx: 17,
-      html,
-      kind: "html",
-      openUrl,
-      title: "Island",
-    }),
-  );
+  page = createReaderBrowserPage(openUrl);
+  return page.mount({
+    kind: "island",
+    id: "island-fixture",
+    islandKind: "html",
+    html,
+    title: "Island",
+  });
 }
 
 afterEach(async () => {
@@ -89,14 +81,15 @@ describe("html island links", () => {
   });
 
   test("reports a link the policy leaves alone as a navigation, so the assertions above can fail", async () => {
-    // A bare anchor: nothing cancels the click, so jsdom follows it to another document.
-    page = createDomPage();
-    const root = await page.mount(createElement("a", { href: "other.html" }, "other"));
-
-    const event = page.click(root.querySelector("a")!);
-
+    // Insert outside React's reader surface: nothing cancels the click, so jsdom reports navigation.
+    const root = await mountHtml("<p>Control document</p>");
+    const anchor = root.ownerDocument.createElement("a");
+    anchor.href = "other.html";
+    anchor.textContent = "other";
+    root.ownerDocument.body.append(anchor);
+    const event = page!.click(anchor);
     expect(event.defaultPrevented).toBe(false);
-    expect(await page.navigations()).toEqual(["Not implemented: navigation to another Document"]);
+    expect(await page!.navigations()).toEqual(["Not implemented: navigation to another Document"]);
   });
 
   test("cancels a fragment link behind Unicode whitespace, which the browser resolves to another document", async () => {
@@ -143,17 +136,14 @@ describe("html island links", () => {
 
 describe("html island embed frame", () => {
   async function mountEmbed(frameUrl: string) {
-    page = createDomPage();
-    return page.mount(
-      createElement(HtmlIsland, {
-        colorScheme: "light",
-        fontSizePx: 17,
-        frameUrl,
-        kind: "embed",
-        openUrl,
-        title: "YouTube",
-      }),
-    );
+    page = createReaderBrowserPage(openUrl);
+    return page.mount({
+      kind: "island",
+      id: "embed-fixture",
+      islandKind: "embed",
+      frameUrl,
+      title: "YouTube",
+    });
   }
 
   test("renders the player in a sandbox that cannot navigate the island or open windows", async () => {
